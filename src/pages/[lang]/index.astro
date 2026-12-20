@@ -20,7 +20,7 @@ const total = Math.ceil(brechas.length / POR_PAGINA)
     <h1>{d.portada.lema}</h1>
     <p class="entradilla">{d.portada.entradilla}</p>
 
-    <form class="buscador" role="search" data-buscador data-idioma={lang} data-ruta-brecha={ruta(lang, 'brecha')} data-ruta-escribir={ruta(lang, 'escribir')} data-fuentes={JSON.stringify({ 'brechas.es': 'brechas.es', hibp: 'Have I Been Pwned', ico: d.ico.nombre })} action={ruta(lang, 'escribir')}>
+    <form class="buscador" role="search" data-buscador data-idioma={lang} data-ruta-brecha={ruta(lang, 'brecha')} data-ruta-escribir={ruta(lang, 'escribir')} data-fuentes={JSON.stringify({ 'brechas.es': 'brechas.es', hibp: 'Have I Been Pwned', bonjourlafuite: 'Bonjour la fuite', ico: d.ico.nombre })} action={ruta(lang, 'escribir')}>
       <label for="q" class="visualmente-oculto">{d.portada.buscar}</label>
       <div class="buscador-caja">
         <span class="ic ic-lupa" aria-hidden="true"></span>

@@ -165,6 +165,13 @@ const paginas: Paginas = {
     tambienIco: (enlace: string) => `L’organisme étant au Royaume-Uni, vous pouvez aussi saisir l’${enlace}.`,
     fueraAyuda: 'Si vous vivez hors d’Europe, vous pouvez saisir l’autorité du pays de l’organisme ou de celui où la violation a eu lieu.',
   },
+
+  blf: {
+    volumen: 'Personnes touchées',
+    subcontratista: 'Via',
+    reivindicada: 'Revendiquée par ceux qui disent détenir les données ; l’organisme ne l’a pas confirmée.',
+    sensibles: 'Comprend des données sensibles (art. 9 RGPD) : santé, opinions, origine…',
+  },
 }
 
 export default paginas

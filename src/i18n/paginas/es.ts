@@ -180,6 +180,13 @@ const paginas = {
     tambienIco: (enlace: string) => `Como la entidad está en el Reino Unido, también puedes reclamar ante el ${enlace}.`,
     fueraAyuda: 'Si vives fuera de Europa, puedes reclamar ante la autoridad del país donde está la entidad o del país donde ocurrió la infracción.',
   },
+
+  blf: {
+    volumen: 'Afectados',
+    subcontratista: 'A través de',
+    reivindicada: 'Reivindicada por quienes dicen tener los datos; la entidad no la ha confirmado.',
+    sensibles: 'Incluye datos sensibles (art. 9 RGPD): salud, opiniones, origen…',
+  },
 }
 
 export type Paginas = typeof paginas

@@ -165,6 +165,13 @@ const paginas: Paginas = {
     tambienIco: (enlace: string) => `Da die Organisation im Vereinigten Königreich sitzt, können Sie sich auch beim ${enlace} beschweren.`,
     fueraAyuda: 'Wenn Sie außerhalb Europas wohnen, können Sie sich an die Behörde des Landes wenden, in dem die Organisation sitzt oder der Verstoß stattfand.',
   },
+
+  blf: {
+    volumen: 'Betroffene',
+    subcontratista: 'Über',
+    reivindicada: 'Von denen behauptet, die angeben, die Daten zu haben; die Organisation hat es nicht bestätigt.',
+    sensibles: 'Enthält besondere Kategorien von Daten (Art. 9 DSGVO): Gesundheit, Meinungen, Herkunft…',
+  },
 }
 
 export default paginas

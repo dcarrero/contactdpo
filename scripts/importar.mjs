@@ -1,6 +1,10 @@
 // Descarga las brechas de las fuentes abiertas y las une en src/data/brechas.json.
 // Solo se ejecuta al compilar: quien visita la web no hace ninguna petición a estas fuentes.
-import { readFileSync, writeFileSync } from 'node:fs'
+import { execFileSync } from 'node:child_process'
+import { mkdtempSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
+import { tmpdir } from 'node:os'
+import { join } from 'node:path'
+import { parse as leerYaml } from 'yaml'
 
 const AGENTE = 'reclamaciones-dpd (importador de brechas públicas)'
 const SALIDA = new URL('../src/data/brechas.json', import.meta.url)
@@ -133,6 +137,62 @@ async function hibp() {
     }))
 }
 
+// Bonjour la fuite (Francia): fichas en leaks/*.yml de su repositorio público de Framagit.
+// SUS DATOS NO TIENEN LICENCIA: se ha pedido permiso a su autor (20-12-2026). Solo se importan con
+// `pnpm importar -- --con-bonjourlafuite`, para verlas en local; no publicar con ellos hasta que lo autorice.
+// No se usan las fichas «untrusted» ni sus imágenes.
+const CON_BLF = process.argv.includes('--con-bonjourlafuite')
+async function bonjourLaFuite() {
+  // Framagit responde 406 al fetch de Node (por las cabeceras que añade), pero no a curl.
+  const dir = mkdtempSync(join(tmpdir(), 'blf-'))
+  try {
+    execFileSync('curl', ['-sfL', '-A', AGENTE, '-o', join(dir, 'leaks.tgz'),
+      'https://framagit.org/api/v4/projects/aeris%2Fbonjour-la-fuite/repository/archive.tar.gz?path=leaks'])
+    execFileSync('tar', ['xzf', 'leaks.tgz'], { cwd: dir })
+    const raiz = readdirSync(dir).find((x) => x !== 'leaks.tgz')
+    const carpeta = join(dir, raiz, 'leaks')
+    return readdirSync(carpeta)
+      .filter((f) => f.endsWith('.yml'))
+      .map((f) => ({ f, x: leerYaml(readFileSync(join(carpeta, f), 'utf8')) }))
+      .filter(({ x }) => x?.processor && x?.date && x.status !== 'untrusted')
+      .map(({ f, x }) => {
+        const fecha = String(x.date).slice(0, 10)
+        const datos = (x.data ?? []).map(String)
+        const enlaces = (x.links ?? [])
+          .map((l) => (typeof l === 'string' ? { text: null, href: l } : l))
+          .filter((l) => /^https?:\/\//.test(l.href ?? ''))
+          .map((l) => ({ titulo: l.text || new URL(l.href).hostname.replace(/^www\./, ''), url: l.href }))
+        return {
+          id: `fr-${f.replace(/\.yml$/, '').toLowerCase().replace(/[^a-z0-9]+/g, '-')}`,
+          fuente: 'bonjourlafuite',
+          clave: f,
+          entidad: String(x.processor),
+          dominio: null,
+          sector: null,
+          // Recoge brechas que afectan a gente en Francia, no solo de entidades francesas (Rolex, Patagonia…):
+          // el país de la entidad no se sabe.
+          pais: null,
+          fecha,
+          resumen: datos.slice(0, 3).join(', '),
+          quePaso: x.note ? String(x.note) : undefined,
+          idioma: 'fr',
+          riesgo: null,
+          pendiente: x.status === 'claimed',
+          verificada: x.status !== 'claimed',
+          datos,
+          afectados: null,
+          volumen: x.volume ? String(x.volume) : undefined,
+          subcontratista: x.subcontractor ? String(x.subcontractor) : undefined,
+          sensible: x.sensitive === true,
+          fuentes: enlaces,
+          url: `https://bonjourlafuite.eu.org/#${encodeURIComponent(`${x.processor}-${fecha}`)}`,
+        }
+      })
+  } finally {
+    rmSync(dir, { recursive: true, force: true })
+  }
+}
+
 const directorio = JSON.parse(readFileSync(DIRECTORIO, 'utf8')).entidades
 
 // Si la ficha de brechas.es da un correo de protección de datos en sus consejos, se usa mientras el
@@ -156,7 +216,7 @@ function correoDpd(brecha) {
   return dpdDeBrechasEs(brecha)
 }
 
-const fuentes = await Promise.allSettled([brechasEs(), hibp()])
+const fuentes = await Promise.allSettled([brechasEs(), hibp(), ...(CON_BLF ? [bonjourLaFuite()] : [])])
 const fallos = fuentes.filter((f) => f.status === 'rejected')
 for (const f of fallos) console.error('✗', f.reason.message)
 if (fallos.length === fuentes.length) process.exit(1)

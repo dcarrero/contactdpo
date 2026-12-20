@@ -18,7 +18,8 @@ const idiomaTexto = f.idiomasTexto[b.idioma] ?? b.idioma
 
 /** Bloques de texto de la ficha, en el orden en que se leen. */
 const bloques = [
-  { id: 'que-paso', titulo: f.quePaso, texto: b.quePaso ?? b.resumen },
+  // En Bonjour la fuite el resumen es la lista de datos: ya sale en su propio bloque.
+  { id: 'que-paso', titulo: f.quePaso, texto: b.quePaso ?? (b.fuente === 'bonjourlafuite' ? undefined : b.resumen) },
   { id: 'datos', titulo: f.datos, texto: b.datosTexto },
   { id: 'respuesta', titulo: f.respuesta, texto: b.respuesta },
   { id: 'consejo', titulo: f.consejo, texto: b.consejo },
@@ -37,7 +38,7 @@ const riesgo = b.riesgo ? f.riesgos[b.riesgo] : null
 
       <dl class="datos-clave">
         <div>
-          <dt>{b.fuente === 'hibp' ? f.publicada : f.aviso}</dt>
+          <dt>{b.fuente === 'brechas.es' ? f.aviso : f.publicada}</dt>
           <dd><time datetime={b.fecha}>{d.fecha(b.fecha)}</time></dd>
         </div>
         {b.fechaIncidente && (
@@ -50,6 +51,18 @@ const riesgo = b.riesgo ? f.riesgos[b.riesgo] : null
           <div>
             <dt>{f.riesgo}</dt>
             <dd><span class={`riesgo riesgo-${b.riesgo}`}>{riesgo}</span></dd>
+          </div>
+        )}
+        {b.volumen && (
+          <div>
+            <dt>{d.blf.volumen}</dt>
+            <dd lang={b.idioma}>{b.volumen}</dd>
+          </div>
+        )}
+        {b.subcontratista && (
+          <div>
+            <dt>{d.blf.subcontratista}</dt>
+            <dd>{b.subcontratista}</dd>
           </div>
         )}
         {b.afectados && (
@@ -71,8 +84,9 @@ const riesgo = b.riesgo ? f.riesgos[b.riesgo] : null
       </dl>
 
       {b.pendiente && (
-        <p class="aviso-pendiente">{b.fuente === 'hibp' ? f.noVerificada : f.pendiente}</p>
+        <p class="aviso-pendiente">{b.fuente === 'hibp' ? f.noVerificada : b.fuente === 'bonjourlafuite' ? d.blf.reivindicada : f.pendiente}</p>
       )}
+      {b.sensible && <p class="aviso-pendiente">{d.blf.sensibles}</p>}
     </header>
 
     <div class="ficha-cuerpo">

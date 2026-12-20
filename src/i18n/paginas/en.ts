@@ -173,6 +173,13 @@ const paginas: Paginas = {
     tambienIco: (enlace: string) => `As the organisation is in the United Kingdom, you can also complain to the ${enlace}.`,
     fueraAyuda: 'If you live outside Europe, you can complain to the authority of the country where the organisation is or where the infringement took place.',
   },
+
+  blf: {
+    volumen: 'Affected',
+    subcontratista: 'Via',
+    reivindicada: 'Claimed by those who say they have the data; the organisation has not confirmed it.',
+    sensibles: 'Includes special category data (Art. 9 GDPR): health, opinions, origin…',
+  },
 }
 
 export default paginas

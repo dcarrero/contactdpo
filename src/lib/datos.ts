@@ -2,7 +2,7 @@ import fuente from '../data/brechas.json'
 
 export interface Brecha {
   id: string
-  fuente: 'brechas.es' | 'hibp'
+  fuente: 'brechas.es' | 'hibp' | 'bonjourlafuite'
   clave: string
   entidad: string
   dominio?: string | null
@@ -24,6 +24,10 @@ export interface Brecha {
   respuesta?: string
   consejo?: string
   fuentes?: { titulo: string; url: string | null }[]
+  /** Bonjour la fuite: volumen en texto libre, subcontratista y si hay datos sensibles (art. 9). */
+  volumen?: string
+  subcontratista?: string
+  sensible?: boolean
   dpd: { correo: string; comprobado: string; revisado: string | null; origen: 'directorio' | 'brechas.es' } | null
 }
 
@@ -37,6 +41,8 @@ export const nombresFuente: Record<Brecha['fuente'], { nombre: string; web: stri
     web: 'https://haveibeenpwned.com/',
     licencia: 'CC BY 4.0',
   },
+  // Sin licencia publicada: pendiente del permiso de su autor. Solo en local.
+  bonjourlafuite: { nombre: 'Bonjour la fuite', web: 'https://bonjourlafuite.eu.org/' },
 }
 
 /** Brechas por página en la portada y en las páginas de recientes. */

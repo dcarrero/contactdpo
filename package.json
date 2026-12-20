@@ -17,7 +17,8 @@
   },
   "devDependencies": {
     "@astrojs/check": "latest",
-    "typescript": "^6.0.0"
+    "typescript": "^6.0.0",
+    "yaml": "^2.9.1"
   },
   "license": "MIT"
 }
