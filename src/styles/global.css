@@ -412,3 +412,9 @@ mark { background: #fff1b8; color: inherit; border-radius: 3px; padding: 0 0.15e
 .campo select:hover { border-color: #b4b2ac; }
 .campo select:focus { border-color: var(--acento); outline: 3px solid rgb(31 63 174 / 0.18); outline-offset: 0; }
 .campos.campos-carta { grid-template-columns: 1fr; padding-top: 1.1rem; border-top: 1px solid var(--linea); }
+
+/* Aviso de traducción hecha con IA */
+.aviso-traduccion { margin: 0; padding: 0.55rem 0; background: #fff8e6; border-bottom: 1px solid #f0dfae; font-size: 0.85rem; color: #5c4a14; }
+.aviso-traduccion a { color: inherit; font-weight: 600; }
+/* Con muchos idiomas, el menú se desplaza */
+.cabecera .idiomas ul { max-height: min(70vh, 30rem); overflow-y: auto; }

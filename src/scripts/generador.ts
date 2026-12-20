@@ -1,6 +1,6 @@
 // Rellena la plantilla en el navegador. No guarda nada (ni localStorage ni cookies) y no hace
 // peticiones: el texto solo sale del equipo cuando la persona lo envía desde su propio correo.
-import { diccionarios, esIdioma } from '../i18n'
+import { cargarIdioma, idiomaCargado } from '../i18n/cliente'
 import type { Datos, TipoPlantilla } from '../lib/plantillas'
 import { adaptar, FUERA, type Contexto } from '../lib/marcos'
 
@@ -16,9 +16,12 @@ function esDocumento(t: string) {
   return 'TRWAGMYFPDXBNJZSQVHLCKE'[n % 23] === m[3]
 }
 
-for (const raiz of document.querySelectorAll<HTMLElement>('[data-generador]')) {
-  const lang = esIdioma(raiz.dataset.idioma ?? '') ? (raiz.dataset.idioma as keyof typeof diccionarios) : 'es'
-  const d = diccionarios[lang]
+for (const raiz of document.querySelectorAll<HTMLElement>('[data-generador]')) iniciar(raiz)
+
+async function iniciar(raiz: HTMLElement) {
+  // Solo se descarga el idioma de la web; el de la carta, si es otro, al elegirlo.
+  const web = await cargarIdioma(raiz.dataset.idioma ?? 'es')
+  const d = web.textos
   const g = d.generador
   const $ = <T extends HTMLElement = HTMLElement>(s: string) => raiz.querySelector<T>(s)!
   const form = $<HTMLFormElement>('form')
@@ -82,14 +85,15 @@ for (const raiz of document.querySelectorAll<HTMLElement>('[data-generador]')) {
       fechaAviso: v('fechaAviso'),
       fechaSolicitud: v('fechaSolicitud'),
     }
-    // La carta puede ir en otro idioma que la web: las plantillas salen del diccionario elegido.
-    const idiomaCarta = esIdioma(v('idiomaCarta')) ? (v('idiomaCarta') as keyof typeof diccionarios) : lang
-    const plantillas = diccionarios[idiomaCarta].plantillas
+    // La carta puede ir en otro idioma que la web; mientras se descarga, se usa el de la web.
+    const carta = idiomaCargado(v('idiomaCarta')) ?? web
+    const idiomaCarta = carta.codigo
+    const plantillas = carta.textos.plantillas
     const plantilla = plantillas.find((p) => p.tipo === (v('tipo') as TipoPlantilla)) ?? plantillas[0]
     const ctx: Contexto = { entidad: v('paisEntidad'), residencia: v('residencia') }
     const paraAutoridad = plantilla.tipo === 'autoridad'
-    const asunto = adaptar(idiomaCarta, ctx, plantilla.asunto(datos), { paraAutoridad })
-    const cuerpo = adaptar(idiomaCarta, ctx, plantilla.cuerpo(datos), { paraAutoridad, cuerpo: true })
+    const asunto = adaptar(carta, ctx, plantilla.asunto(datos), { paraAutoridad })
+    const cuerpo = adaptar(carta, ctx, plantilla.cuerpo(datos), { paraAutoridad, cuerpo: true })
     return { datos, plantilla, dpd: v('dpd'), ctx, asunto, cuerpo, idiomaCarta }
   }
 
@@ -217,8 +221,16 @@ for (const raiz of document.querySelectorAll<HTMLElement>('[data-generador]')) {
     print()
   })
 
+  const selectorCarta = $<HTMLSelectElement>('select[name="idiomaCarta"]')
+  const cargarCarta = async () => {
+    await cargarIdioma(selectorCarta.value)
+    actualizar()
+  }
+  selectorCarta.addEventListener('change', cargarCarta)
+
   form.addEventListener('submit', (e) => e.preventDefault())
   form.addEventListener('input', actualizar)
   form.addEventListener('change', actualizar)
   actualizar()
+  if (selectorCarta.value !== web.codigo) cargarCarta()
 }

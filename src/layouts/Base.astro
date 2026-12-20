@@ -2,7 +2,7 @@
 import '@fontsource-variable/inter'
 import '@fontsource-variable/source-serif-4'
 import '../styles/global.css'
-import { idiomas, ruta, t, type Idioma, type Pagina } from '../i18n'
+import { definiciones, idiomas, ruta, t, type Idioma, type Pagina } from '../i18n'
 import { brechas, nombresFuente } from '../lib/datos'
 import { sitio } from '../data/sitio'
 import { webIco } from '../lib/ico'
@@ -120,6 +120,11 @@ const enlaces = (['escribir', 'como', 'privacidad'] as const).map((p) => ({
         </details>
       </div>
     </header>
+    {definiciones[lang].estado === 'ia' && (
+      <p class="aviso-traduccion">
+        <span class="envoltura">{d.traduccion.aviso} <a href={ruta(lang, 'colaborar') + '#traducir'}>{d.traduccion.revisar}</a></span>
+      </p>
+    )}
     <main id="contenido" class:list={['envoltura', ancho === 'lectura' && 'lectura']}>
       <slot />
     </main>
@@ -154,9 +159,8 @@ const enlaces = (['escribir', 'como', 'privacidad'] as const).map((p) => ({
             <div>
               <h2>{pp.idioma}</h2>
               <ul>
-                {idiomas.map((l) => (
-                  <li><a href={ruta(l, pagina, id)} hreflang={l} lang={l} aria-current={l === lang ? 'true' : undefined}>{t(l).nombre}</a></li>
-                ))}
+                <li><a href={ruta(lang, pagina, id)} aria-current="true">{d.nombre}</a></li>
+                <li><a href="/">{d.traduccion.todos} ({idiomas.length})</a></li>
               </ul>
             </div>
           </nav>

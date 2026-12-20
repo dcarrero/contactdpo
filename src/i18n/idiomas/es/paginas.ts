@@ -203,6 +203,12 @@ const paginas = {
       ['Bélgica', 'cuando lo comprobamos, tenía suspendida temporalmente la presentación de quejas.'],
     ] as [string, string][],
   },
+
+  traduccion: {
+    aviso: 'Esta traducción se ha hecho con IA y está pendiente de revisión por una persona nativa.',
+    revisar: 'Ayuda a revisarla',
+    todos: 'Todos los idiomas',
+  },
 }
 
 export type Paginas = typeof paginas

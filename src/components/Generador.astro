@@ -1,6 +1,6 @@
 ---
-import { autoridades, residenciaPorIdioma } from '../data/autoridades'
-import { idiomas } from '../i18n'
+import { autoridades } from '../data/autoridades'
+import { definiciones, idiomas } from '../i18n'
 import SelectorPais from './SelectorPais.astro'
 import { t, type Idioma } from '../i18n'
 
@@ -21,7 +21,7 @@ const { lang, entidad = '', dpd = '', dpdFuente, dpdOrigen, fechaAviso = '', pai
 const d = t(lang)
 const g = d.generador
 const fija = Boolean(entidad)
-const residencia = residenciaPorIdioma[lang] ?? ''
+const residencia = definiciones[lang].residencia
 // Solo lo que necesita el navegador para elegir la autoridad según el país de residencia.
 const datosAutoridades = JSON.stringify(
   Object.fromEntries(

@@ -347,5 +347,3 @@ export const autoridades: Autoridad[] = [
 
 export const autoridadDe = (pais: string) => (pais ? autoridades.find((a) => a.pais === pais) : undefined)
 
-/** País de residencia que se propone según el idioma de la web; la persona lo puede cambiar. */
-export const residenciaPorIdioma: Record<string, string> = { es: 'ES', fr: 'FR', de: 'DE', en: '' }

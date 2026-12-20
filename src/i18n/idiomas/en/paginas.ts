@@ -1,4 +1,4 @@
-import type { Paginas } from './es'
+import type { Paginas } from '../es/paginas'
 
 const paginas: Paginas = {
   piePagina: {
@@ -195,6 +195,12 @@ const paginas: Paginas = {
       ['Sweden', 'requires you to have asked the organisation first and waited a month, as this website does.'],
       ['Belgium', 'when we checked, it had temporarily suspended the submission of complaints.'],
     ] as [string, string][],
+  },
+
+  traduccion: {
+    aviso: 'This translation was made with AI and is awaiting review by a native speaker.',
+    revisar: 'Help review it',
+    todos: 'All languages',
   },
 }
 

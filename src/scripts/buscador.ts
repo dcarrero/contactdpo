@@ -1,10 +1,10 @@
 // Filtra en el navegador el índice estático. Lo que se teclea no se envía a ningún sitio.
-import { diccionarios, esIdioma } from '../i18n'
+import { cargarIdioma } from '../i18n/cliente'
 
 const form = document.querySelector<HTMLFormElement>('[data-buscador]')
 if (form) {
-  const idioma = esIdioma(form.dataset.idioma ?? '') ? (form.dataset.idioma as keyof typeof diccionarios) : 'es'
-  const d = diccionarios[idioma]
+  const idioma = form.dataset.idioma ?? 'es'
+  let d: Awaited<ReturnType<typeof cargarIdioma>>['textos']
   const rutaBrecha = form.dataset.rutaBrecha!
   const rutaEscribir = form.dataset.rutaEscribir!
   const nombres = JSON.parse(form.dataset.fuentes ?? '{}') as Record<string, string>
@@ -65,6 +65,7 @@ if (form) {
     lista.querySelector('a')?.focus()
   })
   entrada.addEventListener('input', async () => {
+    d ??= (await cargarIdioma(idioma)).textos
     indice ??= await fetch(`/${idioma}/indice.json`).then((r) => r.json())
     pintar(entrada.value)
   })
