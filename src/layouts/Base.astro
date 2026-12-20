@@ -142,7 +142,7 @@ const enlaces = (['escribir', 'como', 'privacidad'] as const).map((p) => ({
                       ) : (
                         <a href={e.href} rel="noopener">{e.texto}</a>
                       )}
-                      {e.extra && <span class="apagado"> · {e.extra}</span>}
+                      {e.extra && <span class="apagado">{e.extra}</span>}
                     </li>
                   ))}
                 </ul>
