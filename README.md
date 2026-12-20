@@ -10,7 +10,7 @@ Web gratuita para pedir explicaciones al Delegado de Protección de Datos (DPD) 
 
 ## Idiomas
 
-Castellano (`/es/`) e inglés (`/en/`), cada uno con sus rutas. Para añadir otro: copia `src/i18n/en.ts` a `src/i18n/<código>.ts`, tradúcelo y añádelo en `src/i18n/comun.ts` (idioma y rutas) y en `src/i18n/index.ts`. La portada `/` deja elegir idioma.
+Castellano (`/es/`), inglés (`/en/`), francés (`/fr/`) y alemán (`/de/`), cada uno con sus rutas. Los textos de las brechas se muestran en el idioma de la fuente, sin traducir, indicando cuál es. Para añadir otro: copia `src/i18n/en.ts` a `src/i18n/<código>.ts`, tradúcelo y añádelo en `src/i18n/comun.ts` (idioma y rutas) y en `src/i18n/index.ts`. La portada `/` deja elegir idioma.
 
 ## Plantillas
 

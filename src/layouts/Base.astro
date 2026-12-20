@@ -66,17 +66,23 @@ const enlaces = (['escribir', 'como', 'privacidad'] as const).map((p) => ({
             ))}
           </ul>
         </nav>
-        <nav class="idiomas" aria-label={d.idioma}>
+        <details class="idiomas" data-menu-idiomas>
+          <summary aria-label={`${d.idioma}: ${d.nombre}`}>
+            <span class="ic ic-globo" aria-hidden="true"></span>
+            <span>{lang.toUpperCase()}</span>
+            <span class="ic ic-chevron" aria-hidden="true"></span>
+          </summary>
           <ul>
             {idiomas.map((l) => (
               <li>
-                <a href={ruta(l, pagina, id)} hreflang={l} lang={l} aria-current={l === lang ? 'true' : undefined} title={t(l).nombre}>
-                  {l.toUpperCase()}
+                <a href={ruta(l, pagina, id)} hreflang={l} lang={l} aria-current={l === lang ? 'true' : undefined}>
+                  <span>{t(l).nombre}</span>
+                  <span class="apagado">{l.toUpperCase()}</span>
                 </a>
               </li>
             ))}
           </ul>
-        </nav>
+        </details>
       </div>
     </header>
     <main id="contenido" class:list={['envoltura', ancho === 'lectura' && 'lectura']}>
@@ -109,5 +115,8 @@ const enlaces = (['escribir', 'como', 'privacidad'] as const).map((p) => ({
         <p class="pie-aviso">{d.pie.aviso}</p>
       </div>
     </footer>
+    <script>
+      import '../scripts/menu'
+    </script>
   </body>
 </html>

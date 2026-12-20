@@ -14,9 +14,7 @@ const lang = Astro.params.lang as Idioma
 const d = t(lang)
 const f = d.ficha
 const fuente = nombresFuente[b.fuente]
-const otroIdioma = b.idioma !== lang
-const datosHibp = b.datos.map((x) => f.datosHibp[x] ?? x)
-const traducidos = lang !== 'en' && datosHibp.some((x, i) => x !== b.datos[i])
+const idiomaTexto = f.idiomasTexto[b.idioma] ?? b.idioma
 
 /** Bloques de texto de la ficha, en el orden en que se leen. */
 const bloques = [
@@ -78,6 +76,7 @@ const riesgo = b.riesgo ? f.riesgos[b.riesgo] : null
     </header>
 
     <div class="ficha-cuerpo">
+      <p class="idioma-texto"><span class="etiqueta-idioma" lang={b.idioma}>{b.idioma.toUpperCase()}</span> {f.textoEn(idiomaTexto)}</p>
       <div class="acordeon">
         {bloques.map((x, i) => (
           <details class="pliegue" open={bloques.length === 1}>
@@ -95,12 +94,12 @@ const riesgo = b.riesgo ? f.riesgos[b.riesgo] : null
           <details class="pliegue" open>
             <summary>
               <span class="pliegue-titulo">{f.datos}</span>
-              <span class="pliegue-resumen">{datosHibp.length}</span>
+              <span class="pliegue-resumen">{b.datos.length}</span>
               <span class="ic ic-chevron" aria-hidden="true"></span>
             </summary>
             <div class="pliegue-cuerpo">
               <ul class="chips">
-                {datosHibp.map((x) => <li lang={traducidos ? lang : b.idioma}>{x}</li>)}
+                {b.datos.map((x) => <li lang={b.idioma}>{x}</li>)}
               </ul>
             </div>
           </details>
@@ -127,7 +126,6 @@ const riesgo = b.riesgo ? f.riesgos[b.riesgo] : null
           </div>
         </details>
       </div>
-      {otroIdioma && <p class="ayuda">{f.original(b.idioma)}</p>}
     </div>
   </div>
 

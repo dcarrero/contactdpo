@@ -9,7 +9,7 @@ const lang = Astro.params.lang as Idioma
 const d = t(lang)
 const recientes = brechas.slice(0, 15)
 const resumen = (b: (typeof brechas)[number]) =>
-  b.fuente === 'hibp' ? b.datos.slice(0, 3).map((x) => d.ficha.datosHibp[x] ?? x).join(', ') : b.resumen
+  b.fuente === 'hibp' ? b.datos.slice(0, 3).join(', ') : b.resumen
 ---
 
 <Base titulo={d.portada.titulo} descripcion={d.portada.lema} {lang} pagina="inicio">
@@ -47,7 +47,7 @@ const resumen = (b: (typeof brechas)[number]) =>
           <a class="fila" href={ruta(lang, 'brecha', b.id)}>
             <span class="fila-fecha"><time datetime={b.fecha}>{d.fechaCorta(b.fecha)}</time></span>
             <span class="fila-entidad">{b.entidad}</span>
-            <span class="fila-resumen" lang={b.fuente === 'hibp' && lang === 'es' ? undefined : b.idioma}>{resumen(b)}</span>
+            <span class="fila-resumen" lang={b.idioma}>{resumen(b)}</span>
             <span class:list={['etiqueta', b.dpd && 'etiqueta-dpd']}>{b.dpd ? d.portada.conDpd : nombresFuente[b.fuente].nombre}</span>
             <span class="ic ic-flecha" aria-hidden="true"></span>
           </a>

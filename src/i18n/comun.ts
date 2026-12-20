@@ -2,7 +2,7 @@
  * Idiomas y rutas. Para añadir un idioma: crea src/i18n/<código>.ts con el mismo tipo que es.ts,
  * añádelo a `idiomas` y a `diccionarios` (index.ts) y da sus rutas aquí.
  */
-export const idiomas = ['es', 'en'] as const
+export const idiomas = ['es', 'en', 'fr', 'de'] as const
 export type Idioma = (typeof idiomas)[number]
 export const esIdioma = (x: string): x is Idioma => (idiomas as readonly string[]).includes(x)
 
@@ -12,6 +12,8 @@ export type Pagina = 'inicio' | 'escribir' | 'como' | 'privacidad' | 'brecha'
 export const rutas: Record<Idioma, Record<Exclude<Pagina, 'inicio'>, string>> = {
   es: { escribir: 'escribir', como: 'como-funciona', privacidad: 'privacidad', brecha: 'brecha' },
   en: { escribir: 'write', como: 'how-it-works', privacidad: 'privacy', brecha: 'breach' },
+  fr: { escribir: 'ecrire', como: 'comment-ca-marche', privacidad: 'confidentialite', brecha: 'fuite' },
+  de: { escribir: 'schreiben', como: 'so-funktioniert-es', privacidad: 'datenschutz', brecha: 'datenpanne' },
 }
 
 export function ruta(lang: Idioma, pagina: Pagina, id?: string) {

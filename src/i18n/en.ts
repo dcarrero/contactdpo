@@ -211,9 +211,8 @@ const en: Diccionario = {
     consejo: 'What you can do',
     fuentes: 'Sources',
     fichaDe: 'Notice from',
-    original: (idiomaTexto: string) =>
-      idiomaTexto === 'es' ? 'Original text in Spanish.' : 'Original text in English.',
-    datosHibp: {},
+    idiomasTexto: { es: 'Spanish', en: 'English', fr: 'French', de: 'German' },
+    textoEn: (idioma: string) => `Text in ${idioma}, as published by the source.`,
   },
 
   escribir: {
