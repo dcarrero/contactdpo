@@ -110,7 +110,7 @@ const paginas = {
         id: 'traducir',
         h2: 'Traduce o revisa un idioma',
         parrafos: [
-          'Las plantillas en inglés, francés y alemán necesitan una revisión de personas nativas con conocimientos de protección de datos. Si hablas otra lengua de la UE, puedes traducir la web a tu idioma.',
+          'Salvo el castellano, la web está traducida con IA. Las cartas necesitan sobre todo la revisión de personas nativas con conocimientos de protección de datos: son textos que la gente envía a empresas y autoridades. Cada idioma está en una carpeta del código, y la guía TRADUCIR.md explica cómo revisarlo o añadir uno.',
         ],
       },
       {

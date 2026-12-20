@@ -1,0 +1,37 @@
+name: Revisar una traducción / Review a translation
+description: Correcciones a un idioma de la web o de las cartas / Corrections to a language of the site or the letters
+labels: [traducción]
+body:
+  - type: input
+    id: idioma
+    attributes:
+      label: Idioma / Language
+      placeholder: pt, it, pl…
+    validations:
+      required: true
+  - type: dropdown
+    id: que
+    attributes:
+      label: ¿Qué revisas? / What are you reviewing?
+      multiple: true
+      options:
+        - Cartas (plantillas.ts) / Letters
+        - Interfaz (interfaz.ts) / Interface
+        - Páginas (paginas.ts) / Pages
+        - Todo el idioma / The whole language
+    validations:
+      required: true
+  - type: textarea
+    id: cambios
+    attributes:
+      label: Correcciones / Corrections
+      description: Texto actual → texto propuesto, o una descripción de lo que está mal. / Current text → proposed text, or a description of what is wrong.
+    validations:
+      required: true
+  - type: checkboxes
+    id: perfil
+    attributes:
+      label: Sobre ti / About you
+      options:
+        - label: Es mi lengua materna / It is my native language
+        - label: Tengo formación o experiencia en protección de datos / I have data protection training or experience

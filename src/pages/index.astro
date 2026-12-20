@@ -12,8 +12,8 @@ import { idiomas, ruta, t } from '../i18n'
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="color-scheme" content="light" />
-    <title>{idiomas.map((l) => t(l).sitio).join(' · ')}</title>
-    <meta name="description" content={idiomas.map((l) => t(l).portada.lema).join(' ')} />
+    <title>{t('es').sitio} · {t('en').sitio}</title>
+    <meta name="description" content={`${t('es').portada.lema} ${t('en').portada.lema}`} />
     <link rel="icon" href="/icono.svg" type="image/svg+xml" />
     {idiomas.map((l) => <link rel="alternate" hreflang={l} href={ruta(l, 'inicio')} />)}
     <link rel="alternate" hreflang="x-default" href="/" />
@@ -25,9 +25,8 @@ import { idiomas, ruta, t } from '../i18n'
         {idiomas.map((l) => (
           <li lang={l}>
             <a href={ruta(l, 'inicio')} hreflang={l}>
-              <strong>{t(l).sitio}</strong>
-              <span>{t(l).portada.lema}</span>
-              <span class="elegir-nombre">{t(l).nombre} →</span>
+              <strong>{t(l).nombre}</strong>
+              <span>{t(l).sitio}</span>
             </a>
           </li>
         ))}

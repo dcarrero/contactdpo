@@ -102,7 +102,9 @@ const paginas: Paginas = {
       {
         id: 'traducir',
         h2: 'Eine Sprache übersetzen oder prüfen',
-        parrafos: ['Die Vorlagen auf Englisch, Französisch und Deutsch brauchen eine Prüfung durch Muttersprachler mit Datenschutzkenntnissen. Wenn Sie eine andere EU-Sprache sprechen, können Sie die Website übersetzen.'],
+        parrafos: [
+          'Außer Spanisch wurde die Website mit KI übersetzt. Vor allem die Schreiben müssen von Muttersprachlerinnen und Muttersprachlern mit Datenschutzkenntnissen geprüft werden: Sie werden an Organisationen und Behörden geschickt. Jede Sprache ist ein Ordner im Code; die Anleitung TRADUCIR.md erklärt, wie man sie prüft oder eine neue hinzufügt.',
+        ],
       },
       {
         id: 'fuentes',

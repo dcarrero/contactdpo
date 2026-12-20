@@ -102,7 +102,9 @@ const paginas: Paginas = {
       {
         id: 'traducir',
         h2: 'Traduisez ou relisez une langue',
-        parrafos: ['Les modèles en anglais, français et allemand doivent être relus par des locuteurs natifs connaissant la protection des données. Si vous parlez une autre langue de l’UE, vous pouvez traduire le site.'],
+        parrafos: [
+          'À l’exception de l’espagnol, le site a été traduit avec une IA. Les courriers ont surtout besoin d’être relus par des personnes de langue maternelle connaissant la protection des données : ce sont des textes envoyés à des organismes et à des autorités. Chaque langue est un dossier du code, et le guide TRADUCIR.md explique comment la relire ou en ajouter une.',
+        ],
       },
       {
         id: 'fuentes',

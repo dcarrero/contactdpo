@@ -10,11 +10,13 @@ Web gratuita para pedir explicaciones al Delegado de Protección de Datos (DPD) 
 
 ## Idiomas
 
-Castellano (`/es/`), inglés (`/en/`), francés (`/fr/`) y alemán (`/de/`), cada uno con sus rutas. Los textos de las brechas se muestran en el idioma de la fuente, sin traducir, indicando cuál es. Para añadir otro: copia `src/i18n/en.ts` a `src/i18n/<código>.ts`, tradúcelo y añádelo en `src/i18n/comun.ts` (idioma y rutas) y en `src/i18n/index.ts`. La portada `/` deja elegir idioma.
+Las 24 lenguas oficiales de la UE, cada una con sus rutas (`/es/`, `/en/`, `/pt/`…). Cada idioma es una carpeta en `src/i18n/idiomas/<código>/` que se registra sola; en el navegador solo se descarga el idioma que se usa. Los textos de las brechas se muestran en el idioma de la fuente, sin traducir, indicando cuál es. La portada `/` deja elegir idioma.
+
+Salvo el castellano, los idiomas están traducidos con IA y muestran un aviso hasta que los revise una persona nativa. Cómo traducir, revisar o añadir un idioma: [TRADUCIR.md](TRADUCIR.md). `pnpm idiomas` comprueba que cada idioma está completo y que sus reglas legales encajan con sus plantillas.
 
 ## Plantillas
 
-En `src/i18n/<idioma>.ts`:
+En `src/i18n/idiomas/<idioma>/plantillas.ts`:
 
 - Reclamación por una brecha (arts. 15, 33, 34 y 82 RGPD)
 - Derecho de acceso (art. 15)
