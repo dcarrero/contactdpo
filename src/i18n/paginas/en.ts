@@ -1,0 +1,136 @@
+import type { Paginas } from './es'
+
+const paginas: Paginas = {
+  piePagina: {
+    lema: 'Ask whoever leaked your personal data for an explanation, in any country of the European Union.',
+    navegacion: 'Footer',
+    proyecto: 'The project',
+    fuentes: 'Sources',
+    participa: 'Get involved',
+    idioma: 'Language',
+    autoridades: 'EU authorities',
+    codigo: 'Source code',
+    codigoPronto: 'Source code (coming soon)',
+    proponerDpd: 'Suggest a DPO email',
+    creado: 'Created by',
+    sinPatrocinio: 'with no sponsors.',
+    cookies: 'This website uses no cookies, except the strictly necessary technical ones',
+    cookiesEnlace: 'that the hosting provider may set',
+    cookiesTitulo: 'Cookies',
+    cookiesTexto:
+      'This website sets no first-party or third-party cookies, and none for advertising or analytics. Only the hosting provider (Cloudflare) may occasionally use a strictly necessary technical cookie to protect the site from automated attacks. It is not used to identify or track you, which is why we do not ask for consent.',
+  },
+
+  manifiesto: {
+    titulo: 'Manifesto',
+    descripcion: 'Why this website exists: asking about your data is a right and should not require a lawyer.',
+    h1: 'Your data, your answers',
+    entradilla:
+      'When a company loses your data, you usually get a generic email, if anything. You are entitled to more: to know which data, what happened and what they will do. This website exists so that exercising that right takes you five minutes.',
+    principios: [
+      ['Asking is a right', 'The General Data Protection Regulation requires a reply within one month, free of charge. It is not a favour or a complaint: it is the law.'],
+      ['No lawyers, no endless forms', 'Clear templates citing the articles, which you can read and change before sending.'],
+      ['Your data is not our business', 'No sign-up, no ads, no analytics and nothing stored. What you type never leaves your browser.'],
+      ['Open, cited sources', 'Every breach links to its original source and is shown in the language it was published in.'],
+      ['All of Europe', 'The same regulation in every EU country. The website speaks several languages and wants to speak more.'],
+      ['Open source', 'Anyone can check how it works, copy it or improve it.'],
+    ],
+    cierre: 'The more people ask, the more expensive it becomes for organisations not to protect data.',
+  },
+
+  criterios: {
+    titulo: 'Criteria',
+    descripcion: 'Where the breaches and DPO emails come from, how they are shown and who is behind this website.',
+    h1: 'Criteria',
+    entradilla: 'What we publish, where it comes from and its limits.',
+    secciones: [
+      {
+        id: 'fuentes',
+        h2: 'Where the breaches come from',
+        parrafos: [
+          'brechas.es: an editorial register of breaches affecting people in Spain, with their sources. We use its public index and the notices from its public MCP server, and always link to the original notice.',
+          'Have I Been Pwned: a public list of breaches worldwide, licensed CC BY 4.0. We exclude those it flags as sensitive, spam lists, fabricated and retired breaches.',
+          'Sources are updated every time a new version of the website is published.',
+        ],
+      },
+      {
+        id: 'idioma',
+        h2: 'Language of the texts',
+        parrafos: [
+          'The text of each breach is shown as published by its source, untranslated, with its language indicated. The pages and the templates are translated.',
+        ],
+      },
+      {
+        id: 'dpd',
+        h2: 'DPO emails',
+        parrafos: [
+          'An email is “verified” when we have seen it on the organisation’s own website, usually in its privacy policy. We keep the link and the date.',
+          'If we have not verified it but the brechas.es notice gives it, we show it and say so. If there is none, the field is left empty for you to fill in.',
+          'Emails change: check the organisation’s privacy policy before sending.',
+        ],
+      },
+      {
+        id: 'plantillas',
+        h2: 'Templates',
+        parrafos: [
+          'They are based on Regulation (EU) 2016/679. They are for guidance only and are not a substitute for legal advice.',
+          'You can edit the text before sending it. You are responsible for what you send.',
+        ],
+      },
+      {
+        id: 'errores',
+        h2: 'Mistakes',
+        parrafos: ['If you spot wrong data, an email that no longer works or a template that could be better, tell us via the Get involved page.'],
+      },
+      {
+        id: 'responsable',
+        h2: 'Who is behind it',
+        parrafos: [
+          'It is a free personal project, with no sponsors or ads. It has no connection with the organisations listed or with the data protection authorities.',
+        ],
+      },
+    ],
+  },
+
+  colaborar: {
+    titulo: 'Get involved',
+    descripcion: 'How to help: DPO emails, translations, breach sources, corrections and code.',
+    h1: 'Get involved',
+    entradilla: 'The website gets better with every verified email, every reviewed translation and every fixed mistake.',
+    secciones: [
+      {
+        id: 'dpd',
+        h2: 'Suggest a DPO email',
+        parrafos: [
+          'Give the organisation, the email and the address of the organisation’s own page where it appears, usually its privacy policy. Without that page we cannot mark it as verified.',
+        ],
+      },
+      {
+        id: 'traducir',
+        h2: 'Translate or review a language',
+        parrafos: [
+          'The English, French and German templates need a review by native speakers with data protection knowledge. If you speak another EU language, you can translate the website into it.',
+        ],
+      },
+      {
+        id: 'fuentes',
+        h2: 'Suggest a breach source',
+        parrafos: ['We are looking for public registers of breaches by organisation, with a licence that allows reuse and a machine-readable format.'],
+      },
+      {
+        id: 'errores',
+        h2: 'Fix a mistake',
+        parrafos: ['A bouncing email, a wrong date, a confusing sentence: everything counts. Include the source that proves it.'],
+      },
+      {
+        id: 'codigo',
+        h2: 'Source code',
+        parrafos: ['The website is open source under the MIT licence. Until the repository is public, you can contact the author through his website.'],
+      },
+    ],
+    contacto: 'Contact the author',
+    repositorio: 'View the repository',
+  },
+}
+
+export default paginas

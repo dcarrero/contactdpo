@@ -1,0 +1,128 @@
+import type { Paginas } from './es'
+
+const paginas: Paginas = {
+  piePagina: {
+    lema: 'Fordern Sie Auskunft von denen, die Ihre personenbezogenen Daten verloren haben – in jedem Land der Europäischen Union.',
+    navegacion: 'Fußzeile',
+    proyecto: 'Das Projekt',
+    fuentes: 'Quellen',
+    participa: 'Mitmachen',
+    idioma: 'Sprache',
+    autoridades: 'EU-Datenschutzbehörden',
+    codigo: 'Quellcode',
+    codigoPronto: 'Quellcode (bald verfügbar)',
+    proponerDpd: 'DSB-E-Mail vorschlagen',
+    creado: 'Erstellt von',
+    sinPatrocinio: 'ohne Sponsoren.',
+    cookies: 'Diese Website verwendet keine Cookies, außer den technisch notwendigen',
+    cookiesEnlace: 'die der Hosting-Anbieter setzen kann',
+    cookiesTitulo: 'Cookies',
+    cookiesTexto:
+      'Diese Website setzt keine eigenen Cookies und keine von Dritten, weder für Werbung noch für Analyse. Nur der Hosting-Anbieter (Cloudflare) kann im Einzelfall ein technisch notwendiges Cookie verwenden, um die Website vor automatisierten Angriffen zu schützen. Es dient nicht dazu, Sie zu identifizieren oder zu verfolgen, deshalb fragen wir nicht nach Einwilligung.',
+  },
+
+  manifiesto: {
+    titulo: 'Manifest',
+    descripcion: 'Warum es diese Website gibt: Nach den eigenen Daten zu fragen ist ein Recht und sollte keinen Anwalt erfordern.',
+    h1: 'Ihre Daten, Ihre Antworten',
+    entradilla:
+      'Wenn ein Unternehmen Ihre Daten verliert, bekommen Sie bestenfalls eine allgemeine E-Mail. Sie haben Anspruch auf mehr: zu erfahren, welche Daten, was passiert ist und was nun getan wird. Diese Website sorgt dafür, dass Sie dafür nur fünf Minuten brauchen.',
+    principios: [
+      ['Fragen ist ein Recht', 'Die Datenschutz-Grundverordnung verlangt eine kostenlose Antwort innerhalb eines Monats. Das ist kein Gefallen und keine Beschwerde: Es ist Gesetz.'],
+      ['Ohne Anwalt und endlose Formulare', 'Klare Vorlagen mit den passenden Artikeln, die Sie vor dem Versand lesen und ändern können.'],
+      ['Ihre Daten sind nicht unser Geschäft', 'Ohne Anmeldung, ohne Werbung, ohne Analyse und ohne Speicherung. Ihre Eingaben verlassen Ihren Browser nicht.'],
+      ['Offene, zitierte Quellen', 'Jede Datenpanne verweist auf ihre Originalquelle und wird in der Sprache angezeigt, in der sie veröffentlicht wurde.'],
+      ['Ganz Europa', 'Dieselbe Verordnung in allen EU-Ländern. Die Website spricht mehrere Sprachen und soll noch mehr sprechen.'],
+      ['Offener Quellcode', 'Alle können prüfen, wie sie funktioniert, sie kopieren oder verbessern.'],
+    ],
+    cierre: 'Je mehr Menschen fragen, desto teurer wird es für Organisationen, Daten nicht zu schützen.',
+  },
+
+  criterios: {
+    titulo: 'Kriterien',
+    descripcion: 'Woher die Datenpannen und DSB-Adressen stammen, wie sie angezeigt werden und wer hinter dieser Website steht.',
+    h1: 'Kriterien',
+    entradilla: 'Was wir veröffentlichen, woher es stammt und wo die Grenzen liegen.',
+    secciones: [
+      {
+        id: 'fuentes',
+        h2: 'Woher die Datenpannen stammen',
+        parrafos: [
+          'brechas.es: ein redaktionelles Register von Datenpannen, die Menschen in Spanien betreffen, mit Quellen. Wir nutzen seinen öffentlichen Index und die Einträge seines öffentlichen MCP-Servers und verlinken immer auf den Originaleintrag.',
+          'Have I Been Pwned: eine öffentliche Liste von Datenpannen weltweit unter der Lizenz CC BY 4.0. Wir lassen als sensibel markierte Einträge, Spam-Listen sowie erfundene und zurückgezogene Datenpannen weg.',
+          'Die Quellen werden bei jeder neuen Version der Website aktualisiert.',
+        ],
+      },
+      {
+        id: 'idioma',
+        h2: 'Sprache der Texte',
+        parrafos: ['Der Text jeder Datenpanne wird so angezeigt, wie die Quelle ihn veröffentlicht, unübersetzt und mit Angabe der Sprache. Die Seiten und Vorlagen sind übersetzt.'],
+      },
+      {
+        id: 'dpd',
+        h2: 'E-Mail-Adressen der DSB',
+        parrafos: [
+          'Eine Adresse gilt als „geprüft“, wenn wir sie auf der Website der Organisation selbst gesehen haben, meist in der Datenschutzerklärung. Wir speichern den Link und das Datum.',
+          'Ist sie nicht geprüft, wird aber im Eintrag von brechas.es genannt, zeigen wir sie mit diesem Hinweis an. Gibt es keine, bleibt das Feld leer und Sie füllen es aus.',
+          'Adressen ändern sich: Prüfen Sie vor dem Versand die Datenschutzerklärung der Organisation.',
+        ],
+      },
+      {
+        id: 'plantillas',
+        h2: 'Vorlagen',
+        parrafos: [
+          'Sie beruhen auf der Verordnung (EU) 2016/679. Sie dienen nur zur Orientierung und ersetzen keine Rechtsberatung.',
+          'Sie können den Text vor dem Versand ändern. Für das, was Sie senden, sind Sie selbst verantwortlich.',
+        ],
+      },
+      {
+        id: 'errores',
+        h2: 'Fehler',
+        parrafos: ['Falsche Angaben, eine Adresse, die nicht mehr funktioniert, oder eine verbesserungswürdige Vorlage? Teilen Sie es uns über die Seite Mitmachen mit.'],
+      },
+      {
+        id: 'responsable',
+        h2: 'Wer dahintersteht',
+        parrafos: ['Ein kostenloses privates Projekt, ohne Sponsoren und ohne Werbung. Es steht in keiner Verbindung zu den genannten Organisationen oder zu den Datenschutzbehörden.'],
+      },
+    ],
+  },
+
+  colaborar: {
+    titulo: 'Mitmachen',
+    descripcion: 'So können Sie helfen: DSB-Adressen, Übersetzungen, Quellen für Datenpannen, Korrekturen und Code.',
+    h1: 'Machen Sie mit',
+    entradilla: 'Die Website wird mit jeder geprüften Adresse, jeder überarbeiteten Übersetzung und jedem behobenen Fehler besser.',
+    secciones: [
+      {
+        id: 'dpd',
+        h2: 'DSB-Adresse vorschlagen',
+        parrafos: ['Nennen Sie die Organisation, die E-Mail-Adresse und die Seite der Organisation, auf der sie steht, meist die Datenschutzerklärung. Ohne diese Seite können wir sie nicht als geprüft markieren.'],
+      },
+      {
+        id: 'traducir',
+        h2: 'Eine Sprache übersetzen oder prüfen',
+        parrafos: ['Die Vorlagen auf Englisch, Französisch und Deutsch brauchen eine Prüfung durch Muttersprachler mit Datenschutzkenntnissen. Wenn Sie eine andere EU-Sprache sprechen, können Sie die Website übersetzen.'],
+      },
+      {
+        id: 'fuentes',
+        h2: 'Quelle für Datenpannen vorschlagen',
+        parrafos: ['Wir suchen öffentliche Register von Datenpannen nach Organisation, mit einer Lizenz, die die Weiterverwendung erlaubt, und in einem maschinenlesbaren Format.'],
+      },
+      {
+        id: 'errores',
+        h2: 'Fehler korrigieren',
+        parrafos: ['Eine unzustellbare Adresse, ein falsches Datum, ein unklarer Satz: Alles zählt. Bitte nennen Sie die Quelle, die es belegt.'],
+      },
+      {
+        id: 'codigo',
+        h2: 'Quellcode',
+        parrafos: ['Die Website ist Open Source unter der MIT-Lizenz. Solange das Repository nicht öffentlich ist, erreichen Sie den Autor über seine Website.'],
+      },
+    ],
+    contacto: 'Autor kontaktieren',
+    repositorio: 'Repository ansehen',
+  },
+}
+
+export default paginas

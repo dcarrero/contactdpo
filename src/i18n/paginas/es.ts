@@ -1,0 +1,144 @@
+/** Textos del pie y de Manifiesto, Criterios y Colaborar. */
+const paginas = {
+  piePagina: {
+    lema: 'Pide explicaciones a quien ha filtrado tus datos personales, en cualquier país de la Unión Europea.',
+    navegacion: 'Pie de página',
+    proyecto: 'El proyecto',
+    fuentes: 'Fuentes',
+    participa: 'Participa',
+    idioma: 'Idioma',
+    autoridades: 'Autoridades de la UE',
+    codigo: 'Código fuente',
+    codigoPronto: 'Código fuente (próximamente)',
+    proponerDpd: 'Proponer un correo de DPD',
+    creado: 'Creado por',
+    sinPatrocinio: 'sin patrocinadores.',
+    cookies: 'Esta web no usa cookies, salvo las técnicas imprescindibles',
+    cookiesEnlace: 'que pueda poner el alojamiento',
+    cookiesTitulo: 'Cookies',
+    cookiesTexto:
+      'Esta web no pone cookies propias ni de terceros, ni de publicidad ni de analítica. Solo el alojamiento (Cloudflare) puede usar, en casos puntuales, una cookie técnica imprescindible para proteger el sitio frente a ataques automatizados. No sirve para identificarte ni para seguirte, y por eso no te pedimos consentimiento.',
+  },
+
+  manifiesto: {
+    titulo: 'Manifiesto',
+    descripcion: 'Por qué existe esta web: preguntar por tus datos es un derecho y no debería requerir un abogado.',
+    h1: 'Tus datos, tus respuestas',
+    entradilla:
+      'Cuando una empresa pierde tus datos, lo normal es un correo genérico, o ni eso. Tienes derecho a más: a saber qué datos, qué ha pasado y qué van a hacer. Esta web existe para que ejercerlo te lleve cinco minutos.',
+    principios: [
+      ['Preguntar es un derecho', 'El Reglamento General de Protección de Datos obliga a responder en un mes y gratis. No es un favor ni una queja: es la ley.'],
+      ['Sin abogados ni formularios eternos', 'Plantillas claras, con los artículos citados, que puedes leer y cambiar antes de enviar.'],
+      ['Tus datos no son nuestro negocio', 'Sin registro, sin publicidad, sin analítica y sin guardar nada. Lo que escribes no sale de tu navegador.'],
+      ['Fuentes abiertas y citadas', 'Cada brecha enlaza a su fuente original y se muestra en el idioma en que se publicó.'],
+      ['Toda Europa', 'El mismo reglamento en todos los países de la Unión. La web habla varios idiomas y quiere hablar más.'],
+      ['Código abierto', 'Cualquiera puede revisar cómo funciona, copiarlo o mejorarlo.'],
+    ] as [string, string][],
+    cierre: 'Cuantas más personas pregunten, más caro les saldrá a las entidades no proteger los datos.',
+  },
+
+  criterios: {
+    titulo: 'Criterios',
+    descripcion: 'De dónde salen las brechas y los correos de DPD, cómo se muestran y quién está detrás de esta web.',
+    h1: 'Criterios',
+    entradilla: 'Qué publicamos, de dónde sale y con qué límites.',
+    secciones: [
+      {
+        id: 'fuentes',
+        h2: 'De dónde salen las brechas',
+        parrafos: [
+          'brechas.es: registro editorial de brechas que afectan a personas en España, con sus fuentes. Usamos su índice público y las fichas de su servidor MCP público, y enlazamos siempre a la ficha original.',
+          'Have I Been Pwned: lista pública de filtraciones de todo el mundo, con licencia CC BY 4.0. Excluimos las que marca como sensibles, las listas de spam, las inventadas y las retiradas.',
+          'Las fuentes se actualizan cada vez que se publica una nueva versión de la web.',
+        ],
+      },
+      {
+        id: 'idioma',
+        h2: 'Idioma de los textos',
+        parrafos: [
+          'Los textos de cada brecha se muestran tal como los publica su fuente, sin traducir, y se indica en qué idioma están. Las páginas y las plantillas sí están traducidas.',
+        ],
+      },
+      {
+        id: 'dpd',
+        h2: 'Correos de los DPD',
+        parrafos: [
+          'Un correo está «comprobado» cuando lo hemos visto en la web de la propia entidad, normalmente en su política de privacidad. Guardamos el enlace y la fecha.',
+          'Si no lo hemos comprobado, pero la ficha de brechas.es lo cita, lo mostramos indicándolo. Si no lo hay, el campo queda vacío para que lo rellenes tú.',
+          'Los correos cambian: revisa la política de privacidad de la entidad antes de enviar.',
+        ],
+      },
+      {
+        id: 'plantillas',
+        h2: 'Plantillas',
+        parrafos: [
+          'Se basan en el Reglamento (UE) 2016/679 y, en castellano, en la Ley Orgánica 3/2018. Son orientativas y no sustituyen el asesoramiento de un profesional del derecho.',
+          'Puedes editar el texto antes de enviarlo. La responsabilidad de lo que envías es tuya.',
+        ],
+      },
+      {
+        id: 'errores',
+        h2: 'Errores',
+        parrafos: [
+          'Si ves un dato incorrecto, un correo que ya no funciona o una plantilla mejorable, cuéntanoslo desde la página Colaborar.',
+        ],
+      },
+      {
+        id: 'responsable',
+        h2: 'Quién está detrás',
+        parrafos: [
+          'Es un proyecto personal y gratuito, sin patrocinadores ni publicidad. No tiene relación con las entidades que aparecen ni con las autoridades de protección de datos.',
+        ],
+      },
+    ],
+  },
+
+  colaborar: {
+    titulo: 'Colaborar',
+    descripcion: 'Cómo ayudar: correos de DPD, traducciones, fuentes de brechas, correcciones y código.',
+    h1: 'Colabora',
+    entradilla: 'La web mejora con cada correo comprobado, cada traducción revisada y cada error corregido.',
+    secciones: [
+      {
+        id: 'dpd',
+        h2: 'Propón un correo de DPD',
+        parrafos: [
+          'Indica la entidad, el correo y la dirección de la página de la propia entidad donde aparece, normalmente su política de privacidad. Sin esa página no podemos marcarlo como comprobado.',
+        ],
+      },
+      {
+        id: 'traducir',
+        h2: 'Traduce o revisa un idioma',
+        parrafos: [
+          'Las plantillas en inglés, francés y alemán necesitan una revisión de personas nativas con conocimientos de protección de datos. Si hablas otra lengua de la UE, puedes traducir la web a tu idioma.',
+        ],
+      },
+      {
+        id: 'fuentes',
+        h2: 'Sugiere una fuente de brechas',
+        parrafos: [
+          'Buscamos registros públicos de brechas por entidad, con una licencia que permita reutilizarlos y un formato que se pueda leer de forma automática.',
+        ],
+      },
+      {
+        id: 'errores',
+        h2: 'Corrige un error',
+        parrafos: [
+          'Un correo que rebota, una fecha equivocada, una frase confusa: todo cuenta. Incluye la fuente que lo demuestra.',
+        ],
+      },
+      {
+        id: 'codigo',
+        h2: 'Código fuente',
+        parrafos: [
+          'La web es de código abierto con licencia MIT. Mientras el repositorio no sea público, puedes escribir al autor desde su web.',
+        ],
+      },
+    ],
+    contacto: 'Escribir al autor',
+    repositorio: 'Ver el repositorio',
+  },
+}
+
+export type Paginas = typeof paginas
+export default paginas

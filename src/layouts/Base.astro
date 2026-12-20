@@ -4,6 +4,7 @@ import '@fontsource-variable/source-serif-4'
 import '../styles/global.css'
 import { idiomas, ruta, t, type Idioma, type Pagina } from '../i18n'
 import { nombresFuente } from '../lib/datos'
+import { sitio } from '../data/sitio'
 
 interface Props {
   titulo: string
@@ -19,6 +20,35 @@ interface Props {
 const { titulo, descripcion, lang, pagina, id, indexar = true, ancho = 'normal' } = Astro.props
 const d = t(lang)
 const canonica = new URL(ruta(lang, pagina, id), Astro.site)
+const pp = d.piePagina
+const columnasPie: { titulo: string; enlaces: { texto: string; href: string; extra?: string }[] }[] = [
+  {
+    titulo: pp.proyecto,
+    enlaces: [
+      { texto: d.nav.como, href: ruta(lang, 'como') },
+      { texto: d.manifiesto.titulo, href: ruta(lang, 'manifiesto') },
+      { texto: d.criterios.titulo, href: ruta(lang, 'criterios') },
+      { texto: d.nav.privacidad, href: ruta(lang, 'privacidad') },
+    ],
+  },
+  {
+    titulo: pp.fuentes,
+    enlaces: [
+      ...Object.values(nombresFuente).map((f) => ({ texto: f.nombre, href: f.web, extra: f.licencia })),
+      { texto: pp.autoridades, href: sitio.autoridadesUe },
+    ],
+  },
+  {
+    titulo: pp.participa,
+    enlaces: [
+      { texto: d.colaborar.titulo, href: ruta(lang, 'colaborar') },
+      { texto: pp.proponerDpd, href: ruta(lang, 'colaborar') + '#dpd' },
+      sitio.repositorio
+        ? { texto: pp.codigo, href: sitio.repositorio, extra: sitio.licencia }
+        : { texto: pp.codigoPronto, href: ruta(lang, 'colaborar') + '#codigo' },
+    ],
+  },
+]
 const enlaces = (['escribir', 'como', 'privacidad'] as const).map((p) => ({
   href: ruta(lang, p),
   texto: d.nav[p],
@@ -89,30 +119,50 @@ const enlaces = (['escribir', 'como', 'privacidad'] as const).map((p) => ({
       <slot />
     </main>
     <footer class="pie">
-      <div class="envoltura pie-rejilla">
-        <div>
-          <p class="pie-marca">{d.sitio}</p>
-          <p>{d.pie.lema}</p>
-        </div>
-        <div>
-          <p class="pie-titulo">{d.pie.fuentes}</p>
-          <ul>
-            {Object.values(nombresFuente).map((f) => (
-              <li>
-                <a href={f.web} rel="noopener">{f.nombre}</a>{f.licencia && <span class="apagado"> · {f.licencia}</span>}
-              </li>
+      <div class="envoltura">
+        <div class="pie-rejilla">
+          <div class="pie-lema">
+            <a href={ruta(lang, 'inicio')} class="marca">
+              <img src="/icono.svg" alt="" width="28" height="28" />
+              <span>{d.sitio}</span>
+            </a>
+            <p>{pp.lema}</p>
+          </div>
+          <nav aria-label={pp.navegacion} class="pie-columnas">
+            {columnasPie.map((c) => (
+              <div>
+                <h2>{c.titulo}</h2>
+                <ul>
+                  {c.enlaces.map((e) => (
+                    <li>
+                      {e.href.startsWith('/') ? (
+                        <a href={e.href} aria-current={canonica.pathname === e.href ? 'page' : undefined}>{e.texto}</a>
+                      ) : (
+                        <a href={e.href} rel="noopener">{e.texto}</a>
+                      )}
+                      {e.extra && <span class="apagado"> · {e.extra}</span>}
+                    </li>
+                  ))}
+                </ul>
+              </div>
             ))}
-          </ul>
+            <div>
+              <h2>{pp.idioma}</h2>
+              <ul>
+                {idiomas.map((l) => (
+                  <li><a href={ruta(l, pagina, id)} hreflang={l} lang={l} aria-current={l === lang ? 'true' : undefined}>{t(l).nombre}</a></li>
+                ))}
+              </ul>
+            </div>
+          </nav>
         </div>
-        <div>
-          <p class="pie-titulo">{d.idioma}</p>
-          <ul>
-            {idiomas.map((l) => (
-              <li><a href={ruta(l, pagina, id)} hreflang={l} lang={l}>{t(l).nombre}</a></li>
-            ))}
-          </ul>
+        <div class="pie-final">
+          <p class="credito">
+            {pp.creado} <a href={sitio.webAutor} rel="author noopener">{sitio.autor}</a>, {pp.sinPatrocinio}
+            {' '}{pp.cookies} <a href={ruta(lang, 'privacidad') + '#cookies'}>{pp.cookiesEnlace}</a>.
+          </p>
+          <p class="pie-aviso">{d.pie.aviso}</p>
         </div>
-        <p class="pie-aviso">{d.pie.aviso}</p>
       </div>
     </footer>
     <script>

@@ -1,0 +1,128 @@
+import type { Paginas } from './es'
+
+const paginas: Paginas = {
+  piePagina: {
+    lema: 'Demandez des comptes à qui a laissé fuiter vos données personnelles, dans tout pays de l’Union européenne.',
+    navegacion: 'Pied de page',
+    proyecto: 'Le projet',
+    fuentes: 'Sources',
+    participa: 'Participer',
+    idioma: 'Langue',
+    autoridades: 'Autorités de l’UE',
+    codigo: 'Code source',
+    codigoPronto: 'Code source (bientôt)',
+    proponerDpd: 'Proposer l’e-mail d’un DPD',
+    creado: 'Créé par',
+    sinPatrocinio: 'sans sponsor.',
+    cookies: 'Ce site n’utilise aucun cookie, sauf les cookies techniques indispensables',
+    cookiesEnlace: 'que l’hébergeur peut déposer',
+    cookiesTitulo: 'Cookies',
+    cookiesTexto:
+      'Ce site ne dépose aucun cookie propre ou tiers, ni publicitaire ni de mesure d’audience. Seul l’hébergeur (Cloudflare) peut, ponctuellement, utiliser un cookie technique indispensable pour protéger le site contre les attaques automatisées. Il ne sert ni à vous identifier ni à vous suivre : c’est pourquoi nous ne demandons pas de consentement.',
+  },
+
+  manifiesto: {
+    titulo: 'Manifeste',
+    descripcion: 'Pourquoi ce site existe : demander ce que deviennent vos données est un droit et ne devrait pas exiger d’avocat.',
+    h1: 'Vos données, vos réponses',
+    entradilla:
+      'Quand une entreprise perd vos données, vous recevez au mieux un e-mail générique. Vous avez droit à plus : savoir quelles données, ce qui s’est passé et ce qui sera fait. Ce site existe pour que cela vous prenne cinq minutes.',
+    principios: [
+      ['Demander est un droit', 'Le règlement général sur la protection des données impose une réponse gratuite sous un mois. Ce n’est ni une faveur ni une plainte : c’est la loi.'],
+      ['Sans avocat ni formulaire interminable', 'Des modèles clairs, avec les articles cités, que vous pouvez lire et modifier avant l’envoi.'],
+      ['Vos données ne sont pas notre affaire', 'Sans inscription, sans publicité, sans statistiques et sans rien conserver. Ce que vous écrivez ne quitte pas votre navigateur.'],
+      ['Des sources ouvertes et citées', 'Chaque fuite renvoie à sa source d’origine et s’affiche dans la langue de sa publication.'],
+      ['Toute l’Europe', 'Le même règlement dans tous les pays de l’Union. Le site parle plusieurs langues et veut en parler davantage.'],
+      ['Code ouvert', 'Chacun peut vérifier son fonctionnement, le copier ou l’améliorer.'],
+    ],
+    cierre: 'Plus nous serons nombreux à demander, plus il coûtera cher aux organismes de ne pas protéger les données.',
+  },
+
+  criterios: {
+    titulo: 'Critères',
+    descripcion: 'D’où viennent les fuites et les e-mails des DPD, comment ils sont affichés et qui est derrière ce site.',
+    h1: 'Critères',
+    entradilla: 'Ce que nous publions, d’où cela vient et avec quelles limites.',
+    secciones: [
+      {
+        id: 'fuentes',
+        h2: 'D’où viennent les fuites',
+        parrafos: [
+          'brechas.es : registre éditorial des fuites touchant des personnes en Espagne, avec leurs sources. Nous utilisons son index public et les fiches de son serveur MCP public, avec toujours un lien vers la fiche d’origine.',
+          'Have I Been Pwned : liste publique de fuites dans le monde entier, sous licence CC BY 4.0. Nous excluons celles qu’il signale comme sensibles, les listes de spam, les fuites inventées et retirées.',
+          'Les sources sont mises à jour à chaque publication d’une nouvelle version du site.',
+        ],
+      },
+      {
+        id: 'idioma',
+        h2: 'Langue des textes',
+        parrafos: ['Le texte de chaque fuite s’affiche tel que publié par sa source, sans traduction, avec l’indication de sa langue. Les pages et les modèles, eux, sont traduits.'],
+      },
+      {
+        id: 'dpd',
+        h2: 'E-mails des DPD',
+        parrafos: [
+          'Un e-mail est « vérifié » lorsque nous l’avons vu sur le site de l’organisme lui-même, en général dans sa politique de confidentialité. Nous gardons le lien et la date.',
+          'S’il n’est pas vérifié mais que la fiche de brechas.es le mentionne, nous l’affichons en le précisant. Sinon, le champ reste vide et vous le complétez.',
+          'Les adresses changent : vérifiez la politique de confidentialité de l’organisme avant d’envoyer.',
+        ],
+      },
+      {
+        id: 'plantillas',
+        h2: 'Modèles',
+        parrafos: [
+          'Ils reposent sur le règlement (UE) 2016/679. Ils sont indicatifs et ne remplacent pas l’avis d’un professionnel du droit.',
+          'Vous pouvez modifier le texte avant de l’envoyer. Vous êtes responsable de ce que vous envoyez.',
+        ],
+      },
+      {
+        id: 'errores',
+        h2: 'Erreurs',
+        parrafos: ['Une donnée erronée, un e-mail qui ne fonctionne plus, un modèle à améliorer : signalez-le depuis la page Participer.'],
+      },
+      {
+        id: 'responsable',
+        h2: 'Qui est derrière',
+        parrafos: ['C’est un projet personnel et gratuit, sans sponsor ni publicité. Il n’a aucun lien avec les organismes cités ni avec les autorités de protection des données.'],
+      },
+    ],
+  },
+
+  colaborar: {
+    titulo: 'Participer',
+    descripcion: 'Comment aider : e-mails de DPD, traductions, sources de fuites, corrections et code.',
+    h1: 'Participez',
+    entradilla: 'Le site s’améliore avec chaque e-mail vérifié, chaque traduction relue et chaque erreur corrigée.',
+    secciones: [
+      {
+        id: 'dpd',
+        h2: 'Proposez l’e-mail d’un DPD',
+        parrafos: ['Indiquez l’organisme, l’e-mail et l’adresse de la page de l’organisme où il figure, en général sa politique de confidentialité. Sans cette page, nous ne pouvons pas le marquer comme vérifié.'],
+      },
+      {
+        id: 'traducir',
+        h2: 'Traduisez ou relisez une langue',
+        parrafos: ['Les modèles en anglais, français et allemand doivent être relus par des locuteurs natifs connaissant la protection des données. Si vous parlez une autre langue de l’UE, vous pouvez traduire le site.'],
+      },
+      {
+        id: 'fuentes',
+        h2: 'Suggérez une source de fuites',
+        parrafos: ['Nous cherchons des registres publics de fuites par organisme, sous une licence permettant la réutilisation et dans un format lisible par machine.'],
+      },
+      {
+        id: 'errores',
+        h2: 'Corrigez une erreur',
+        parrafos: ['Un e-mail qui rebondit, une date fausse, une phrase confuse : tout compte. Joignez la source qui le prouve.'],
+      },
+      {
+        id: 'codigo',
+        h2: 'Code source',
+        parrafos: ['Le site est open source sous licence MIT. En attendant que le dépôt soit public, vous pouvez contacter l’auteur via son site.'],
+      },
+    ],
+    contacto: 'Écrire à l’auteur',
+    repositorio: 'Voir le dépôt',
+  },
+}
+
+export default paginas

@@ -6,14 +6,14 @@ export const idiomas = ['es', 'en', 'fr', 'de'] as const
 export type Idioma = (typeof idiomas)[number]
 export const esIdioma = (x: string): x is Idioma => (idiomas as readonly string[]).includes(x)
 
-export type Pagina = 'inicio' | 'escribir' | 'como' | 'privacidad' | 'brecha'
+export type Pagina = 'inicio' | 'escribir' | 'como' | 'privacidad' | 'brecha' | 'manifiesto' | 'criterios' | 'colaborar'
 
 /** Cada idioma tiene sus propias rutas, en su idioma. */
 export const rutas: Record<Idioma, Record<Exclude<Pagina, 'inicio'>, string>> = {
-  es: { escribir: 'escribir', como: 'como-funciona', privacidad: 'privacidad', brecha: 'brecha' },
-  en: { escribir: 'write', como: 'how-it-works', privacidad: 'privacy', brecha: 'breach' },
-  fr: { escribir: 'ecrire', como: 'comment-ca-marche', privacidad: 'confidentialite', brecha: 'fuite' },
-  de: { escribir: 'schreiben', como: 'so-funktioniert-es', privacidad: 'datenschutz', brecha: 'datenpanne' },
+  es: { escribir: 'escribir', como: 'como-funciona', privacidad: 'privacidad', brecha: 'brecha', manifiesto: 'manifiesto', criterios: 'criterios', colaborar: 'colaborar' },
+  en: { escribir: 'write', como: 'how-it-works', privacidad: 'privacy', brecha: 'breach', manifiesto: 'manifesto', criterios: 'criteria', colaborar: 'contribute' },
+  fr: { escribir: 'ecrire', como: 'comment-ca-marche', privacidad: 'confidentialite', brecha: 'fuite', manifiesto: 'manifeste', criterios: 'criteres', colaborar: 'contribuer' },
+  de: { escribir: 'schreiben', como: 'so-funktioniert-es', privacidad: 'datenschutz', brecha: 'datenpanne', manifiesto: 'manifest', criterios: 'kriterien', colaborar: 'mitmachen' },
 }
 
 export function ruta(lang: Idioma, pagina: Pagina, id?: string) {
