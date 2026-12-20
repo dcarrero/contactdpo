@@ -14,7 +14,6 @@ export const formatoFecha = (locale: string, iso: string, estilo: 'larga' | 'cor
     timeZone: 'UTC',
   })
     .format(f)
-    .replace('.', '')
 }
 
 /** Nombre de un idioma en otro idioma («francés», «French»…), sin traducciones a mano. */
