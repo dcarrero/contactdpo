@@ -1,0 +1,27 @@
+import type { DefinicionIdioma } from '../../tipos'
+import interfaz from './interfaz'
+import legal from './legal'
+import paginas from './paginas'
+
+const idioma: DefinicionIdioma = {
+  codigo: 'it',
+  /** original: texto de partida · revisado: revisado por una persona nativa · ia: traducido con IA, sin revisar */
+  estado: 'ia',
+  /** País de residencia que se propone en el formulario (vacío si el idioma se habla en muchos). */
+  residencia: 'IT',
+  /** Rutas de las páginas en este idioma: sin acentos, en minúsculas y con guiones. */
+  rutas: {
+    escribir: 'scrivi',
+    como: 'come-funziona',
+    privacidad: 'privacy',
+    brecha: 'violazione',
+    manifiesto: 'manifesto',
+    criterios: 'criteri',
+    colaborar: 'collabora',
+    recientes: 'recenti',
+  },
+  textos: { ...interfaz, ...paginas },
+  legal,
+}
+
+export default idioma

@@ -1,0 +1,212 @@
+/** Textos de la interfaz: menús, portada, ficha, formulario… */
+import { formatoFecha } from '../../comun'
+import type { Interfaz } from '../es/interfaz'
+import plantillas, { fecha, locale } from './plantillas'
+
+const nl: Interfaz = {
+  codigo: 'nl',
+  nombre: 'Nederlands',
+  locale,
+  fecha,
+  fechaCorta: (iso: string) => formatoFecha(locale, iso, 'corta'),
+  numero: (n: number) => n.toLocaleString(locale),
+  plantillas,
+
+  sitio: 'Vraag het de FG',
+  saltar: 'Naar de inhoud',
+  inicio: 'home',
+  idioma: 'Taal',
+  nav: { escribir: 'Schrijf een FG', como: 'Hoe het werkt', privacidad: 'Privacy' },
+  pie: {
+    lema: 'Gratis, zonder account en zonder op te slaan wat je typt.',
+    fuentes: 'Bronnen van de datalekken',
+    aviso: 'Deze voorbeeldbrieven zijn bedoeld als hulpmiddel en vervangen geen juridisch advies.',
+  },
+
+  portada: {
+    titulo: 'Vraag het de FG: vraag uitleg over je gelekte gegevens',
+    antetitulo: 'Gratis · Zonder account · Je gegevens blijven bij jou',
+    lema: 'Vraag wie je gegevens heeft gelekt wat ermee is gebeurd.',
+    entradilla:
+      'Zoek de organisatie, vul je gegevens in en wij stellen de brief aan haar functionaris voor gegevensbescherming op, met verwijzing naar de wet. Je verstuurt hem zelf, vanuit je eigen e-mail.',
+    buscar: 'Bedrijf of organisatie',
+    buscarAyuda: (total: string) =>
+      `Zoek in ${total} datalekken van brechas.es, Have I Been Pwned en de Britse ICO. Wat je typt, verlaat je browser niet.`,
+    sinResultados: 'We hebben die organisatie niet gevonden. Je kunt haar FG toch schrijven met de algemene voorbeeldbrief.',
+    escribirSinBrecha: 'Schrijf een willekeurige organisatie',
+    resultados: (n: number) => (n ? `${n} ${n === 1 ? 'resultaat' : 'resultaten'}` : 'Geen resultaten'),
+    conDpd: 'E-mailadres FG bekend',
+    recientes: 'Recente datalekken',
+    noEsta: 'Staat de jouwe er niet bij? Schrijf een willekeurige organisatie →',
+  },
+
+  pasos: {
+    titulo: 'Hoe het werkt',
+    lista: [
+      { t: 'Zoek de organisatie', d: 'Het bedrijf of de overheidsinstantie die het datalek had of die je gegevens heeft.' },
+      { t: 'Kies en vul in', d: 'Klacht, inzage, wissing of herinnering. Je ziet de brief terwijl je typt.' },
+      { t: 'Verstuur hem zelf', d: 'Hij opent in je e-mail, al gericht aan de FG. Ze hebben een maand om te antwoorden.' },
+    ],
+  },
+
+  ficha: {
+    titulo: (entidad: string) => `Datalek bij ${entidad}: vraag het de FG`,
+    descripcion: (entidad: string, f: string) =>
+      `Wat er bekend is over het datalek bij ${entidad} van ${fecha(f)} en hoe je de functionaris voor gegevensbescherming vraagt of het jou raakt.`,
+    volver: 'Zoek een andere organisatie',
+    antetitulo: 'Datalek',
+    aviso: 'Melding',
+    publicada: 'Gepubliceerd',
+    incidente: 'Incident',
+    cuentas: 'Getroffen accounts',
+    riesgo: 'Risico',
+    riesgos: { 'muy-alto': 'Zeer hoog', alto: 'Hoog', medio: 'Gemiddeld', bajo: 'Laag' },
+    dpd: 'FG',
+    dpdOk: 'E-mailadres gecontroleerd',
+    dpdFuente: 'E-mailadres volgens brechas.es',
+    dpdNo: 'E-mailadres nog niet gevonden',
+    pendiente: 'Omvang nog onduidelijk: de organisatie heeft nog niet laten weten welke gegevens zijn getroffen.',
+    noVerificada: 'Have I Been Pwned heeft dit datalek niet kunnen verifiëren.',
+    quePaso: 'Wat er is gebeurd',
+    datos: 'Welke gegevens zijn getroffen',
+    respuesta: 'Wat de organisatie heeft gedaan',
+    consejo: 'Wat je kunt doen',
+    fuentes: 'Bronnen',
+    fichaDe: 'Melding van',
+    textoEn: (idioma: string) => `Tekst in het ${idioma}, zoals gepubliceerd door de bron.`,
+  },
+
+  escribir: {
+    titulo: 'Schrijf de FG van een willekeurige organisatie',
+    descripcion:
+      'Voorbeeldbrieven om je rechten op gegevensbescherming uit te oefenen bij elk bedrijf of elke overheidsinstantie, ook als die niet in ons overzicht van datalekken staat.',
+    antetitulo: 'Je rechten',
+    entradilla:
+      'Ook zonder datalek heb je het recht te weten welke gegevens een bedrijf of overheidsinstantie over je bewaart, waarvoor die worden gebruikt, en te vragen ze te wissen.',
+  },
+
+  generador: {
+    titulo: 'Stel je brief op',
+    privacidad: 'Wat je typt, verlaat je browser niet: het bericht opent in je eigen e-mailprogramma.',
+    paso1: 'Wat wil je vragen?',
+    grupos: { inicial: 'Eerste verzoek', seguimiento: 'Als ze niet hebben geantwoord' },
+    paso2: 'Aan wie is het gericht?',
+    paso2Autoridad: 'Tegen wie dien je de klacht in?',
+    paso3: 'Je gegevens',
+    paso3Ayuda: 'Hiermee kan de organisatie je identificeren. Ze worden nergens opgeslagen.',
+    paso4: 'Controleer en verstuur',
+    obligatorio: 'verplicht',
+    paraEnviar: 'om hem per e-mail te versturen',
+    campos: {
+      nombre: 'Volledige naam',
+      correo: 'Je e-mailadres',
+      documento: 'Nummer identiteitsbewijs',
+      telefono: 'Telefoon',
+      entidad: 'Organisatie',
+      fechaAviso: 'Datum van de melding van het datalek',
+      fechaSolicitud: 'Wanneer je je verzoek hebt verstuurd',
+    },
+    ejemplos: { nombre: 'Voornaam Achternaam', correo: 'jij@voorbeeld.nl', dpd: 'fg@bedrijf.nl', documento: '', telefono: '06 12345678' },
+    cambiarEntidad: 'Andere organisatie kiezen',
+    correoDpd: 'E-mailadres van de FG',
+    dpdComprobado: (enlace: string) => `Gecontroleerd op ${enlace}. Kijk of het nog klopt.`,
+    dpdPolitica: 'haar privacyverklaring',
+    dpdDeBrechas: 'Vermeld in de melding van brechas.es. Controleer het in hun privacyverklaring.',
+    dpdAyuda: 'Je vindt het in de privacyverklaring op hun website. Het begint vaak met “fg”, “dpo”, “privacy” of “gegevensbescherming”.',
+    buscarDpd: 'Zoek hun privacyverklaring',
+    buscarDpdConsulta: (entidad: string) => `${entidad} privacyverklaring functionaris voor gegevensbescherming`,
+    otraPestana: '(opent in een nieuw tabblad)',
+    errorCorreo: 'Dit lijkt geen geldig e-mailadres. Controleer of het een @ en een domein bevat.',
+    errorDocumento: 'De letter past niet bij het nummer. Controleer het.',
+    ayudaCorreo: 'Gebruik het adres waarmee de organisatie je kent: zo kunnen ze je vinden zonder om een identiteitsbewijs te vragen.',
+    ayudaDocumento: 'Alleen als de organisatie je niet op een andere manier kan identificeren. Stuur geen kopie van je identiteitsbewijs, tenzij ze daar met een reden om vragen.',
+    opcionales: 'Nummer identiteitsbewijs of telefoon toevoegen',
+    opcional: '(optioneel)',
+    para: 'Aan',
+    asunto: 'Onderwerp',
+    mensaje: 'Bericht',
+    sinDpd: '[e-mailadres van de FG]',
+    abrirCorreo: 'Openen in mijn e-mail',
+    copiar: 'Kopiëren',
+    copiarDpd: 'E-mailadres van de FG kopiëren',
+    copiarAsunto: 'Onderwerp kopiëren',
+    copiarMensaje: 'Bericht kopiëren',
+    copiado: 'Gekopieerd',
+    largo: 'Het bericht is lang en sommige e-mailprogramma’s korten het in. Gebeurt dat, gebruik dan “Bericht kopiëren”.',
+    falta: (cosas: string[]) => `Nog nodig: ${cosas.join(', ').replace(/, ([^,]*)$/, ' en $1')}.`,
+    faltas: {
+      entidad: 'de naam van de organisatie',
+      dpd: 'het e-mailadres van de FG',
+      nombre: 'je naam',
+      correo: 'je e-mailadres',
+      fechaSolicitud: 'de datum van je verzoek',
+    },
+    listoEnviar: 'Klaar om te versturen.',
+    listoCopiar: 'Klaar om te kopiëren.',
+    autoridad: (enlace: string) => `Kopieer het in je klacht bij de ${enlace}. Voeg je verzoek en het bewijs dat je het hebt verstuurd bij.`,
+    autoridadGenerica: 'Kopieer het en dien het in bij de gegevensbeschermingsautoriteit van je land.',
+    autoridadesUe: 'Lijst van gegevensbeschermingsautoriteiten in de EU',
+    plazo: 'Ze hebben een maand om te antwoorden.',
+    plazoTexto: 'Bewaar een kopie van de verstuurde e-mail: die heb je nodig als je een klacht moet indienen bij de toezichthouder.',
+    imprimir: 'Afdrukken of opslaan als pdf',
+    recordar: 'Herinner me over een maand',
+    recordarAyuda: 'Download een agenda-afspraak. Daarin staat alleen de naam van de organisatie.',
+    recordarTitulo: (entidad: string) => `Controleren of ${entidad || 'de organisatie'} mijn verzoek heeft beantwoord`,
+    recordarTexto: 'Als ze niet hebben geantwoord, stuur dan de herinnering of dien een klacht in bij de toezichthoudende autoriteit:',
+    recordarArchivo: 'herinnering-fg.ics',
+    impresoFecha: 'Datum',
+    textoEscrito: 'Tekst van de brief',
+  },
+
+  privacidad: {
+    titulo: 'Privacy',
+    descripcion: 'Welke gegevens deze website verwerkt: niets van wat je typt.',
+    h1: 'We slaan niet op wat je typt',
+    entradilla:
+      'Deze website bestaat uit statische pagina’s. De voorbeeldbrieven worden in je browser ingevuld en nooit naar een server van ons gestuurd.',
+    h2a: 'Wat er met je gegevens gebeurt',
+    puntos: [
+      'De knop “Openen in mijn e-mail” geeft de tekst door aan je eigen e-mailprogramma. Jij beslist of je het verstuurt.',
+      'Er zijn geen accounts, geen formulieren die worden verzonden en geen database.',
+      'We gebruiken geen cookies en slaan niets op in je browser.',
+      'Er zijn geen analysediensten of scripts van derden. De lettertypen komen van deze website zelf.',
+      'De zoekfunctie downloadt een index van datalekken en filtert die op je apparaat: wat je typt, verlaat het niet.',
+      'De agendaherinnering wordt in je browser gemaakt en bevat alleen de naam van de organisatie.',
+    ],
+    h2b: 'Wat wel wordt vastgelegd',
+    parrafos: [
+      'De hostingprovider kan technische gegevens van verzoeken vastleggen, zoals het IP-adres, om de pagina’s te leveren en ze tegen aanvallen te beschermen.',
+      'Je browser kan aanbieden je naam of e-mailadres automatisch in te vullen: dat is een functie van de browser, en die gegevens blijven op je apparaat.',
+    ],
+  },
+
+  como: {
+    titulo: 'Hoe je na een datalek de FG om uitleg vraagt',
+    descripcion:
+      'Wat een functionaris voor gegevensbescherming is, wat je na een datalek kunt vragen, hoeveel tijd ze hebben om te antwoorden en wat je doet als ze niet reageren.',
+    h1: 'Hoe je na een datalek de FG om uitleg vraagt',
+    entradilla:
+      'Als een organisatie de controle over je gegevens is kwijtgeraakt, heb je het recht te weten wat ermee is gebeurd. De Algemene verordening gegevensbescherming (AVG) geldt op dezelfde manier in de hele Europese Unie.',
+    quien: 'Wie is de FG?',
+    quienTexto:
+      'De functionaris voor gegevensbescherming (FG) houdt toezicht op hoe de organisatie persoonsgegevens verwerkt en behandelt verzoeken van mensen die hun rechten uitoefenen. Overheidsinstanties en veel bedrijven zijn verplicht er een aan te wijzen en de contactgegevens te publiceren (artikelen 37 tot en met 39 AVG). Je vindt ze meestal in de privacyverklaring.',
+    que: 'Wat je kunt vragen',
+    queLista: [
+      ['Inzage', ' (art. 15): een kopie van je gegevens, waarvoor ze worden gebruikt en met wie ze worden gedeeld.'],
+      ['Informatie over het datalek', ': of het jou raakt, welke gegevens en welke maatregelen zijn genomen. Als het datalek een hoog risico met zich meebrengt, moeten ze het je melden (art. 34).'],
+      ['Wissing', ' (art. 17): dat ze je gegevens wissen als ze geen reden meer hebben om ze te bewaren.'],
+    ],
+    plazos: 'Termijnen',
+    plazosTexto:
+      'De organisatie moet binnen een maand antwoorden. Ze kan die termijn met nog twee maanden verlengen als ze dat motiveert en het je binnen de eerste maand laat weten (art. 12, lid 3). Antwoorden is kosteloos.',
+    noContesta: 'Als ze niet antwoorden',
+    noContestaTexto:
+      'Stuur een herinnering en, als ze nog steeds niet antwoorden, dien dan een klacht in bij de toezichthoudende autoriteit van je land (art. 77). Voeg je verzoek en het bewijs dat je het hebt verstuurd bij.',
+    autoridadPais: 'In Spanje is dat de',
+    boton: 'Zoek een organisatie',
+  },
+
+  noEncontrada: { titulo: 'Pagina niet gevonden', h1: 'Deze pagina bestaat niet', volver: 'Terug naar de zoekfunctie' },
+}
+
+export default nl

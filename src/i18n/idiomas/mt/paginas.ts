@@ -1,0 +1,215 @@
+import type { Paginas } from '../es/paginas'
+
+const paginas: Paginas = {
+  piePagina: {
+    lema: 'Itlob spjegazzjonijiet lil min xerred id-data personali tiegħek, fi kwalunkwe pajjiż tal-Unjoni Ewropea.',
+    navegacion: 'Qiegħ il-paġna',
+    proyecto: 'Il-proġett',
+    fuentes: 'Sorsi',
+    participa: 'Ipparteċipa',
+    idioma: 'Lingwa',
+    autoridades: 'Awtoritajiet tal-UE',
+    codigo: 'Kodiċi sors',
+    codigoPronto: 'Kodiċi sors (dalwaqt)',
+    proponerDpd: 'Ipproponi email ta’ DPO',
+    creado: 'Maħluq minn',
+    sinPatrocinio: 'mingħajr sponsors.',
+    cookies: 'Din il-websajt ma tużax cookies, ħlief dawk tekniċi strettament meħtieġa',
+    cookiesEnlace: 'li jista’ jpoġġi l-fornitur tal-hosting',
+    cookiesTitulo: 'Cookies',
+    cookiesTexto:
+      'Din il-websajt ma tpoġġix cookies tagħha jew ta’ partijiet terzi, la għar-reklamar u lanqas għall-analitika. Il-fornitur tal-hosting biss (Cloudflare) jista’, f’każijiet partikolari, juża cookie teknika strettament meħtieġa biex jipproteġi s-sit minn attakki awtomatizzati. Ma sservix biex tidentifikak jew issegwik, u għalhekk ma nitolbukx il-kunsens.',
+  },
+
+  manifiesto: {
+    titulo: 'Manifest',
+    descripcion: 'Għaliex teżisti din il-websajt: li tistaqsi dwar id-data tiegħek huwa dritt u m’għandux ikun jeħtieġ avukat.',
+    h1: 'Id-data tiegħek, it-tweġibiet tiegħek',
+    entradilla:
+      'Meta kumpanija titlef id-data tiegħek, normalment tirċievi email ġenerika, jew lanqas biss. Għandek dritt għal aktar: li tkun taf liema data, x’ġara u x’se jagħmlu. Din il-websajt teżisti biex l-eżerċizzju ta’ dan id-dritt jiħdlok ħames minuti.',
+    principios: [
+      ['Li tistaqsi huwa dritt', 'Ir-Regolament Ġenerali dwar il-Protezzjoni tad-Data jobbliga tweġiba fi żmien xahar u b’xejn. Mhuwiex pjaċir u lanqas ilment: hija l-liġi.'],
+      ['Mingħajr avukati jew formoli bla tmiem', 'Mudelli ċari, bl-artikoli kkwotati, li tista’ taqra u tbiddel qabel tibgħathom.'],
+      ['Id-data tiegħek mhix in-negozju tagħna', 'Mingħajr reġistrazzjoni, mingħajr reklami, mingħajr analitika u mingħajr ma nżommu xejn. Dak li tikteb ma joħroġx mill-browser tiegħek.'],
+      ['Sorsi miftuħa u kkwotati', 'Kull ksur jorbot mas-sors oriġinali tiegħu u jintwera bil-lingwa li fiha ġie ppubblikat.'],
+      ['L-Ewropa kollha', 'L-istess regolament fil-pajjiżi kollha tal-Unjoni. Il-websajt titkellem diversi lingwi u trid titkellem aktar.'],
+      ['Kodiċi miftuħ', 'Kulħadd jista’ jiċċekkja kif taħdem, jikkopjaha jew itejjibha.'],
+    ],
+    cierre: 'Iktar ma jkunu n-nies li jistaqsu, iktar ikun jiswielhom għali lill-entitajiet li ma jipproteġux id-data.',
+  },
+
+  criterios: {
+    titulo: 'Kriterji',
+    descripcion: 'Minn fejn ġejjin il-ksur u l-emails tad-DPOs, kif jintwerew u min hemm wara din il-websajt.',
+    h1: 'Kriterji',
+    entradilla: 'X’nippubblikaw, minn fejn ġej u b’liema limiti.',
+    secciones: [
+      {
+        id: 'fuentes',
+        h2: 'Minn fejn ġej il-ksur',
+        parrafos: [
+          'brechas.es: reġistru editorjali ta’ ksur li jolqot persuni fi Spanja, bis-sorsi tiegħu. Nużaw l-indiċi pubbliku tiegħu u l-iskedi tas-server MCP pubbliku tiegħu, u dejjem nagħmlu link mal-iskeda oriġinali.',
+          'Have I Been Pwned: lista pubblika ta’ żvelar ta’ data mid-dinja kollha, b’liċenzja CC BY 4.0. Neskludu dawk li jimmarka bħala sensittivi, il-listi tal-ispam, dawk ivvintati u dawk irtirati.',
+          'Is-sorsi jiġu aġġornati kull darba li tiġi ppubblikata verżjoni ġdida tal-websajt.',
+        ],
+      },
+      {
+        id: 'idioma',
+        h2: 'Il-lingwa tat-testi',
+        parrafos: [
+          'It-testi ta’ kull ksur jintwerew kif jippubblikahom is-sors tagħhom, mingħajr traduzzjoni, u jiġi indikat b’liema lingwa huma. Il-paġni u l-mudelli huma tradotti.',
+        ],
+      },
+      {
+        id: 'dpd',
+        h2: 'L-emails tad-DPOs',
+        parrafos: [
+          'Email tkun “ivverifikata” meta nkunu rajnieha fuq is-sit web tal-entità stess, normalment fil-politika tal-privatezza tagħha. Inżommu l-link u d-data.',
+          'Jekk ma vverifikajniehiex, iżda l-iskeda ta’ brechas.es tikkwotaha, nurruha u ngħidu hekk. Jekk ma jkunx hemm, il-qasam jibqa’ vojt biex timlih int.',
+          'L-emails jinbidlu: iċċekkja l-politika tal-privatezza tal-entità qabel tibgħat.',
+        ],
+      },
+      {
+        id: 'plantillas',
+        h2: 'Mudelli',
+        parrafos: [
+          'Huma bbażati fuq ir-Regolament (UE) 2016/679 u, bl-Ispanjol, fuq il-Liġi Organika Spanjola 3/2018. Huma ta’ gwida biss u ma jissostitwixxux il-parir ta’ professjonist legali.',
+          'Tista’ teditja t-test qabel tibagħtu. Inti responsabbli għal dak li tibgħat.',
+        ],
+      },
+      {
+        id: 'errores',
+        h2: 'Żbalji',
+        parrafos: [
+          'Jekk tara data skorretta, email li ma għadhiex taħdem jew mudell li jista’ jitjieb, għidilna mill-paġna Ikkontribwixxi.',
+        ],
+      },
+      {
+        id: 'responsable',
+        h2: 'Min hemm warajha',
+        parrafos: [
+          'Huwa proġett personali u b’xejn, mingħajr sponsors jew reklami. M’għandu l-ebda rabta mal-entitajiet li jidhru jew mal-awtoritajiet tal-protezzjoni tad-data.',
+        ],
+      },
+    ],
+  },
+
+  colaborar: {
+    titulo: 'Ikkontribwixxi',
+    descripcion: 'Kif tista’ tgħin: emails tad-DPOs, traduzzjonijiet, sorsi tal-ksur, korrezzjonijiet u kodiċi.',
+    h1: 'Ikkontribwixxi',
+    entradilla: 'Il-websajt titjieb ma’ kull email ivverifikata, kull traduzzjoni riveduta u kull żball ikkoreġut.',
+    secciones: [
+      {
+        id: 'dpd',
+        h2: 'Ipproponi email ta’ DPO',
+        parrafos: [
+          'Indika l-entità, l-email u l-indirizz tal-paġna tal-entità stess fejn tidher, normalment il-politika tal-privatezza tagħha. Mingħajr dik il-paġna ma nistgħux nimmarkawha bħala ivverifikata.',
+        ],
+      },
+      {
+        id: 'traducir',
+        h2: 'Ittraduċi jew irrevedi lingwa',
+        parrafos: [
+          'Ħlief għall-Ispanjol, il-websajt ġiet tradotta bl-IA. L-ittri jeħtieġu fuq kollox ir-reviżjoni ta’ kelliema nattivi b’għarfien tal-protezzjoni tad-data: huma testi li n-nies jibagħtu lil kumpaniji u awtoritajiet. Kull lingwa tinsab f’folder tal-kodiċi, u l-gwida TRADUCIR.md tispjega kif tirrevediha jew iżżid waħda ġdida.',
+        ],
+      },
+      {
+        id: 'fuentes',
+        h2: 'Issuġġerixxi sors ta’ ksur',
+        parrafos: [
+          'Qed infittxu reġistri pubbliċi ta’ ksur skont l-entità, b’liċenzja li tippermetti l-użu mill-ġdid u f’format li jista’ jinqara awtomatikament.',
+        ],
+      },
+      {
+        id: 'errores',
+        h2: 'Ikkoreġi żball',
+        parrafos: [
+          'Email li tirritorna lura, data żbaljata, sentenza konfuża: kollox jgħodd. Inkludi s-sors li jipprovah.',
+        ],
+      },
+      {
+        id: 'codigo',
+        h2: 'Kodiċi sors',
+        parrafos: [
+          'Il-websajt hija open source b’liċenzja MIT. Sakemm ir-repożitorju ma jsirx pubbliku, tista’ tikteb lill-awtur mis-sit web tiegħu.',
+        ],
+      },
+    ],
+    contacto: 'Ikteb lill-awtur',
+    repositorio: 'Ara r-repożitorju',
+  },
+
+  paginacion: {
+    anterior: 'Ta’ qabel',
+    siguiente: 'Li jmiss',
+    pagina: (n: number, total: number) => `Paġna ${n} minn ${total}`,
+    titulo: (n: number) => `Ksur riċenti, paġna ${n}`,
+    nav: 'Paġnazzjoni',
+  },
+
+  ico: {
+    nombre: 'ICO (Renju Unit)',
+    titulo: 'Notifiki lill-ICO',
+    texto: (n: number) => `Din l-entità nnotifikat ${n === 1 ? 'inċident taċ-ċibersigurtà' : `${n} inċidenti taċ-ċibersigurtà`} b’data personali lill-ICO, l-awtorità tal-protezzjoni tad-data tar-Renju Unit.`,
+    aviso: 'L-ICO jippubblika biss l-entità, is-settur u d-dati: ma jgħidx liema data ntlaqtet jew kemm persuni. Li ġie nnotifikat ma jfissirx li kien serju; staqsi lid-DPO jekk jolqtokx.',
+    uk: 'Fir-Renju Unit japplika l-UK GDPR, bl-istess drittijiet tal-GDPR. Jekk ma jwieġbux, l-ilment jitressaq quddiem l-ICO.',
+    recibida: 'Innotifikat',
+    cerrada: 'Magħluq mill-ICO',
+    decision: 'Riżultat',
+    ref: 'Każ',
+    sector: 'Settur',
+    licencia: 'Fih informazzjoni tas-settur pubbliku b’liċenzja Open Government Licence v3.0.',
+    noEncontrada: 'Ma sibniex din l-entità fid-data tal-ICO.',
+    criterio: 'ICO (Renju Unit): każijiet ta’ ksur li l-organizzazzjonijiet jinnotifikaw lill-awtorità Brittanika, ippubblikati kull tliet xhur b’liċenzja Open Government Licence v3.0. Nużaw biss dawk immarkati bħala inċidenti taċ-ċibersigurtà u ngħaqqduhom skont l-entità. Ma jinkludux deskrizzjoni jew tipi ta’ data.',
+  },
+
+  marco: {
+    avisoSuspendida: 'Avviż: meta ċċekkjajna, din l-awtorità kienet issospendiet temporanjament il-preżentazzjoni tal-ilmenti. Iċċekkja l-paġna tagħha.',
+    avisoLander: (enlace: string) => `Fil-Ġermanja, il-kumpaniji privati huma taħt l-awtorità ta’ kull stat federali: ${enlace}.`,
+    listaLander: 'lista tal-awtoritajiet tal-Länder',
+    idioma: 'Lingwa tal-ittra',
+    idiomaAyuda: 'Awtomatikament, dik tal-websajt. Biddilha jekk l-entità tinsab f’pajjiż ieħor.',
+    entidad: 'Fejn tinsab l-entità?',
+    entidadAyuda: 'Jiddeċiedi liema liġi tikkwota l-ittra. Jekk ma tafx, tiġi kkwotata biss il-GDPR, li tgħodd fl-UE kollha.',
+    residencia: 'Fejn tgħix?',
+    residenciaAyuda: 'Jiddeċiedi quddiem liema awtorità tista’ tressaq ilment jekk ma jwiġbukx: dejjem tista’ tagħmel dan f’pajjiżek, anki jekk l-entità tinsab f’pajjiż ieħor.',
+    noSe: 'Ma nafx',
+    elige: 'Agħżel pajjiżek',
+    ue: 'Unjoni Ewropea',
+    eee: 'Żona Ekonomika Ewropea',
+    otros: 'Oħrajn',
+    fuera: 'Barra mill-Ewropa',
+    autoridadDe: (enlace: string) => `Ikkopjah fl-ilment tiegħek quddiem l-awtorità tal-protezzjoni tad-data tiegħek: ${enlace}. Ehmeż it-talba tiegħek u l-prova li bgħattha.`,
+    tambienIco: (enlace: string) => `Peress li l-entità tinsab fir-Renju Unit, tista’ tressaq ilment ukoll quddiem ${enlace}.`,
+    fueraAyuda: 'Jekk tgħix barra mill-Ewropa, tista’ tressaq ilment quddiem l-awtorità tal-pajjiż fejn tinsab l-entità jew tal-pajjiż fejn seħħ il-ksur allegat.',
+  },
+
+  blf: {
+    volumen: 'Milquta',
+    subcontratista: 'Permezz ta’',
+    reivindicada: 'Iddikjarat minn dawk li jgħidu li għandhom id-data; l-entità ma kkonfermatux.',
+    sensibles: 'Jinkludi kategoriji speċjali ta’ data (Art. 9 GDPR): saħħa, opinjonijiet, oriġini…',
+  },
+
+  requisitos: {
+    h2: 'Rekwiżiti ta’ xi awtoritajiet',
+    intro:
+      'Kull awtorità għandha l-proċedura tagħha. Iċċekkjajna dawn id-differenzi fl-20 ta’ Diċembru 2026; dejjem iċċekkja l-paġna tal-awtorità tiegħek qabel tressaq ilment.',
+    lista: [
+      ['L-Ungerija, il-Polonja u l-Bulgarija', 'biex tressaq ilment online jitolbu identifikazzjoni jew firma elettronika ta’ pajjiżhom. Mingħajrha, trid tuża mezz ieħor, bħall-posta: iċċekkja l-paġna tagħhom.'],
+      ['Il-Latvja, is-Slovenja, ir-Rumanija u l-Ġermanja', 'm’għandhomx formola online. L-ilment jitressaq b’dokument li jitniżżel, bl-email jew bil-posta, jew b’PDF.'],
+      ['Il-Ġermanja', 'il-kumpaniji privati huma taħt l-awtorità ta’ kull stat federali (Land), mhux dik federali.'],
+      ['L-Iżvezja', 'teħtieġ li l-ewwel tkun tlabt lill-entità u stennejt xahar, kif tagħmel din il-websajt.'],
+      ['Il-Belġju', 'meta ċċekkjajna, kien issospenda temporanjament il-preżentazzjoni tal-ilmenti.'],
+    ],
+  },
+
+  traduccion: {
+    aviso: 'Din it-traduzzjoni saret bl-IA u għadha qed tistenna r-reviżjoni ta’ kelliem nattiv.',
+    revisar: 'Għin biex tiġi riveduta',
+    todos: 'Il-lingwi kollha',
+  },
+}
+
+export default paginas

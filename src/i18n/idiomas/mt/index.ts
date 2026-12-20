@@ -1,0 +1,27 @@
+import type { DefinicionIdioma } from '../../tipos'
+import interfaz from './interfaz'
+import legal from './legal'
+import paginas from './paginas'
+
+const idioma: DefinicionIdioma = {
+  codigo: 'mt',
+  /** original: texto de partida · revisado: revisado por una persona nativa · ia: traducido con IA, sin revisar */
+  estado: 'ia',
+  /** País de residencia que se propone en el formulario (vacío si el idioma se habla en muchos). */
+  residencia: 'MT',
+  /** Rutas de las páginas en este idioma: sin acentos, en minúsculas y con guiones. */
+  rutas: {
+    escribir: 'ikteb',
+    como: 'kif-jahdem',
+    privacidad: 'privatezza',
+    brecha: 'ksur',
+    manifiesto: 'manifest',
+    criterios: 'kriterji',
+    colaborar: 'ikkontribwixxi',
+    recientes: 'ricenti',
+  },
+  textos: { ...interfaz, ...paginas },
+  legal,
+}
+
+export default idioma

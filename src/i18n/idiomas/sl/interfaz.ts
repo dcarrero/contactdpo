@@ -1,0 +1,217 @@
+/** Textos de la interfaz: menús, portada, ficha, formulario… */
+import { formatoFecha } from '../../comun'
+import type { Interfaz } from '../es/interfaz'
+import plantillas, { fecha, locale } from './plantillas'
+
+const sl: Interfaz = {
+  codigo: 'sl',
+  nombre: 'Slovenščina',
+  locale,
+  fecha,
+  fechaCorta: (iso: string) => formatoFecha(locale, iso, 'corta'),
+  numero: (n: number) => n.toLocaleString(locale),
+  plantillas,
+
+  sitio: 'Vprašajte DPO',
+  saltar: 'Skoči na vsebino',
+  inicio: 'domov',
+  idioma: 'Jezik',
+  nav: { escribir: 'Pišite DPO', como: 'Kako deluje', privacidad: 'Zasebnost' },
+  pie: {
+    lema: 'Brezplačno, brez registracije in brez shranjevanja tega, kar napišete.',
+    fuentes: 'Viri o kršitvah',
+    aviso: 'Te predloge so zgolj v pomoč in ne nadomeščajo pravnega svetovanja.',
+  },
+
+  portada: {
+    titulo: 'Vprašajte DPO: izvedite, kaj se je zgodilo z vašimi podatki po uhajanju',
+    antetitulo: 'Brezplačno · Brez registracije · Vaši podatki se ne shranjujejo',
+    lema: 'Vprašajte tiste, pri katerih so uhajali vaši podatki, kaj se je z njimi zgodilo.',
+    entradilla:
+      'Poiščite organizacijo, izpolnite svoje podatke in pripravimo vam dopis za njeno pooblaščeno osebo za varstvo podatkov z navedbo zakonske podlage. Pošljete ga sami, s svojega e-poštnega naslova.',
+    buscar: 'Podjetje ali organ',
+    buscarAyuda: (total: string) =>
+      `Iskanje med ${total} kršitvami iz virov brechas.es, Have I Been Pwned in britanskega ICO. Kar napišete, ne zapusti vašega brskalnika.`,
+    sinResultados: 'Te organizacije nismo našli. Njeni pooblaščeni osebi lahko vseeno pišete s splošno predlogo.',
+    escribirSinBrecha: 'Pišite kateri koli organizaciji',
+    resultados: (n: number) => {
+      if (!n) return 'Ni zadetkov'
+      const z = n % 100
+      const beseda = z === 1 ? 'zadetek' : z === 2 ? 'zadetka' : z === 3 || z === 4 ? 'zadetki' : 'zadetkov'
+      return `${n} ${beseda}`
+    },
+    conDpd: 'Z e-naslovom DPO',
+    recientes: 'Nedavne kršitve',
+    noEsta: 'Vaše ni na seznamu? Pišite kateri koli organizaciji →',
+  },
+
+  pasos: {
+    titulo: 'Kako deluje',
+    lista: [
+      { t: 'Poiščite organizacijo', d: 'Podjetje ali organ, pri katerem je prišlo do kršitve ali ki hrani vaše podatke.' },
+      { t: 'Izberite in izpolnite', d: 'Zahteva zaradi kršitve, dostop, izbris ali opomnik. Dopis vidite že med pisanjem.' },
+      { t: 'Pošljite ga sami', d: 'Odpre se v vašem e-poštnem programu, že naslovljen na DPO. Na odgovor imajo en mesec.' },
+    ],
+  },
+
+  ficha: {
+    titulo: (entidad: string) => `Kršitev podatkov – ${entidad}: vprašajte DPO`,
+    descripcion: (entidad: string, f: string) =>
+      `Kaj je znano o kršitvi podatkov (${entidad}, ${fecha(f)}) in kako pooblaščeno osebo za varstvo podatkov vprašati, ali zadeva tudi vas.`,
+    volver: 'Poiščite drugo organizacijo',
+    antetitulo: 'Kršitev podatkov',
+    aviso: 'Obvestilo',
+    publicada: 'Objavljeno',
+    incidente: 'Datum kršitve',
+    cuentas: 'Prizadeti računi',
+    riesgo: 'Tveganje',
+    riesgos: { 'muy-alto': 'Zelo visoko', alto: 'Visoko', medio: 'Srednje', bajo: 'Nizko' },
+    dpd: 'DPO',
+    dpdOk: 'E-naslov preverjen',
+    dpdFuente: 'E-naslov po navedbi brechas.es',
+    dpdNo: 'E-naslov še ni znan',
+    pendiente: 'Obseg še ni potrjen: organizacija še ni pojasnila, kateri podatki so bili prizadeti.',
+    noVerificada: 'Have I Been Pwned te kršitve ni mogel preveriti.',
+    quePaso: 'Kaj se je zgodilo',
+    datos: 'Prizadeti podatki',
+    respuesta: 'Kaj je storila organizacija',
+    consejo: 'Kaj lahko storite',
+    fuentes: 'Viri',
+    fichaDe: 'Zapis vira',
+    textoEn: (idioma: string) => `Besedilo v izvirnem jeziku (${idioma}), kot ga je objavil vir.`,
+  },
+
+  escribir: {
+    titulo: 'Pišite DPO katere koli organizacije',
+    descripcion:
+      'Predloge za uveljavljanje vaših pravic glede varstva podatkov pri katerem koli podjetju ali organu, tudi če ga ni v našem registru kršitev.',
+    antetitulo: 'Vaše pravice',
+    entradilla:
+      'Tudi brez kršitve imate pravico vedeti, katere vaše podatke hrani podjetje ali organ, za kaj jih uporablja, in zahtevati, da jih izbriše.',
+  },
+
+  generador: {
+    titulo: 'Pripravite svoj dopis',
+    privacidad: 'Kar napišete, ne zapusti vašega brskalnika: sporočilo se odpre v vašem e-poštnem programu.',
+    paso1: 'Kaj želite zahtevati?',
+    grupos: { inicial: 'Prva zahteva', seguimiento: 'Če vam niso odgovorili' },
+    paso2: 'Komu je namenjen?',
+    paso2Autoridad: 'Zoper koga vlagate pritožbo?',
+    paso3: 'Vaši podatki',
+    paso3Ayuda: 'Z njimi vas organizacija prepozna. Nikjer se ne shranjujejo.',
+    paso4: 'Preglejte in pošljite',
+    obligatorio: 'obvezno',
+    paraEnviar: 'za pošiljanje po e-pošti',
+    campos: {
+      nombre: 'Ime in priimek',
+      correo: 'Vaš e-poštni naslov',
+      documento: 'Številka osebnega dokumenta',
+      telefono: 'Telefon',
+      entidad: 'Organizacija',
+      fechaAviso: 'Datum obvestila o kršitvi',
+      fechaSolicitud: 'Kdaj ste poslali zahtevo',
+    },
+    ejemplos: { nombre: 'Ime Priimek', correo: 'ime@primer.si', dpd: 'dpo@podjetje.si', documento: '', telefono: '' },
+    cambiarEntidad: 'Zamenjajte organizacijo',
+    correoDpd: 'E-naslov DPO',
+    dpdComprobado: (enlace: string) => `Preverjeno: ${enlace}. Preverite, ali še velja.`,
+    dpdPolitica: 'pravilnik o zasebnosti organizacije',
+    dpdDeBrechas: 'Navaja ga zapis brechas.es. Preverite ga v njihovem pravilniku o zasebnosti.',
+    dpdAyuda: 'Najdete ga v pravilniku o zasebnosti na njihovem spletnem mestu. Pogosto se začne z »dpo«, »zasebnost« ali »varstvopodatkov«.',
+    buscarDpd: 'Poiščite njihov pravilnik o zasebnosti',
+    buscarDpdConsulta: (entidad: string) => `${entidad} pravilnik o zasebnosti pooblaščena oseba za varstvo podatkov`,
+    otraPestana: '(odpre se v novem zavihku)',
+    errorCorreo: 'To ni videti kot veljaven e-poštni naslov. Preverite, ali vsebuje @ in domeno.',
+    errorDocumento: 'Črka se ne ujema s številko. Preverite jo.',
+    ayudaCorreo: 'Uporabite naslov, po katerem vas organizacija pozna, da vas lahko najde brez osebnega dokumenta.',
+    ayudaDocumento: 'Samo če vas organizacija ne more identificirati drugače. Kopije dokumenta ne pošiljajte, razen če jo zahtevajo z utemeljenim razlogom.',
+    opcionales: 'Dodajte številko dokumenta ali telefon',
+    opcional: '(neobvezno)',
+    para: 'Za',
+    asunto: 'Zadeva',
+    mensaje: 'Sporočilo',
+    sinDpd: '[e-naslov DPO]',
+    abrirCorreo: 'Odpri v moji e-pošti',
+    copiar: 'Kopiraj',
+    copiarDpd: 'Kopiraj e-naslov DPO',
+    copiarAsunto: 'Kopiraj zadevo',
+    copiarMensaje: 'Kopiraj sporočilo',
+    copiado: 'Kopirano',
+    largo: 'Sporočilo je dolgo in nekateri e-poštni programi ga odrežejo. Če se to zgodi, uporabite »Kopiraj sporočilo«.',
+    falta: (cosas: string[]) => `Manjka še: ${cosas.join(', ').replace(/, ([^,]*)$/, ' in $1')}.`,
+    faltas: {
+      entidad: 'naziv organizacije',
+      dpd: 'e-naslov DPO',
+      nombre: 'vaše ime',
+      correo: 'vaš e-poštni naslov',
+      fechaSolicitud: 'datum vaše zahteve',
+    },
+    listoEnviar: 'Pripravljeno za pošiljanje.',
+    listoCopiar: 'Pripravljeno za kopiranje.',
+    autoridad: (enlace: string) => `Kopirajte ga v pritožbo, ki jo vložite pri organu: ${enlace}. Priložite svojo zahtevo in dokazilo, da ste jo poslali.`,
+    autoridadGenerica: 'Kopirajte ga in ga predložite organu za varstvo podatkov v svoji državi.',
+    autoridadesUe: 'Seznam nadzornih organov v EU',
+    plazo: 'Na odgovor imajo en mesec.',
+    plazoTexto: 'Shranite kopijo poslanega e-sporočila: potrebovali jo boste, če se boste morali pritožiti pri nadzornem organu.',
+    imprimir: 'Natisni ali shrani kot PDF',
+    recordar: 'Opomni me čez en mesec',
+    recordarAyuda: 'Prenese dogodek za vaš koledar. Vsebuje samo naziv organizacije.',
+    recordarTitulo: (entidad: string) => `Preverite, ali je organizacija (${entidad || 'naziv'}) odgovorila na mojo zahtevo`,
+    recordarTexto: 'Če niso odgovorili, pošljite opomnik ali vložite pritožbo pri nadzornem organu:',
+    recordarArchivo: 'opomnik-dpo.ics',
+    impresoFecha: 'Datum',
+    textoEscrito: 'Besedilo dopisa',
+  },
+
+  privacidad: {
+    titulo: 'Zasebnost',
+    descripcion: 'Katere podatke obdeluje to spletno mesto: nobenega od tistih, ki jih napišete.',
+    h1: 'Ne shranjujemo tega, kar napišete',
+    entradilla:
+      'To spletno mesto je sestavljeno iz statičnih strani. Predloge se izpolnijo v vašem brskalniku in se nikoli ne pošljejo na noben naš strežnik.',
+    h2a: 'Kaj se zgodi z vašimi podatki',
+    puntos: [
+      'Gumb »Odpri v moji e-pošti« prenese besedilo v vaš e-poštni program. Sami se odločite, ali ga boste poslali.',
+      'Ni uporabniških računov, obrazcev, ki bi se pošiljali, ali podatkovne zbirke.',
+      'Ne uporabljamo piškotkov in v vašem brskalniku ne shranjujemo ničesar.',
+      'Ni analitike ali skript tretjih oseb. Pisave se nalagajo s tega spletnega mesta.',
+      'Iskalnik prenese seznam kršitev in ga filtrira v vaši napravi: kar napišete, je ne zapusti.',
+      'Koledarski opomnik se ustvari v vašem brskalniku in vsebuje samo naziv organizacije.',
+    ],
+    h2b: 'Kaj se vendarle beleži',
+    parrafos: [
+      'Ponudnik gostovanja lahko beleži tehnične podatke o zahtevah, na primer naslov IP, da lahko streže strani in jih varuje pred napadi.',
+      'Vaš brskalnik vam lahko ponudi samodejno izpolnjevanje imena ali e-poštnega naslova: to je njegova funkcija in ti podatki ostanejo v vaši napravi.',
+    ],
+  },
+
+  como: {
+    titulo: 'Kako se po kršitvi podatkov obrniti na DPO',
+    descripcion:
+      'Kdo je pooblaščena oseba za varstvo podatkov, kaj jo lahko vprašate po kršitvi, koliko časa ima za odgovor in kaj storiti, če ne odgovori.',
+    h1: 'Kako se po kršitvi obrniti na DPO',
+    entradilla:
+      'Če je organizacija izgubila nadzor nad vašimi podatki, imate pravico vedeti, kaj se je z njimi zgodilo. Splošna uredba o varstvu podatkov (GDPR) velja enako v vsej Evropski uniji.',
+    quien: 'Kdo je DPO?',
+    quienTexto:
+      'Pooblaščena oseba za varstvo podatkov (DPO) spremlja, kako organizacija obdeluje osebne podatke, in obravnava zahteve posameznikov, ki uveljavljajo svoje pravice. Javni organi in mnoga podjetja jo morajo imenovati in objaviti njene kontaktne podatke (členi 37 do 39 GDPR). Običajno jih najdete v pravilniku o zasebnosti.',
+    que: 'Kaj lahko zahtevate',
+    queLista: [
+      ['Dostop', ' (člen 15): kopijo vaših podatkov, za kaj jih uporabljajo in s kom jih delijo.'],
+      ['Informacije o kršitvi', ': ali zadeva vas, katere podatke in katere ukrepe so sprejeli. Če kršitev pomeni veliko tveganje, vas morajo o njej obvestiti (člen 34).'],
+      ['Izbris', ' (člen 17): da izbrišejo vaše podatke, če nimajo več razloga, da jih hranijo.'],
+    ],
+    plazos: 'Roki',
+    plazosTexto:
+      'Organizacija mora odgovoriti v enem mesecu. Rok lahko podaljša za dodatna dva meseca, če to utemelji in vas o tem obvesti v prvem mesecu (člen 12(3)). Odgovor je brezplačen.',
+    noContesta: 'Če ne odgovorijo',
+    noContestaTexto:
+      'Pošljite opomnik, in če še vedno ne odgovorijo, vložite pritožbo pri nadzornem organu v svoji državi (člen 77). Priložite svojo zahtevo in dokazilo, da ste jo poslali.',
+    autoridadPais: 'V Španiji je to',
+    boton: 'Poiščite organizacijo',
+  },
+
+  noEncontrada: { titulo: 'Strani ni mogoče najti', h1: 'Ta stran ne obstaja', volver: 'Nazaj na iskalnik' },
+}
+
+export default sl
