@@ -151,12 +151,19 @@ const paginas: Paginas = {
   marco: {
     idioma: 'Sprache des Schreibens',
     idiomaAyuda: 'Standardmäßig die der Website. Ändern Sie sie, wenn die Organisation in einem anderen Land sitzt.',
-    etiqueta: 'Anwendbares Recht',
-    ue: 'Europäische Union (DSGVO)',
-    uk: 'Vereinigtes Königreich (UK GDPR)',
-    ayuda:
-      'Wählen Sie Vereinigtes Königreich, wenn die Organisation dort sitzt: Das Schreiben nennt dann die UK GDPR und den Data Protection Act 2018, Beschwerden gehen an das ICO.',
-    autoridadUk: (enlace: string) => `Kopieren Sie ihn in Ihre Beschwerde beim ${enlace}. Fügen Sie Ihre Anfrage und einen Versandnachweis bei.`,
+    entidad: 'Wo sitzt die Organisation?',
+    entidadAyuda: 'Davon hängt ab, welches Gesetz das Schreiben nennt. Wenn Sie es nicht wissen, wird nur die DSGVO genannt, die in der ganzen EU gilt.',
+    residencia: 'Wo wohnen Sie?',
+    residenciaAyuda: 'Davon hängt ab, bei welcher Behörde Sie sich beschweren können, wenn keine Antwort kommt: Das geht immer in Ihrem eigenen Land, auch wenn die Organisation woanders sitzt.',
+    noSe: 'Weiß ich nicht',
+    elige: 'Land wählen',
+    ue: 'Europäische Union',
+    eee: 'Europäischer Wirtschaftsraum',
+    otros: 'Sonstige',
+    fuera: 'Außerhalb Europas',
+    autoridadDe: (enlace: string) => `Kopieren Sie ihn in Ihre Beschwerde bei Ihrer Datenschutzbehörde: ${enlace}. Fügen Sie Ihre Anfrage und einen Versandnachweis bei.`,
+    tambienIco: (enlace: string) => `Da die Organisation im Vereinigten Königreich sitzt, können Sie sich auch beim ${enlace} beschweren.`,
+    fueraAyuda: 'Wenn Sie außerhalb Europas wohnen, können Sie sich an die Behörde des Landes wenden, in dem die Organisation sitzt oder der Verstoß stattfand.',
   },
 }
 

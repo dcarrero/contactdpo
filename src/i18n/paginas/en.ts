@@ -159,12 +159,19 @@ const paginas: Paginas = {
   marco: {
     idioma: 'Letter language',
     idiomaAyuda: 'The website language by default. Change it if the organisation is in another country.',
-    etiqueta: 'Applicable law',
-    ue: 'European Union (GDPR)',
-    uk: 'United Kingdom (UK GDPR)',
-    ayuda:
-      'Choose United Kingdom if the organisation is based there: the letter will cite the UK GDPR and the Data Protection Act 2018, and complaints go to the ICO.',
-    autoridadUk: (enlace: string) => `Copy it into your complaint to the ${enlace}. Attach your request and proof that you sent it.`,
+    entidad: 'Where is the organisation?',
+    entidadAyuda: 'This decides which law the letter cites. If you do not know, it cites only the GDPR, which applies across the EU.',
+    residencia: 'Where do you live?',
+    residenciaAyuda: 'This decides which authority you can complain to if they do not reply: you can always do so in your own country, even if the organisation is elsewhere.',
+    noSe: "I don't know",
+    elige: 'Choose your country',
+    ue: 'European Union',
+    eee: 'European Economic Area',
+    otros: 'Other',
+    fuera: 'Outside Europe',
+    autoridadDe: (enlace: string) => `Copy it into your complaint to your data protection authority: ${enlace}. Attach your request and proof that you sent it.`,
+    tambienIco: (enlace: string) => `As the organisation is in the United Kingdom, you can also complain to the ${enlace}.`,
+    fueraAyuda: 'If you live outside Europe, you can complain to the authority of the country where the organisation is or where the infringement took place.',
   },
 }
 

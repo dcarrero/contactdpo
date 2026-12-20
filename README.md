@@ -24,7 +24,12 @@ En `src/i18n/<idioma>.ts`:
 
 Son orientativas y no sustituyen el asesoramiento legal. Una traducción debe revisarla una persona nativa con conocimientos de protección de datos antes de publicarse.
 
-Variante para el Reino Unido: el generador tiene un selector de normativa (UE o Reino Unido). Con «Reino Unido», `src/lib/marcos.ts` cambia en el texto el RGPD por el UK GDPR y la Data Protection Act 2018, y la autoridad de control por el ICO. Se elige solo al llegar desde una entidad del ICO. Los artículos citados conservan su número en el UK GDPR. Pendiente de revisión jurídica británica.
+Qué ley cita cada escrito (`src/lib/marcos.ts`), separando dos preguntas que no deben mezclarse:
+
+- **¿Dónde está la entidad?** decide la ley de la carta al DPD. Por defecto solo el RGPD; la LOPDGDD solo si la entidad está en España; el UK GDPR y la Data Protection Act 2018 si está en el Reino Unido (y, si la persona vive en el EEE, una frase sobre el art. 3.2 RGPD y su representante); si está fuera de Europa, una frase sobre el art. 3.2 y el art. 27.
+- **¿Dónde vives?** decide la autoridad ante la que reclamar (art. 77: la de la residencia habitual) y la ley que cita esa reclamación. Las autoridades comprobadas están en `src/data/autoridades.ts`; si falta la de un país, se enlaza la lista del CEPD. Si la entidad es británica y la persona vive fuera del Reino Unido, se ofrece también el ICO.
+
+Los artículos citados conservan su número en el UK GDPR. Pendiente de revisión jurídica.
 
 
 ## Fuentes de brechas

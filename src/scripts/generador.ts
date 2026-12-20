@@ -2,7 +2,7 @@
 // peticiones: el texto solo sale del equipo cuando la persona lo envía desde su propio correo.
 import { diccionarios, esIdioma } from '../i18n'
 import type { Datos, TipoPlantilla } from '../lib/plantillas'
-import { adaptar, type Marco } from '../lib/marcos'
+import { adaptar, FUERA, type Contexto } from '../lib/marcos'
 
 /** Algunos programas de correo cortan los enlaces mailto: de más de unos 2.000 caracteres. */
 const LIMITE_MAILTO = 2000
@@ -31,11 +31,35 @@ for (const raiz of document.querySelectorAll<HTMLElement>('[data-generador]')) {
   // Desde el buscador se puede llegar con ?entidad=: solo el nombre de la empresa, nunca datos personales.
   const params = new URLSearchParams(location.search)
   if (!entidad.value) entidad.value = params.get('entidad') ?? ''
-  // Las entidades del ICO son del Reino Unido: la carta cita el UK GDPR.
-  // y la carta va en inglés, salvo que la persona lo cambie.
+  // Las entidades del ICO están en el Reino Unido: la carta cita el UK GDPR y va en inglés,
+  // salvo que la persona lo cambie.
   if (params.has('ico')) {
-    $<HTMLSelectElement>('select[name="marco"]').value = 'uk'
+    $<HTMLSelectElement>('select[name="paisEntidad"]').value = 'GB'
     $<HTMLSelectElement>('select[name="idiomaCarta"]').value = 'en'
+  }
+
+  // Autoridad ante la que reclamar: la del país donde vive la persona (art. 77 RGPD).
+  const cajaAutoridad = $('[data-autoridad]')
+  const autoridades = JSON.parse(cajaAutoridad.dataset.autoridades ?? '{}') as Record<string, { n: string; s: string; r: string }>
+  const conEnlace = (plantilla: string, a: { n: string; s: string; r: string }) => {
+    const trozo = ($<HTMLTemplateElement>(plantilla).content.cloneNode(true) as DocumentFragment)
+    const enlace = trozo.querySelector('a')!
+    enlace.href = a.r
+    enlace.textContent = `${a.n} (${a.s})`
+    return trozo
+  }
+  const mostrarAutoridad = (ctx: Contexto) => {
+    const propia = autoridades[ctx.residencia]
+    const caja = $('[data-autoridad-pais]')
+    caja.hidden = !propia
+    if (propia) caja.replaceChildren(conEnlace('[data-plantilla-autoridad]', propia))
+    $('[data-autoridad-generica]').hidden = Boolean(propia) || ctx.residencia === FUERA
+    $('[data-autoridad-fuera]').hidden = ctx.residencia !== FUERA
+    // Entidad británica y persona que vive fuera del Reino Unido: también puede ir al ICO.
+    const ico = ctx.entidad === 'GB' && ctx.residencia !== 'GB' ? autoridades.GB : undefined
+    const cajaIco = $('[data-autoridad-ico]')
+    cajaIco.hidden = !ico
+    if (ico) cajaIco.replaceChildren(conEnlace('[data-plantilla-ico]', ico))
   }
 
   const leer = () => {
@@ -54,10 +78,11 @@ for (const raiz of document.querySelectorAll<HTMLElement>('[data-generador]')) {
     const idiomaCarta = esIdioma(v('idiomaCarta')) ? (v('idiomaCarta') as keyof typeof diccionarios) : lang
     const plantillas = diccionarios[idiomaCarta].plantillas
     const plantilla = plantillas.find((p) => p.tipo === (v('tipo') as TipoPlantilla)) ?? plantillas[0]
-    const marco: Marco = v('marco') === 'uk' ? 'uk' : 'ue'
-    const asunto = adaptar(idiomaCarta, marco, plantilla.asunto(datos))
-    const cuerpo = adaptar(idiomaCarta, marco, plantilla.cuerpo(datos))
-    return { datos, plantilla, dpd: v('dpd'), marco, asunto, cuerpo, idiomaCarta }
+    const ctx: Contexto = { entidad: v('paisEntidad'), residencia: v('residencia') }
+    const paraAutoridad = plantilla.tipo === 'autoridad'
+    const asunto = adaptar(idiomaCarta, ctx, plantilla.asunto(datos), { paraAutoridad })
+    const cuerpo = adaptar(idiomaCarta, ctx, plantilla.cuerpo(datos), { paraAutoridad, cuerpo: true })
+    return { datos, plantilla, dpd: v('dpd'), ctx, asunto, cuerpo, idiomaCarta }
   }
 
   /** Pinta un texto resaltando los huecos [como este] que faltan por rellenar. */
@@ -73,7 +98,7 @@ for (const raiz of document.querySelectorAll<HTMLElement>('[data-generador]')) {
   }
 
   const actualizar = () => {
-    const { datos, plantilla, dpd, marco, asunto, cuerpo, idiomaCarta } = leer()
+    const { datos, plantilla, dpd, ctx, asunto, cuerpo, idiomaCarta } = leer()
     vista.lang = idiomaCarta
     $('[data-asunto]').lang = idiomaCarta
     for (const campo of raiz.querySelectorAll<HTMLElement>('[data-campo]'))
@@ -81,8 +106,7 @@ for (const raiz of document.querySelectorAll<HTMLElement>('[data-generador]')) {
     for (const x of raiz.querySelectorAll<HTMLElement>('[data-destino]')) x.hidden = !plantilla.porCorreo
     $('[data-titulo-destino]').textContent = plantilla.porCorreo ? g.paso2 : g.paso2Autoridad
     $('[data-autoridad]').hidden = plantilla.porCorreo
-    $('[data-autoridad-uk]').hidden = marco !== 'uk'
-    $('[data-autoridad-ue]').hidden = marco === 'uk'
+    mostrarAutoridad(ctx)
     pintar($('[data-asunto]'), asunto)
     pintar($('[data-para]'), esCorreo(dpd) ? dpd : g.sinDpd)
     pintar(vista, cuerpo)

@@ -151,12 +151,19 @@ const paginas: Paginas = {
   marco: {
     idioma: 'Langue du courrier',
     idiomaAyuda: 'Par défaut, celle du site. Changez-la si l’organisme est dans un autre pays.',
-    etiqueta: 'Droit applicable',
-    ue: 'Union européenne (RGPD)',
-    uk: 'Royaume-Uni (UK GDPR)',
-    ayuda:
-      'Choisissez Royaume-Uni si l’organisme y est établi : le courrier citera le UK GDPR et le Data Protection Act 2018, et la réclamation ira à l’ICO.',
-    autoridadUk: (enlace: string) => `Copiez-le dans votre réclamation auprès de l’${enlace}. Joignez votre demande et la preuve de son envoi.`,
+    entidad: 'Où se trouve l’organisme ?',
+    entidadAyuda: 'Cela détermine la loi citée dans le courrier. Si vous ne savez pas, seul le RGPD est cité, valable dans toute l’UE.',
+    residencia: 'Où vivez-vous ?',
+    residenciaAyuda: 'Cela détermine l’autorité que vous pouvez saisir sans réponse : vous pouvez toujours le faire dans votre pays, même si l’organisme est ailleurs.',
+    noSe: 'Je ne sais pas',
+    elige: 'Choisissez votre pays',
+    ue: 'Union européenne',
+    eee: 'Espace économique européen',
+    otros: 'Autres',
+    fuera: 'Hors d’Europe',
+    autoridadDe: (enlace: string) => `Copiez-le dans votre réclamation auprès de votre autorité de protection des données : ${enlace}. Joignez votre demande et la preuve de son envoi.`,
+    tambienIco: (enlace: string) => `L’organisme étant au Royaume-Uni, vous pouvez aussi saisir l’${enlace}.`,
+    fueraAyuda: 'Si vous vivez hors d’Europe, vous pouvez saisir l’autorité du pays de l’organisme ou de celui où la violation a eu lieu.',
   },
 }
 

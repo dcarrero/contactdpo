@@ -1,7 +1,7 @@
 ---
-import { autoridadDe } from '../data/autoridades'
+import { autoridades, residenciaPorIdioma } from '../data/autoridades'
 import { idiomas } from '../i18n'
-import { ico } from '../lib/marcos'
+import SelectorPais from './SelectorPais.astro'
 import { t, type Idioma } from '../i18n'
 
 interface Props {
@@ -14,14 +14,16 @@ interface Props {
   /** «directorio» si lo comprobamos nosotros; «brechas.es» si lo cita su ficha. */
   dpdOrigen?: 'directorio' | 'brechas.es'
   fechaAviso?: string
+  /** País de la entidad, si se conoce (ES para brechas.es, GB para el ICO). */
   pais?: string | null
 }
 const { lang, entidad = '', dpd = '', dpdFuente, dpdOrigen, fechaAviso = '', pais } = Astro.props
 const d = t(lang)
 const g = d.generador
-const autoridad = autoridadDe(pais ?? '')
 const fija = Boolean(entidad)
-const marco = pais === 'GB' ? 'uk' : 'ue'
+const residencia = residenciaPorIdioma[lang] ?? ''
+// Solo lo que necesita el navegador para elegir la autoridad según el país de residencia.
+const datosAutoridades = JSON.stringify(Object.fromEntries(autoridades.map((a) => [a.pais, { n: a.nombre, s: a.siglas, r: a.reclamar }])))
 const grupos = (['inicial', 'seguimiento'] as const).map((id) => ({
   id,
   titulo: g.grupos[id],
@@ -94,12 +96,9 @@ const enlaceUe = 'https://www.edpb.europa.eu/about-edpb/about-edpb/members_en'
               </select>
             </div>
             <div class="campo">
-              <label for="marco">{d.marco.etiqueta}</label>
-              <p id="marco-ayuda" class="ayuda">{d.marco.ayuda}</p>
-              <select id="marco" name="marco" aria-describedby="marco-ayuda">
-                <option value="ue" selected={marco === 'ue'}>{d.marco.ue}</option>
-                <option value="uk" selected={marco === 'uk'}>{d.marco.uk}</option>
-              </select>
+              <label for="g-pais-entidad">{d.marco.entidad}</label>
+              <p id="ayuda-pais-entidad" class="ayuda">{d.marco.entidadAyuda}</p>
+              <SelectorPais {lang} id="g-pais-entidad" nombre="paisEntidad" valor={pais ?? ''} vacio={d.marco.noSe} fuera describe="ayuda-pais-entidad" />
             </div>
           </div>
         </div>
@@ -119,6 +118,11 @@ const enlaceUe = 'https://www.edpb.europa.eu/about-edpb/about-edpb/members_en'
               <p class="ayuda" id="ayuda-correo">{g.ayudaCorreo}</p>
               <input id="g-correo" name="correo" type="email" autocomplete="email" inputmode="email" placeholder={g.ejemplos.correo} aria-describedby="ayuda-correo error-correo" data-validar="correo" />
               <p class="error" id="error-correo" hidden><span class="ic ic-alerta" aria-hidden="true"></span> {g.errorCorreo}</p>
+            </div>
+            <div class="campo ancho">
+              <label for="g-residencia">{d.marco.residencia}</label>
+              <p id="ayuda-residencia" class="ayuda">{d.marco.residenciaAyuda}</p>
+              <SelectorPais {lang} id="g-residencia" nombre="residencia" valor={residencia} vacio={d.marco.elige} fuera describe="ayuda-residencia" />
             </div>
             <div class="campo" data-campo="fechaAviso">
               <label for="g-aviso">{g.campos.fechaAviso}</label>
@@ -177,16 +181,14 @@ const enlaceUe = 'https://www.edpb.europa.eu/about-edpb/about-edpb/members_en'
       </div>
       <p class="visualmente-oculto" aria-live="polite" data-anuncio></p>
       <p class="ayuda" data-largo hidden>{g.largo}</p>
-      <p class="ayuda" data-autoridad hidden>
-        <span data-autoridad-uk hidden><Fragment set:html={d.marco.autoridadUk(`<a href="${ico.reclamar}" rel="noopener noreferrer">${ico.nombre} (${ico.siglas})</a>`)} /></span>
-        <span data-autoridad-ue>
-        {autoridad ? (
-          <Fragment set:html={g.autoridad(`<a href="${autoridad.reclamar}" rel="noopener noreferrer">${autoridad.nombre} (${autoridad.siglas})</a>`)} />
-        ) : (
-          <>{g.autoridadGenerica} <a href={enlaceUe} rel="noopener noreferrer">{g.autoridadesUe}</a>.</>
-        )}
-        </span>
-      </p>
+      <div class="ayuda" data-autoridad hidden data-autoridades={datosAutoridades}>
+        <p data-autoridad-pais hidden></p>
+        <p data-autoridad-generica>{g.autoridadGenerica} <a href={enlaceUe} rel="noopener noreferrer">{g.autoridadesUe}</a>.</p>
+        <p data-autoridad-fuera hidden>{d.marco.fueraAyuda} <a href={enlaceUe} rel="noopener noreferrer">{g.autoridadesUe}</a>.</p>
+        <p data-autoridad-ico hidden></p>
+        <template data-plantilla-autoridad><Fragment set:html={d.marco.autoridadDe('<a rel="noopener noreferrer"></a>')} /></template>
+        <template data-plantilla-ico><Fragment set:html={d.marco.tambienIco('<a rel="noopener noreferrer"></a>')} /></template>
+      </div>
 
       <div class="acciones-extra">
         <button class="enlace-boton" type="button" data-imprimir><span class="ic ic-imprimir" aria-hidden="true"></span> {g.imprimir}</button>

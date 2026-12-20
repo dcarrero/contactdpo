@@ -166,12 +166,19 @@ const paginas = {
   marco: {
     idioma: 'Idioma de la carta',
     idiomaAyuda: 'Por defecto, el de la web. Cámbialo si la entidad está en otro país.',
-    etiqueta: 'Normativa aplicable',
-    ue: 'Unión Europea (RGPD)',
-    uk: 'Reino Unido (UK GDPR)',
-    ayuda:
-      'Elige Reino Unido si la entidad está allí: la carta citará el UK GDPR y la Data Protection Act 2018, y la reclamación irá al ICO.',
-    autoridadUk: (enlace: string) => `Cópialo en tu reclamación ante el ${enlace}. Adjunta tu solicitud y la prueba de que la enviaste.`,
+    entidad: '¿Dónde está la entidad?',
+    entidadAyuda: 'Decide qué ley cita la carta. Si no lo sabes, se cita solo el RGPD, que vale en toda la UE.',
+    residencia: '¿Dónde vives?',
+    residenciaAyuda: 'Decide ante qué autoridad puedes reclamar si no te contestan: siempre puedes hacerlo en tu país, aunque la entidad esté en otro.',
+    noSe: 'No lo sé',
+    elige: 'Elige tu país',
+    ue: 'Unión Europea',
+    eee: 'Espacio Económico Europeo',
+    otros: 'Otros',
+    fuera: 'Fuera de Europa',
+    autoridadDe: (enlace: string) => `Cópialo en tu reclamación ante tu autoridad de protección de datos: ${enlace}. Adjunta tu solicitud y la prueba de que la enviaste.`,
+    tambienIco: (enlace: string) => `Como la entidad está en el Reino Unido, también puedes reclamar ante el ${enlace}.`,
+    fueraAyuda: 'Si vives fuera de Europa, puedes reclamar ante la autoridad del país donde está la entidad o del país donde ocurrió la infracción.',
   },
 }
 

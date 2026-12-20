@@ -1,0 +1,35 @@
+---
+import type { Idioma } from '../i18n'
+import { t } from '../i18n'
+import { FUERA, PAISES_EEE, PAISES_UE } from '../lib/marcos'
+
+interface Props {
+  lang: Idioma
+  id: string
+  nombre: string
+  valor: string
+  /** Texto de la opción vacía («No lo sé», «Elige tu país»). */
+  vacio: string
+  fuera?: boolean
+  describe?: string
+}
+const { lang, id, nombre, valor, vacio, fuera = false, describe } = Astro.props
+const m = t(lang).marco
+const nombres = new Intl.DisplayNames([lang], { type: 'region' })
+const ordenar = (lista: readonly string[]) =>
+  [...lista].map((p) => ({ p, n: nombres.of(p) ?? p })).sort((a, b) => a.n.localeCompare(b.n, lang))
+---
+
+<select id={id} name={nombre} aria-describedby={describe}>
+  <option value="" selected={!valor}>{vacio}</option>
+  <optgroup label={m.ue}>
+    {ordenar(PAISES_UE).map(({ p, n }) => <option value={p} selected={valor === p}>{n}</option>)}
+  </optgroup>
+  <optgroup label={m.eee}>
+    {ordenar(PAISES_EEE).map(({ p, n }) => <option value={p} selected={valor === p}>{n}</option>)}
+  </optgroup>
+  <optgroup label={m.otros}>
+    <option value="GB" selected={valor === 'GB'}>{nombres.of('GB')}</option>
+    {fuera && <option value={FUERA} selected={valor === FUERA}>{m.fuera}</option>}
+  </optgroup>
+</select>
