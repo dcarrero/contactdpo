@@ -183,6 +183,19 @@ const paginas: Paginas = {
     reivindicada: 'Claimed by those who say they have the data; the organisation has not confirmed it.',
     sensibles: 'Includes special category data (Art. 9 GDPR): health, opinions, origin…',
   },
+
+  requisitos: {
+    h2: 'Requirements of some authorities',
+    intro:
+      'Each authority has its own procedure. We checked these differences on 20 December 2026; always check your authority’s page before complaining.',
+    lista: [
+      ['Hungary, Poland and Bulgaria', 'online complaints require their national electronic ID or signature. Without it, you need another route, such as post: check their page.'],
+      ['Latvia, Slovenia, Romania and Germany', 'have no web form. You complain with a downloadable document, by email or post, or with a PDF.'],
+      ['Germany', 'private companies are supervised by the authority of each federal state (Land), not the federal one.'],
+      ['Sweden', 'requires you to have asked the organisation first and waited a month, as this website does.'],
+      ['Belgium', 'when we checked, it had temporarily suspended the submission of complaints.'],
+    ] as [string, string][],
+  },
 }
 
 export default paginas

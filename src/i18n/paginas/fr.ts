@@ -175,6 +175,19 @@ const paginas: Paginas = {
     reivindicada: 'Revendiquée par ceux qui disent détenir les données ; l’organisme ne l’a pas confirmée.',
     sensibles: 'Comprend des données sensibles (art. 9 RGPD) : santé, opinions, origine…',
   },
+
+  requisitos: {
+    h2: 'Exigences de certaines autorités',
+    intro:
+      'Chaque autorité a sa propre procédure. Nous avons vérifié ces différences le 20 décembre 2026 ; consultez toujours la page de la vôtre avant de la saisir.',
+    lista: [
+      ['Hongrie, Pologne et Bulgarie', 'la plainte en ligne exige leur identification ou signature électronique nationale. Sinon, il faut passer par une autre voie, comme le courrier : consultez leur page.'],
+      ['Lettonie, Slovénie, Roumanie et Allemagne', 'n’ont pas de formulaire web : la plainte se fait avec un document à télécharger, par e-mail ou par courrier, ou avec un PDF.'],
+      ['Allemagne', 'les entreprises privées relèvent de l’autorité de chaque Land, et non de l’autorité fédérale.'],
+      ['Suède', 'exige d’avoir d’abord saisi l’organisme et attendu un mois, comme le propose ce site.'],
+      ['Belgique', 'lors de notre vérification, le dépôt des plaintes était temporairement suspendu.'],
+    ] as [string, string][],
+  },
 }
 
 export default paginas

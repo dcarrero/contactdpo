@@ -190,6 +190,19 @@ const paginas = {
     reivindicada: 'Reivindicada por quienes dicen tener los datos; la entidad no la ha confirmado.',
     sensibles: 'Incluye datos sensibles (art. 9 RGPD): salud, opiniones, origen…',
   },
+
+  requisitos: {
+    h2: 'Requisitos de algunas autoridades',
+    intro:
+      'Cada autoridad tiene su propio procedimiento. Estas diferencias las comprobamos el 20 de diciembre de 2026; revisa siempre la página de la tuya antes de reclamar.',
+    lista: [
+      ['Hungría, Polonia y Bulgaria', 'para reclamar por internet piden identificación o firma electrónica de su país. Sin ella, hay que usar otra vía, como el correo postal: revisa su página.'],
+      ['Letonia, Eslovenia, Rumanía y Alemania', 'no tienen formulario web. Se reclama con un documento descargable, por correo electrónico o postal, o con un PDF.'],
+      ['Alemania', 'de las empresas privadas se ocupa la autoridad de cada estado federado (Land), no la federal.'],
+      ['Suecia', 'exige haber pedido antes a la entidad y haber esperado un mes, como hace esta web.'],
+      ['Bélgica', 'cuando lo comprobamos, tenía suspendida temporalmente la presentación de quejas.'],
+    ] as [string, string][],
+  },
 }
 
 export type Paginas = typeof paginas

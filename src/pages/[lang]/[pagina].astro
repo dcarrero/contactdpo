@@ -85,6 +85,9 @@ const aepd = autoridadDe('ES')!
         {d.como.autoridadPais} <a href={aepd.reclamar} rel="noopener noreferrer">{aepd.nombre} ({aepd.siglas})</a>.{' '}
         <a href="https://www.edpb.europa.eu/about-edpb/about-edpb/members_en" rel="noopener noreferrer">{d.generador.autoridadesUe}</a>.
       </p>
+      <h2>{d.requisitos.h2}</h2>
+      <p>{d.requisitos.intro}</p>
+      <ul class="lista-check">{d.requisitos.lista.map(([fuerte, resto]) => <li><strong>{fuerte}:</strong> {resto}</li>)}</ul>
       <p><a class="boton" href={ruta(lang, 'inicio')}>{d.como.boton}</a></p>
     </article>
   </Base>

@@ -175,6 +175,19 @@ const paginas: Paginas = {
     reivindicada: 'Von denen behauptet, die angeben, die Daten zu haben; die Organisation hat es nicht bestätigt.',
     sensibles: 'Enthält besondere Kategorien von Daten (Art. 9 DSGVO): Gesundheit, Meinungen, Herkunft…',
   },
+
+  requisitos: {
+    h2: 'Anforderungen einzelner Behörden',
+    intro:
+      'Jede Behörde hat ihr eigenes Verfahren. Diese Unterschiede haben wir am 20. Dezember 2026 geprüft; sehen Sie vor einer Beschwerde immer auf der Seite Ihrer Behörde nach.',
+    lista: [
+      ['Ungarn, Polen und Bulgarien', 'für Online-Beschwerden ist ihre nationale elektronische Identifizierung oder Signatur nötig. Ohne sie ist ein anderer Weg nötig, etwa per Post: Sehen Sie auf ihrer Seite nach.'],
+      ['Lettland, Slowenien, Rumänien und Deutschland', 'haben kein Webformular. Die Beschwerde erfolgt mit einem herunterladbaren Dokument, per E-Mail oder Post oder mit einem PDF.'],
+      ['Deutschland', 'für private Unternehmen ist die Datenschutzbehörde des jeweiligen Bundeslandes zuständig, nicht die des Bundes.'],
+      ['Schweden', 'verlangt, dass Sie sich zuerst an die Organisation gewandt und einen Monat gewartet haben, wie es diese Website vorsieht.'],
+      ['Belgien', 'hatte bei unserer Prüfung die Einreichung von Beschwerden vorübergehend ausgesetzt.'],
+    ] as [string, string][],
+  },
 }
 
 export default paginas
