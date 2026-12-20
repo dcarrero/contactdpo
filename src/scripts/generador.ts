@@ -61,6 +61,41 @@ for (const raiz of document.querySelectorAll<HTMLElement>('[data-generador]')) {
     setTimeout(() => (copiar.textContent = antes), 2000)
   })
 
+  // Evento de calendario hecho en el navegador. Solo lleva la entidad y el enlace a esta página.
+  raiz.querySelector('[data-recordar]')!.addEventListener('click', () => {
+    const { datos } = leer()
+    const dia = (d: Date) => d.toISOString().slice(0, 10).replaceAll('-', '')
+    const hoy = new Date()
+    const plazo = new Date(hoy.getTime() + 31 * 86_400_000)
+    const siguiente = new Date(plazo.getTime() + 86_400_000)
+    const escapar = (t: string) => t.replace(/[\\;,]/g, (c) => '\\' + c).replace(/\n/g, '\\n')
+    const ics = [
+      'BEGIN:VCALENDAR',
+      'VERSION:2.0',
+      'PRODID:-//reclamaciones-dpd//ES',
+      'BEGIN:VEVENT',
+      `UID:${crypto.randomUUID()}`,
+      `DTSTAMP:${hoy.toISOString().replace(/[-:]/g, '').slice(0, 15)}Z`,
+      `DTSTART;VALUE=DATE:${dia(plazo)}`,
+      `DTEND;VALUE=DATE:${dia(siguiente)}`,
+      `SUMMARY:${escapar(textos.recordarTitulo(datos.entidad.trim()))}`,
+      `DESCRIPTION:${escapar(`${textos.recordarTexto} ${location.origin}${location.pathname}`)}`,
+      'END:VEVENT',
+      'END:VCALENDAR',
+    ].join('\r\n')
+    const url = URL.createObjectURL(new Blob([ics], { type: 'text/calendar' }))
+    const a = Object.assign(document.createElement('a'), { href: url, download: 'recordatorio-dpd.ics' })
+    a.click()
+    setTimeout(() => URL.revokeObjectURL(url), 1000)
+  })
+
+  raiz.querySelector('[data-imprimir]')!.addEventListener('click', () => {
+    const { datos, dpd } = leer()
+    raiz.querySelector('[data-impreso-para]')!.textContent = [datos.entidad, dpd].filter(Boolean).join(' · ')
+    raiz.querySelector('[data-impreso-fecha]')!.textContent = es.fecha(new Date().toISOString().slice(0, 10))
+    print()
+  })
+
   // Desde el buscador se puede llegar con ?entidad=: solo el nombre de la empresa, nunca datos personales.
   const entidad = form.querySelector<HTMLInputElement>('input[name="entidad"]')!
   if (!entidad.value) entidad.value = new URLSearchParams(location.search).get('entidad') ?? ''

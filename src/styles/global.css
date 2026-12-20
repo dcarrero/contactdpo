@@ -82,3 +82,14 @@ pre { white-space: pre-wrap; font-family: inherit; font-size: 0.95rem; padding: 
 @media (prefers-color-scheme: dark) { .boton { color: #141519; } }
 
 .pie { border-top: 1px solid var(--linea); padding-block: 1.5rem 3rem; color: var(--suave); font-size: 0.9rem; }
+
+.solo-impresion { display: none; }
+@media print {
+  :root { color-scheme: light; --tinta: #000; --suave: #333; --fondo: #fff; --papel: #fff; }
+  .cabecera, .pie, .saltar, .ficha, .generador > h2, .generador > .nota, form, .botones, .resultado .nota, main > h1, main > p { display: none !important; }
+  .generador { border: 0; padding: 0; margin: 0; }
+  .solo-impresion { display: grid; grid-template-columns: max-content 1fr; gap: 0.25rem 1rem; margin: 0 0 1rem; }
+  .solo-impresion dt { font-weight: 600; }
+  .solo-impresion dd { margin: 0; }
+  pre { border: 0; padding: 0; max-height: none; overflow: visible; font-size: 11pt; }
+}

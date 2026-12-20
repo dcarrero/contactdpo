@@ -73,12 +73,19 @@ const campo = (k: keyof typeof textos.campos) => textos.campos[k]
   </form>
 
   <div class="resultado" aria-live="polite">
+    <dl class="solo-impresion">
+      <dt>{textos.impresoPara}</dt><dd data-impreso-para></dd>
+      <dt>{textos.impresoFecha}</dt><dd data-impreso-fecha></dd>
+    </dl>
     <p class="asunto"><span>Asunto:</span> <strong data-asunto></strong></p>
     <pre data-vista></pre>
     <div class="botones">
       <a class="boton" data-enviar hidden>{textos.abrirCorreo}</a>
       <button class="boton secundario" type="button" data-copiar hidden>{textos.copiar}</button>
+      <button class="boton secundario" type="button" data-imprimir>{textos.imprimir}</button>
+      <button class="boton secundario" type="button" data-recordar aria-describedby="ayuda-recordar">{textos.recordar}</button>
     </div>
+    <p class="nota" id="ayuda-recordar">{textos.recordarAyuda}</p>
     <p class="nota" data-largo hidden>{textos.largo}</p>
     <p class="nota" data-autoridad hidden>
       {autoridad ? (

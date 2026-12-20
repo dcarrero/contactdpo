@@ -177,4 +177,12 @@ export const textos = {
   plazo:
     'La entidad debe responder en un mes. Guarda una copia del correo enviado: la necesitarás si tienes que reclamar ante la autoridad.',
   reclamarEn: 'Presentar la reclamación en',
+  recordar: 'Recordármelo en un mes',
+  recordarAyuda: 'Descarga un evento para tu calendario. Solo lleva el nombre de la entidad.',
+  recordarTitulo: (entidad: string) => `Comprobar si ${entidad || 'la entidad'} ha respondido a mi solicitud`,
+  recordarTexto:
+    'Si no han contestado, envía el recordatorio o presenta una reclamación ante la autoridad de control:',
+  imprimir: 'Imprimir o guardar en PDF',
+  impresoPara: 'Para',
+  impresoFecha: 'Fecha',
 }
