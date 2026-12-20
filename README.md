@@ -8,6 +8,10 @@ Web gratuita para pedir explicaciones al Delegado de Protección de Datos (DPD) 
 - **Fuentes abiertas y citadas.** Cada ficha enlaza a la fuente de la brecha.
 - **Toda Europa.** El RGPD es común; cambian el idioma y la autoridad de control de cada país.
 
+## Idiomas
+
+Castellano (`/es/`) e inglés (`/en/`), cada uno con sus rutas. Para añadir otro: copia `src/i18n/en.ts` a `src/i18n/<código>.ts`, tradúcelo y añádelo en `src/i18n/comun.ts` (idioma y rutas) y en `src/i18n/index.ts`. La portada `/` deja elegir idioma.
+
 ## Plantillas
 
 En `src/i18n/<idioma>.ts`:
@@ -24,7 +28,7 @@ Son orientativas y no sustituyen el asesoramiento legal. Una traducción debe re
 
 `pnpm importar` descarga las fuentes y genera `src/data/brechas.json` (no se versiona):
 
-- [brechas.es](https://brechas.es/): registro de brechas en España. Su índice público (`/datos/registro.json`) no incluye el correo del DPD. Sus datos no tienen licencia publicada: **pedir permiso antes de publicar la web**.
+- [brechas.es](https://brechas.es/): registro de brechas en España. El índice sale de `/datos/registro.json` y la ficha completa (qué pasó, datos, respuesta, consejo y fuentes), de su MCP público (`search_breaches`), con pausas para respetar su límite de 30 consultas por minuto. Se guarda en `src/data/brechas-es-detalle.json`; `pnpm importar --rapido` reutiliza esa copia. Sus datos no tienen licencia publicada: **pedir permiso antes de publicar la web**.
 - [Have I Been Pwned](https://haveibeenpwned.com/): lista pública de brechas, licencia CC BY 4.0 con atribución. Se omiten las brechas sensibles, de spam, inventadas o retiradas.
 
 ## Directorio de DPD

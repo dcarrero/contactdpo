@@ -1,8 +1,15 @@
 ---
 import Base from '../layouts/Base.astro'
+import { ruta, t } from '../i18n'
+
+const d = t('es')
+const en = t('en')
 ---
 
-<Base titulo="Página no encontrada" descripcion="Esta página no existe." indexar={false}>
-  <h1>Esta página no existe</h1>
-  <p><a href="/es/">Volver al buscador</a></p>
+<Base titulo={`${d.noEncontrada.titulo} · ${en.noEncontrada.titulo}`} descripcion={d.noEncontrada.h1} lang="es" pagina="inicio" indexar={false}>
+  <article class="texto">
+    <h1>{d.noEncontrada.h1}</h1>
+    <p><a href={ruta('es', 'inicio')}>{d.noEncontrada.volver}</a></p>
+    <p lang="en"><a href={ruta('en', 'inicio')} hreflang="en">{en.noEncontrada.h1}. {en.noEncontrada.volver}</a></p>
+  </article>
 </Base>

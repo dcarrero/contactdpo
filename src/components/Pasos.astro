@@ -1,15 +1,16 @@
 ---
-const pasos = [
-  { t: 'Busca la entidad', d: 'La empresa u organismo que ha sufrido la brecha o que tiene tus datos.' },
-  { t: 'Elige y rellena', d: 'Reclamación, acceso, supresión o recordatorio. Ves el escrito mientras escribes.' },
-  { t: 'Envíalo tú', d: 'Se abre en tu correo, ya dirigido al DPD. Tienen un mes para responder.' },
-]
+import { t, type Idioma } from '../i18n'
+
+interface Props {
+  lang: Idioma
+}
+const d = t(Astro.props.lang)
 ---
 
 <section class="pasos" aria-labelledby="pasos-titulo">
-  <h2 id="pasos-titulo" class="visualmente-oculto">Cómo funciona</h2>
+  <h2 id="pasos-titulo" class="visualmente-oculto">{d.pasos.titulo}</h2>
   <ol>
-    {pasos.map((p, i) => (
+    {d.pasos.lista.map((p, i) => (
       <li>
         <span class="pasos-numero" aria-hidden="true">{i + 1}</span>
         <h3>{p.t}</h3>

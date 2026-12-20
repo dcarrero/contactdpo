@@ -23,4 +23,4 @@ export const autoridades: Autoridad[] = [
   },
 ]
 
-export const autoridadDe = (pais: string) => autoridades.find((a) => a.pais === pais)
+export const autoridadDe = (pais: string) => (pais ? autoridades.find((a) => a.pais === pais) : undefined)

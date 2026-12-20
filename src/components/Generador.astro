@@ -1,126 +1,177 @@
 ---
 import { autoridadDe } from '../data/autoridades'
-import { plantillas, textos } from '../i18n/es'
-import type { Idioma } from '../lib/plantillas'
+import { t, type Idioma } from '../i18n'
 
 interface Props {
-  idioma: Idioma
+  lang: Idioma
   entidad?: string
-  /** Correo del DPD si figura en el directorio. */
+  /** Correo del DPD si lo conocemos. */
   dpd?: string | null
-  /** Página de la entidad donde se comprobó el correo. */
+  /** Página donde se comprobó el correo. */
   dpdFuente?: string | null
+  /** «directorio» si lo comprobamos nosotros; «brechas.es» si lo cita su ficha. */
+  dpdOrigen?: 'directorio' | 'brechas.es'
   fechaAviso?: string
   pais?: string | null
 }
-const { idioma, entidad = '', dpd = '', dpdFuente, fechaAviso = '', pais } = Astro.props
-const autoridad = autoridadDe(pais ?? 'ES')
-const campo = (k: keyof typeof textos.campos) => textos.campos[k]
+const { lang, entidad = '', dpd = '', dpdFuente, dpdOrigen, fechaAviso = '', pais } = Astro.props
+const d = t(lang)
+const g = d.generador
+const autoridad = autoridadDe(pais ?? '')
+const fija = Boolean(entidad)
+const grupos = (['inicial', 'seguimiento'] as const).map((id) => ({
+  id,
+  titulo: g.grupos[id],
+  plantillas: d.plantillas.filter((p) => p.grupo === id),
+}))
+const enlaceUe = 'https://www.edpb.europa.eu/about-edpb/about-edpb/members_en'
 ---
 
-<section class="generador" data-generador data-idioma={idioma} aria-labelledby="generador-titulo">
+<section class="generador" data-generador data-idioma={lang} aria-labelledby="generador-titulo">
   <div class="generador-cabecera">
-    <h2 id="generador-titulo">Prepara tu escrito</h2>
-    <p class="nota-privada"><span class="ic ic-candado" aria-hidden="true"></span> {textos.privacidadCorta}</p>
+    <h2 id="generador-titulo">{g.titulo}</h2>
+    <p class="nota-privada"><span class="ic ic-candado" aria-hidden="true"></span> {g.privacidad}</p>
   </div>
 
   <div class="generador-rejilla">
     <form class="generador-form" autocomplete="on" novalidate>
       <fieldset class="paso">
-        <legend><span class="paso-numero" aria-hidden="true">1</span> ¿Qué quieres pedir?</legend>
-        <div class="tipos">
-          {plantillas.map((p, i) => (
-            <label class="tipo">
-              <input type="radio" name="tipo" value={p.tipo} checked={i === 0} />
-              <span class="tipo-texto">
-                <strong>{p.titulo}</strong>
-                <small>{p.descripcion}</small>
-              </span>
-            </label>
-          ))}
+        <legend><span class="paso-numero" aria-hidden="true">1</span> {g.paso1}</legend>
+        {grupos.map((grupo) => (
+          <div class="tipos-grupo" role="group" aria-labelledby={`grupo-${grupo.id}`}>
+            <p class="tipos-titulo" id={`grupo-${grupo.id}`}>{grupo.titulo}</p>
+            <div class="tipos">
+              {grupo.plantillas.map((p, i) => (
+                <label class="tipo">
+                  <input type="radio" name="tipo" value={p.tipo} checked={grupo.id === 'inicial' && i === 0} />
+                  <span class="tipo-texto">
+                    <strong>{p.titulo}</strong>
+                    <small>{p.descripcion}</small>
+                  </span>
+                </label>
+              ))}
+            </div>
+          </div>
+        ))}
+      </fieldset>
+
+      <fieldset class="paso">
+        <legend><span class="paso-numero" aria-hidden="true">2</span> <span data-titulo-destino>{g.paso2}</span></legend>
+        <div class="tarjeta-campos">
+          <div class="campo">
+            <label for="g-entidad">{g.campos.entidad} <span class="obligatorio">{g.obligatorio}</span></label>
+            <div class="entrada-con-boton">
+              <input id="g-entidad" name="entidad" value={entidad} autocomplete="organization" readonly={fija} />
+              {fija && <button type="button" class="boton-mini" data-cambiar-entidad>{g.cambiarEntidad}</button>}
+            </div>
+          </div>
+          <div class="campo" data-destino>
+            <label for="g-dpd">{g.correoDpd} <span class="obligatorio">{g.paraEnviar}</span></label>
+            <p class="ayuda" id="ayuda-dpd">
+              {dpd && dpdFuente && dpdOrigen === 'directorio' ? (
+                <Fragment set:html={g.dpdComprobado(`<a href="${dpdFuente}" rel="noopener noreferrer">${g.dpdPolitica}</a>`)} />
+              ) : dpd && dpdOrigen === 'brechas.es' ? (
+                g.dpdDeBrechas
+              ) : (
+                <>
+                  {g.dpdAyuda}{' '}
+                  <a data-buscar-dpd href="https://duckduckgo.com/" rel="noopener noreferrer" target="_blank">{g.buscarDpd}<span class="visualmente-oculto"> {g.otraPestana}</span></a>
+                </>
+              )}
+            </p>
+            <input id="g-dpd" name="dpd" type="email" value={dpd ?? ''} inputmode="email" autocomplete="off" placeholder={g.ejemplos.dpd} aria-describedby="ayuda-dpd error-dpd" data-validar="correo" />
+            <p class="error" id="error-dpd" hidden><span class="ic ic-alerta" aria-hidden="true"></span> {g.errorCorreo}</p>
+          </div>
         </div>
       </fieldset>
 
       <fieldset class="paso">
-        <legend><span class="paso-numero" aria-hidden="true">2</span> Destinatario y tus datos</legend>
-        <div class="campos">
-          <div class="campo">
-            <label for="g-entidad">{campo('entidad')}</label>
-            <input id="g-entidad" name="entidad" value={entidad} />
+        <legend><span class="paso-numero" aria-hidden="true">3</span> {g.paso3}</legend>
+        <p class="ayuda paso-ayuda">{g.paso3Ayuda}</p>
+        <div class="tarjeta-campos">
+          <div class="campos">
+            <div class="campo ancho" data-campo="nombre">
+              <label for="g-nombre">{g.campos.nombre} <span class="obligatorio">{g.obligatorio}</span></label>
+              <input id="g-nombre" name="nombre" autocomplete="name" placeholder={g.ejemplos.nombre} />
+            </div>
+            <div class="campo ancho" data-campo="correo">
+              <label for="g-correo">{g.campos.correo} <span class="obligatorio">{g.obligatorio}</span></label>
+              <p class="ayuda" id="ayuda-correo">{g.ayudaCorreo}</p>
+              <input id="g-correo" name="correo" type="email" autocomplete="email" inputmode="email" placeholder={g.ejemplos.correo} aria-describedby="ayuda-correo error-correo" data-validar="correo" />
+              <p class="error" id="error-correo" hidden><span class="ic ic-alerta" aria-hidden="true"></span> {g.errorCorreo}</p>
+            </div>
+            <div class="campo" data-campo="fechaAviso">
+              <label for="g-aviso">{g.campos.fechaAviso}</label>
+              <input id="g-aviso" name="fechaAviso" type="date" value={fechaAviso} class="corto" />
+            </div>
+            <div class="campo" data-campo="fechaSolicitud">
+              <label for="g-solicitud">{g.campos.fechaSolicitud}</label>
+              <input id="g-solicitud" name="fechaSolicitud" type="date" class="corto" />
+            </div>
           </div>
-          <div class="campo" data-destino>
-            <label for="g-dpd">{textos.correoDpd}</label>
-            <input id="g-dpd" name="dpd" type="email" value={dpd ?? ''} inputmode="email" autocomplete="off" aria-describedby="ayuda-dpd error-dpd" />
-            <p class="ayuda" id="ayuda-dpd">
-              {dpd && dpdFuente ? (
-                <>Comprobado en <a href={dpdFuente} rel="noopener noreferrer">su política de privacidad</a>.</>
-              ) : (
-                textos.correoDpdAyuda
-              )}
-            </p>
-            <p class="error" id="error-dpd" data-error-dpd hidden>Revisa el correo: no parece una dirección válida.</p>
-          </div>
-          <div class="campo" data-campo="nombre">
-            <label for="g-nombre">{campo('nombre')}</label>
-            <input id="g-nombre" name="nombre" autocomplete="name" />
-          </div>
-          <div class="campo" data-campo="correo">
-            <label for="g-correo">{campo('correo')}</label>
-            <input id="g-correo" name="correo" type="email" autocomplete="email" inputmode="email" />
-          </div>
-          <div class="campo" data-campo="documento">
-            <label for="g-documento">{campo('documento')}</label>
-            <input id="g-documento" name="documento" autocomplete="off" aria-describedby="ayuda-documento" />
-            <p class="ayuda" id="ayuda-documento">{textos.ayudaDocumento}</p>
-          </div>
-          <div class="campo" data-campo="telefono">
-            <label for="g-telefono">{campo('telefono')}</label>
-            <input id="g-telefono" name="telefono" type="tel" autocomplete="tel" />
-          </div>
-          <div class="campo" data-campo="fechaAviso">
-            <label for="g-aviso">{campo('fechaAviso')}</label>
-            <input id="g-aviso" name="fechaAviso" type="date" value={fechaAviso} />
-          </div>
-          <div class="campo" data-campo="fechaSolicitud">
-            <label for="g-solicitud">{campo('fechaSolicitud')}</label>
-            <input id="g-solicitud" name="fechaSolicitud" type="date" />
-          </div>
+
+          <details class="opcionales" data-campo="documento">
+            <summary>{g.opcionales} <span class="apagado">{g.opcional}</span></summary>
+            <div class="campos">
+              <div class="campo">
+                <label for="g-documento">{g.campos.documento}</label>
+                <p class="ayuda" id="ayuda-documento">{g.ayudaDocumento}</p>
+                <input id="g-documento" name="documento" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder={g.ejemplos.documento} class="corto" aria-describedby="ayuda-documento error-documento" data-validar={lang === 'es' ? 'documento' : undefined} />
+                <p class="error" id="error-documento" hidden><span class="ic ic-alerta" aria-hidden="true"></span> {g.errorDocumento}</p>
+              </div>
+              <div class="campo" data-campo="telefono">
+                <label for="g-telefono">{g.campos.telefono}</label>
+                <input id="g-telefono" name="telefono" type="tel" autocomplete="tel" placeholder={g.ejemplos.telefono} class="corto" />
+              </div>
+            </div>
+          </details>
         </div>
       </fieldset>
     </form>
 
     <div class="paso resultado">
-      <h3 class="paso-titulo"><span class="paso-numero" aria-hidden="true">3</span> Revisa y envía</h3>
+      <h3 class="paso-titulo"><span class="paso-numero" aria-hidden="true">4</span> {g.paso4}</h3>
+
+      <p class="pendiente" data-pendientes role="status"></p>
+
       <div class="carta">
         <dl class="solo-impresion">
-          <dt>{textos.impresoPara}</dt><dd data-impreso-para></dd>
-          <dt>{textos.impresoFecha}</dt><dd data-impreso-fecha></dd>
+          <dt>{g.impresoFecha}</dt><dd data-impreso-fecha></dd>
         </dl>
-        <p class="carta-asunto"><span>Asunto</span> <strong data-asunto></strong></p>
-        <pre class="carta-cuerpo" data-vista tabindex="0" aria-label="Texto del escrito"></pre>
+        <div class="carta-fila" data-destino>
+          <span class="carta-etiqueta">{g.para}</span>
+          <span class="carta-valor carta-para" data-para></span>
+          <button type="button" class="boton-mini" data-copiar="dpd" aria-label={g.copiarDpd}><span class="ic ic-copiar" aria-hidden="true"></span> <span data-copiar-texto>{g.copiar}</span></button>
+        </div>
+        <div class="carta-fila">
+          <span class="carta-etiqueta">{g.asunto}</span>
+          <span class="carta-valor" data-asunto></span>
+          <button type="button" class="boton-mini" data-copiar="asunto" aria-label={g.copiarAsunto}><span class="ic ic-copiar" aria-hidden="true"></span> <span data-copiar-texto>{g.copiar}</span></button>
+        </div>
+        <pre class="carta-cuerpo" data-vista tabindex="0" aria-label={g.textoEscrito}></pre>
       </div>
+
       <div class="acciones">
-        <a class="boton" data-enviar hidden><span class="ic ic-sobre" aria-hidden="true"></span> {textos.abrirCorreo}</a>
-        <button class="boton secundario" type="button" data-copiar hidden><span class="ic ic-copiar" aria-hidden="true"></span> <span data-copiar-texto aria-live="polite">{textos.copiar}</span></button>
+        <a class="boton" data-enviar hidden><span class="ic ic-sobre" aria-hidden="true"></span> {g.abrirCorreo}</a>
+        <button class="boton secundario" type="button" data-copiar="mensaje"><span class="ic ic-copiar" aria-hidden="true"></span> <span data-copiar-texto>{g.copiarMensaje}</span></button>
       </div>
-      <p class="ayuda" data-sin-dpd hidden>Añade el correo del DPD para abrirlo en tu correo, o copia el texto.</p>
-      <p class="ayuda" data-largo hidden>{textos.largo}</p>
+      <p class="visualmente-oculto" aria-live="polite" data-anuncio></p>
+      <p class="ayuda" data-largo hidden>{g.largo}</p>
       <p class="ayuda" data-autoridad hidden>
         {autoridad ? (
-          <>
-            {textos.reclamarEn} <a href={autoridad.reclamar} rel="noopener noreferrer">{autoridad.nombre} ({autoridad.siglas})</a>.
-          </>
+          <Fragment set:html={g.autoridad(`<a href="${autoridad.reclamar}" rel="noopener noreferrer">${autoridad.nombre} (${autoridad.siglas})</a>`)} />
         ) : (
-          'Preséntala ante la autoridad de protección de datos de tu país.'
+          <>{g.autoridadGenerica} <a href={enlaceUe} rel="noopener noreferrer">{g.autoridadesUe}</a>.</>
         )}
       </p>
+
       <div class="acciones-extra">
-        <button class="enlace-boton" type="button" data-imprimir><span class="ic ic-imprimir" aria-hidden="true"></span> {textos.imprimir}</button>
-        <button class="enlace-boton" type="button" data-recordar aria-describedby="ayuda-recordar"><span class="ic ic-calendario" aria-hidden="true"></span> {textos.recordar}</button>
+        <button class="enlace-boton" type="button" data-imprimir><span class="ic ic-imprimir" aria-hidden="true"></span> {g.imprimir}</button>
+        <button class="enlace-boton" type="button" data-recordar aria-describedby="ayuda-recordar"><span class="ic ic-calendario" aria-hidden="true"></span> {g.recordar}</button>
       </div>
-      <p class="ayuda" id="ayuda-recordar">{textos.recordarAyuda}</p>
+      <p class="ayuda" id="ayuda-recordar">{g.recordarAyuda}</p>
       <div class="plazo">
-        <p><strong>Plazo: un mes.</strong> {textos.plazo.replace('La entidad debe responder en un mes. ', '')}</p>
+        <p><strong>{g.plazo}</strong> {g.plazoTexto}</p>
       </div>
     </div>
   </div>

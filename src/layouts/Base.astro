@@ -2,29 +2,33 @@
 import '@fontsource-variable/inter'
 import '@fontsource-variable/source-serif-4'
 import '../styles/global.css'
-import { textos } from '../i18n/es'
+import { idiomas, ruta, t, type Idioma, type Pagina } from '../i18n'
 import { nombresFuente } from '../lib/datos'
 
 interface Props {
   titulo: string
   descripcion: string
-  idioma?: string
+  lang: Idioma
+  /** Para enlazar la misma página en los otros idiomas. */
+  pagina: Pagina
+  id?: string
   indexar?: boolean
-  /** Las páginas de contenido usan una columna estrecha para leer mejor. */
+  /** Las páginas de texto usan una columna estrecha para leer mejor. */
   ancho?: 'normal' | 'lectura'
 }
-const { titulo, descripcion, idioma = 'es', indexar = true, ancho = 'normal' } = Astro.props
-const canonica = new URL(Astro.url.pathname, Astro.site)
-const ruta = Astro.url.pathname
-const enlaces = [
-  { href: `/${idioma}/escribir/`, texto: 'Escribir a un DPD', icono: 'sobre' },
-  { href: `/${idioma}/como-funciona/`, texto: 'Cómo funciona', icono: 'ayuda' },
-  { href: `/${idioma}/privacidad/`, texto: 'Privacidad', icono: 'candado' },
-]
+const { titulo, descripcion, lang, pagina, id, indexar = true, ancho = 'normal' } = Astro.props
+const d = t(lang)
+const canonica = new URL(ruta(lang, pagina, id), Astro.site)
+const enlaces = (['escribir', 'como', 'privacidad'] as const).map((p) => ({
+  href: ruta(lang, p),
+  texto: d.nav[p],
+  icono: { escribir: 'sobre', como: 'ayuda', privacidad: 'candado' }[p],
+  actual: pagina === p,
+}))
 ---
 
 <!doctype html>
-<html lang={idioma}>
+<html lang={lang}>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -33,27 +37,41 @@ const enlaces = [
     <title>{titulo}</title>
     <meta name="description" content={descripcion} />
     <link rel="canonical" href={canonica} />
+    {indexar && idiomas.map((l) => <link rel="alternate" hreflang={l} href={new URL(ruta(l, pagina, id), Astro.site)} />)}
+    {indexar && <link rel="alternate" hreflang="x-default" href={new URL('/', Astro.site)} />}
     <link rel="icon" href="/icono.svg" type="image/svg+xml" />
     {!indexar && <meta name="robots" content="noindex" />}
     <meta name="referrer" content="no-referrer" />
     <meta property="og:title" content={titulo} />
     <meta property="og:description" content={descripcion} />
+    <meta property="og:locale" content={d.locale.replace('-', '_')} />
   </head>
   <body>
-    <a class="saltar" href="#contenido">Saltar al contenido</a>
+    <a class="saltar" href="#contenido">{d.saltar}</a>
     <header class="cabecera">
       <div class="envoltura cabecera-fila">
-        <a class="marca" href={`/${idioma}/`} aria-label={`${textos.sitio}, inicio`}>
+        <a class="marca" href={ruta(lang, 'inicio')} aria-label={`${d.sitio}, ${d.inicio}`}>
           <img src="/icono.svg" alt="" width="28" height="28" />
-          <span>{textos.sitio}</span>
+          <span>{d.sitio}</span>
         </a>
-        <nav aria-label="Principal">
+        <nav aria-label={d.sitio}>
           <ul>
             {enlaces.map((e) => (
               <li>
-                <a href={e.href} aria-current={ruta === e.href ? 'page' : undefined}>
+                <a href={e.href} aria-current={e.actual ? 'page' : undefined}>
                   <span class={`ic ic-${e.icono}`} aria-hidden="true"></span>
                   {e.texto}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </nav>
+        <nav class="idiomas" aria-label={d.idioma}>
+          <ul>
+            {idiomas.map((l) => (
+              <li>
+                <a href={ruta(l, pagina, id)} hreflang={l} lang={l} aria-current={l === lang ? 'true' : undefined} title={t(l).nombre}>
+                  {l.toUpperCase()}
                 </a>
               </li>
             ))}
@@ -67,11 +85,11 @@ const enlaces = [
     <footer class="pie">
       <div class="envoltura pie-rejilla">
         <div>
-          <p class="pie-marca">{textos.sitio}</p>
-          <p>Gratis, sin registro y sin guardar lo que escribes.</p>
+          <p class="pie-marca">{d.sitio}</p>
+          <p>{d.pie.lema}</p>
         </div>
         <div>
-          <p class="pie-titulo">Fuentes de las brechas</p>
+          <p class="pie-titulo">{d.pie.fuentes}</p>
           <ul>
             {Object.values(nombresFuente).map((f) => (
               <li>
@@ -80,7 +98,15 @@ const enlaces = [
             ))}
           </ul>
         </div>
-        <p class="pie-aviso">{textos.noAsesoria}</p>
+        <div>
+          <p class="pie-titulo">{d.idioma}</p>
+          <ul>
+            {idiomas.map((l) => (
+              <li><a href={ruta(l, pagina, id)} hreflang={l} lang={l}>{t(l).nombre}</a></li>
+            ))}
+          </ul>
+        </div>
+        <p class="pie-aviso">{d.pie.aviso}</p>
       </div>
     </footer>
   </body>

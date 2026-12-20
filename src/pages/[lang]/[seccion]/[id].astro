@@ -1,0 +1,135 @@
+---
+import Base from '../../../layouts/Base.astro'
+import Generador from '../../../components/Generador.astro'
+import { idiomas, ruta, rutas, t, type Idioma } from '../../../i18n'
+import { brechas, nombresFuente, type Brecha } from '../../../lib/datos'
+
+export const getStaticPaths = () =>
+  idiomas.flatMap((lang) =>
+    brechas.map((b) => ({ params: { lang, seccion: rutas[lang].brecha, id: b.id }, props: { b } })),
+  )
+
+const { b } = Astro.props as { b: Brecha }
+const lang = Astro.params.lang as Idioma
+const d = t(lang)
+const f = d.ficha
+const fuente = nombresFuente[b.fuente]
+const otroIdioma = b.idioma !== lang
+const datosHibp = b.datos.map((x) => f.datosHibp[x] ?? x)
+const traducidos = lang !== 'en' && datosHibp.some((x, i) => x !== b.datos[i])
+
+/** Bloques de texto de la ficha, en el orden en que se leen. */
+const bloques = [
+  { id: 'que-paso', titulo: f.quePaso, texto: b.quePaso ?? b.resumen },
+  { id: 'datos', titulo: f.datos, texto: b.datosTexto },
+  { id: 'respuesta', titulo: f.respuesta, texto: b.respuesta },
+  { id: 'consejo', titulo: f.consejo, texto: b.consejo },
+].filter((x) => x.texto)
+const riesgo = b.riesgo ? f.riesgos[b.riesgo] : null
+---
+
+<Base titulo={f.titulo(b.entidad)} descripcion={f.descripcion(b.entidad, b.fecha)} {lang} pagina="brecha" id={b.id}>
+  <a class="volver" href={ruta(lang, 'inicio')}><span class="ic ic-atras" aria-hidden="true"></span> {f.volver}</a>
+
+  <div class="ficha">
+    <header class="ficha-cabecera">
+      <p class="antetitulo">{f.antetitulo}{b.sector && <> · {b.sector}</>}</p>
+      <h1>{b.entidad}</h1>
+      {b.titulo && <p class="ficha-titular" lang={b.idioma}>{b.titulo}</p>}
+
+      <dl class="datos-clave">
+        <div>
+          <dt>{b.fuente === 'hibp' ? f.publicada : f.aviso}</dt>
+          <dd><time datetime={b.fecha}>{d.fecha(b.fecha)}</time></dd>
+        </div>
+        {b.fechaIncidente && (
+          <div>
+            <dt>{f.incidente}</dt>
+            <dd><time datetime={b.fechaIncidente}>{d.fecha(b.fechaIncidente)}</time></dd>
+          </div>
+        )}
+        {riesgo && (
+          <div>
+            <dt>{f.riesgo}</dt>
+            <dd><span class={`riesgo riesgo-${b.riesgo}`}>{riesgo}</span></dd>
+          </div>
+        )}
+        {b.afectados && (
+          <div>
+            <dt>{f.cuentas}</dt>
+            <dd>{d.numero(b.afectados)}</dd>
+          </div>
+        )}
+        <div>
+          <dt>{f.dpd}</dt>
+          <dd>
+            {b.dpd ? (
+              <span class="ok">{b.dpd.origen === 'directorio' ? f.dpdOk : f.dpdFuente}</span>
+            ) : (
+              <span class="apagado">{f.dpdNo}</span>
+            )}
+          </dd>
+        </div>
+      </dl>
+
+      {b.pendiente && (
+        <p class="aviso-pendiente">{b.fuente === 'hibp' ? f.noVerificada : f.pendiente}</p>
+      )}
+    </header>
+
+    <div class="ficha-cuerpo">
+      <div class="acordeon">
+        {bloques.map((x, i) => (
+          <details class="pliegue" open={bloques.length === 1}>
+            <summary>
+              <span class="pliegue-titulo">{x.titulo}</span>
+              {i === 0 && b.resumen && b.resumen !== x.texto && <span class="pliegue-resumen" lang={b.idioma}>{b.resumen}</span>}
+              <span class="ic ic-chevron" aria-hidden="true"></span>
+            </summary>
+            <div class="pliegue-cuerpo">
+              <p class="serif" lang={b.idioma}>{x.texto}</p>
+            </div>
+          </details>
+        ))}
+        {b.datos.length > 0 && (
+          <details class="pliegue" open>
+            <summary>
+              <span class="pliegue-titulo">{f.datos}</span>
+              <span class="pliegue-resumen">{datosHibp.length}</span>
+              <span class="ic ic-chevron" aria-hidden="true"></span>
+            </summary>
+            <div class="pliegue-cuerpo">
+              <ul class="chips">
+                {datosHibp.map((x) => <li lang={traducidos ? lang : b.idioma}>{x}</li>)}
+              </ul>
+            </div>
+          </details>
+        )}
+        <details class="pliegue">
+          <summary>
+            <span class="pliegue-titulo">{f.fuentes}</span>
+            <span class="pliegue-resumen">{fuente.nombre}{(b.fuentes ?? []).length > 0 && ` + ${(b.fuentes ?? []).length}`}</span>
+            <span class="ic ic-chevron" aria-hidden="true"></span>
+          </summary>
+          <div class="pliegue-cuerpo">
+            <ul class="lista-fuentes">
+              <li>
+                {f.fichaDe} <a href={b.url} rel="noopener">{fuente.nombre}</a>{fuente.licencia && <span class="apagado"> ({fuente.licencia})</span>}
+              </li>
+              {(b.fuentes ?? []).map((x) =>
+                x.url ? (
+                  <li lang={b.idioma}><a href={x.url} rel="noopener noreferrer">{x.titulo}</a></li>
+                ) : (
+                  <li lang={b.idioma}>{x.titulo}</li>
+                ),
+              )}
+            </ul>
+          </div>
+        </details>
+      </div>
+      {otroIdioma && <p class="ayuda">{f.original(b.idioma)}</p>}
+    </div>
+  </div>
+
+  <Generador {lang} entidad={b.entidad} dpd={b.dpd?.correo} dpdFuente={b.dpd?.comprobado} dpdOrigen={b.dpd?.origen} fechaAviso={b.fecha} pais={b.pais} />
+</Base>

@@ -17,7 +17,14 @@ export interface Brecha {
   datos: string[]
   afectados: number | null
   url: string
-  dpd: { correo: string; comprobado: string; revisado: string } | null
+  verificada?: boolean
+  titulo?: string
+  quePaso?: string
+  datosTexto?: string
+  respuesta?: string
+  consejo?: string
+  fuentes?: { titulo: string; url: string | null }[]
+  dpd: { correo: string; comprobado: string; revisado: string | null; origen: 'directorio' | 'brechas.es' } | null
 }
 
 export const brechas = fuente.brechas as Brecha[]

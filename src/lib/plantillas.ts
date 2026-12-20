@@ -15,6 +15,8 @@ export type TipoPlantilla = 'brecha' | 'acceso' | 'supresion' | 'recordatorio' |
 
 export interface Plantilla {
   tipo: TipoPlantilla
+  /** «inicial» para la primera solicitud; «seguimiento» si no han respondido. */
+  grupo: 'inicial' | 'seguimiento'
   titulo: string
   descripcion: string
   /** Si va al DPD por correo; la de la autoridad se pega en su sede electrónica. */
@@ -23,7 +25,3 @@ export interface Plantilla {
   asunto: (d: Datos) => string
   cuerpo: (d: Datos) => string
 }
-
-export type Idioma = 'es'
-
-export const idiomas: Idioma[] = ['es']

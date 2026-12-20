@@ -1,14 +1,37 @@
 ---
-// Cloudflare redirige con public/_redirects; esto cubre otros alojamientos.
+// Portada neutra: cada persona elige su idioma. Cloudflare no puede redirigir por idioma con _redirects.
+import '@fontsource-variable/inter'
+import '@fontsource-variable/source-serif-4'
+import '../styles/global.css'
+import { idiomas, ruta, t } from '../i18n'
 ---
 
 <!doctype html>
 <html lang="es">
   <head>
     <meta charset="utf-8" />
-    <meta http-equiv="refresh" content="0; url=/es/" />
-    <link rel="canonical" href="/es/" />
-    <title>Reclamaciones al DPD</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="light" />
+    <title>{idiomas.map((l) => t(l).sitio).join(' · ')}</title>
+    <meta name="description" content={idiomas.map((l) => t(l).portada.lema).join(' ')} />
+    <link rel="icon" href="/icono.svg" type="image/svg+xml" />
+    {idiomas.map((l) => <link rel="alternate" hreflang={l} href={ruta(l, 'inicio')} />)}
+    <link rel="alternate" hreflang="x-default" href="/" />
   </head>
-  <body><a href="/es/">Entrar</a></body>
+  <body>
+    <main class="envoltura elegir-idioma">
+      <img src="/icono.svg" alt="" width="56" height="56" />
+      <ul>
+        {idiomas.map((l) => (
+          <li lang={l}>
+            <a href={ruta(l, 'inicio')} hreflang={l}>
+              <strong>{t(l).sitio}</strong>
+              <span>{t(l).portada.lema}</span>
+              <span class="elegir-nombre">{t(l).nombre} →</span>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </main>
+  </body>
 </html>

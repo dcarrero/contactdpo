@@ -1,7 +1,12 @@
 // Filtra en el navegador el índice estático. Lo que se teclea no se envía a ningún sitio.
+import { diccionarios, esIdioma } from '../i18n'
+
 const form = document.querySelector<HTMLFormElement>('[data-buscador]')
 if (form) {
-  const idioma = form.dataset.idioma ?? 'es'
+  const idioma = esIdioma(form.dataset.idioma ?? '') ? (form.dataset.idioma as keyof typeof diccionarios) : 'es'
+  const d = diccionarios[idioma]
+  const rutaBrecha = form.dataset.rutaBrecha!
+  const rutaEscribir = form.dataset.rutaEscribir!
   const entrada = form.querySelector('input')!
   const lista = document.querySelector<HTMLUListElement>('[data-resultados]')!
   const vacio = document.querySelector<HTMLElement>('[data-vacio]')!
@@ -11,11 +16,6 @@ if (form) {
   let indice: Fila[] | null = null
 
   const normalizar = (t: string) => t.normalize('NFD').replace(/\p{Diacritic}/gu, '').toLowerCase()
-  const meses = ['ene', 'feb', 'mar', 'abr', 'may', 'jun', 'jul', 'ago', 'sept', 'oct', 'nov', 'dic']
-  const fechaCorta = (iso: string) => {
-    const [a, m, d] = iso.split('-').map(Number)
-    return `${d} ${meses[m - 1]} ${a}`
-  }
   const span = (clase: string, texto = '') => {
     const s = document.createElement('span')
     s.className = clase
@@ -39,23 +39,21 @@ if (form) {
       .filter(({ texto }) => texto.includes(n))
       .sort((a, b) => Number(b.texto.startsWith(n)) - Number(a.texto.startsWith(n)))
       .slice(0, 20)
-    general.href = `/${idioma}/escribir/?entidad=${encodeURIComponent(q.trim())}`
+    general.href = `${rutaEscribir}?entidad=${encodeURIComponent(q.trim())}`
     vacio.hidden = coincidencias.length > 0
     lista.hidden = coincidencias.length === 0
-    estado.textContent = coincidencias.length
-      ? `${coincidencias.length} ${coincidencias.length === 1 ? 'resultado' : 'resultados'}`
-      : 'Sin resultados'
+    estado.textContent = d.portada.resultados(coincidencias.length)
     for (const { f } of coincidencias) {
       const [id, nombre, dominio, fecha, fuente, conDpd] = f
       const li = document.createElement('li')
       const a = document.createElement('a')
       a.className = 'fila'
-      a.href = `/${idioma}/brecha/${id}/`
+      a.href = `${rutaBrecha}${id}/`
       a.append(
-        span('fila-fecha', fechaCorta(fecha)),
+        span('fila-fecha', d.fechaCorta(fecha)),
         span('fila-entidad', nombre),
         span('fila-resumen', dominio),
-        span(conDpd ? 'etiqueta etiqueta-dpd' : 'etiqueta', conDpd ? 'Con correo del DPD' : fuente === 'hibp' ? 'Have I Been Pwned' : 'brechas.es'),
+        span(conDpd ? 'etiqueta etiqueta-dpd' : 'etiqueta', conDpd ? d.portada.conDpd : fuente === 'hibp' ? 'Have I Been Pwned' : 'brechas.es'),
         span('ic ic-flecha'),
       )
       li.append(a)

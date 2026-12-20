@@ -1,83 +1,150 @@
 // Rellena la plantilla en el navegador. No guarda nada (ni localStorage ni cookies) y no hace
 // peticiones: el texto solo sale del equipo cuando la persona lo envía desde su propio correo.
-import * as es from '../i18n/es'
+import { diccionarios, esIdioma } from '../i18n'
 import type { Datos, TipoPlantilla } from '../lib/plantillas'
 
-const idiomas = { es }
 /** Algunos programas de correo cortan los enlaces mailto: de más de unos 2.000 caracteres. */
 const LIMITE_MAILTO = 2000
+const esCorreo = (t: string) => /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(t)
+
+/** DNI (8 cifras y letra) o NIE (X, Y o Z, 7 cifras y letra), con su letra de control. */
+function esDocumento(t: string) {
+  const m = /^([XYZ]?)(\d{7,8})([A-Z])$/.exec(t.toUpperCase().replace(/[\s.-]/g, ''))
+  if (!m || (m[1] ? m[2].length !== 7 : m[2].length !== 8)) return false
+  const n = Number((m[1] ? String('XYZ'.indexOf(m[1])) : '') + m[2])
+  return 'TRWAGMYFPDXBNJZSQVHLCKE'[n % 23] === m[3]
+}
 
 for (const raiz of document.querySelectorAll<HTMLElement>('[data-generador]')) {
-  const { plantillas, textos } = idiomas[(raiz.dataset.idioma as keyof typeof idiomas) ?? 'es'] ?? es
-  const form = raiz.querySelector('form')!
-  const vista = raiz.querySelector<HTMLPreElement>('[data-vista]')!
-  const asuntoVista = raiz.querySelector<HTMLElement>('[data-asunto]')!
-  const enviar = raiz.querySelector<HTMLAnchorElement>('[data-enviar]')!
-  const copiar = raiz.querySelector<HTMLButtonElement>('[data-copiar]')!
-  const aviso = raiz.querySelector<HTMLElement>('[data-largo]')!
-  const sinDpd = raiz.querySelector<HTMLElement>('[data-sin-dpd]')!
-  const errorDpd = raiz.querySelector<HTMLElement>('[data-error-dpd]')!
-  const entradaDpd = raiz.querySelector<HTMLInputElement>('input[name="dpd"]')!
-  const copiarTexto = raiz.querySelector<HTMLElement>('[data-copiar-texto]')!
+  const lang = esIdioma(raiz.dataset.idioma ?? '') ? (raiz.dataset.idioma as keyof typeof diccionarios) : 'es'
+  const d = diccionarios[lang]
+  const g = d.generador
+  const $ = <T extends HTMLElement = HTMLElement>(s: string) => raiz.querySelector<T>(s)!
+  const form = $<HTMLFormElement>('form')
+  const vista = $<HTMLPreElement>('[data-vista]')
+  const enviar = $<HTMLAnchorElement>('[data-enviar]')
+  const pendientes = $('[data-pendientes]')
+  const anuncio = $('[data-anuncio]')
+  const entidad = $<HTMLInputElement>('input[name="entidad"]')
+
+  // Desde el buscador se puede llegar con ?entidad=: solo el nombre de la empresa, nunca datos personales.
+  if (!entidad.value) entidad.value = new URLSearchParams(location.search).get('entidad') ?? ''
 
   const leer = () => {
     const f = new FormData(form)
-    const v = (k: string) => String(f.get(k) ?? '')
+    const v = (k: string) => String(f.get(k) ?? '').trim()
     const datos: Datos = {
       nombre: v('nombre'),
       correo: v('correo'),
-      documento: v('documento'),
+      documento: v('documento').toUpperCase(),
       telefono: v('telefono'),
       entidad: v('entidad'),
       fechaAviso: v('fechaAviso'),
       fechaSolicitud: v('fechaSolicitud'),
     }
-    const plantilla = plantillas.find((p) => p.tipo === (v('tipo') as TipoPlantilla)) ?? plantillas[0]
-    return { datos, plantilla, dpd: v('dpd').trim() }
+    const plantilla = d.plantillas.find((p) => p.tipo === (v('tipo') as TipoPlantilla)) ?? d.plantillas[0]
+    return { datos, plantilla, dpd: v('dpd') }
+  }
+
+  /** Pinta un texto resaltando los huecos [como este] que faltan por rellenar. */
+  const pintar = (destino: HTMLElement, texto: string) => {
+    destino.replaceChildren(
+      ...texto.split(/(\[[^\]\n]+\])/).map((trozo) => {
+        if (!/^\[.+\]$/.test(trozo)) return document.createTextNode(trozo)
+        const marca = document.createElement('mark')
+        marca.textContent = trozo
+        return marca
+      }),
+    )
   }
 
   const actualizar = () => {
     const { datos, plantilla, dpd } = leer()
     for (const campo of raiz.querySelectorAll<HTMLElement>('[data-campo]'))
       campo.hidden = !plantilla.campos.includes(campo.dataset.campo as keyof Datos)
-    raiz.querySelector<HTMLElement>('[data-destino]')!.hidden = !plantilla.porCorreo
-    raiz.querySelector<HTMLElement>('[data-autoridad]')!.hidden = plantilla.porCorreo
+    for (const x of raiz.querySelectorAll<HTMLElement>('[data-destino]')) x.hidden = !plantilla.porCorreo
+    $('[data-titulo-destino]').textContent = plantilla.porCorreo ? g.paso2 : g.paso2Autoridad
+    $('[data-autoridad]').hidden = plantilla.porCorreo
 
     const asunto = plantilla.asunto(datos)
     const cuerpo = plantilla.cuerpo(datos)
-    asuntoVista.textContent = asunto
-    vista.textContent = cuerpo
+    pintar($('[data-asunto]'), asunto)
+    pintar($('[data-para]'), esCorreo(dpd) ? dpd : g.sinDpd)
+    pintar(vista, cuerpo)
+    $<HTMLButtonElement>('[data-copiar="dpd"]').disabled = !esCorreo(dpd)
+
+    // Lo que falta, en el orden del formulario.
+    const faltan: string[] = []
+    if (!datos.entidad) faltan.push(g.faltas.entidad)
+    if (plantilla.porCorreo && !esCorreo(dpd)) faltan.push(g.faltas.dpd)
+    if (plantilla.campos.includes('nombre') && !datos.nombre) faltan.push(g.faltas.nombre)
+    if (plantilla.campos.includes('correo') && !esCorreo(datos.correo)) faltan.push(g.faltas.correo)
+    if (plantilla.campos.includes('fechaSolicitud') && !datos.fechaSolicitud) faltan.push(g.faltas.fechaSolicitud)
+    pendientes.textContent = faltan.length ? g.falta(faltan) : plantilla.porCorreo ? g.listoEnviar : g.listoCopiar
+    pendientes.classList.toggle('listo', !faltan.length)
 
     const enlace = `mailto:${encodeURIComponent(dpd)}?subject=${encodeURIComponent(asunto)}&body=${encodeURIComponent(cuerpo.replaceAll('\n', '\r\n'))}`
-    const formato = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(dpd)
-    const valido = plantilla.porCorreo && formato
+    const valido = plantilla.porCorreo && esCorreo(dpd)
     enviar.hidden = !valido
     if (valido) enviar.href = enlace
     else enviar.removeAttribute('href')
-    aviso.hidden = !valido || enlace.length <= LIMITE_MAILTO
-    sinDpd.hidden = !plantilla.porCorreo || valido
-    const errorVisible = plantilla.porCorreo && dpd !== '' && !formato
-    errorDpd.hidden = !errorVisible
-    entradaDpd.setAttribute('aria-invalid', String(errorVisible))
-    copiar.classList.toggle('secundario', valido)
+    $('[data-largo]').hidden = !valido || enlace.length <= LIMITE_MAILTO
+    $('[data-copiar="mensaje"]').classList.toggle('secundario', valido)
+
+    const buscar = raiz.querySelector<HTMLAnchorElement>('[data-buscar-dpd]')
+    if (buscar) buscar.href = `https://duckduckgo.com/?q=${encodeURIComponent(g.buscarDpdConsulta(datos.entidad))}`
   }
 
-  copiar.hidden = !navigator.clipboard
-  copiar.addEventListener('click', async () => {
-    const { datos, plantilla } = leer()
-    await navigator.clipboard.writeText(`${plantilla.asunto(datos)}\n\n${plantilla.cuerpo(datos)}`)
-    copiarTexto.textContent = textos.copiado
-    setTimeout(() => (copiarTexto.textContent = textos.copiar), 2000)
+  // Validación al salir del campo, no mientras se escribe; el error se quita en cuanto se corrige.
+  const validar = (input: HTMLInputElement, alEscribir = false) => {
+    const error = raiz.querySelector<HTMLElement>(`#error-${input.id.replace('g-', '')}`)
+    if (!error || !input.dataset.validar) return
+    const v = input.value.trim()
+    const ok = !v || (input.dataset.validar === 'documento' ? esDocumento(v) : esCorreo(v))
+    if (alEscribir && error.hidden) return
+    error.hidden = ok
+    input.setAttribute('aria-invalid', String(!ok))
+  }
+  for (const input of raiz.querySelectorAll<HTMLInputElement>('[data-validar]')) {
+    input.addEventListener('blur', () => validar(input))
+    input.addEventListener('input', () => validar(input, true))
+  }
+
+  raiz.querySelector<HTMLButtonElement>('[data-cambiar-entidad]')?.addEventListener('click', (e) => {
+    entidad.readOnly = false
+    entidad.focus()
+    entidad.select()
+    ;(e.currentTarget as HTMLElement).hidden = true
   })
 
+  // Copiar: correo del DPD, asunto o mensaje completo.
+  const copias = raiz.querySelectorAll<HTMLButtonElement>('[data-copiar]')
+  if (!navigator.clipboard) for (const b of copias) b.hidden = true
+  for (const boton of copias)
+    boton.addEventListener('click', async () => {
+      const { datos, plantilla, dpd } = leer()
+      const que = boton.dataset.copiar
+      const texto = que === 'dpd' ? dpd : que === 'asunto' ? plantilla.asunto(datos) : plantilla.cuerpo(datos)
+      await navigator.clipboard.writeText(texto)
+      const etiqueta = boton.querySelector<HTMLElement>('[data-copiar-texto]')!
+      const antes = etiqueta.textContent
+      etiqueta.textContent = g.copiado
+      boton.classList.add('copiado')
+      anuncio.textContent = `${g.copiado}: ${que === 'dpd' ? g.correoDpd : que === 'asunto' ? g.asunto : g.mensaje}`
+      setTimeout(() => {
+        etiqueta.textContent = antes
+        boton.classList.remove('copiado')
+      }, 1800)
+    })
+
   // Evento de calendario hecho en el navegador. Solo lleva la entidad y el enlace a esta página.
-  raiz.querySelector('[data-recordar]')!.addEventListener('click', () => {
+  $('[data-recordar]').addEventListener('click', () => {
     const { datos } = leer()
-    const dia = (d: Date) => d.toISOString().slice(0, 10).replaceAll('-', '')
+    const dia = (x: Date) => x.toISOString().slice(0, 10).replaceAll('-', '')
     const hoy = new Date()
     const plazo = new Date(hoy.getTime() + 31 * 86_400_000)
     const siguiente = new Date(plazo.getTime() + 86_400_000)
-    const escapar = (t: string) => t.replace(/[\\;,]/g, (c) => '\\' + c).replace(/\n/g, '\\n')
+    const escapar = (x: string) => x.replace(/[\\;,]/g, (c) => '\\' + c).replace(/\n/g, '\\n')
     const ics = [
       'BEGIN:VCALENDAR',
       'VERSION:2.0',
@@ -87,29 +154,22 @@ for (const raiz of document.querySelectorAll<HTMLElement>('[data-generador]')) {
       `DTSTAMP:${hoy.toISOString().replace(/[-:]/g, '').slice(0, 15)}Z`,
       `DTSTART;VALUE=DATE:${dia(plazo)}`,
       `DTEND;VALUE=DATE:${dia(siguiente)}`,
-      `SUMMARY:${escapar(textos.recordarTitulo(datos.entidad.trim()))}`,
-      `DESCRIPTION:${escapar(`${textos.recordarTexto} ${location.origin}${location.pathname}`)}`,
+      `SUMMARY:${escapar(g.recordarTitulo(datos.entidad))}`,
+      `DESCRIPTION:${escapar(`${g.recordarTexto} ${location.origin}${location.pathname}`)}`,
       'END:VEVENT',
       'END:VCALENDAR',
     ].join('\r\n')
     const url = URL.createObjectURL(new Blob([ics], { type: 'text/calendar' }))
-    const a = Object.assign(document.createElement('a'), { href: url, download: 'recordatorio-dpd.ics' })
+    const a = Object.assign(document.createElement('a'), { href: url, download: g.recordarArchivo })
     a.click()
     setTimeout(() => URL.revokeObjectURL(url), 1000)
   })
 
-  raiz.querySelector('[data-imprimir]')!.addEventListener('click', () => {
-    const { datos, dpd } = leer()
-    raiz.querySelector('[data-impreso-para]')!.textContent = [datos.entidad, dpd].filter(Boolean).join(' · ')
-    raiz.querySelector('[data-impreso-fecha]')!.textContent = es.fecha(new Date().toISOString().slice(0, 10))
+  $('[data-imprimir]').addEventListener('click', () => {
+    $('[data-impreso-fecha]').textContent = d.fecha(new Date().toISOString().slice(0, 10))
     print()
   })
 
-  // Desde el buscador se puede llegar con ?entidad=: solo el nombre de la empresa, nunca datos personales.
-  const entidad = form.querySelector<HTMLInputElement>('input[name="entidad"]')!
-  if (!entidad.value) entidad.value = new URLSearchParams(location.search).get('entidad') ?? ''
-
-  // Evita que «Intro» en un campo intente enviar el formulario a ninguna parte.
   form.addEventListener('submit', (e) => e.preventDefault())
   form.addEventListener('input', actualizar)
   form.addEventListener('change', actualizar)

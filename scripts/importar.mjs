@@ -7,6 +7,59 @@ const SALIDA = new URL('../src/data/brechas.json', import.meta.url)
 const DIRECTORIO = new URL('../src/data/dpd.json', import.meta.url)
 
 const riesgosBrechasEs = ['muy-alto', 'alto', 'medio', 'bajo']
+const CACHE_DETALLE = new URL('../src/data/brechas-es-detalle.json', import.meta.url)
+const espera = (ms) => new Promise((r) => setTimeout(r, ms))
+
+// La ficha completa (qué pasó, datos, respuesta, consejo y fuentes) sale del MCP público de brechas.es,
+// que admite 30 búsquedas por minuto: 20 fichas por llamada y una pausa entre llamadas.
+async function detallesBrechasEs() {
+  let cache = {}
+  try {
+    cache = JSON.parse(readFileSync(CACHE_DETALLE, 'utf8'))
+  } catch {}
+  if (process.argv.includes('--rapido')) return cache
+  const detalle = {}
+  let offset = 0
+  try {
+    while (offset !== null) {
+      const r = await fetch('https://brechas.es/mcp', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          Accept: 'application/json, text/event-stream',
+          'MCP-Protocol-Version': '2025-06-18',
+          'User-Agent': AGENTE,
+        },
+        body: JSON.stringify({
+          jsonrpc: '2.0',
+          id: offset,
+          method: 'tools/call',
+          params: { name: 'search_breaches', arguments: { limit: 20, offset } },
+        }),
+      })
+      if (!r.ok) throw new Error(`MCP de brechas.es respondió ${r.status}`)
+      const { result } = await r.json()
+      for (const n of result.structuredContent.notices)
+        detalle[n.url] = {
+          titulo: n.title,
+          quePaso: n.whatHappened,
+          datosTexto: n.affectedData,
+          respuesta: n.response,
+          consejo: n.advice,
+          fuentes: n.sources.map((f) => ({ titulo: f.title, url: f.url })),
+        }
+      offset = result.structuredContent.nextOffset
+      process.stdout.write(`\r  fichas de brechas.es: ${Object.keys(detalle).length}`)
+      if (offset !== null) await espera(2500)
+    }
+    process.stdout.write('\n')
+    writeFileSync(CACHE_DETALLE, JSON.stringify(detalle))
+    return detalle
+  } catch (e) {
+    console.error(`\n✗ ${e.message}: se usa la copia anterior (${Object.keys(cache).length} fichas)`)
+    return cache
+  }
+}
 
 async function leerJson(url) {
   const respuesta = await fetch(url, { headers: { 'User-Agent': AGENTE } })
@@ -19,9 +72,12 @@ async function leerJson(url) {
 // No incluye el correo del DPD: ese dato sale de nuestro directorio.
 async function brechasEs() {
   const { e, b } = await leerJson('https://brechas.es/datos/registro.json')
+  const detalle = await detallesBrechasEs()
   return b.map(([indice, fecha, riesgo, resumen, , revisar]) => {
     const [empresa, nombre, , , , , sector] = e[indice]
+    const url = `https://brechas.es/brecha/${empresa}-${fecha}/`
     return {
+      ...detalle[url],
       id: `es-${empresa}-${fecha}`,
       fuente: 'brechas.es',
       clave: empresa,
@@ -35,7 +91,7 @@ async function brechasEs() {
       pendiente: revisar === 1,
       datos: [],
       afectados: null,
-      url: `https://brechas.es/brecha/${empresa}-${fecha}/`,
+      url,
     }
   })
 }
@@ -71,11 +127,23 @@ async function hibp() {
       pendiente: !x.IsVerified,
       datos: x.DataClasses,
       afectados: x.PwnCount,
+      verificada: x.IsVerified,
+      fuentes: x.DisclosureUrl ? [{ titulo: 'Disclosure', url: x.DisclosureUrl }] : [],
       url: `https://haveibeenpwned.com/Breach/${encodeURIComponent(x.Name)}`,
     }))
 }
 
 const directorio = JSON.parse(readFileSync(DIRECTORIO, 'utf8')).entidades
+
+// Si la ficha de brechas.es da un correo de protección de datos en sus consejos, se usa mientras el
+// directorio propio no tenga uno comprobado. Se marca su origen para decirlo en la página.
+const CORREO = /[\w.+-]+@[\w-]+(?:\.[\w-]+)+/g
+const PISTA_DPD = /dpd|dpo|lopd|rgpd|gdpr|privac|proteccion|protecciondatos|datos|delegado|privacy/i
+function dpdDeBrechasEs(brecha) {
+  if (brecha.fuente !== 'brechas.es' || !brecha.consejo) return null
+  const correo = (brecha.consejo.match(CORREO) ?? []).map((c) => c.replace(/\.$/, '')).find((c) => PISTA_DPD.test(c.split('@')[0]))
+  return correo ? { correo, comprobado: brecha.url, revisado: null, origen: 'brechas.es' } : null
+}
 
 function correoDpd(brecha) {
   const entrada = directorio.find(
@@ -84,7 +152,8 @@ function correoDpd(brecha) {
       (brecha.fuente === 'hibp' && d.hibp === brecha.clave) ||
       (brecha.dominio && d.dominio === brecha.dominio),
   )
-  return entrada ? { correo: entrada.correo, comprobado: entrada.fuente, revisado: entrada.revisado } : null
+  if (entrada) return { correo: entrada.correo, comprobado: entrada.fuente, revisado: entrada.revisado, origen: 'directorio' }
+  return dpdDeBrechasEs(brecha)
 }
 
 const fuentes = await Promise.allSettled([brechasEs(), hibp()])

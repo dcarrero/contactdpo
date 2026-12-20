@@ -1,65 +1,54 @@
 ---
 import Base from '../../layouts/Base.astro'
 import Pasos from '../../components/Pasos.astro'
-import { textos, fechaCorta } from '../../i18n/es'
+import { idiomas, ruta, t, type Idioma } from '../../i18n'
 import { brechas, nombresFuente } from '../../lib/datos'
-import { idiomas } from '../../lib/plantillas'
 
 export const getStaticPaths = () => idiomas.map((lang) => ({ params: { lang } }))
-const { lang } = Astro.params
+const lang = Astro.params.lang as Idioma
+const d = t(lang)
 const recientes = brechas.slice(0, 15)
-const total = brechas.length.toLocaleString('es-ES')
+const resumen = (b: (typeof brechas)[number]) =>
+  b.fuente === 'hibp' ? b.datos.slice(0, 3).map((x) => d.ficha.datosHibp[x] ?? x).join(', ') : b.resumen
 ---
 
-<Base titulo={`${textos.sitio}: pide explicaciones por tus datos filtrados`} descripcion={textos.lema} idioma={lang}>
+<Base titulo={d.portada.titulo} descripcion={d.portada.lema} {lang} pagina="inicio">
   <section class="portada">
-    <p class="antetitulo">Gratis · Sin registro · Sin guardar tus datos</p>
-    <h1>{textos.lema}</h1>
-    <p class="entradilla">
-      Busca la entidad, rellena tus datos y te preparamos el escrito a su Delegado de Protección de Datos
-      con la ley citada. Lo envías tú, desde tu correo.
-    </p>
+    <p class="antetitulo">{d.portada.antetitulo}</p>
+    <h1>{d.portada.lema}</h1>
+    <p class="entradilla">{d.portada.entradilla}</p>
 
-    <form class="buscador" role="search" data-buscador data-idioma={lang} action={`/${lang}/escribir/`}>
-      <label for="q" class="visualmente-oculto">{textos.buscar}</label>
+    <form class="buscador" role="search" data-buscador data-idioma={lang} data-ruta-brecha={ruta(lang, 'brecha')} data-ruta-escribir={ruta(lang, 'escribir')} action={ruta(lang, 'escribir')}>
+      <label for="q" class="visualmente-oculto">{d.portada.buscar}</label>
       <div class="buscador-caja">
         <span class="ic ic-lupa" aria-hidden="true"></span>
-        <input
-          id="q"
-          name="entidad"
-          type="search"
-          autocomplete="off"
-          spellcheck="false"
-          placeholder={textos.buscar}
-          aria-describedby="q-ayuda"
-          aria-controls="resultados"
-        />
+        <input id="q" name="entidad" type="search" autocomplete="off" spellcheck="false" placeholder={d.portada.buscar} aria-describedby="q-ayuda" aria-controls="resultados" />
       </div>
-      <p id="q-ayuda" class="ayuda">Entre {total} brechas de brechas.es y Have I Been Pwned. Lo que escribes no sale de tu navegador.</p>
+      <p id="q-ayuda" class="ayuda">{d.portada.buscarAyuda(d.numero(brechas.length))}</p>
     </form>
     <p class="visualmente-oculto" role="status" data-estado></p>
     <ul id="resultados" class="filas" data-resultados hidden></ul>
     <div class="vacio" data-vacio hidden>
-      <p>{textos.sinResultados}</p>
-      <a class="boton secundario" href={`/${lang}/escribir/`} data-enlace-general>{textos.escribirSinBrecha} →</a>
+      <p>{d.portada.sinResultados}</p>
+      <a class="boton secundario" href={ruta(lang, 'escribir')} data-enlace-general>{d.portada.escribirSinBrecha} →</a>
     </div>
   </section>
 
-  <Pasos />
+  <Pasos {lang} />
 
   <section aria-labelledby="recientes">
     <div class="seccion-cabecera">
-      <h2 id="recientes">Brechas recientes</h2>
-      <a href={`/${lang}/escribir/`}>¿No está la tuya? Escribe a cualquier entidad →</a>
+      <h2 id="recientes">{d.portada.recientes}</h2>
+      <a href={ruta(lang, 'escribir')}>{d.portada.noEsta}</a>
     </div>
     <ul class="filas">
       {recientes.map((b) => (
         <li>
-          <a class="fila" href={`/${lang}/brecha/${b.id}/`}>
-            <span class="fila-fecha"><time datetime={b.fecha}>{fechaCorta(b.fecha)}</time></span>
+          <a class="fila" href={ruta(lang, 'brecha', b.id)}>
+            <span class="fila-fecha"><time datetime={b.fecha}>{d.fechaCorta(b.fecha)}</time></span>
             <span class="fila-entidad">{b.entidad}</span>
-            <span class="fila-resumen">{b.idioma === 'es' ? b.resumen : b.datos.slice(0, 3).join(', ')}</span>
-            <span class="etiqueta">{nombresFuente[b.fuente].nombre}</span>
+            <span class="fila-resumen" lang={b.fuente === 'hibp' && lang === 'es' ? undefined : b.idioma}>{resumen(b)}</span>
+            <span class:list={['etiqueta', b.dpd && 'etiqueta-dpd']}>{b.dpd ? d.portada.conDpd : nombresFuente[b.fuente].nombre}</span>
             <span class="ic ic-flecha" aria-hidden="true"></span>
           </a>
         </li>
