@@ -131,6 +131,30 @@ const paginas: Paginas = {
     contacto: 'Contact the author',
     repositorio: 'View the repository',
   },
+
+  paginacion: {
+    anterior: 'Previous',
+    siguiente: 'Next',
+    pagina: (n: number, total: number) => `Page ${n} of ${total}`,
+    titulo: (n: number) => `Recent breaches, page ${n}`,
+    nav: 'Pagination',
+  },
+
+  ico: {
+    nombre: 'ICO (United Kingdom)',
+    titulo: 'Reports to the ICO',
+    texto: (n: number) => `This organisation reported ${n === 1 ? 'a cyber security incident' : `${n} cyber security incidents`} involving personal data to the ICO, the UK data protection authority.`,
+    aviso: 'The ICO only publishes the organisation, sector and dates: it does not say which data was affected or how many people. Reporting a breach does not mean it was serious; ask the DPO whether it affects you.',
+    uk: 'The UK GDPR applies in the United Kingdom, with the same rights as the EU GDPR. If they do not reply, complain to the ICO.',
+    recibida: 'Reported',
+    cerrada: 'Closed by the ICO',
+    decision: 'Outcome',
+    ref: 'Case',
+    sector: 'Sector',
+    licencia: 'Contains public sector information licensed under the Open Government Licence v3.0.',
+    noEncontrada: 'We could not find this organisation in the ICO data.',
+    criterio: 'ICO (United Kingdom): breach cases that organisations report to the UK authority, published quarterly under the Open Government Licence v3.0. We only use those flagged as cyber security incidents and group them by organisation. They include no description or data types.',
+  },
 }
 
 export default paginas

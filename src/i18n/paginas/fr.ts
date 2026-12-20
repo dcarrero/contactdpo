@@ -123,6 +123,30 @@ const paginas: Paginas = {
     contacto: 'Écrire à l’auteur',
     repositorio: 'Voir le dépôt',
   },
+
+  paginacion: {
+    anterior: 'Précédent',
+    siguiente: 'Suivant',
+    pagina: (n: number, total: number) => `Page ${n} sur ${total}`,
+    titulo: (n: number) => `Fuites récentes, page ${n}`,
+    nav: 'Pagination',
+  },
+
+  ico: {
+    nombre: 'ICO (Royaume-Uni)',
+    titulo: 'Notifications à l’ICO',
+    texto: (n: number) => `Cet organisme a notifié ${n === 1 ? 'un incident de cybersécurité' : `${n} incidents de cybersécurité`} impliquant des données personnelles à l’ICO, l’autorité de protection des données du Royaume-Uni.`,
+    aviso: 'L’ICO ne publie que l’organisme, le secteur et les dates : ni les données touchées ni le nombre de personnes. Une notification ne signifie pas que la fuite était grave ; demandez au DPD si elle vous concerne.',
+    uk: 'Au Royaume-Uni s’applique le UK GDPR, avec les mêmes droits que le RGPD. Sans réponse, la réclamation se fait auprès de l’ICO.',
+    recibida: 'Notifiée',
+    cerrada: 'Clôturée par l’ICO',
+    decision: 'Décision',
+    ref: 'Dossier',
+    sector: 'Secteur',
+    licencia: 'Contient des informations du secteur public sous Open Government Licence v3.0.',
+    noEncontrada: 'Nous n’avons pas trouvé cet organisme dans les données de l’ICO.',
+    criterio: 'ICO (Royaume-Uni) : violations notifiées par les organisations à l’autorité britannique, publiées chaque trimestre sous Open Government Licence v3.0. Nous ne retenons que les incidents de cybersécurité, regroupés par organisme. Elles ne contiennent ni description ni types de données.',
+  },
 }
 
 export default paginas

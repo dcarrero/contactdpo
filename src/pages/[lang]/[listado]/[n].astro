@@ -1,0 +1,30 @@
+---
+import Base from '../../../layouts/Base.astro'
+import FilaBrecha from '../../../components/FilaBrecha.astro'
+import Paginacion from '../../../components/Paginacion.astro'
+import { idiomas, ruta, rutas, t, type Idioma } from '../../../i18n'
+import { brechas, POR_PAGINA } from '../../../lib/datos'
+
+// La página 1 es la portada; aquí van de la 2 en adelante.
+export const getStaticPaths = () => {
+  const total = Math.ceil(brechas.length / POR_PAGINA)
+  return idiomas.flatMap((lang) =>
+    Array.from({ length: total - 1 }, (_, i) => ({ params: { lang, listado: rutas[lang].recientes, n: String(i + 2) } })),
+  )
+}
+const lang = Astro.params.lang as Idioma
+const n = Number(Astro.params.n)
+const d = t(lang)
+const total = Math.ceil(brechas.length / POR_PAGINA)
+const pagina = brechas.slice((n - 1) * POR_PAGINA, n * POR_PAGINA)
+---
+
+<Base titulo={d.paginacion.titulo(n)} descripcion={d.portada.lema} {lang} pagina="recientes" id={String(n)} indexar={false}>
+  <header class="ficha-cabecera">
+    <a class="volver" href={ruta(lang, 'inicio')}><span class="ic ic-atras" aria-hidden="true"></span>{d.ficha.volver}</a>
+    <h1 id="recientes">{d.portada.recientes}</h1>
+    <p class="apagado">{d.paginacion.pagina(n, total)}</p>
+  </header>
+  <ul class="filas">{pagina.map((b) => <FilaBrecha {b} {lang} />)}</ul>
+  <Paginacion {lang} {n} {total} />
+</Base>

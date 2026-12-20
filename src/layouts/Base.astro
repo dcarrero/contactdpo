@@ -5,6 +5,7 @@ import '../styles/global.css'
 import { idiomas, ruta, t, type Idioma, type Pagina } from '../i18n'
 import { nombresFuente } from '../lib/datos'
 import { sitio } from '../data/sitio'
+import { webIco } from '../lib/ico'
 
 interface Props {
   titulo: string
@@ -35,6 +36,7 @@ const columnasPie: { titulo: string; enlaces: { texto: string; href: string; ext
     titulo: pp.fuentes,
     enlaces: [
       ...Object.values(nombresFuente).map((f) => ({ texto: f.nombre, href: f.web, extra: f.licencia })),
+      { texto: d.ico.nombre, href: webIco, extra: 'OGL v3.0' },
       { texto: pp.autoridades, href: sitio.autoridadesUe },
     ],
   },

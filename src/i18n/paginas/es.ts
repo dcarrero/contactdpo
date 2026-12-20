@@ -138,6 +138,30 @@ const paginas = {
     contacto: 'Escribir al autor',
     repositorio: 'Ver el repositorio',
   },
+
+  paginacion: {
+    anterior: 'Anterior',
+    siguiente: 'Siguiente',
+    pagina: (n: number, total: number) => `Página ${n} de ${total}`,
+    titulo: (n: number) => `Brechas recientes, página ${n}`,
+    nav: 'Paginación',
+  },
+
+  ico: {
+    nombre: 'ICO (Reino Unido)',
+    titulo: 'Notificaciones al ICO',
+    texto: (n: number) => `Esta entidad notificó ${n === 1 ? 'un incidente de ciberseguridad' : `${n} incidentes de ciberseguridad`} con datos personales al ICO, la autoridad de protección de datos del Reino Unido.`,
+    aviso: 'El ICO solo publica la entidad, el sector y las fechas: no dice qué datos se vieron afectados ni a cuántas personas. Que se notificara no significa que fuera grave; pregunta al DPD si te afecta.',
+    uk: 'En el Reino Unido rige el UK GDPR, con los mismos derechos que el RGPD. Si no contestan, la reclamación se presenta ante el ICO.',
+    recibida: 'Notificada',
+    cerrada: 'Cerrada por el ICO',
+    decision: 'Resolución',
+    ref: 'Expediente',
+    sector: 'Sector',
+    licencia: 'Contiene información del sector público con licencia Open Government Licence v3.0.',
+    noEncontrada: 'No hemos encontrado esta entidad en los datos del ICO.',
+    criterio: 'ICO (Reino Unido): casos de brechas que las organizaciones notifican a la autoridad británica, publicados cada trimestre con licencia Open Government Licence v3.0. Solo usamos los marcados como incidente de ciberseguridad y los agrupamos por entidad. No incluyen descripción ni tipos de datos.',
+  },
 }
 
 export type Paginas = typeof paginas

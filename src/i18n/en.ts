@@ -169,7 +169,7 @@ const en: Diccionario = {
       'Find the organisation, fill in your details and we draft the letter to its Data Protection Officer, citing the law. You send it yourself, from your own email.',
     buscar: 'Company or organisation',
     buscarAyuda: (total: string) =>
-      `Search ${total} breaches from brechas.es and Have I Been Pwned. What you type never leaves your browser.`,
+      `Search ${total} breaches from brechas.es, Have I Been Pwned and the ICO. What you type never leaves your browser.`,
     sinResultados: 'We could not find that organisation. You can still write to its DPO with the general template.',
     escribirSinBrecha: 'Write to any organisation',
     resultados: (n: number) => (n ? `${n} ${n === 1 ? 'result' : 'results'}` : 'No results'),

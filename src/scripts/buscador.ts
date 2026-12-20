@@ -7,6 +7,7 @@ if (form) {
   const d = diccionarios[idioma]
   const rutaBrecha = form.dataset.rutaBrecha!
   const rutaEscribir = form.dataset.rutaEscribir!
+  const nombres = JSON.parse(form.dataset.fuentes ?? '{}') as Record<string, string>
   const entrada = form.querySelector('input')!
   const lista = document.querySelector<HTMLUListElement>('[data-resultados]')!
   const vacio = document.querySelector<HTMLElement>('[data-vacio]')!
@@ -48,14 +49,12 @@ if (form) {
       const li = document.createElement('li')
       const a = document.createElement('a')
       a.className = 'fila'
-      a.href = `${rutaBrecha}${id}/`
-      a.append(
-        span('fila-fecha', d.fechaCorta(fecha)),
-        span('fila-entidad', nombre),
-        span('fila-resumen', dominio),
-        span(conDpd ? 'etiqueta etiqueta-dpd' : 'etiqueta', conDpd ? d.portada.conDpd : fuente === 'hibp' ? 'Have I Been Pwned' : 'brechas.es'),
-        span('ic ic-flecha'),
-      )
+      // Las entidades del ICO no tienen ficha: se abren en «escribir» con sus notificaciones.
+      a.href = fuente === 'ico' ? `${rutaEscribir}?ico=${encodeURIComponent(id)}&entidad=${encodeURIComponent(nombre)}` : `${rutaBrecha}${id}/`
+      const etiquetas = span('fila-etiquetas')
+      etiquetas.append(span('etiqueta', nombres[fuente] ?? fuente))
+      if (conDpd) etiquetas.append(span('etiqueta etiqueta-dpd', d.portada.conDpd))
+      a.append(span('fila-fecha', d.fechaCorta(fecha)), span('fila-entidad', nombre), span('fila-resumen', dominio), etiquetas, span('ic ic-flecha'))
       li.append(a)
       lista.append(li)
     }

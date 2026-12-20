@@ -172,7 +172,7 @@ const de: Diccionario = {
       'Suchen Sie die Organisation, geben Sie Ihre Angaben ein, und wir entwerfen das Schreiben an ihre(n) Datenschutzbeauftragte(n) mit den passenden Artikeln. Sie verschicken es selbst, aus Ihrem eigenen E-Mail-Programm.',
     buscar: 'Unternehmen oder Behörde',
     buscarAyuda: (total: string) =>
-      `Unter ${total} Datenpannen aus brechas.es und Have I Been Pwned. Ihre Eingabe verlässt Ihren Browser nicht.`,
+      `Unter ${total} Datenpannen aus brechas.es, Have I Been Pwned und dem ICO. Ihre Eingabe verlässt Ihren Browser nicht.`,
     sinResultados: 'Diese Organisation haben wir nicht gefunden. Sie können ihrem DSB trotzdem mit der allgemeinen Vorlage schreiben.',
     escribirSinBrecha: 'An eine beliebige Organisation schreiben',
     resultados: (n: number) => (n ? `${n} ${n === 1 ? 'Ergebnis' : 'Ergebnisse'}` : 'Keine Ergebnisse'),

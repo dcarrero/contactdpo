@@ -169,7 +169,7 @@ const fr: Diccionario = {
       'Trouvez l’organisme, saisissez vos informations et nous rédigeons le courrier à son délégué à la protection des données, avec les articles de loi. Vous l’envoyez vous-même, depuis votre messagerie.',
     buscar: 'Entreprise ou organisme',
     buscarAyuda: (total: string) =>
-      `Parmi ${total} fuites issues de brechas.es et de Have I Been Pwned. Ce que vous tapez ne quitte pas votre navigateur.`,
+      `Parmi ${total} fuites issues de brechas.es, de Have I Been Pwned et de l’ICO. Ce que vous tapez ne quitte pas votre navigateur.`,
     sinResultados: 'Nous n’avons pas trouvé cet organisme. Vous pouvez quand même écrire à son DPD avec le modèle général.',
     escribirSinBrecha: 'Écrire à n’importe quel organisme',
     resultados: (n: number) => (n ? `${n} ${n === 1 ? 'résultat' : 'résultats'}` : 'Aucun résultat'),

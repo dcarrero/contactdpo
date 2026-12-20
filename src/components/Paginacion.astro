@@ -1,0 +1,31 @@
+---
+import { ruta, t, type Idioma } from '../i18n'
+
+interface Props {
+  lang: Idioma
+  n: number
+  total: number
+}
+const { lang, n, total } = Astro.props
+const d = t(lang).paginacion
+const enlace = (p: number) => (p === 1 ? ruta(lang, 'inicio') + '#recientes' : ruta(lang, 'recientes', String(p)))
+// Primera, última y las dos vecinas; el resto se resume con «…».
+const numeros = [...new Set([1, n - 2, n - 1, n, n + 1, n + 2, total])].filter((p) => p >= 1 && p <= total).sort((a, b) => a - b)
+---
+
+{total > 1 && (
+  <nav class="paginacion" aria-label={d.nav}>
+    {n > 1 ? <a class="boton secundario" href={enlace(n - 1)} rel="prev"><span class="ic ic-atras" aria-hidden="true"></span>{d.anterior}</a> : <span></span>}
+    <ol>
+      {numeros.map((p, i) => (
+        <>
+          {i > 0 && p - numeros[i - 1] > 1 && <li aria-hidden="true" class="apagado">…</li>}
+          <li>
+            <a href={enlace(p)} aria-current={p === n ? 'page' : undefined} aria-label={d.pagina(p, total)}>{p}</a>
+          </li>
+        </>
+      ))}
+    </ol>
+    {n < total ? <a class="boton secundario" href={enlace(n + 1)} rel="next">{d.siguiente}<span class="ic ic-flecha" aria-hidden="true"></span></a> : <span></span>}
+  </nav>
+)}

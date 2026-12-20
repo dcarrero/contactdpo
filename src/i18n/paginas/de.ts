@@ -123,6 +123,30 @@ const paginas: Paginas = {
     contacto: 'Autor kontaktieren',
     repositorio: 'Repository ansehen',
   },
+
+  paginacion: {
+    anterior: 'Zurück',
+    siguiente: 'Weiter',
+    pagina: (n: number, total: number) => `Seite ${n} von ${total}`,
+    titulo: (n: number) => `Aktuelle Datenpannen, Seite ${n}`,
+    nav: 'Seitennavigation',
+  },
+
+  ico: {
+    nombre: 'ICO (Vereinigtes Königreich)',
+    titulo: 'Meldungen an das ICO',
+    texto: (n: number) => `Diese Organisation hat dem ICO, der britischen Datenschutzbehörde, ${n === 1 ? 'einen Cybersicherheitsvorfall' : `${n} Cybersicherheitsvorfälle`} mit personenbezogenen Daten gemeldet.`,
+    aviso: 'Das ICO veröffentlicht nur Organisation, Branche und Daten: nicht, welche Daten betroffen waren oder wie viele Personen. Eine Meldung bedeutet nicht, dass der Vorfall schwer war; fragen Sie den DSB, ob Sie betroffen sind.',
+    uk: 'Im Vereinigten Königreich gilt die UK GDPR mit denselben Rechten wie die DSGVO. Kommt keine Antwort, ist das ICO für Beschwerden zuständig.',
+    recibida: 'Gemeldet',
+    cerrada: 'Vom ICO abgeschlossen',
+    decision: 'Ergebnis',
+    ref: 'Aktenzeichen',
+    sector: 'Branche',
+    licencia: 'Enthält Informationen des öffentlichen Sektors unter der Open Government Licence v3.0.',
+    noEncontrada: 'Diese Organisation haben wir in den Daten des ICO nicht gefunden.',
+    criterio: 'ICO (Vereinigtes Königreich): Datenpannen, die Organisationen der britischen Behörde melden, vierteljährlich veröffentlicht unter der Open Government Licence v3.0. Wir verwenden nur die als Cybersicherheitsvorfall markierten und fassen sie nach Organisation zusammen. Sie enthalten weder Beschreibung noch Datenarten.',
+  },
 }
 
 export default paginas

@@ -342,11 +342,11 @@ mark { background: #fff1b8; color: inherit; border-radius: 3px; padding: 0 0.15e
   .cabecera ul { gap: 0; justify-content: space-between; }
   .cabecera nav a { padding: 0 0.4rem; font-size: 0.85rem; }
   .cabecera nav .ic { display: none; }
-  .fila { grid-template-columns: 1fr auto; grid-template-areas: 'entidad flecha' 'fecha flecha' 'resumen flecha'; gap: 0.1rem 0.75rem; padding: 0.85rem 0.25rem; }
+  .fila { grid-template-columns: 1fr auto; grid-template-areas: 'entidad flecha' 'fecha flecha' 'resumen flecha' 'etiquetas flecha'; gap: 0.1rem 0.75rem; padding: 0.85rem 0.25rem; }
   .fila-entidad { grid-area: entidad; }
   .fila-fecha { grid-area: fecha; }
   .fila-resumen { grid-area: resumen; white-space: normal; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; }
-  .fila .etiqueta { display: none; }
+  .fila-etiquetas { grid-area: etiquetas; justify-content: flex-start; margin-top: 0.35rem; }
   .fila .ic-flecha { grid-area: flecha; }
   .portada { text-align: left; padding-top: 1.75rem; }
   .pasos li { display: grid; grid-template-columns: auto 1fr; column-gap: 0.85rem; padding: 1rem; }
@@ -375,3 +375,29 @@ mark { background: #fff1b8; color: inherit; border-radius: 3px; padding: 0 0.15e
   .solo-impresion dd { margin: 0; }
 }
 .acciones-texto { display: flex; flex-wrap: wrap; gap: 0.6rem; margin-top: 2rem; }
+
+/* Etiquetas de fuente y DPD en los listados */
+.fila-etiquetas { display: flex; flex-wrap: wrap; gap: 0.3rem; justify-content: flex-end; }
+/* Paginación */
+.paginacion { display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 0.75rem; margin-top: 1.5rem; }
+.paginacion ol { display: flex; justify-content: center; flex-wrap: wrap; gap: 0.25rem; list-style: none; margin: 0; padding: 0; }
+.paginacion ol li { display: flex; align-items: center; }
+.paginacion ol a { display: inline-flex; align-items: center; justify-content: center; min-width: 44px; min-height: 44px; border-radius: 8px; color: var(--tinta); text-decoration: none; font-variant-numeric: tabular-nums; }
+.paginacion ol a:hover { background: var(--fondo-suave); }
+.paginacion ol a[aria-current='page'] { background: var(--acento); color: #fff; font-weight: 600; }
+.paginacion .boton { gap: 0.4rem; }
+.paginacion .boton .ic { width: 16px; height: 16px; }
+@media (max-width: 40rem) {
+  .paginacion { grid-template-columns: 1fr 1fr; }
+  .paginacion ol { grid-column: 1 / -1; order: -1; }
+  .paginacion .boton { justify-content: center; }
+}
+/* Panel de notificaciones al ICO */
+.panel-ico { border: 1px solid var(--linea); border-radius: 14px; padding: 1.1rem 1.25rem; margin: 0 0 1.5rem; background: #fff; }
+.panel-ico h2 { margin: 0 0 0.4rem; font-size: 1.2rem; }
+.panel-ico p { margin: 0.4rem 0; }
+.panel-ico table { width: 100%; border-collapse: collapse; margin: 0.75rem 0; font-size: 0.9rem; }
+.panel-ico th, .panel-ico td { text-align: left; padding: 0.45rem 0.5rem; border-bottom: 1px solid var(--linea); vertical-align: top; }
+.panel-ico th { font-size: 0.72rem; letter-spacing: 0.06em; text-transform: uppercase; color: var(--apagado); font-weight: 700; }
+.panel-ico .tabla { overflow-x: auto; }
+.panel-ico .licencia { font-size: 0.8rem; color: var(--apagado); }

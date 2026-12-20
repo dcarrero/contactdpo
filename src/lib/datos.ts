@@ -38,3 +38,6 @@ export const nombresFuente: Record<Brecha['fuente'], { nombre: string; web: stri
     licencia: 'CC BY 4.0',
   },
 }
+
+/** Brechas por página en la portada y en las páginas de recientes. */
+export const POR_PAGINA = 20

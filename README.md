@@ -30,6 +30,7 @@ Son orientativas y no sustituyen el asesoramiento legal. Una traducción debe re
 
 - [brechas.es](https://brechas.es/): registro de brechas en España. El índice sale de `/datos/registro.json` y la ficha completa (qué pasó, datos, respuesta, consejo y fuentes), de su MCP público (`search_breaches`), con pausas para respetar su límite de 30 consultas por minuto. Se guarda en `src/data/brechas-es-detalle.json`; `pnpm importar --rapido` reutiliza esa copia. Sus datos no tienen licencia publicada: **pedir permiso antes de publicar la web**.
 - [Have I Been Pwned](https://haveibeenpwned.com/): lista pública de brechas, licencia CC BY 4.0 con atribución. Se omiten las brechas sensibles, de spam, inventadas o retiradas.
+- [ICO](https://ico.org.uk/action-weve-taken/complaints-and-concerns-data-sets/self-reported-personal-data-breach-cases/) (Reino Unido): casos de brechas notificados a la autoridad británica, CSV trimestral con licencia Open Government Licence v3.0. Se leen de cy.ico.org.uk (ico.org.uk rechaza a los clientes automáticos). Solo los incidentes de ciberseguridad, agrupados por entidad, en `src/data/ico.json` (`scripts/importar-ico.mjs`). No tienen ficha propia: se sirven en trozos en `/datos/ico/<letra>.json` y se muestran en la página de escribir.
 
 ## Directorio de DPD
 
