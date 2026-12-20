@@ -149,6 +149,9 @@ const paginas: Paginas = {
   },
 
   marco: {
+    avisoSuspendida: 'Hinweis: Bei unserer Prüfung hatte diese Behörde die Einreichung von Beschwerden vorübergehend ausgesetzt. Prüfen Sie ihre Seite.',
+    avisoLander: (enlace: string) => `Für private Unternehmen ist in Deutschland die Aufsichtsbehörde des jeweiligen Bundeslandes zuständig: ${enlace}.`,
+    listaLander: 'Liste der Landesdatenschutzbehörden',
     idioma: 'Sprache des Schreibens',
     idiomaAyuda: 'Standardmäßig die der Website. Ändern Sie sie, wenn die Organisation in einem anderen Land sitzt.',
     entidad: 'Wo sitzt die Organisation?',

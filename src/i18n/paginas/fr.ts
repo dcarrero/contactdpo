@@ -149,6 +149,9 @@ const paginas: Paginas = {
   },
 
   marco: {
+    avisoSuspendida: 'Attention : lors de notre vérification, cette autorité avait suspendu temporairement le dépôt des plaintes. Consultez sa page.',
+    avisoLander: (enlace: string) => `En Allemagne, les entreprises privées relèvent de l’autorité de chaque Land : ${enlace}.`,
+    listaLander: 'liste des autorités des Länder',
     idioma: 'Langue du courrier',
     idiomaAyuda: 'Par défaut, celle du site. Changez-la si l’organisme est dans un autre pays.',
     entidad: 'Où se trouve l’organisme ?',

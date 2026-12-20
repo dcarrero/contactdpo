@@ -157,6 +157,9 @@ const paginas: Paginas = {
   },
 
   marco: {
+    avisoSuspendida: 'Note: when we checked, this authority had temporarily suspended the submission of complaints. Check its page.',
+    avisoLander: (enlace: string) => `In Germany, private companies are supervised by the authority of each federal state: ${enlace}.`,
+    listaLander: 'list of the Länder authorities',
     idioma: 'Letter language',
     idiomaAyuda: 'The website language by default. Change it if the organisation is in another country.',
     entidad: 'Where is the organisation?',

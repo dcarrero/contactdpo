@@ -164,6 +164,9 @@ const paginas = {
   },
 
   marco: {
+    avisoSuspendida: 'Aviso: cuando lo comprobamos, esta autoridad tenía suspendida temporalmente la presentación de reclamaciones. Revisa su página.',
+    avisoLander: (enlace: string) => `En Alemania, de las empresas privadas se ocupa la autoridad de cada estado federado: ${enlace}.`,
+    listaLander: 'lista de autoridades de los Länder',
     idioma: 'Idioma de la carta',
     idiomaAyuda: 'Por defecto, el de la web. Cámbialo si la entidad está en otro país.',
     entidad: '¿Dónde está la entidad?',

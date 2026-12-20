@@ -40,12 +40,12 @@ for (const raiz of document.querySelectorAll<HTMLElement>('[data-generador]')) {
 
   // Autoridad ante la que reclamar: la del país donde vive la persona (art. 77 RGPD).
   const cajaAutoridad = $('[data-autoridad]')
-  const autoridades = JSON.parse(cajaAutoridad.dataset.autoridades ?? '{}') as Record<string, { n: string; s: string; r: string }>
+  const autoridades = JSON.parse(cajaAutoridad.dataset.autoridades ?? '{}') as Record<string, { n: string; s: string; r: string; v: string; l: string }>
   const conEnlace = (plantilla: string, a: { n: string; s: string; r: string }) => {
     const trozo = ($<HTMLTemplateElement>(plantilla).content.cloneNode(true) as DocumentFragment)
     const enlace = trozo.querySelector('a')!
     enlace.href = a.r
-    enlace.textContent = `${a.n} (${a.s})`
+    enlace.textContent = a.s ? `${a.n} (${a.s})` : a.n
     return trozo
   }
   const mostrarAutoridad = (ctx: Contexto) => {
@@ -53,6 +53,14 @@ for (const raiz of document.querySelectorAll<HTMLElement>('[data-generador]')) {
     const caja = $('[data-autoridad-pais]')
     caja.hidden = !propia
     if (propia) caja.replaceChildren(conEnlace('[data-plantilla-autoridad]', propia))
+    $('[data-autoridad-aviso="suspendida"]').hidden = propia?.v !== 'suspendida'
+    const lander = $('[data-autoridad-aviso="lander"]')
+    lander.hidden = propia?.v !== 'lander'
+    if (propia?.v === 'lander') {
+      const trozo = $<HTMLTemplateElement>('[data-plantilla-lander]').content.cloneNode(true) as DocumentFragment
+      trozo.querySelector('a')!.href = propia.l
+      lander.replaceChildren(trozo)
+    }
     $('[data-autoridad-generica]').hidden = Boolean(propia) || ctx.residencia === FUERA
     $('[data-autoridad-fuera]').hidden = ctx.residencia !== FUERA
     // Entidad británica y persona que vive fuera del Reino Unido: también puede ir al ICO.

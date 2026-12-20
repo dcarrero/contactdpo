@@ -23,7 +23,11 @@ const g = d.generador
 const fija = Boolean(entidad)
 const residencia = residenciaPorIdioma[lang] ?? ''
 // Solo lo que necesita el navegador para elegir la autoridad según el país de residencia.
-const datosAutoridades = JSON.stringify(Object.fromEntries(autoridades.map((a) => [a.pais, { n: a.nombre, s: a.siglas, r: a.reclamar }])))
+const datosAutoridades = JSON.stringify(
+  Object.fromEntries(
+    autoridades.map((a) => [a.pais, { n: a.nombre, s: a.siglas, r: lang === 'en' && a.reclamarEn ? a.reclamarEn : a.reclamar, v: a.aviso ?? '', l: a.listaLander ?? '' }]),
+  ),
+)
 const grupos = (['inicial', 'seguimiento'] as const).map((id) => ({
   id,
   titulo: g.grupos[id],
@@ -185,6 +189,9 @@ const enlaceUe = 'https://www.edpb.europa.eu/about-edpb/about-edpb/members_en'
         <p data-autoridad-pais hidden></p>
         <p data-autoridad-generica>{g.autoridadGenerica} <a href={enlaceUe} rel="noopener noreferrer">{g.autoridadesUe}</a>.</p>
         <p data-autoridad-fuera hidden>{d.marco.fueraAyuda} <a href={enlaceUe} rel="noopener noreferrer">{g.autoridadesUe}</a>.</p>
+        <p data-autoridad-aviso="suspendida" hidden>{d.marco.avisoSuspendida}</p>
+        <p data-autoridad-aviso="lander" hidden></p>
+        <template data-plantilla-lander><Fragment set:html={d.marco.avisoLander(`<a rel="noopener noreferrer">${d.marco.listaLander}</a>`)} /></template>
         <p data-autoridad-ico hidden></p>
         <template data-plantilla-autoridad><Fragment set:html={d.marco.autoridadDe('<a rel="noopener noreferrer"></a>')} /></template>
         <template data-plantilla-ico><Fragment set:html={d.marco.tambienIco('<a rel="noopener noreferrer"></a>')} /></template>
