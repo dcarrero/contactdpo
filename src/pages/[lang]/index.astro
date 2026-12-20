@@ -1,0 +1,45 @@
+---
+import Base from '../../layouts/Base.astro'
+import { textos, fecha } from '../../i18n/es'
+import { brechas } from '../../lib/datos'
+import { idiomas } from '../../lib/plantillas'
+
+export const getStaticPaths = () => idiomas.map((lang) => ({ params: { lang } }))
+const { lang } = Astro.params
+const recientes = brechas.slice(0, 12)
+---
+
+<Base titulo={`${textos.sitio}: pide explicaciones por tus datos filtrados`} descripcion={textos.lema} idioma={lang}>
+  <section class="portada">
+    <h1>{textos.lema}</h1>
+    <p>
+      Elige la entidad, rellena tus datos y te preparamos el correo a su Delegado de Protección de Datos
+      (DPD), con la ley citada. Lo envías tú desde tu correo. Gratis, sin registro y sin guardar nada.
+    </p>
+    <form class="buscador" role="search" data-buscador data-idioma={lang} action={`/${lang}/escribir/`}>
+      <label for="q">{textos.buscar}</label>
+      <input id="q" name="entidad" type="search" autocomplete="off" aria-describedby="q-ayuda" aria-controls="resultados" />
+      <small id="q-ayuda">{textos.buscarAyuda}</small>
+    </form>
+    <ul id="resultados" class="resultados" aria-live="polite" data-resultados></ul>
+    <p class="nota" data-vacio hidden>
+      {textos.sinResultados} <a href={`/${lang}/escribir/`} data-enlace-general>{textos.escribirSinBrecha}</a>
+    </p>
+  </section>
+
+  <section>
+    <h2>Brechas recientes</h2>
+    <ul class="lista">
+      {recientes.map((b) => (
+        <li>
+          <a href={`/${lang}/brecha/${b.id}/`}>{b.entidad}</a>
+          <span>{fecha(b.fecha)}</span>
+        </li>
+      ))}
+    </ul>
+  </section>
+</Base>
+
+<script>
+  import '../../scripts/buscador'
+</script>

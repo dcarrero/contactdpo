@@ -1,0 +1,99 @@
+---
+import { autoridadDe } from '../data/autoridades'
+import { plantillas, textos } from '../i18n/es'
+import type { Idioma } from '../lib/plantillas'
+
+interface Props {
+  idioma: Idioma
+  entidad?: string
+  /** Correo del DPD si figura en el directorio. */
+  dpd?: string | null
+  fechaAviso?: string
+  pais?: string | null
+}
+const { idioma, entidad = '', dpd = '', fechaAviso = '', pais } = Astro.props
+const autoridad = autoridadDe(pais ?? 'ES')
+const campo = (k: keyof typeof textos.campos) => textos.campos[k]
+---
+
+<section class="generador" data-generador data-idioma={idioma} aria-labelledby="generador-titulo">
+  <h2 id="generador-titulo">Prepara tu escrito</h2>
+  <p class="nota">{textos.privacidadCorta}</p>
+
+  <form autocomplete="on" novalidate>
+    <fieldset class="tipos">
+      <legend>¿Qué quieres hacer?</legend>
+      {plantillas.map((p, i) => (
+        <label class="tipo">
+          <input type="radio" name="tipo" value={p.tipo} checked={i === 0} />
+          <span>
+            <strong>{p.titulo}</strong>
+            <small>{p.descripcion}</small>
+          </span>
+        </label>
+      ))}
+    </fieldset>
+
+    <div class="campos">
+      <label>
+        {campo('entidad')}
+        <input name="entidad" value={entidad} required />
+      </label>
+      <label data-destino>
+        {textos.correoDpd}
+        <input name="dpd" type="email" value={dpd ?? ''} inputmode="email" aria-describedby="ayuda-dpd" />
+        <small id="ayuda-dpd">{dpd ? 'Comprueba que sigue siendo el correo vigente.' : textos.correoDpdAyuda}</small>
+      </label>
+      <label data-campo="nombre">
+        {campo('nombre')}
+        <input name="nombre" autocomplete="name" />
+      </label>
+      <label data-campo="correo">
+        {campo('correo')}
+        <input name="correo" type="email" autocomplete="email" inputmode="email" />
+      </label>
+      <label data-campo="documento">
+        {campo('documento')}
+        <input name="documento" autocomplete="off" aria-describedby="ayuda-documento" />
+        <small id="ayuda-documento">{textos.ayudaDocumento}</small>
+      </label>
+      <label data-campo="telefono">
+        {campo('telefono')}
+        <input name="telefono" type="tel" autocomplete="tel" />
+      </label>
+      <label data-campo="fechaAviso">
+        {campo('fechaAviso')}
+        <input name="fechaAviso" type="date" value={fechaAviso} />
+      </label>
+      <label data-campo="fechaSolicitud">
+        {campo('fechaSolicitud')}
+        <input name="fechaSolicitud" type="date" />
+      </label>
+    </div>
+  </form>
+
+  <div class="resultado" aria-live="polite">
+    <p class="asunto"><span>Asunto:</span> <strong data-asunto></strong></p>
+    <pre data-vista></pre>
+    <div class="botones">
+      <a class="boton" data-enviar hidden>{textos.abrirCorreo}</a>
+      <button class="boton secundario" type="button" data-copiar hidden>{textos.copiar}</button>
+    </div>
+    <p class="nota" data-largo hidden>{textos.largo}</p>
+    <p class="nota" data-autoridad hidden>
+      {autoridad ? (
+        <>
+          {textos.reclamarEn} <a href={autoridad.reclamar} rel="noopener noreferrer">{autoridad.nombre} ({autoridad.siglas})</a>.
+        </>
+      ) : (
+        'Preséntala ante la autoridad de protección de datos de tu país.'
+      )}
+    </p>
+    <p class="nota">{textos.plazo}</p>
+    <p class="nota">{textos.noAsesoria}</p>
+  </div>
+</section>
+
+<script>
+  import '../scripts/generador'
+</script>

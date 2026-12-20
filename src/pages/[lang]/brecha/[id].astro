@@ -1,0 +1,41 @@
+---
+import Base from '../../../layouts/Base.astro'
+import Generador from '../../../components/Generador.astro'
+import { textos, fecha } from '../../../i18n/es'
+import { brechas, nombresFuente, type Brecha } from '../../../lib/datos'
+import { idiomas, type Idioma } from '../../../lib/plantillas'
+
+export const getStaticPaths = () =>
+  idiomas.flatMap((lang) => brechas.map((b) => ({ params: { lang, id: b.id }, props: { b } })))
+
+const { b } = Astro.props as { b: Brecha }
+const lang = Astro.params.lang as Idioma
+const fuente = nombresFuente[b.fuente]
+const titulo = `Brecha de ${b.entidad}: reclama a su DPD`
+const descripcion = `Prepara el correo al Delegado de Protección de Datos de ${b.entidad} para saber si la brecha del ${fecha(b.fecha)} afecta a tus datos.`
+---
+
+<Base {titulo} {descripcion} idioma={lang}>
+  <article class="ficha">
+    <p class="miga"><a href={`/${lang}/`}>Inicio</a> › {b.entidad}</p>
+    <h1>{b.entidad}</h1>
+    <p class="meta">
+      {b.fuente === 'hibp' ? 'Añadida' : 'Aviso'} el <time datetime={b.fecha}>{fecha(b.fecha)}</time>
+      {b.fechaIncidente && <> · incidente del <time datetime={b.fechaIncidente}>{fecha(b.fechaIncidente)}</time></>}
+      {b.afectados && <> · {b.afectados.toLocaleString('es-ES')} {textos.afectados}</>}
+      {b.pendiente && <> · <strong>{textos.pendiente}</strong></>}
+    </p>
+    <blockquote lang={b.idioma}>
+      <p>{b.resumen}</p>
+    </blockquote>
+    {b.idioma !== lang && <p class="nota">{textos.fuenteIngles}</p>}
+    {b.datos.length > 0 && (
+      <p class="nota" lang={b.idioma}>Datos afectados: {b.datos.join(', ')}</p>
+    )}
+    <p class="nota">
+      {textos.fuente}: <a href={b.url} rel="noopener">{fuente.nombre}</a>{fuente.licencia && ` (${fuente.licencia})`}
+    </p>
+  </article>
+
+  <Generador idioma={lang} entidad={b.entidad} dpd={b.dpd?.correo} fechaAviso={b.fecha} pais={b.pais} />
+</Base>

@@ -1,0 +1,28 @@
+---
+import Base from '../../layouts/Base.astro'
+import { idiomas } from '../../lib/plantillas'
+
+export const getStaticPaths = () => idiomas.map((lang) => ({ params: { lang } }))
+const { lang } = Astro.params
+---
+
+<Base titulo="Privacidad" descripcion="Qué datos trata esta web: ninguno de los que escribes." idioma={lang}>
+  <article class="texto">
+    <h1>Privacidad</h1>
+    <p>
+      Esta web es un conjunto de páginas estáticas. Las plantillas se rellenan en tu navegador y no se envían a
+      ningún servidor nuestro: el botón «Abrir en mi correo» pasa el texto a tu propio programa de correo, y eres
+      tú quien decide si lo envía.
+    </p>
+    <ul>
+      <li>No hay cuentas, formularios que se envíen ni base de datos.</li>
+      <li>No usamos cookies ni guardamos nada en tu navegador.</li>
+      <li>No hay analítica ni scripts de terceros.</li>
+      <li>El buscador filtra en tu navegador un índice que se descarga entero: lo que escribes no sale de tu equipo.</li>
+    </ul>
+    <p>
+      El proveedor de alojamiento puede registrar datos técnicos de las peticiones, como la dirección IP, para
+      servir las páginas y protegerlas de ataques.
+    </p>
+  </article>
+</Base>

@@ -1,0 +1,57 @@
+# reclamaciones-dpd (nombre provisional)
+
+Web gratuita para pedir explicaciones al Delegado de Protección de Datos (DPD) de una entidad que ha sufrido una brecha. Eliges la entidad, rellenas tus datos y la web prepara el correo con la ley citada. Lo envías tú desde tu correo.
+
+## Principios
+
+- **No guarda nada.** Sitio estático: sin servidor que reciba datos, sin cookies, sin analítica, sin almacenamiento en el navegador. El texto solo sale del equipo cuando la persona lo envía desde su correo.
+- **Fuentes abiertas y citadas.** Cada ficha enlaza a la fuente de la brecha.
+- **Toda Europa.** El RGPD es común; cambian el idioma y la autoridad de control de cada país.
+
+## Plantillas
+
+En `src/i18n/<idioma>.ts`:
+
+- Reclamación por una brecha (arts. 15, 33, 34 y 82 RGPD)
+- Derecho de acceso (art. 15)
+- Derecho de supresión (art. 17)
+- Recordatorio si no responden en un mes (art. 12.3)
+- Reclamación ante la autoridad de control (art. 77), para pegar en su sede electrónica
+
+Son orientativas y no sustituyen el asesoramiento legal. Una traducción debe revisarla una persona nativa con conocimientos de protección de datos antes de publicarse.
+
+## Fuentes de brechas
+
+`pnpm importar` descarga las fuentes y genera `src/data/brechas.json` (no se versiona):
+
+- [brechas.es](https://brechas.es/): registro de brechas en España. Su índice público (`/datos/registro.json`) no incluye el correo del DPD. Sus datos no tienen licencia publicada: **pedir permiso antes de publicar la web**.
+- [Have I Been Pwned](https://haveibeenpwned.com/): lista pública de brechas, licencia CC BY 4.0 con atribución. Se omiten las brechas sensibles, de spam, inventadas o retiradas.
+
+## Directorio de DPD
+
+`src/data/dpd.json`. Cada entrada debe citar la página de la entidad donde se ha comprobado el correo (`fuente`) y la fecha (`revisado`). Se enlaza con las brechas por `brechas_es`, `hibp` o `dominio`.
+
+```json
+{ "entidad": "Ejemplo, S.A.", "pais": "ES", "correo": "dpd@ejemplo.es", "fuente": "https://ejemplo.es/privacidad", "revisado": "2026-12-20", "brechas_es": "ejemplo", "dominio": "ejemplo.es" }
+```
+
+## Autoridades de control
+
+`src/data/autoridades.ts`. Solo se añade una autoridad cuando se ha comprobado su web de reclamaciones.
+
+## Desarrollo
+
+Con Node 26 y pnpm:
+
+```bash
+pnpm install
+pnpm importar   # descarga las brechas
+pnpm dev
+pnpm build      # importa y compila en dist/
+```
+
+Se publica como archivos estáticos en Cloudflare (`wrangler.jsonc`). `public/_headers` fija una CSP sin scripts de terceros y `form-action 'none'`.
+
+## Licencia
+
+Código bajo [licencia MIT](LICENSE). Los datos de cada fuente conservan su licencia.

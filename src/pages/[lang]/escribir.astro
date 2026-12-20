@@ -1,0 +1,18 @@
+---
+import Base from '../../layouts/Base.astro'
+import Generador from '../../components/Generador.astro'
+import { idiomas, type Idioma } from '../../lib/plantillas'
+
+export const getStaticPaths = () => idiomas.map((lang) => ({ params: { lang } }))
+const lang = Astro.params.lang as Idioma
+---
+
+<Base
+  titulo="Escribe al DPD de cualquier entidad"
+  descripcion="Plantillas para ejercer tus derechos de protección de datos ante cualquier empresa u organismo, aunque no figure en nuestro registro de brechas."
+  idioma={lang}
+>
+  <h1>Escribe al DPD de cualquier entidad</h1>
+  <p>Aunque no conste una brecha, tienes derecho a saber qué datos tuyos guarda una entidad y a pedir que los borre.</p>
+  <Generador idioma={lang} />
+</Base>
