@@ -2,6 +2,7 @@
 // peticiones: el texto solo sale del equipo cuando la persona lo envía desde su propio correo.
 import { diccionarios, esIdioma } from '../i18n'
 import type { Datos, TipoPlantilla } from '../lib/plantillas'
+import { adaptar, type Marco } from '../lib/marcos'
 
 /** Algunos programas de correo cortan los enlaces mailto: de más de unos 2.000 caracteres. */
 const LIMITE_MAILTO = 2000
@@ -28,7 +29,10 @@ for (const raiz of document.querySelectorAll<HTMLElement>('[data-generador]')) {
   const entidad = $<HTMLInputElement>('input[name="entidad"]')
 
   // Desde el buscador se puede llegar con ?entidad=: solo el nombre de la empresa, nunca datos personales.
-  if (!entidad.value) entidad.value = new URLSearchParams(location.search).get('entidad') ?? ''
+  const params = new URLSearchParams(location.search)
+  if (!entidad.value) entidad.value = params.get('entidad') ?? ''
+  // Las entidades del ICO son del Reino Unido: la carta cita el UK GDPR.
+  if (params.has('ico')) $<HTMLSelectElement>('select[name="marco"]').value = 'uk'
 
   const leer = () => {
     const f = new FormData(form)
@@ -43,7 +47,10 @@ for (const raiz of document.querySelectorAll<HTMLElement>('[data-generador]')) {
       fechaSolicitud: v('fechaSolicitud'),
     }
     const plantilla = d.plantillas.find((p) => p.tipo === (v('tipo') as TipoPlantilla)) ?? d.plantillas[0]
-    return { datos, plantilla, dpd: v('dpd') }
+    const marco: Marco = v('marco') === 'uk' ? 'uk' : 'ue'
+    const asunto = adaptar(lang, marco, plantilla.asunto(datos))
+    const cuerpo = adaptar(lang, marco, plantilla.cuerpo(datos))
+    return { datos, plantilla, dpd: v('dpd'), marco, asunto, cuerpo }
   }
 
   /** Pinta un texto resaltando los huecos [como este] que faltan por rellenar. */
@@ -59,15 +66,14 @@ for (const raiz of document.querySelectorAll<HTMLElement>('[data-generador]')) {
   }
 
   const actualizar = () => {
-    const { datos, plantilla, dpd } = leer()
+    const { datos, plantilla, dpd, marco, asunto, cuerpo } = leer()
     for (const campo of raiz.querySelectorAll<HTMLElement>('[data-campo]'))
       campo.hidden = !plantilla.campos.includes(campo.dataset.campo as keyof Datos)
     for (const x of raiz.querySelectorAll<HTMLElement>('[data-destino]')) x.hidden = !plantilla.porCorreo
     $('[data-titulo-destino]').textContent = plantilla.porCorreo ? g.paso2 : g.paso2Autoridad
     $('[data-autoridad]').hidden = plantilla.porCorreo
-
-    const asunto = plantilla.asunto(datos)
-    const cuerpo = plantilla.cuerpo(datos)
+    $('[data-autoridad-uk]').hidden = marco !== 'uk'
+    $('[data-autoridad-ue]').hidden = marco === 'uk'
     pintar($('[data-asunto]'), asunto)
     pintar($('[data-para]'), esCorreo(dpd) ? dpd : g.sinDpd)
     pintar(vista, cuerpo)
@@ -122,9 +128,9 @@ for (const raiz of document.querySelectorAll<HTMLElement>('[data-generador]')) {
   if (!navigator.clipboard) for (const b of copias) b.hidden = true
   for (const boton of copias)
     boton.addEventListener('click', async () => {
-      const { datos, plantilla, dpd } = leer()
+      const { dpd, asunto, cuerpo } = leer()
       const que = boton.dataset.copiar
-      const texto = que === 'dpd' ? dpd : que === 'asunto' ? plantilla.asunto(datos) : plantilla.cuerpo(datos)
+      const texto = que === 'dpd' ? dpd : que === 'asunto' ? asunto : cuerpo
       await navigator.clipboard.writeText(texto)
       const etiqueta = boton.querySelector<HTMLElement>('[data-copiar-texto]')!
       const antes = etiqueta.textContent

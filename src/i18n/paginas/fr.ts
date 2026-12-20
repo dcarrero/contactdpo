@@ -147,6 +147,15 @@ const paginas: Paginas = {
     noEncontrada: 'Nous n’avons pas trouvé cet organisme dans les données de l’ICO.',
     criterio: 'ICO (Royaume-Uni) : violations notifiées par les organisations à l’autorité britannique, publiées chaque trimestre sous Open Government Licence v3.0. Nous ne retenons que les incidents de cybersécurité, regroupés par organisme. Elles ne contiennent ni description ni types de données.',
   },
+
+  marco: {
+    etiqueta: 'Droit applicable',
+    ue: 'Union européenne (RGPD)',
+    uk: 'Royaume-Uni (UK GDPR)',
+    ayuda:
+      'Choisissez Royaume-Uni si l’organisme y est établi : le courrier citera le UK GDPR et le Data Protection Act 2018, et la réclamation ira à l’ICO.',
+    autoridadUk: (enlace: string) => `Copiez-le dans votre réclamation auprès de l’${enlace}. Joignez votre demande et la preuve de son envoi.`,
+  },
 }
 
 export default paginas

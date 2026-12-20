@@ -155,6 +155,15 @@ const paginas: Paginas = {
     noEncontrada: 'We could not find this organisation in the ICO data.',
     criterio: 'ICO (United Kingdom): breach cases that organisations report to the UK authority, published quarterly under the Open Government Licence v3.0. We only use those flagged as cyber security incidents and group them by organisation. They include no description or data types.',
   },
+
+  marco: {
+    etiqueta: 'Applicable law',
+    ue: 'European Union (GDPR)',
+    uk: 'United Kingdom (UK GDPR)',
+    ayuda:
+      'Choose United Kingdom if the organisation is based there: the letter will cite the UK GDPR and the Data Protection Act 2018, and complaints go to the ICO.',
+    autoridadUk: (enlace: string) => `Copy it into your complaint to the ${enlace}. Attach your request and proof that you sent it.`,
+  },
 }
 
 export default paginas

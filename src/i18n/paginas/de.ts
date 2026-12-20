@@ -147,6 +147,15 @@ const paginas: Paginas = {
     noEncontrada: 'Diese Organisation haben wir in den Daten des ICO nicht gefunden.',
     criterio: 'ICO (Vereinigtes Königreich): Datenpannen, die Organisationen der britischen Behörde melden, vierteljährlich veröffentlicht unter der Open Government Licence v3.0. Wir verwenden nur die als Cybersicherheitsvorfall markierten und fassen sie nach Organisation zusammen. Sie enthalten weder Beschreibung noch Datenarten.',
   },
+
+  marco: {
+    etiqueta: 'Anwendbares Recht',
+    ue: 'Europäische Union (DSGVO)',
+    uk: 'Vereinigtes Königreich (UK GDPR)',
+    ayuda:
+      'Wählen Sie Vereinigtes Königreich, wenn die Organisation dort sitzt: Das Schreiben nennt dann die UK GDPR und den Data Protection Act 2018, Beschwerden gehen an das ICO.',
+    autoridadUk: (enlace: string) => `Kopieren Sie ihn in Ihre Beschwerde beim ${enlace}. Fügen Sie Ihre Anfrage und einen Versandnachweis bei.`,
+  },
 }
 
 export default paginas

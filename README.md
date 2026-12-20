@@ -24,6 +24,9 @@ En `src/i18n/<idioma>.ts`:
 
 Son orientativas y no sustituyen el asesoramiento legal. Una traducción debe revisarla una persona nativa con conocimientos de protección de datos antes de publicarse.
 
+Variante para el Reino Unido: el generador tiene un selector de normativa (UE o Reino Unido). Con «Reino Unido», `src/lib/marcos.ts` cambia en el texto el RGPD por el UK GDPR y la Data Protection Act 2018, y la autoridad de control por el ICO. Se elige solo al llegar desde una entidad del ICO. Los artículos citados conservan su número en el UK GDPR. Pendiente de revisión jurídica británica.
+
+
 ## Fuentes de brechas
 
 `pnpm importar` descarga las fuentes y genera `src/data/brechas.json` (no se versiona):

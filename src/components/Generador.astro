@@ -1,5 +1,6 @@
 ---
 import { autoridadDe } from '../data/autoridades'
+import { ico } from '../lib/marcos'
 import { t, type Idioma } from '../i18n'
 
 interface Props {
@@ -19,6 +20,7 @@ const d = t(lang)
 const g = d.generador
 const autoridad = autoridadDe(pais ?? '')
 const fija = Boolean(entidad)
+const marco = pais === 'GB' ? 'uk' : 'ue'
 const grupos = (['inicial', 'seguimiento'] as const).map((id) => ({
   id,
   titulo: g.grupos[id],
@@ -82,6 +84,14 @@ const enlaceUe = 'https://www.edpb.europa.eu/about-edpb/about-edpb/members_en'
             <input id="g-dpd" name="dpd" type="email" value={dpd ?? ''} inputmode="email" autocomplete="off" placeholder={g.ejemplos.dpd} aria-describedby="ayuda-dpd error-dpd" data-validar="correo" />
             <p class="error" id="error-dpd" hidden><span class="ic ic-alerta" aria-hidden="true"></span> {g.errorCorreo}</p>
           </div>
+        </div>
+        <div class="campo">
+          <label for="marco">{d.marco.etiqueta}</label>
+          <select id="marco" name="marco" aria-describedby="marco-ayuda">
+            <option value="ue" selected={marco === 'ue'}>{d.marco.ue}</option>
+            <option value="uk" selected={marco === 'uk'}>{d.marco.uk}</option>
+          </select>
+          <p id="marco-ayuda" class="ayuda">{d.marco.ayuda}</p>
         </div>
       </fieldset>
 
@@ -158,11 +168,14 @@ const enlaceUe = 'https://www.edpb.europa.eu/about-edpb/about-edpb/members_en'
       <p class="visualmente-oculto" aria-live="polite" data-anuncio></p>
       <p class="ayuda" data-largo hidden>{g.largo}</p>
       <p class="ayuda" data-autoridad hidden>
+        <span data-autoridad-uk hidden><Fragment set:html={d.marco.autoridadUk(`<a href="${ico.reclamar}" rel="noopener noreferrer">${ico.nombre} (${ico.siglas})</a>`)} /></span>
+        <span data-autoridad-ue>
         {autoridad ? (
           <Fragment set:html={g.autoridad(`<a href="${autoridad.reclamar}" rel="noopener noreferrer">${autoridad.nombre} (${autoridad.siglas})</a>`)} />
         ) : (
           <>{g.autoridadGenerica} <a href={enlaceUe} rel="noopener noreferrer">{g.autoridadesUe}</a>.</>
         )}
+        </span>
       </p>
 
       <div class="acciones-extra">

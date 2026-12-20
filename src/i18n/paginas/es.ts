@@ -162,6 +162,15 @@ const paginas = {
     noEncontrada: 'No hemos encontrado esta entidad en los datos del ICO.',
     criterio: 'ICO (Reino Unido): casos de brechas que las organizaciones notifican a la autoridad británica, publicados cada trimestre con licencia Open Government Licence v3.0. Solo usamos los marcados como incidente de ciberseguridad y los agrupamos por entidad. No incluyen descripción ni tipos de datos.',
   },
+
+  marco: {
+    etiqueta: 'Normativa aplicable',
+    ue: 'Unión Europea (RGPD)',
+    uk: 'Reino Unido (UK GDPR)',
+    ayuda:
+      'Elige Reino Unido si la entidad está allí: la carta citará el UK GDPR y la Data Protection Act 2018, y la reclamación irá al ICO.',
+    autoridadUk: (enlace: string) => `Cópialo en tu reclamación ante el ${enlace}. Adjunta tu solicitud y la prueba de que la enviaste.`,
+  },
 }
 
 export type Paginas = typeof paginas
