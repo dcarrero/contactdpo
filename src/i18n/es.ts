@@ -10,6 +10,13 @@ export const fecha = (iso: string) => {
   return a && m && d ? `${d} de ${meses[m - 1]} de ${a}` : ''
 }
 
+const mesesCortos = ['ene', 'feb', 'mar', 'abr', 'may', 'jun', 'jul', 'ago', 'sept', 'oct', 'nov', 'dic']
+
+export const fechaCorta = (iso: string) => {
+  const [a, m, d] = iso.split('-').map(Number)
+  return a && m && d ? `${d} ${mesesCortos[m - 1]} ${a}` : ''
+}
+
 const o = (valor: string, hueco: string) => valor.trim() || `[${hueco}]`
 
 /** Bloque de identificación al pie. El documento y el teléfono solo aparecen si se rellenan. */
@@ -145,7 +152,7 @@ ${o(d.nombre, 'nombre y apellidos')}`,
 export const textos = {
   sitio: 'Reclamaciones al DPD',
   lema: 'Pregunta a quien ha filtrado tus datos qué ha pasado con ellos.',
-  buscar: 'Busca la empresa u organismo',
+  buscar: 'Empresa u organismo',
   buscarAyuda: 'Por nombre o dominio. Incluye las brechas de brechas.es y Have I Been Pwned.',
   sinResultados: 'No encontramos esa entidad. Puedes escribir igualmente a su DPD con la plantilla general.',
   escribirSinBrecha: 'Escribir a cualquier entidad',

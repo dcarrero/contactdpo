@@ -1,39 +1,67 @@
 ---
 import Base from '../../layouts/Base.astro'
-import { textos, fecha } from '../../i18n/es'
-import { brechas } from '../../lib/datos'
+import Pasos from '../../components/Pasos.astro'
+import { textos, fechaCorta } from '../../i18n/es'
+import { brechas, nombresFuente } from '../../lib/datos'
 import { idiomas } from '../../lib/plantillas'
 
 export const getStaticPaths = () => idiomas.map((lang) => ({ params: { lang } }))
 const { lang } = Astro.params
-const recientes = brechas.slice(0, 12)
+const recientes = brechas.slice(0, 15)
+const total = brechas.length.toLocaleString('es-ES')
 ---
 
 <Base titulo={`${textos.sitio}: pide explicaciones por tus datos filtrados`} descripcion={textos.lema} idioma={lang}>
   <section class="portada">
+    <p class="antetitulo">Gratis · Sin registro · Sin guardar tus datos</p>
     <h1>{textos.lema}</h1>
-    <p>
-      Elige la entidad, rellena tus datos y te preparamos el correo a su Delegado de Protección de Datos
-      (DPD), con la ley citada. Lo envías tú desde tu correo. Gratis, sin registro y sin guardar nada.
+    <p class="entradilla">
+      Busca la entidad, rellena tus datos y te preparamos el escrito a su Delegado de Protección de Datos
+      con la ley citada. Lo envías tú, desde tu correo.
     </p>
+
     <form class="buscador" role="search" data-buscador data-idioma={lang} action={`/${lang}/escribir/`}>
-      <label for="q">{textos.buscar}</label>
-      <input id="q" name="entidad" type="search" autocomplete="off" aria-describedby="q-ayuda" aria-controls="resultados" />
-      <small id="q-ayuda">{textos.buscarAyuda}</small>
+      <label for="q" class="visualmente-oculto">{textos.buscar}</label>
+      <div class="buscador-caja">
+        <span class="ic ic-lupa" aria-hidden="true"></span>
+        <input
+          id="q"
+          name="entidad"
+          type="search"
+          autocomplete="off"
+          spellcheck="false"
+          placeholder={textos.buscar}
+          aria-describedby="q-ayuda"
+          aria-controls="resultados"
+        />
+      </div>
+      <p id="q-ayuda" class="ayuda">Entre {total} brechas de brechas.es y Have I Been Pwned. Lo que escribes no sale de tu navegador.</p>
     </form>
-    <ul id="resultados" class="resultados" aria-live="polite" data-resultados></ul>
-    <p class="nota" data-vacio hidden>
-      {textos.sinResultados} <a href={`/${lang}/escribir/`} data-enlace-general>{textos.escribirSinBrecha}</a>
-    </p>
+    <p class="visualmente-oculto" role="status" data-estado></p>
+    <ul id="resultados" class="filas" data-resultados hidden></ul>
+    <div class="vacio" data-vacio hidden>
+      <p>{textos.sinResultados}</p>
+      <a class="boton secundario" href={`/${lang}/escribir/`} data-enlace-general>{textos.escribirSinBrecha} →</a>
+    </div>
   </section>
 
-  <section>
-    <h2>Brechas recientes</h2>
-    <ul class="lista">
+  <Pasos />
+
+  <section aria-labelledby="recientes">
+    <div class="seccion-cabecera">
+      <h2 id="recientes">Brechas recientes</h2>
+      <a href={`/${lang}/escribir/`}>¿No está la tuya? Escribe a cualquier entidad →</a>
+    </div>
+    <ul class="filas">
       {recientes.map((b) => (
         <li>
-          <a href={`/${lang}/brecha/${b.id}/`}>{b.entidad}</a>
-          <span>{fecha(b.fecha)}</span>
+          <a class="fila" href={`/${lang}/brecha/${b.id}/`}>
+            <span class="fila-fecha"><time datetime={b.fecha}>{fechaCorta(b.fecha)}</time></span>
+            <span class="fila-entidad">{b.entidad}</span>
+            <span class="fila-resumen">{b.idioma === 'es' ? b.resumen : b.datos.slice(0, 3).join(', ')}</span>
+            <span class="etiqueta">{nombresFuente[b.fuente].nombre}</span>
+            <span class="ic ic-flecha" aria-hidden="true"></span>
+          </a>
         </li>
       ))}
     </ul>

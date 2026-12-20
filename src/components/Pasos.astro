@@ -1,0 +1,20 @@
+---
+const pasos = [
+  { t: 'Busca la entidad', d: 'La empresa u organismo que ha sufrido la brecha o que tiene tus datos.' },
+  { t: 'Elige y rellena', d: 'Reclamación, acceso, supresión o recordatorio. Ves el escrito mientras escribes.' },
+  { t: 'Envíalo tú', d: 'Se abre en tu correo, ya dirigido al DPD. Tienen un mes para responder.' },
+]
+---
+
+<section class="pasos" aria-labelledby="pasos-titulo">
+  <h2 id="pasos-titulo" class="visualmente-oculto">Cómo funciona</h2>
+  <ol>
+    {pasos.map((p, i) => (
+      <li>
+        <span class="pasos-numero" aria-hidden="true">{i + 1}</span>
+        <h3>{p.t}</h3>
+        <p>{p.d}</p>
+      </li>
+    ))}
+  </ol>
+</section>

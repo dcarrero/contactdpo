@@ -12,30 +12,53 @@ const { b } = Astro.props as { b: Brecha }
 const lang = Astro.params.lang as Idioma
 const fuente = nombresFuente[b.fuente]
 const titulo = `Brecha de ${b.entidad}: reclama a su DPD`
-const descripcion = `Prepara el correo al Delegado de Protección de Datos de ${b.entidad} para saber si la brecha del ${fecha(b.fecha)} afecta a tus datos.`
+const descripcion = `Prepara el escrito al Delegado de Protección de Datos de ${b.entidad} para saber si la brecha del ${fecha(b.fecha)} afecta a tus datos.`
 ---
 
 <Base {titulo} {descripcion} idioma={lang}>
-  <article class="ficha">
-    <p class="miga"><a href={`/${lang}/`}>Inicio</a> › {b.entidad}</p>
+  <a class="volver" href={`/${lang}/`}><span class="ic ic-atras" aria-hidden="true"></span> Buscar otra entidad</a>
+
+  <header class="ficha-cabecera">
+    <p class="antetitulo">Brecha de datos</p>
     <h1>{b.entidad}</h1>
-    <p class="meta">
-      {b.fuente === 'hibp' ? 'Añadida' : 'Aviso'} el <time datetime={b.fecha}>{fecha(b.fecha)}</time>
-      {b.fechaIncidente && <> · incidente del <time datetime={b.fechaIncidente}>{fecha(b.fechaIncidente)}</time></>}
-      {b.afectados && <> · {b.afectados.toLocaleString('es-ES')} {textos.afectados}</>}
-      {b.pendiente && <> · <strong>{textos.pendiente}</strong></>}
-    </p>
-    <blockquote lang={b.idioma}>
-      <p>{b.resumen}</p>
-    </blockquote>
-    {b.idioma !== lang && <p class="nota">{textos.fuenteIngles}</p>}
+    <ul class="datos-clave">
+      <li>
+        <span class="datos-clave-nombre">{b.fuente === 'hibp' ? 'Publicada' : 'Aviso'}</span>
+        <time datetime={b.fecha}>{fecha(b.fecha)}</time>
+      </li>
+      {b.fechaIncidente && (
+        <li>
+          <span class="datos-clave-nombre">Incidente</span>
+          <time datetime={b.fechaIncidente}>{fecha(b.fechaIncidente)}</time>
+        </li>
+      )}
+      {b.afectados && (
+        <li>
+          <span class="datos-clave-nombre">Cuentas</span>
+          {b.afectados.toLocaleString('es-ES')}
+        </li>
+      )}
+      <li>
+        <span class="datos-clave-nombre">DPD</span>
+        {b.dpd ? <span class="ok">Correo comprobado</span> : <span class="apagado">Correo por localizar</span>}
+      </li>
+    </ul>
+    {b.pendiente && <p class="aviso-pendiente">{textos.pendiente}: la entidad aún no ha aclarado qué datos se vieron afectados.</p>}
+  </header>
+
+  <section class="ficha-resumen" aria-labelledby="que-paso">
+    <h2 id="que-paso">Qué se sabe</h2>
+    <p lang={b.idioma} class="serif">{b.resumen}</p>
+    {b.idioma !== lang && <p class="ayuda">{textos.fuenteIngles}</p>}
     {b.datos.length > 0 && (
-      <p class="nota" lang={b.idioma}>Datos afectados: {b.datos.join(', ')}</p>
+      <ul class="chips" lang={b.idioma} aria-label="Datos afectados">
+        {b.datos.map((d) => <li>{d}</li>)}
+      </ul>
     )}
-    <p class="nota">
+    <p class="ayuda">
       {textos.fuente}: <a href={b.url} rel="noopener">{fuente.nombre}</a>{fuente.licencia && ` (${fuente.licencia})`}
     </p>
-  </article>
+  </section>
 
-  <Generador idioma={lang} entidad={b.entidad} dpd={b.dpd?.correo} fechaAviso={b.fecha} pais={b.pais} />
+  <Generador idioma={lang} entidad={b.entidad} dpd={b.dpd?.correo} dpdFuente={b.dpd?.comprobado} fechaAviso={b.fecha} pais={b.pais} />
 </Base>

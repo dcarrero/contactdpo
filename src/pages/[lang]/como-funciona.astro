@@ -1,0 +1,58 @@
+---
+import Base from '../../layouts/Base.astro'
+import Pasos from '../../components/Pasos.astro'
+import { autoridades } from '../../data/autoridades'
+import { idiomas } from '../../lib/plantillas'
+
+export const getStaticPaths = () => idiomas.map((lang) => ({ params: { lang } }))
+const { lang } = Astro.params
+const aepd = autoridades.find((a) => a.pais === 'ES')!
+---
+
+<Base
+  titulo="Cómo reclamar al DPD tras una brecha de datos"
+  descripcion="Qué es el Delegado de Protección de Datos, qué puedes pedirle tras una brecha, cuánto tiene para responder y qué hacer si no contesta."
+  idioma={lang}
+  ancho="lectura"
+>
+  <article class="texto">
+    <p class="antetitulo">Cómo funciona</p>
+    <h1>Cómo reclamar al DPD tras una brecha</h1>
+    <p class="entradilla">
+      Si una entidad ha perdido el control de tus datos, tienes derecho a saber qué ha pasado con ellos. El
+      Reglamento General de Protección de Datos (RGPD) se aplica igual en toda la Unión Europea.
+    </p>
+
+    <Pasos />
+
+    <h2>¿Quién es el DPD?</h2>
+    <p>
+      El Delegado de Protección de Datos (DPD) es la persona que supervisa cómo trata la entidad los datos
+      personales y atiende a quienes ejercen sus derechos. Los organismos públicos y muchas empresas están
+      obligados a tener uno y a publicar cómo contactarlo (artículos 37 a 39 del RGPD). Suele figurar en la
+      política de privacidad.
+    </p>
+
+    <h2>Qué puedes pedir</h2>
+    <ul class="lista-check">
+      <li><strong>Acceso</strong> (art. 15): una copia de tus datos, para qué los usan y con quién los comparten.</li>
+      <li><strong>Información sobre la brecha</strong>: si te afecta, qué datos y qué medidas han tomado. Si la brecha supone un riesgo alto, deben comunicártelo (art. 34).</li>
+      <li><strong>Supresión</strong> (art. 17): que borren tus datos si ya no tienen motivo para conservarlos.</li>
+    </ul>
+
+    <h2>Plazos</h2>
+    <p>
+      La entidad debe responder en un mes. Puede ampliarlo dos meses más si lo justifica y te lo comunica dentro
+      del primer mes (art. 12.3). Responder es gratis.
+    </p>
+
+    <h2>Si no contesta</h2>
+    <p>
+      Envía un recordatorio y, si sigue sin responder, presenta una reclamación ante la autoridad de control
+      (art. 77). En España es la <a href={aepd.reclamar} rel="noopener noreferrer">{aepd.nombre}</a>. Adjunta
+      tu solicitud y la prueba de que la enviaste.
+    </p>
+
+    <p><a class="boton" href={`/${lang}/`}>Buscar una entidad</a></p>
+  </article>
+</Base>

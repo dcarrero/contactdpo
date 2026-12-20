@@ -8,96 +8,121 @@ interface Props {
   entidad?: string
   /** Correo del DPD si figura en el directorio. */
   dpd?: string | null
+  /** Página de la entidad donde se comprobó el correo. */
+  dpdFuente?: string | null
   fechaAviso?: string
   pais?: string | null
 }
-const { idioma, entidad = '', dpd = '', fechaAviso = '', pais } = Astro.props
+const { idioma, entidad = '', dpd = '', dpdFuente, fechaAviso = '', pais } = Astro.props
 const autoridad = autoridadDe(pais ?? 'ES')
 const campo = (k: keyof typeof textos.campos) => textos.campos[k]
 ---
 
 <section class="generador" data-generador data-idioma={idioma} aria-labelledby="generador-titulo">
-  <h2 id="generador-titulo">Prepara tu escrito</h2>
-  <p class="nota">{textos.privacidadCorta}</p>
+  <div class="generador-cabecera">
+    <h2 id="generador-titulo">Prepara tu escrito</h2>
+    <p class="nota-privada"><span class="ic ic-candado" aria-hidden="true"></span> {textos.privacidadCorta}</p>
+  </div>
 
-  <form autocomplete="on" novalidate>
-    <fieldset class="tipos">
-      <legend>¿Qué quieres hacer?</legend>
-      {plantillas.map((p, i) => (
-        <label class="tipo">
-          <input type="radio" name="tipo" value={p.tipo} checked={i === 0} />
-          <span>
-            <strong>{p.titulo}</strong>
-            <small>{p.descripcion}</small>
-          </span>
-        </label>
-      ))}
-    </fieldset>
+  <div class="generador-rejilla">
+    <form class="generador-form" autocomplete="on" novalidate>
+      <fieldset class="paso">
+        <legend><span class="paso-numero" aria-hidden="true">1</span> ¿Qué quieres pedir?</legend>
+        <div class="tipos">
+          {plantillas.map((p, i) => (
+            <label class="tipo">
+              <input type="radio" name="tipo" value={p.tipo} checked={i === 0} />
+              <span class="tipo-texto">
+                <strong>{p.titulo}</strong>
+                <small>{p.descripcion}</small>
+              </span>
+            </label>
+          ))}
+        </div>
+      </fieldset>
 
-    <div class="campos">
-      <label>
-        {campo('entidad')}
-        <input name="entidad" value={entidad} required />
-      </label>
-      <label data-destino>
-        {textos.correoDpd}
-        <input name="dpd" type="email" value={dpd ?? ''} inputmode="email" aria-describedby="ayuda-dpd" />
-        <small id="ayuda-dpd">{dpd ? 'Comprueba que sigue siendo el correo vigente.' : textos.correoDpdAyuda}</small>
-      </label>
-      <label data-campo="nombre">
-        {campo('nombre')}
-        <input name="nombre" autocomplete="name" />
-      </label>
-      <label data-campo="correo">
-        {campo('correo')}
-        <input name="correo" type="email" autocomplete="email" inputmode="email" />
-      </label>
-      <label data-campo="documento">
-        {campo('documento')}
-        <input name="documento" autocomplete="off" aria-describedby="ayuda-documento" />
-        <small id="ayuda-documento">{textos.ayudaDocumento}</small>
-      </label>
-      <label data-campo="telefono">
-        {campo('telefono')}
-        <input name="telefono" type="tel" autocomplete="tel" />
-      </label>
-      <label data-campo="fechaAviso">
-        {campo('fechaAviso')}
-        <input name="fechaAviso" type="date" value={fechaAviso} />
-      </label>
-      <label data-campo="fechaSolicitud">
-        {campo('fechaSolicitud')}
-        <input name="fechaSolicitud" type="date" />
-      </label>
+      <fieldset class="paso">
+        <legend><span class="paso-numero" aria-hidden="true">2</span> Destinatario y tus datos</legend>
+        <div class="campos">
+          <div class="campo">
+            <label for="g-entidad">{campo('entidad')}</label>
+            <input id="g-entidad" name="entidad" value={entidad} />
+          </div>
+          <div class="campo" data-destino>
+            <label for="g-dpd">{textos.correoDpd}</label>
+            <input id="g-dpd" name="dpd" type="email" value={dpd ?? ''} inputmode="email" autocomplete="off" aria-describedby="ayuda-dpd error-dpd" />
+            <p class="ayuda" id="ayuda-dpd">
+              {dpd && dpdFuente ? (
+                <>Comprobado en <a href={dpdFuente} rel="noopener noreferrer">su política de privacidad</a>.</>
+              ) : (
+                textos.correoDpdAyuda
+              )}
+            </p>
+            <p class="error" id="error-dpd" data-error-dpd hidden>Revisa el correo: no parece una dirección válida.</p>
+          </div>
+          <div class="campo" data-campo="nombre">
+            <label for="g-nombre">{campo('nombre')}</label>
+            <input id="g-nombre" name="nombre" autocomplete="name" />
+          </div>
+          <div class="campo" data-campo="correo">
+            <label for="g-correo">{campo('correo')}</label>
+            <input id="g-correo" name="correo" type="email" autocomplete="email" inputmode="email" />
+          </div>
+          <div class="campo" data-campo="documento">
+            <label for="g-documento">{campo('documento')}</label>
+            <input id="g-documento" name="documento" autocomplete="off" aria-describedby="ayuda-documento" />
+            <p class="ayuda" id="ayuda-documento">{textos.ayudaDocumento}</p>
+          </div>
+          <div class="campo" data-campo="telefono">
+            <label for="g-telefono">{campo('telefono')}</label>
+            <input id="g-telefono" name="telefono" type="tel" autocomplete="tel" />
+          </div>
+          <div class="campo" data-campo="fechaAviso">
+            <label for="g-aviso">{campo('fechaAviso')}</label>
+            <input id="g-aviso" name="fechaAviso" type="date" value={fechaAviso} />
+          </div>
+          <div class="campo" data-campo="fechaSolicitud">
+            <label for="g-solicitud">{campo('fechaSolicitud')}</label>
+            <input id="g-solicitud" name="fechaSolicitud" type="date" />
+          </div>
+        </div>
+      </fieldset>
+    </form>
+
+    <div class="paso resultado">
+      <h3 class="paso-titulo"><span class="paso-numero" aria-hidden="true">3</span> Revisa y envía</h3>
+      <div class="carta">
+        <dl class="solo-impresion">
+          <dt>{textos.impresoPara}</dt><dd data-impreso-para></dd>
+          <dt>{textos.impresoFecha}</dt><dd data-impreso-fecha></dd>
+        </dl>
+        <p class="carta-asunto"><span>Asunto</span> <strong data-asunto></strong></p>
+        <pre class="carta-cuerpo" data-vista tabindex="0" aria-label="Texto del escrito"></pre>
+      </div>
+      <div class="acciones">
+        <a class="boton" data-enviar hidden><span class="ic ic-sobre" aria-hidden="true"></span> {textos.abrirCorreo}</a>
+        <button class="boton secundario" type="button" data-copiar hidden><span class="ic ic-copiar" aria-hidden="true"></span> <span data-copiar-texto aria-live="polite">{textos.copiar}</span></button>
+      </div>
+      <p class="ayuda" data-sin-dpd hidden>Añade el correo del DPD para abrirlo en tu correo, o copia el texto.</p>
+      <p class="ayuda" data-largo hidden>{textos.largo}</p>
+      <p class="ayuda" data-autoridad hidden>
+        {autoridad ? (
+          <>
+            {textos.reclamarEn} <a href={autoridad.reclamar} rel="noopener noreferrer">{autoridad.nombre} ({autoridad.siglas})</a>.
+          </>
+        ) : (
+          'Preséntala ante la autoridad de protección de datos de tu país.'
+        )}
+      </p>
+      <div class="acciones-extra">
+        <button class="enlace-boton" type="button" data-imprimir><span class="ic ic-imprimir" aria-hidden="true"></span> {textos.imprimir}</button>
+        <button class="enlace-boton" type="button" data-recordar aria-describedby="ayuda-recordar"><span class="ic ic-calendario" aria-hidden="true"></span> {textos.recordar}</button>
+      </div>
+      <p class="ayuda" id="ayuda-recordar">{textos.recordarAyuda}</p>
+      <div class="plazo">
+        <p><strong>Plazo: un mes.</strong> {textos.plazo.replace('La entidad debe responder en un mes. ', '')}</p>
+      </div>
     </div>
-  </form>
-
-  <div class="resultado" aria-live="polite">
-    <dl class="solo-impresion">
-      <dt>{textos.impresoPara}</dt><dd data-impreso-para></dd>
-      <dt>{textos.impresoFecha}</dt><dd data-impreso-fecha></dd>
-    </dl>
-    <p class="asunto"><span>Asunto:</span> <strong data-asunto></strong></p>
-    <pre data-vista></pre>
-    <div class="botones">
-      <a class="boton" data-enviar hidden>{textos.abrirCorreo}</a>
-      <button class="boton secundario" type="button" data-copiar hidden>{textos.copiar}</button>
-      <button class="boton secundario" type="button" data-imprimir>{textos.imprimir}</button>
-      <button class="boton secundario" type="button" data-recordar aria-describedby="ayuda-recordar">{textos.recordar}</button>
-    </div>
-    <p class="nota" id="ayuda-recordar">{textos.recordarAyuda}</p>
-    <p class="nota" data-largo hidden>{textos.largo}</p>
-    <p class="nota" data-autoridad hidden>
-      {autoridad ? (
-        <>
-          {textos.reclamarEn} <a href={autoridad.reclamar} rel="noopener noreferrer">{autoridad.nombre} ({autoridad.siglas})</a>.
-        </>
-      ) : (
-        'Preséntala ante la autoridad de protección de datos de tu país.'
-      )}
-    </p>
-    <p class="nota">{textos.plazo}</p>
-    <p class="nota">{textos.noAsesoria}</p>
   </div>
 </section>
 

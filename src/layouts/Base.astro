@@ -1,4 +1,6 @@
 ---
+import '@fontsource-variable/inter'
+import '@fontsource-variable/source-serif-4'
 import '../styles/global.css'
 import { textos } from '../i18n/es'
 import { nombresFuente } from '../lib/datos'
@@ -8,9 +10,17 @@ interface Props {
   descripcion: string
   idioma?: string
   indexar?: boolean
+  /** Las páginas de contenido usan una columna estrecha para leer mejor. */
+  ancho?: 'normal' | 'lectura'
 }
-const { titulo, descripcion, idioma = 'es', indexar = true } = Astro.props
+const { titulo, descripcion, idioma = 'es', indexar = true, ancho = 'normal' } = Astro.props
 const canonica = new URL(Astro.url.pathname, Astro.site)
+const ruta = Astro.url.pathname
+const enlaces = [
+  { href: `/${idioma}/escribir/`, texto: 'Escribir a un DPD', icono: 'sobre' },
+  { href: `/${idioma}/como-funciona/`, texto: 'Cómo funciona', icono: 'ayuda' },
+  { href: `/${idioma}/privacidad/`, texto: 'Privacidad', icono: 'candado' },
+]
 ---
 
 <!doctype html>
@@ -18,9 +28,12 @@ const canonica = new URL(Astro.url.pathname, Astro.site)
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#ffffff" />
+    <meta name="color-scheme" content="light" />
     <title>{titulo}</title>
     <meta name="description" content={descripcion} />
     <link rel="canonical" href={canonica} />
+    <link rel="icon" href="/icono.svg" type="image/svg+xml" />
     {!indexar && <meta name="robots" content="noindex" />}
     <meta name="referrer" content="no-referrer" />
     <meta property="og:title" content={titulo} />
@@ -29,25 +42,46 @@ const canonica = new URL(Astro.url.pathname, Astro.site)
   <body>
     <a class="saltar" href="#contenido">Saltar al contenido</a>
     <header class="cabecera">
-      <a class="marca" href={`/${idioma}/`}>{textos.sitio}</a>
-      <nav aria-label="Principal">
-        <a href={`/${idioma}/escribir/`}>{textos.escribirSinBrecha}</a>
-        <a href={`/${idioma}/privacidad/`}>Privacidad</a>
-      </nav>
+      <div class="envoltura cabecera-fila">
+        <a class="marca" href={`/${idioma}/`} aria-label={`${textos.sitio}, inicio`}>
+          <img src="/icono.svg" alt="" width="28" height="28" />
+          <span>{textos.sitio}</span>
+        </a>
+        <nav aria-label="Principal">
+          <ul>
+            {enlaces.map((e) => (
+              <li>
+                <a href={e.href} aria-current={ruta === e.href ? 'page' : undefined}>
+                  <span class={`ic ic-${e.icono}`} aria-hidden="true"></span>
+                  {e.texto}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </nav>
+      </div>
     </header>
-    <main id="contenido">
+    <main id="contenido" class:list={['envoltura', ancho === 'lectura' && 'lectura']}>
       <slot />
     </main>
     <footer class="pie">
-      <p>
-        Gratis y sin registro. No guardamos lo que escribes. Brechas de{' '}
-        {Object.values(nombresFuente).map((f, i, todas) => (
-          <>
-            <a href={f.web} rel="noopener">{f.nombre}</a>{f.licencia && ` (${f.licencia})`}{i < todas.length - 1 ? ' y ' : '.'}
-          </>
-        ))}
-      </p>
-      <p>{textos.noAsesoria}</p>
+      <div class="envoltura pie-rejilla">
+        <div>
+          <p class="pie-marca">{textos.sitio}</p>
+          <p>Gratis, sin registro y sin guardar lo que escribes.</p>
+        </div>
+        <div>
+          <p class="pie-titulo">Fuentes de las brechas</p>
+          <ul>
+            {Object.values(nombresFuente).map((f) => (
+              <li>
+                <a href={f.web} rel="noopener">{f.nombre}</a>{f.licencia && <span class="apagado"> · {f.licencia}</span>}
+              </li>
+            ))}
+          </ul>
+        </div>
+        <p class="pie-aviso">{textos.noAsesoria}</p>
+      </div>
     </footer>
   </body>
 </html>

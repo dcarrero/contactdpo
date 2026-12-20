@@ -15,6 +15,10 @@ for (const raiz of document.querySelectorAll<HTMLElement>('[data-generador]')) {
   const enviar = raiz.querySelector<HTMLAnchorElement>('[data-enviar]')!
   const copiar = raiz.querySelector<HTMLButtonElement>('[data-copiar]')!
   const aviso = raiz.querySelector<HTMLElement>('[data-largo]')!
+  const sinDpd = raiz.querySelector<HTMLElement>('[data-sin-dpd]')!
+  const errorDpd = raiz.querySelector<HTMLElement>('[data-error-dpd]')!
+  const entradaDpd = raiz.querySelector<HTMLInputElement>('input[name="dpd"]')!
+  const copiarTexto = raiz.querySelector<HTMLElement>('[data-copiar-texto]')!
 
   const leer = () => {
     const f = new FormData(form)
@@ -45,20 +49,25 @@ for (const raiz of document.querySelectorAll<HTMLElement>('[data-generador]')) {
     vista.textContent = cuerpo
 
     const enlace = `mailto:${encodeURIComponent(dpd)}?subject=${encodeURIComponent(asunto)}&body=${encodeURIComponent(cuerpo.replaceAll('\n', '\r\n'))}`
-    const valido = plantilla.porCorreo && /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(dpd)
+    const formato = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(dpd)
+    const valido = plantilla.porCorreo && formato
     enviar.hidden = !valido
     if (valido) enviar.href = enlace
     else enviar.removeAttribute('href')
     aviso.hidden = !valido || enlace.length <= LIMITE_MAILTO
+    sinDpd.hidden = !plantilla.porCorreo || valido
+    const errorVisible = plantilla.porCorreo && dpd !== '' && !formato
+    errorDpd.hidden = !errorVisible
+    entradaDpd.setAttribute('aria-invalid', String(errorVisible))
+    copiar.classList.toggle('secundario', valido)
   }
 
   copiar.hidden = !navigator.clipboard
   copiar.addEventListener('click', async () => {
     const { datos, plantilla } = leer()
     await navigator.clipboard.writeText(`${plantilla.asunto(datos)}\n\n${plantilla.cuerpo(datos)}`)
-    const antes = copiar.textContent
-    copiar.textContent = textos.copiado
-    setTimeout(() => (copiar.textContent = antes), 2000)
+    copiarTexto.textContent = textos.copiado
+    setTimeout(() => (copiarTexto.textContent = textos.copiar), 2000)
   })
 
   // Evento de calendario hecho en el navegador. Solo lleva la entidad y el enlace a esta página.
