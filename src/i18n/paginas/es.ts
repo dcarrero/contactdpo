@@ -164,6 +164,8 @@ const paginas = {
   },
 
   marco: {
+    idioma: 'Idioma de la carta',
+    idiomaAyuda: 'Por defecto, el de la web. Cámbialo si la entidad está en otro país.',
     etiqueta: 'Normativa aplicable',
     ue: 'Unión Europea (RGPD)',
     uk: 'Reino Unido (UK GDPR)',

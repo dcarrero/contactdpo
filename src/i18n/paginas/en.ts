@@ -157,6 +157,8 @@ const paginas: Paginas = {
   },
 
   marco: {
+    idioma: 'Letter language',
+    idiomaAyuda: 'The website language by default. Change it if the organisation is in another country.',
     etiqueta: 'Applicable law',
     ue: 'European Union (GDPR)',
     uk: 'United Kingdom (UK GDPR)',

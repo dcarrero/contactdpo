@@ -1,5 +1,6 @@
 ---
 import { autoridadDe } from '../data/autoridades'
+import { idiomas } from '../i18n'
 import { ico } from '../lib/marcos'
 import { t, type Idioma } from '../i18n'
 
@@ -84,14 +85,23 @@ const enlaceUe = 'https://www.edpb.europa.eu/about-edpb/about-edpb/members_en'
             <input id="g-dpd" name="dpd" type="email" value={dpd ?? ''} inputmode="email" autocomplete="off" placeholder={g.ejemplos.dpd} aria-describedby="ayuda-dpd error-dpd" data-validar="correo" />
             <p class="error" id="error-dpd" hidden><span class="ic ic-alerta" aria-hidden="true"></span> {g.errorCorreo}</p>
           </div>
-        </div>
-        <div class="campo">
-          <label for="marco">{d.marco.etiqueta}</label>
-          <select id="marco" name="marco" aria-describedby="marco-ayuda">
-            <option value="ue" selected={marco === 'ue'}>{d.marco.ue}</option>
-            <option value="uk" selected={marco === 'uk'}>{d.marco.uk}</option>
-          </select>
-          <p id="marco-ayuda" class="ayuda">{d.marco.ayuda}</p>
+          <div class="campos campos-carta">
+            <div class="campo">
+              <label for="idioma-carta">{d.marco.idioma}</label>
+              <p id="idioma-carta-ayuda" class="ayuda">{d.marco.idiomaAyuda}</p>
+              <select id="idioma-carta" name="idiomaCarta" aria-describedby="idioma-carta-ayuda">
+                {idiomas.map((l) => <option value={l} lang={l} selected={l === lang}>{t(l).nombre}</option>)}
+              </select>
+            </div>
+            <div class="campo">
+              <label for="marco">{d.marco.etiqueta}</label>
+              <p id="marco-ayuda" class="ayuda">{d.marco.ayuda}</p>
+              <select id="marco" name="marco" aria-describedby="marco-ayuda">
+                <option value="ue" selected={marco === 'ue'}>{d.marco.ue}</option>
+                <option value="uk" selected={marco === 'uk'}>{d.marco.uk}</option>
+              </select>
+            </div>
+          </div>
         </div>
       </fieldset>
 

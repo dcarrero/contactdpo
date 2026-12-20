@@ -32,7 +32,11 @@ for (const raiz of document.querySelectorAll<HTMLElement>('[data-generador]')) {
   const params = new URLSearchParams(location.search)
   if (!entidad.value) entidad.value = params.get('entidad') ?? ''
   // Las entidades del ICO son del Reino Unido: la carta cita el UK GDPR.
-  if (params.has('ico')) $<HTMLSelectElement>('select[name="marco"]').value = 'uk'
+  // y la carta va en inglés, salvo que la persona lo cambie.
+  if (params.has('ico')) {
+    $<HTMLSelectElement>('select[name="marco"]').value = 'uk'
+    $<HTMLSelectElement>('select[name="idiomaCarta"]').value = 'en'
+  }
 
   const leer = () => {
     const f = new FormData(form)
@@ -46,11 +50,14 @@ for (const raiz of document.querySelectorAll<HTMLElement>('[data-generador]')) {
       fechaAviso: v('fechaAviso'),
       fechaSolicitud: v('fechaSolicitud'),
     }
-    const plantilla = d.plantillas.find((p) => p.tipo === (v('tipo') as TipoPlantilla)) ?? d.plantillas[0]
+    // La carta puede ir en otro idioma que la web: las plantillas salen del diccionario elegido.
+    const idiomaCarta = esIdioma(v('idiomaCarta')) ? (v('idiomaCarta') as keyof typeof diccionarios) : lang
+    const plantillas = diccionarios[idiomaCarta].plantillas
+    const plantilla = plantillas.find((p) => p.tipo === (v('tipo') as TipoPlantilla)) ?? plantillas[0]
     const marco: Marco = v('marco') === 'uk' ? 'uk' : 'ue'
-    const asunto = adaptar(lang, marco, plantilla.asunto(datos))
-    const cuerpo = adaptar(lang, marco, plantilla.cuerpo(datos))
-    return { datos, plantilla, dpd: v('dpd'), marco, asunto, cuerpo }
+    const asunto = adaptar(idiomaCarta, marco, plantilla.asunto(datos))
+    const cuerpo = adaptar(idiomaCarta, marco, plantilla.cuerpo(datos))
+    return { datos, plantilla, dpd: v('dpd'), marco, asunto, cuerpo, idiomaCarta }
   }
 
   /** Pinta un texto resaltando los huecos [como este] que faltan por rellenar. */
@@ -66,7 +73,9 @@ for (const raiz of document.querySelectorAll<HTMLElement>('[data-generador]')) {
   }
 
   const actualizar = () => {
-    const { datos, plantilla, dpd, marco, asunto, cuerpo } = leer()
+    const { datos, plantilla, dpd, marco, asunto, cuerpo, idiomaCarta } = leer()
+    vista.lang = idiomaCarta
+    $('[data-asunto]').lang = idiomaCarta
     for (const campo of raiz.querySelectorAll<HTMLElement>('[data-campo]'))
       campo.hidden = !plantilla.campos.includes(campo.dataset.campo as keyof Datos)
     for (const x of raiz.querySelectorAll<HTMLElement>('[data-destino]')) x.hidden = !plantilla.porCorreo

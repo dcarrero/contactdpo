@@ -149,6 +149,8 @@ const paginas: Paginas = {
   },
 
   marco: {
+    idioma: 'Sprache des Schreibens',
+    idiomaAyuda: 'Standardmäßig die der Website. Ändern Sie sie, wenn die Organisation in einem anderen Land sitzt.',
     etiqueta: 'Anwendbares Recht',
     ue: 'Europäische Union (DSGVO)',
     uk: 'Vereinigtes Königreich (UK GDPR)',

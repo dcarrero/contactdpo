@@ -149,6 +149,8 @@ const paginas: Paginas = {
   },
 
   marco: {
+    idioma: 'Langue du courrier',
+    idiomaAyuda: 'Par défaut, celle du site. Changez-la si l’organisme est dans un autre pays.',
     etiqueta: 'Droit applicable',
     ue: 'Union européenne (RGPD)',
     uk: 'Royaume-Uni (UK GDPR)',
