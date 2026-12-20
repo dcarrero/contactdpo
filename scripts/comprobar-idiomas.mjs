@@ -4,7 +4,7 @@
 // No sustituye a la revisión de una persona nativa: solo detecta errores mecánicos.
 import { createServer } from 'vite'
 
-const servidor = await createServer({ server: { middlewareMode: true }, appType: 'custom', logLevel: 'error' })
+const servidor = await createServer({ server: { middlewareMode: true, hmr: false, ws: false }, appType: 'custom', logLevel: 'error' })
 let fallos = 0
 try {
   const { definiciones } = await servidor.ssrLoadModule('/src/i18n/index.ts')
