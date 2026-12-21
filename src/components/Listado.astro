@@ -1,0 +1,55 @@
+---
+import { ruta, t, type Idioma } from '../i18n'
+import { nombresFuente } from '../lib/datos'
+import { anios, cuenta, cuentaEntidades, paginaDe, paginasDe } from '../lib/listado'
+import { RIESGOS } from '../lib/riesgo'
+import FilaBrecha from './FilaBrecha.astro'
+import FiltroPais from './FiltroPais.astro'
+import Paginacion from './Paginacion.astro'
+
+interface Props {
+  lang: Idioma
+  pais: string
+  n: number
+}
+const { lang, pais, n } = Astro.props
+const d = t(lang)
+const nombres = JSON.stringify(Object.fromEntries(Object.entries(nombresFuente).map(([k, v]) => [k, v.nombre])))
+---
+
+{/* Sin JavaScript queda la lista con su paginación y el filtro por país; las pestañas y el resto de filtros aparecen con él. */}
+<div class="listado" data-listado data-idioma={lang} data-pais={pais} data-ruta-brecha={ruta(lang, 'brecha')} data-fuentes={nombres}>
+  <div class="listado-barra">
+    <div class="listado-pestanas" role="group" aria-label={d.portada.recientes}>
+      <button type="button" aria-pressed="true" data-vista="brechas" disabled>{d.filtro.brechas} <span data-cuenta="brechas">{d.numero(cuenta(pais))}</span></button>
+      <button type="button" aria-pressed="false" data-vista="empresas" hidden>{d.filtro.empresas} <span data-cuenta="empresas">{d.numero(cuentaEntidades(pais))}</span></button>
+    </div>
+    <div class="listado-filtros">
+      <label class="listado-dpd" data-con-js hidden><input type="checkbox" data-dpd autocomplete="off" /> {d.portada.conDpd}</label>
+      <select data-anio data-con-js aria-label={d.filtro.anios} autocomplete="off" hidden>
+        <option value="">{d.filtro.anios}</option>
+        {anios.map((a) => <option value={a}>{a}</option>)}
+      </select>
+      <select data-riesgo data-con-js aria-label={d.filtro.riesgos} autocomplete="off" hidden>
+        <option value="">{d.filtro.riesgos}</option>
+        {RIESGOS.map((r) => <option value={r}>{d.ficha.riesgos[r]}</option>)}
+      </select>
+      <FiltroPais {lang} {pais} />
+    </div>
+  </div>
+  <p class="visualmente-oculto" role="status" data-estado-listado></p>
+  <div data-estatico>
+    <ul class="filas">{paginaDe(pais, n).map((b) => <FilaBrecha {b} {lang} />)}</ul>
+    <Paginacion {lang} {n} total={paginasDe(pais)} {pais} />
+  </div>
+  <div data-dinamico hidden>
+    <ul class="filas"></ul>
+    <p class="vacio" data-nada hidden>{d.filtro.nada}</p>
+    <button type="button" class="boton secundario listado-mas" data-mas hidden>{d.filtro.mas}</button>
+  </div>
+  <p class="listado-nota">{d.filtro.notaRiesgo} {d.filtro.nota}</p>
+</div>
+
+<script>
+  import '../scripts/listado'
+</script>

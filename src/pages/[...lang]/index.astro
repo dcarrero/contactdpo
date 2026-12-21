@@ -1,13 +1,11 @@
 ---
 import Base from '../../layouts/Base.astro'
 import Pasos from '../../components/Pasos.astro'
-import FilaBrecha from '../../components/FilaBrecha.astro'
-import FiltroPais from '../../components/FiltroPais.astro'
-import Paginacion from '../../components/Paginacion.astro'
+import Listado from '../../components/Listado.astro'
 import { entidadesIco } from '../../lib/ico'
 import { idiomas, ruta, t, idiomaDeParam, paramIdioma } from '../../i18n'
 import { brechas, conBonjour, conBrechasEs } from '../../lib/datos'
-import { paginaDe, paginasDe, paisInicial } from '../../lib/listado'
+import { paisInicial } from '../../lib/listado'
 
 export const getStaticPaths = () => idiomas.map((lang) => ({ params: { lang: paramIdioma(lang) } }))
 const lang = idiomaDeParam(Astro.params.lang)
@@ -45,9 +43,7 @@ const pais = paisInicial(lang)
       <h2 id="recientes">{d.portada.recientes}</h2>
       <a href={ruta(lang, 'escribir')}>{d.portada.noEsta}</a>
     </div>
-    <FiltroPais {lang} {pais} />
-    <ul class="filas">{paginaDe(pais, 1).map((b) => <FilaBrecha {b} {lang} />)}</ul>
-    <Paginacion {lang} n={1} total={paginasDe(pais)} {pais} />
+    <Listado {lang} {pais} n={1} />
   </section>
 </Base>
 

@@ -144,6 +144,15 @@ const paginas: Paginas = {
   filtro: {
     nav: 'Filtrovať podľa krajiny',
     todos: 'Všetky krajiny',
+    buscar: 'Hľadať krajinu',
+    ninguno: 'Nezodpovedá žiadna krajina',
+    brechas: 'Úniky',
+    empresas: 'Organizácie',
+    anios: 'Všetky roky',
+    riesgos: 'Všetky úrovne rizika',
+    notaRiesgo: 'Riziko je orientačné a závisí od najcitlivejšieho údaja v danom prípade: veľmi vysoké pri údajoch o zdraví alebo iných osobitne chránených údajoch či úplných údajoch o karte; vysoké pri číslach dokladov, bankových účtoch alebo heslách; stredné pri kontaktných údajoch; nízke, ak ide len o e-mail. Ak zdroj uvádza vlastné riziko, zobrazujeme to jeho. Nehovorí, koľkých ľudí sa prípad týka.',
+    mas: 'Zobraziť ďalšie',
+    nada: 'Týmto filtrom nič nezodpovedá.',
     nota: 'Krajina vychádza zo záznamu alebo z webovej adresy subjektu. Úniky bez jasnej krajiny nájdete v časti „Všetky krajiny“.',
   },
 

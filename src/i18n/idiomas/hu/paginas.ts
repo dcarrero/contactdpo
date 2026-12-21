@@ -144,6 +144,15 @@ const paginas: Paginas = {
   filtro: {
     nav: 'Szűrés ország szerint',
     todos: 'Minden ország',
+    buscar: 'Ország keresése',
+    ninguno: 'Nincs találat',
+    brechas: 'Incidensek',
+    empresas: 'Szervezetek',
+    anios: 'Minden év',
+    riesgos: 'Minden kockázati szint',
+    notaRiesgo: 'A kockázat tájékoztató jellegű, és az adott eset legérzékenyebb adatától függ: nagyon magas egészségügyi vagy más különösen védett adatoknál, illetve teljes kártyaadatoknál; magas okmányszámoknál, bankszámláknál vagy jelszavaknál; közepes elérhetőségi adatoknál; alacsony, ha csak e-mail-címről van szó. Ha a forrás maga is megad kockázatot, azt mutatjuk. Nem mondja meg, hány embert érint az eset.',
+    mas: 'Továbbiak',
+    nada: 'Nincs találat ezekkel a szűrőkkel.',
     nota: 'Az ország a bejegyzésből vagy a szervezet webcíméből származik. Az egyértelmű ország nélküli incidensek a „Minden ország” alatt találhatók.',
   },
 

@@ -37,7 +37,7 @@ const es = {
     escribirSinBrecha: 'Escribir a cualquier entidad',
     resultados: (n: number) => (n ? `${n} ${n === 1 ? 'resultado' : 'resultados'}` : 'Sin resultados'),
     conDpd: 'Con correo del DPD',
-    recientes: 'Brechas recientes',
+    recientes: 'Últimas filtraciones de datos',
     noEsta: '¿No está la tuya? Escribe a cualquier entidad →',
   },
 

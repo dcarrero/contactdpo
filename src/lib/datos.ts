@@ -1,5 +1,6 @@
 import fuente from '../data/brechas.json'
 import medios from '../data/medios.json'
+import { riesgoDe } from './riesgo'
 
 export interface Brecha {
   id: string
@@ -40,7 +41,8 @@ export interface Brecha {
 const deMedios = medios as Record<string, { titulo: string; url: string; idioma?: string }[]>
 const todas = (fuente.brechas as Brecha[]).map((b) => {
   const nuestros = (deMedios[b.id] ?? []).filter((m) => !b.fuentes?.some((x) => x.url === m.url))
-  return nuestros.length ? { ...b, fuentes: [...nuestros, ...(b.fuentes ?? [])] } : b
+  const riesgo = b.riesgo ?? riesgoDe(b.datos, b.sensible)
+  return { ...b, riesgo, ...(nuestros.length && { fuentes: [...nuestros, ...(b.fuentes ?? [])] }) }
 })
 /** Un caso con ficha nuestra no se repite con la de otra fuente: cada ficha propia dice a cuáles sustituye. */
 const sustituidas = new Set(todas.flatMap((b) => b.repite ?? []))

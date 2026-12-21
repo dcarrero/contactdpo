@@ -144,6 +144,15 @@ const paginas: Paginas = {
   filtro: {
     nav: 'Filtrează după țară',
     todos: 'Toate țările',
+    buscar: 'Caută o țară',
+    ninguno: 'Nicio țară nu corespunde',
+    brechas: 'Încălcări',
+    empresas: 'Organizații',
+    anios: 'Toți anii',
+    riesgos: 'Toate nivelurile de risc',
+    notaRiesgo: 'Riscul este orientativ și depinde de cea mai delicată dată din fiecare caz: foarte ridicat pentru date de sănătate sau alte date special protejate ori carduri complete; ridicat pentru acte de identitate, conturi bancare sau parole; mediu pentru date de contact; scăzut dacă este vorba doar de e-mail. Dacă sursa indică deja un risc, îl afișăm pe al ei. Nu spune câte persoane sunt afectate.',
+    mas: 'Arată mai multe',
+    nada: 'Niciun rezultat pentru aceste filtre.',
     nota: 'Țara provine din fișă sau din adresa web a entității. Încălcările fără o țară clară sunt la „Toate țările”.',
   },
 

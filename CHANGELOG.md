@@ -16,8 +16,11 @@ First version of the site, not published yet.
 - Our own notices on cases in Spain, written from official statements and the press. They replace those of other sources
   about the same case.
 - Links to articles about each breach from outlets run by the same person as the site, disclosed on the criteria page.
-- Filter of recent breaches by country. Each language opens with its own country when there are enough breaches; English
+- Filter of recent breaches by country, a drop-down list with its own search. Each language opens with its own country when there are enough breaches; English
   shows them all.
+- Tabs for breaches and companies, with filters by year, risk and known DPO email. They run in the browser; without
+  JavaScript the full list and the country filter still work.
+- Indicative risk level for each breach, based on the most delicate data involved, with the criterion on the page.
 - Letter generator that runs entirely in the browser: request about a breach, right of access, right to erasure,
   reminder and complaint to the supervisory authority. It opens the person's own email, or copies or prints the text.
 - The law cited depends on where the organisation is (GDPR, Spanish LOPDGDD, UK GDPR), and the authority on where the

@@ -144,6 +144,15 @@ const paginas: Paginas = {
   filtro: {
     nav: 'Filtriraj po državi',
     todos: 'Vse države',
+    buscar: 'Poišči državo',
+    ninguno: 'Ni ustrezne države',
+    brechas: 'Kršitve',
+    empresas: 'Organizacije',
+    anios: 'Vsa leta',
+    riesgos: 'Vse stopnje tveganja',
+    notaRiesgo: 'Tveganje je okvirno in je odvisno od najobčutljivejšega podatka v posameznem primeru: zelo visoko pri zdravstvenih ali drugih posebej varovanih podatkih ali popolnih podatkih o kartici; visoko pri številkah dokumentov, bančnih računih ali geslih; srednje pri kontaktnih podatkih; nizko, če gre samo za e-naslov. Če vir navaja svoje tveganje, prikažemo njegovo. Ne pove, koliko ljudi je prizadetih.',
+    mas: 'Prikaži več',
+    nada: 'Nič ne ustreza tem filtrom.',
     nota: 'Država izhaja iz zapisa ali spletnega naslova organizacije. Kršitve brez jasne države so pod »Vse države«.',
   },
 

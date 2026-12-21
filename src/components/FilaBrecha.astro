@@ -1,6 +1,7 @@
 ---
 import { ruta, t, type Idioma } from '../i18n'
 import { nombresFuente, type Brecha } from '../lib/datos'
+import { resumenDe } from '../lib/listado'
 
 interface Props {
   b: Brecha
@@ -8,16 +9,16 @@ interface Props {
 }
 const { b, lang } = Astro.props
 const d = t(lang)
-const resumen = b.fuente === 'hibp' ? b.datos.slice(0, 3).join(', ') : b.resumen
+const resumen = resumenDe(b)
 ---
 
 <li>
   <a class="fila" href={ruta(lang, 'brecha', b.id)}>
-    <span class="fila-fecha"><time datetime={b.fecha}>{d.fechaCorta(b.fecha)}</time></span>
+    <span class="fila-fecha"><time datetime={b.fecha}>{d.fechaCorta(b.fecha)}</time><small>{nombresFuente[b.fuente].nombre}</small></span>
     <span class="fila-entidad">{b.entidad}</span>
     <span class="fila-resumen" lang={b.idioma}>{resumen}</span>
     <span class="fila-etiquetas">
-      <span class="etiqueta">{nombresFuente[b.fuente].nombre}</span>
+      {b.riesgo && <span class={`nivel riesgo-${b.riesgo}`}><span class="visualmente-oculto">{d.ficha.riesgo}: </span>{d.ficha.riesgos[b.riesgo]}</span>}
       {b.dpd && <span class="etiqueta etiqueta-dpd">{d.portada.conDpd}</span>}
     </span>
     <span class="ic ic-flecha" aria-hidden="true"></span>

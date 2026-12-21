@@ -9,7 +9,7 @@ const DOMINIOS: Record<string, string> = Object.fromEntries([...PAISES_UE, ...PA
 DOMINIOS.uk = 'GB'
 
 /** Solo sirve para filtrar: el país que decide la ley aplicable es siempre `pais`, que no se deduce. */
-function paisDe(b: Brecha) {
+export function paisDe(b: Brecha) {
   if (b.pais) return b.pais
   // Bonjour la fuite recoge brechas que afectan a personas en Francia.
   if (b.fuente === 'bonjourlafuite') return 'FR'
@@ -24,6 +24,14 @@ for (const b of brechas) {
 
 /** Países con alguna brecha, de más a menos. */
 export const paises = [...porPais].map(([codigo, l]) => ({ codigo, n: l.length })).sort((a, b) => b.n - a.n || a.codigo.localeCompare(b.codigo))
+
+/** Una entidad puede tener varias filtraciones: en la pestaña de empresas se agrupan por su nombre. */
+export const claveEntidad = (nombre: string) => nombre.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase().trim()
+export const cuentaEntidades = (pais: string) => new Set(lista(pais).map((b) => claveEntidad(b.entidad))).size
+export const cuenta = (pais: string) => lista(pais).length
+export const anios = [...new Set(brechas.map((b) => b.fecha.slice(0, 4)))].sort().reverse()
+
+export const resumenDe = (b: Brecha) => (b.fuente === 'hibp' ? b.datos.slice(0, 3).join(', ') : b.resumen)
 
 const lista = (pais: string) => (pais ? (porPais.get(pais) ?? []) : brechas)
 export const paginasDe = (pais: string) => Math.max(1, Math.ceil(lista(pais).length / POR_PAGINA))

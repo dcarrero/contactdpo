@@ -132,6 +132,15 @@ const paginas: Paginas = {
   filtro: {
     nav: 'Nach Land filtern',
     todos: 'Alle Länder',
+    buscar: 'Land suchen',
+    ninguno: 'Kein passendes Land',
+    brechas: 'Datenpannen',
+    empresas: 'Organisationen',
+    anios: 'Alle Jahre',
+    riesgos: 'Alle Risikostufen',
+    notaRiesgo: 'Das Risiko ist nur ein Anhaltspunkt und richtet sich nach den heikelsten Daten des Falls: sehr hoch bei Gesundheits- oder anderen besonders geschützten Daten oder vollständigen Kartendaten; hoch bei Ausweisnummern, Bankkonten oder Passwörtern; mittel bei Kontaktdaten; niedrig, wenn es nur um die E-Mail-Adresse geht. Nennt die Quelle ein eigenes Risiko, zeigen wir dieses. Es sagt nichts darüber aus, wie viele Personen betroffen sind.',
+    mas: 'Mehr anzeigen',
+    nada: 'Nichts entspricht diesen Filtern.',
     nota: 'Das Land ergibt sich aus dem Eintrag oder der Webadresse der Organisation. Datenpannen ohne eindeutiges Land stehen unter „Alle Länder“.',
   },
 

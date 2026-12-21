@@ -16,6 +16,7 @@ function errores(f) {
   for (const c of ['entidad', 'dominio', 'pais', ...TEXTOS]) if (!f[c]?.trim()) e.push(`falta «${c}»`)
   for (const c of ['fecha', 'revisado']) if (!FECHA.test(f[c] ?? '') || f[c] > hoy) e.push(`«${c}» no es una fecha pasada`)
   if (f.fechaIncidente && (!FECHA.test(f.fechaIncidente) || f.fechaIncidente > f.fecha)) e.push('«fechaIncidente» es posterior al aviso')
+  if (!['muy-alto', 'alto', 'medio', 'bajo'].includes(f.riesgo)) e.push('falta «riesgo»: muy-alto, alto, medio o bajo (criterio en src/lib/riesgo.ts)')
   const sitios = (f.fuentes ?? []).map((x) => (URL.canParse(x.url) && x.url.startsWith('https://') ? sitio(x.url) : null))
   if (sitios.includes(null) || (f.fuentes ?? []).some((x) => !x.titulo)) e.push('hay una fuente sin título o sin dirección https')
   if (sitios.some((s) => s && VETADAS.test(s))) e.push('usa una lista de víctimas de delincuentes: vetada')

@@ -144,6 +144,15 @@ const paginas: Paginas = {
   filtro: {
     nav: 'Filtrera efter land',
     todos: 'Alla länder',
+    buscar: 'Sök land',
+    ninguno: 'Inget land matchar',
+    brechas: 'Dataläckor',
+    empresas: 'Organisationer',
+    anios: 'Alla år',
+    riesgos: 'Alla risknivåer',
+    notaRiesgo: 'Risken är vägledande och beror på den känsligaste uppgiften i varje fall: mycket hög vid hälsouppgifter eller andra särskilt skyddade uppgifter eller fullständiga kortuppgifter; hög vid id-nummer, bankkonton eller lösenord; medel vid kontaktuppgifter; låg om det bara gäller e-postadressen. Om källan anger en egen risk visar vi den. Den säger inte hur många som är drabbade.',
+    mas: 'Visa fler',
+    nada: 'Inget matchar dessa filter.',
     nota: 'Landet kommer från posten eller från organisationens webbadress. Incidenter utan tydligt land finns under ”Alla länder”.',
   },
 

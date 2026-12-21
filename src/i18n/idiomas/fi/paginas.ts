@@ -138,6 +138,15 @@ const paginas: Paginas = {
   filtro: {
     nav: 'Suodata maan mukaan',
     todos: 'Kaikki maat',
+    buscar: 'Hae maata',
+    ninguno: 'Maata ei löytynyt',
+    brechas: 'Loukkaukset',
+    empresas: 'Organisaatiot',
+    anios: 'Kaikki vuodet',
+    riesgos: 'Kaikki riskitasot',
+    notaRiesgo: 'Riski on suuntaa antava ja riippuu tapauksen arkaluonteisimmasta tiedosta: erittäin suuri, jos mukana on terveystietoja tai muita erityisesti suojattuja tietoja tai täydellisiä korttitietoja; suuri, jos mukana on henkilötunnuksia, pankkitilejä tai salasanoja; kohtalainen yhteystiedoissa; pieni, jos kyse on vain sähköpostiosoitteesta. Jos lähde ilmoittaa oman riskinsä, näytämme sen. Se ei kerro, kuinka monta ihmistä asia koskee.',
+    mas: 'Näytä lisää',
+    nada: 'Mikään ei vastaa näitä suodattimia.',
     nota: 'Maa perustuu ilmoitukseen tai organisaation verkko-osoitteeseen. Tietoturvaloukkaukset, joiden maa ei ole selvä, ovat kohdassa ”Kaikki maat”.',
   },
 

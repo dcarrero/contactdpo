@@ -110,7 +110,7 @@ const enlaces = (['escribir', 'como', 'privacidad'] as const).map((p) => ({
             ))}
           </ul>
         </nav>
-        <details class="idiomas" data-menu-idiomas>
+        <details class="idiomas" data-menu data-menu-idiomas>
           <summary aria-label={`${d.idioma}: ${d.nombre}`}>
             <span class="ic ic-globo" aria-hidden="true"></span>
             <span>{lang.toUpperCase()}</span>
@@ -177,7 +177,8 @@ const enlaces = (['escribir', 'como', 'privacidad'] as const).map((p) => ({
         <div class="pie-final">
           <p class="credito">
             {pp.creado} <a href={sitio.webAutor} rel="author noopener">{sitio.autor}</a> {pp.y} <a href={sitio.webEmpresa} rel="noopener">{sitio.empresa}</a>.
-            {' '}{pp.alojamiento} {pp.cookies} <a href={ruta(lang, 'privacidad') + '#cookies'}>{pp.cookiesEnlace}</a>.
+            {' '}{pp.alojamiento}<br />
+            {pp.cookies} <a href={ruta(lang, 'privacidad') + '#cookies'}>{pp.cookiesEnlace}</a>.
           </p>
           <p class="pie-aviso">{d.pie.aviso}</p>
         </div>

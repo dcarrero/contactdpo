@@ -17,13 +17,27 @@ const opciones = [
   { codigo: '', n: brechas.length, nombre: d.filtro.todos },
   ...paises.map((p) => ({ ...p, nombre: nombres.of(p.codigo) ?? p.codigo })),
 ].sort((a, b) => Number(b.codigo === inicial) - Number(a.codigo === inicial))
+const elegido = opciones.find((o) => o.codigo === pais) ?? opciones[0]
 ---
 
 <nav class="filtro" aria-label={d.filtro.nav}>
-  <ul>
-    {opciones.map((o) => (
-      <li><a href={rutaListado(lang, o.codigo, 1)} aria-current={o.codigo === pais ? 'true' : undefined}>{o.nombre} <span>{d.numero(o.n)}</span></a></li>
-    ))}
-  </ul>
-  <p>{d.filtro.nota}</p>
+  <details data-menu data-filtro-pais data-nav={d.filtro.nav}>
+    <summary aria-label={`${d.filtro.nav}: ${elegido.nombre}`}>
+      <span data-elegido>{elegido.nombre}</span>
+      <span class="ic ic-chevron" aria-hidden="true"></span>
+    </summary>
+    <div class="filtro-panel">
+      <input type="search" autocomplete="off" spellcheck="false" placeholder={d.filtro.buscar} aria-label={d.filtro.buscar} hidden />
+      <ul>
+        {opciones.map((o) => (
+          <li><a data-pais={o.codigo} href={rutaListado(lang, o.codigo, 1)} aria-current={o.codigo === pais ? 'true' : undefined}><span>{o.nombre}</span> <span class="apagado">{d.numero(o.n)}</span></a></li>
+        ))}
+      </ul>
+      <p role="status" data-ninguno={d.filtro.ninguno}></p>
+    </div>
+  </details>
 </nav>
+
+<script>
+  import '../scripts/filtro-pais'
+</script>

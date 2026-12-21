@@ -144,6 +144,15 @@ const paginas: Paginas = {
   filtro: {
     nav: 'Filtrar por país',
     todos: 'Todos os países',
+    buscar: 'Procurar país',
+    ninguno: 'Nenhum país corresponde',
+    brechas: 'Violações',
+    empresas: 'Organizações',
+    anios: 'Todos os anos',
+    riesgos: 'Todos os níveis de risco',
+    notaRiesgo: 'O risco é indicativo e depende do dado mais delicado de cada caso: muito alto com dados de saúde ou outros especialmente protegidos, ou cartões completos; alto com números de identificação, contas bancárias ou palavras-passe; médio com dados de contacto; baixo se for só o e-mail. Se a fonte já indicar um risco, mostramos o dela. Não diz quantas pessoas são afetadas.',
+    mas: 'Mostrar mais',
+    nada: 'Nada corresponde a estes filtros.',
     nota: 'O país vem da ficha ou do endereço web da entidade. As violações sem um país claro estão em «Todos os países».',
   },
 

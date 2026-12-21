@@ -1,10 +1,8 @@
 ---
 import Base from '../../../layouts/Base.astro'
-import FilaBrecha from '../../../components/FilaBrecha.astro'
-import FiltroPais from '../../../components/FiltroPais.astro'
-import Paginacion from '../../../components/Paginacion.astro'
+import Listado from '../../../components/Listado.astro'
 import { idiomas, ruta, rutas, t, idiomaDeParam, paramIdioma } from '../../../i18n'
-import { paginaDe, paginasDe, paises, vista } from '../../../lib/listado'
+import { paginasDe, paises, vista } from '../../../lib/listado'
 
 // /recientes/2/ (todos los países) y /recientes/fr-1/ (uno). Se generan todas en cada idioma, también la primera,
 // para que el selector de idioma encuentre siempre la misma página.
@@ -31,7 +29,5 @@ const nombre = pais ? new Intl.DisplayNames([lang], { type: 'region' }).of(pais)
     <h1 id="recientes">{d.portada.recientes}{nombre && `: ${nombre}`}</h1>
     <p class="apagado">{d.paginacion.pagina(n, total)}</p>
   </header>
-  <FiltroPais {lang} {pais} />
-  <ul class="filas">{paginaDe(pais, n).map((b) => <FilaBrecha {b} {lang} />)}</ul>
-  <Paginacion {lang} {n} {total} {pais} />
+  <Listado {lang} {pais} {n} />
 </Base>

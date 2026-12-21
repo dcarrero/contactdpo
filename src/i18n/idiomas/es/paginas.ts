@@ -143,6 +143,15 @@ const paginas = {
   filtro: {
     nav: 'Filtrar por país',
     todos: 'Todos los países',
+    buscar: 'Buscar país',
+    ninguno: 'Ningún país coincide',
+    brechas: 'Filtraciones',
+    empresas: 'Empresas',
+    anios: 'Todos los años',
+    riesgos: 'Todos los riesgos',
+    notaRiesgo: 'El riesgo es orientativo y depende del dato más delicado de cada caso: muy alto con datos de salud u otros especialmente protegidos, o tarjetas completas; alto con DNI, cuenta bancaria o contraseñas; medio con datos de contacto; bajo si solo es el correo. Si la fuente ya indica un riesgo, mostramos el suyo. No dice cuántas personas están afectadas.',
+    mas: 'Mostrar más',
+    nada: 'Nada coincide con estos filtros.',
     nota: 'El país sale de la ficha o de la dirección web de la entidad. Las brechas sin un país claro están en «Todos los países».',
   },
 
@@ -150,7 +159,7 @@ const paginas = {
     anterior: 'Anterior',
     siguiente: 'Siguiente',
     pagina: (n: number, total: number) => `Página ${n} de ${total}`,
-    titulo: (n: number) => `Brechas recientes, página ${n}`,
+    titulo: (n: number) => `Últimas filtraciones de datos, página ${n}`,
     nav: 'Paginación',
   },
 

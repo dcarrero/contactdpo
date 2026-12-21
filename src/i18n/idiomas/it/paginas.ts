@@ -144,6 +144,15 @@ const paginas: Paginas = {
   filtro: {
     nav: 'Filtra per paese',
     todos: 'Tutti i paesi',
+    buscar: 'Cerca un paese',
+    ninguno: 'Nessun paese corrisponde',
+    brechas: 'Violazioni',
+    empresas: 'Organizzazioni',
+    anios: 'Tutti gli anni',
+    riesgos: 'Tutti i livelli di rischio',
+    notaRiesgo: 'Il rischio è indicativo e dipende dal dato più delicato di ogni caso: molto alto per dati sanitari o altri dati particolarmente protetti, o carte complete; alto per documenti d’identità, conti bancari o password; medio per dati di contatto; basso se si tratta solo dell’e-mail. Se la fonte indica già un rischio, mostriamo il suo. Non dice quante persone sono coinvolte.',
+    mas: 'Mostra altri',
+    nada: 'Nessun risultato con questi filtri.',
     nota: 'Il paese deriva dalla scheda o dall’indirizzo web dell’organizzazione. Le violazioni senza un paese chiaro sono in «Tutti i paesi».',
   },
 
