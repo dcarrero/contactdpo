@@ -59,10 +59,10 @@ const columnasPie: { titulo: string; enlaces: { texto: string; href: string; ext
     ],
   },
 ]
-const enlaces = (['escribir', 'como', 'privacidad'] as const).map((p) => ({
+const enlaces = (['escribir', 'avisar', 'como', 'privacidad'] as const).map((p) => ({
   href: ruta(lang, p),
   texto: d.nav[p],
-  icono: { escribir: 'sobre', como: 'ayuda', privacidad: 'candado' }[p],
+  icono: { escribir: 'sobre', avisar: 'campana', como: 'ayuda', privacidad: 'candado' }[p],
   actual: pagina === p,
 }))
 ---

@@ -17,7 +17,7 @@ const lt: Interfaz = {
   saltar: 'Pereiti prie turinio',
   inicio: 'pradžia',
   idioma: 'Kalba',
-  nav: { escribir: 'Rašyti DAP', como: 'Kaip tai veikia', privacidad: 'Privatumas' },
+  nav: { escribir: 'Rašyti DAP', como: 'Kaip tai veikia', avisar: 'Kur pranešti', privacidad: 'Privatumas' },
   pie: {
     lema: 'Nemokamai, be registracijos ir nesaugant to, ką rašote.',
     fuentes: 'Pažeidimų šaltiniai',

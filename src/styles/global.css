@@ -404,6 +404,7 @@ mark { background: #fff1b8; color: inherit; border-radius: 3px; padding: 0 0.15e
 .ic-flecha { --i: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12h14M13 6l6 6-6 6'/%3E%3C/svg%3E"); }
 .ic-atras { --i: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M19 12H5M11 6l-6 6 6 6'/%3E%3C/svg%3E"); }
 .ic-sobre { --i: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linejoin='round'%3E%3Crect x='3' y='5' width='18' height='14' rx='2'/%3E%3Cpath d='m3 7 9 6 9-6'/%3E%3C/svg%3E"); }
+.ic-campana { --i: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9a6 6 0 0 1 12 0c0 5 2 7 2 7H4s2-2 2-7M10 20a2 2 0 0 0 4 0'/%3E%3C/svg%3E"); }
 .ic-candado { --i: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linejoin='round'%3E%3Crect x='5' y='11' width='14' height='10' rx='2'/%3E%3Cpath d='M8 11V8a4 4 0 0 1 8 0v3'/%3E%3C/svg%3E"); }
 .ic-ayuda { --i: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round'%3E%3Ccircle cx='12' cy='12' r='9'/%3E%3Cpath d='M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.6V14M12 17.5v.01'/%3E%3C/svg%3E"); }
 .ic-copiar { --i: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linejoin='round'%3E%3Crect x='8' y='8' width='12' height='12' rx='2'/%3E%3Cpath d='M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2'/%3E%3C/svg%3E"); }
@@ -413,11 +414,20 @@ mark { background: #fff1b8; color: inherit; border-radius: 3px; padding: 0 0.15e
 .ic-alerta { --i: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round'%3E%3Ccircle cx='12' cy='12' r='9'/%3E%3Cpath d='M12 7v6M12 16.5v.01'/%3E%3C/svg%3E"); width: 16px; height: 16px; }
 .ic-calendario { --i: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='3' y='5' width='18' height='16' rx='2'/%3E%3Cpath d='M3 10h18M8 3v4M16 3v4'/%3E%3C/svg%3E"); }
 
+/* Cabecera con cuatro enlaces: sin descriptor cuando falta sitio y, en tableta, el menú en su propia fila. */
+@media (max-width: 96rem) { .marca-descriptor { display: none; } }
+@media (max-width: 64rem) {
+  .cabecera nav .ic { display: none; }
+  .cabecera nav a { padding: 0 0.5rem; }
+  .cabecera-fila > nav { order: 3; width: 100%; margin-left: 0; }
+  .cabecera-fila > .idiomas { margin-left: auto; }
+}
+
 /* Móvil */
 @media (max-width: 40rem) {
   .cabecera-fila { padding-block: 0.5rem; }
   .cabecera nav ul { width: 100%; margin-inline: -0.5rem; }
-  .cabecera ul { gap: 0; justify-content: space-between; }
+  .cabecera ul { gap: 0; justify-content: space-between; flex-wrap: wrap; }
   .cabecera nav a { padding: 0 0.4rem; font-size: 0.85rem; }
   .cabecera nav .ic { display: none; }
   .fila { grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: 'entidad flecha' 'fecha flecha' 'resumen flecha' 'etiquetas flecha'; gap: 0.1rem 0.75rem; padding: 0.85rem 0.25rem; }

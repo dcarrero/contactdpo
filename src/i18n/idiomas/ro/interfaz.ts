@@ -17,7 +17,7 @@ const ro: Interfaz = {
   saltar: 'Salt la conținut',
   inicio: 'acasă',
   idioma: 'Limbă',
-  nav: { escribir: 'Scrie unui DPO', como: 'Cum funcționează', privacidad: 'Confidențialitate' },
+  nav: { escribir: 'Scrie unui DPO', como: 'Cum funcționează', avisar: 'Unde raportezi', privacidad: 'Confidențialitate' },
   pie: {
     lema: 'Gratuit, fără cont și fără să păstrăm ce scrii.',
     fuentes: 'Sursele încălcărilor de date',

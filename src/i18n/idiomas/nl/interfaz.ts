@@ -17,7 +17,7 @@ const nl: Interfaz = {
   saltar: 'Naar de inhoud',
   inicio: 'home',
   idioma: 'Taal',
-  nav: { escribir: 'Schrijf een FG', como: 'Hoe het werkt', privacidad: 'Privacy' },
+  nav: { escribir: 'Schrijf een FG', como: 'Hoe het werkt', avisar: 'Waar melden', privacidad: 'Privacy' },
   pie: {
     lema: 'Gratis, zonder account en zonder op te slaan wat je typt.',
     fuentes: 'Bronnen van de datalekken',

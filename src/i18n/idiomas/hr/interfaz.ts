@@ -17,7 +17,7 @@ const hr: Interfaz = {
   saltar: 'Preskoči na sadržaj',
   inicio: 'početna',
   idioma: 'Jezik',
-  nav: { escribir: 'Pišite DPO-u', como: 'Kako funkcionira', privacidad: 'Privatnost' },
+  nav: { escribir: 'Pišite DPO-u', como: 'Kako funkcionira', avisar: 'Gdje prijaviti', privacidad: 'Privatnost' },
   pie: {
     lema: 'Besplatno, bez registracije i bez spremanja onoga što napišete.',
     fuentes: 'Izvori o povredama',

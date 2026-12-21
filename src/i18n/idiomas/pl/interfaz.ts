@@ -17,7 +17,7 @@ const pl: Interfaz = {
   saltar: 'Przejdź do treści',
   inicio: 'strona główna',
   idioma: 'Język',
-  nav: { escribir: 'Napisz do IOD', como: 'Jak to działa', privacidad: 'Prywatność' },
+  nav: { escribir: 'Napisz do IOD', como: 'Jak to działa', avisar: 'Gdzie zgłosić', privacidad: 'Prywatność' },
   pie: {
     lema: 'Za darmo, bez rejestracji i bez zapisywania tego, co wpisujesz.',
     fuentes: 'Źródła informacji o naruszeniach',

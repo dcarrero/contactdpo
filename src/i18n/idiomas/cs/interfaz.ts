@@ -16,7 +16,7 @@ const cs: Interfaz = {
   saltar: 'Přejít na obsah',
   inicio: 'úvod',
   idioma: 'Jazyk',
-  nav: { escribir: 'Napsat pověřenci', como: 'Jak to funguje', privacidad: 'Soukromí' },
+  nav: { escribir: 'Napsat pověřenci', como: 'Jak to funguje', avisar: 'Kde nahlásit', privacidad: 'Soukromí' },
   pie: {
     lema: 'Zdarma, bez registrace a bez ukládání toho, co napíšete.',
     fuentes: 'Zdroje údajů o únicích',
