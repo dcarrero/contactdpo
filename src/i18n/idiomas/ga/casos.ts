@@ -62,6 +62,24 @@ const casos: Casos = {
     escribir: 'Scríobh chuig ContactDPO',
     asunto: 'Leathanach: {x}',
   },
+  avisar: {
+    titulo: 'Cá háit le sárú a thuairisciú',
+    lema: 'Má tá eolas agat ar sceitheadh nó má fuair tú fógra, seo cá bhfaighidh tú cabhair nó cá dtuairisceoidh tú é i do thír.',
+    pais: 'Do thír',
+    oficial: 'Comhlacht oifigiúil',
+    telefono: 'Fón',
+    gratuito: 'saor in aisce',
+    policia: 'Ní dhéileálann comhlacht cibearshlándála na tíre seo ach le heagraíochtaí, mar sin tugaimid nasc chuig na póilíní.',
+    encargo: 'Is eagraíocht a bhfuil cúram poiblí uirthi a reáchtálann é, ní an riarachán féin.',
+    independiente: 'Clár neamhspleách',
+    brechasEs: 'Bailíonn sé sáruithe sa Spáinn agus glacann sé le tuairiscí gan ainm, criptithe sa bhrabhsálaí.',
+    bonjour: 'Bailíonn sé sceitheanna sa Fhrainc. Seoltar tuairiscí trí ríomhphost agus is féidir iad a chriptiú.',
+    sinDatos: 'Níl nasc seiceáilte againn don tír seo fós.',
+    urgencia: 'I gcás éigeandála, glaoigh ar 112.',
+    autoridad: 'Má tá sonraí pearsanta i gceist, caithfidh an eagraíocht é a chur in iúl don údarás cosanta sonraí, agus is féidir leat gearán a dhéanamh leis.',
+    nosotrosTitulo: 'Agus ContactDPO?',
+    nosotrosTexto: 'Is féidir leat scríobh chugainn ag {correo}, ach ní bealach oifigiúil muid: nuashonraímid na leathanaigh leis an méid a fhoilsíonn na heagraíochtaí lena mbaineann, suíomhanna a leanann sceitheanna agus na meáin.',
+  },
 }
 
 export default casos

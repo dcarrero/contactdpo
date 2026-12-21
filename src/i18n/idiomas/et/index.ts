@@ -22,6 +22,7 @@ const idioma: DefinicionIdioma = {
     recientes: 'uusimad',
     proveedores: 'teenusepakkujad',
     queHacer: 'mida-teha',
+    avisar: 'kuhu-teatada',
   },
   textos: { ...interfaz, ...paginas, ...casos },
   legal,

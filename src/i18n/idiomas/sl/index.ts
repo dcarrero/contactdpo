@@ -22,6 +22,7 @@ const idioma: DefinicionIdioma = {
     recientes: 'najnovejse',
     proveedores: 'dobavitelji',
     queHacer: 'kaj-storiti',
+    avisar: 'kam-prijaviti',
   },
   textos: { ...interfaz, ...paginas, ...casos },
   legal,

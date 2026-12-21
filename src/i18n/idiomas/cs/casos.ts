@@ -62,6 +62,24 @@ const casos: Casos = {
     escribir: 'Napsat ContactDPO',
     asunto: 'Stránka: {x}',
   },
+  avisar: {
+    titulo: 'Kde nahlásit únik dat',
+    lema: 'Pokud víte o úniku dat nebo jste dostali oznámení, zde najdete, kde ve své zemi získat pomoc nebo únik nahlásit.',
+    pais: 'Vaše země',
+    oficial: 'Oficiální instituce',
+    telefono: 'Telefon',
+    gratuito: 'zdarma',
+    policia: 'Úřad pro kybernetickou bezpečnost této země se věnuje jen organizacím, proto odkazujeme na policii.',
+    encargo: 'Provozuje ji subjekt s pověřením státu, nikoli státní správa.',
+    independiente: 'Nezávislý registr',
+    brechasEs: 'Shromažďuje úniky dat ve Španělsku a přijímá anonymní oznámení šifrovaná v prohlížeči.',
+    bonjour: 'Shromažďuje úniky dat ve Francii. Oznámení se posílají e-mailem a lze je šifrovat.',
+    sinDatos: 'Pro tuto zemi zatím nemáme ověřený odkaz.',
+    urgencia: 'V naléhavém případě volejte 112.',
+    autoridad: 'Jde-li o osobní údaje, musí to subjekt ohlásit úřadu pro ochranu osobních údajů, u něhož můžete podat stížnost.',
+    nosotrosTitulo: 'A ContactDPO?',
+    nosotrosTexto: 'Můžete nám napsat na {correo}, nejsme však oficiální kanál: stránky aktualizujeme podle toho, co zveřejní dotčené subjekty, weby sledující úniky dat a sdělovací prostředky.',
+  },
 }
 
 export default casos

@@ -62,6 +62,24 @@ const casos: Casos = {
     escribir: 'Écrire à ContactDPO',
     asunto: 'Fiche de {x}',
   },
+  avisar: {
+    titulo: 'Où signaler une fuite',
+    lema: 'Si vous avez connaissance d’une fuite ou avez reçu une notification, voici où demander de l’aide ou la signaler dans votre pays.',
+    pais: 'Votre pays',
+    oficial: 'Organisme officiel',
+    telefono: 'Téléphone',
+    gratuito: 'gratuit',
+    policia: 'L’organisme de cybersécurité de ce pays ne traite qu’avec les organisations : nous renvoyons donc vers la police.',
+    encargo: 'Géré par une structure investie d’une mission publique, pas par l’administration.',
+    independiente: 'Registre indépendant',
+    brechasEs: 'Recense les fuites en Espagne et accepte des signalements anonymes, chiffrés dans le navigateur.',
+    bonjour: 'Recense les fuites en France. Les signalements se font par e-mail et peuvent être chiffrés.',
+    sinDatos: 'Nous n’avons pas encore de lien vérifié pour ce pays.',
+    urgencia: 'En cas d’urgence, appelez le 112.',
+    autoridad: 'Si des données personnelles sont concernées, l’organisme doit le notifier à l’autorité de protection des données, auprès de laquelle vous pouvez porter plainte.',
+    nosotrosTitulo: 'Et ContactDPO ?',
+    nosotrosTexto: 'Vous pouvez nous écrire à {correo}, mais nous ne sommes pas un canal officiel : nous mettons à jour les fiches avec ce que publient les organismes concernés, les sites qui suivent les fuites et les médias.',
+  },
 }
 
 export default casos

@@ -22,6 +22,7 @@ const idioma: DefinicionIdioma = {
     recientes: 'jaunakie',
     proveedores: 'piegadataji',
     queHacer: 'ko-darit',
+    avisar: 'kur-zinot',
   },
   textos: { ...interfaz, ...paginas, ...casos },
   legal,

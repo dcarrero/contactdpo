@@ -62,6 +62,24 @@ const casos: Casos = {
     escribir: 'Scrivi a ContactDPO',
     asunto: 'Scheda di {x}',
   },
+  avisar: {
+    titulo: 'Dove segnalare una violazione',
+    lema: 'Se sai di una fuga di dati o hai ricevuto un avviso, ecco dove chiedere aiuto o segnalarla nel tuo paese.',
+    pais: 'Il tuo paese',
+    oficial: 'Ente ufficiale',
+    telefono: 'Telefono',
+    gratuito: 'gratuito',
+    policia: 'L’ente per la cybersicurezza di questo paese si occupa solo di organizzazioni, quindi rimandiamo alla polizia.',
+    encargo: 'Gestito da un ente con incarico pubblico, non dall’amministrazione.',
+    independiente: 'Registro indipendente',
+    brechasEs: 'Raccoglie le violazioni in Spagna e accetta segnalazioni anonime, cifrate nel browser.',
+    bonjour: 'Raccoglie le fughe di dati in Francia. Le segnalazioni si inviano per e-mail e si possono cifrare.',
+    sinDatos: 'Non abbiamo ancora un link verificato per questo paese.',
+    urgencia: 'In caso di emergenza, chiama il 112.',
+    autoridad: 'Se sono coinvolti dati personali, l’organizzazione deve notificarlo all’autorità per la protezione dei dati, a cui puoi presentare reclamo.',
+    nosotrosTitulo: 'E ContactDPO?',
+    nosotrosTexto: 'Puoi scriverci a {correo}, ma non siamo un canale ufficiale: aggiorniamo le schede con quanto pubblicano le organizzazioni coinvolte, i siti che seguono le fughe di dati e i mezzi di informazione.',
+  },
 }
 
 export default casos

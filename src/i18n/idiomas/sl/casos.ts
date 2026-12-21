@@ -62,6 +62,24 @@ const casos: Casos = {
     escribir: 'Pišite ContactDPO',
     asunto: 'Stran: {x}',
   },
+  avisar: {
+    titulo: 'Kam prijaviti uhajanje podatkov',
+    lema: 'Če veste za uhajanje podatkov ali ste prejeli obvestilo, tukaj najdete, kje v svoji državi dobite pomoč ali ga prijavite.',
+    pais: 'Vaša država',
+    oficial: 'Uradna ustanova',
+    telefono: 'Telefon',
+    gratuito: 'brezplačno',
+    policia: 'Ustanova za kibernetsko varnost v tej državi obravnava le organizacije, zato povezujemo na policijo.',
+    encargo: 'Upravlja jo organizacija z javnim pooblastilom, ne uprava sama.',
+    independiente: 'Neodvisen register',
+    brechasEs: 'Zbira uhajanja podatkov v Španiji in sprejema anonimne prijave, šifrirane v brskalniku.',
+    bonjour: 'Zbira uhajanja podatkov v Franciji. Prijave se pošiljajo po e-pošti in jih je mogoče šifrirati.',
+    sinDatos: 'Za to državo še nimamo preverjene povezave.',
+    urgencia: 'V nujnem primeru pokličite 112.',
+    autoridad: 'Če gre za osebne podatke, mora organizacija to prijaviti nadzornemu organu za varstvo podatkov, pri katerem lahko vložite pritožbo.',
+    nosotrosTitulo: 'In ContactDPO?',
+    nosotrosTexto: 'Pišete nam lahko na {correo}, vendar nismo uradni kanal: strani posodabljamo na podlagi tega, kar objavijo prizadete organizacije, spletnih mest, ki spremljajo uhajanja podatkov, in medijev.',
+  },
 }
 
 export default casos

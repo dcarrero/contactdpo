@@ -62,6 +62,24 @@ const casos: Casos = {
     escribir: 'Scrie-i ContactDPO',
     asunto: 'Pagina despre {x}',
   },
+  avisar: {
+    titulo: 'Unde raportezi o scurgere de date',
+    lema: 'Dacă știi de o scurgere de date sau ai primit o notificare, aici găsești unde poți cere ajutor sau o poți raporta în țara ta.',
+    pais: 'Țara ta',
+    oficial: 'Instituție oficială',
+    telefono: 'Telefon',
+    gratuito: 'gratuit',
+    policia: 'Instituția de securitate cibernetică din această țară se ocupă doar de organizații, așa că trimitem la poliție.',
+    encargo: 'Administrat de o entitate cu mandat public, nu de administrația însăși.',
+    independiente: 'Registru independent',
+    brechasEs: 'Strânge scurgeri de date din Spania și primește sesizări anonime, criptate în browser.',
+    bonjour: 'Strânge scurgeri de date din Franța. Sesizările se trimit prin e-mail și pot fi criptate.',
+    sinDatos: 'Încă nu avem un link verificat pentru această țară.',
+    urgencia: 'În caz de urgență, sună la 112.',
+    autoridad: 'Dacă sunt afectate date personale, entitatea trebuie să notifice autoritatea de protecție a datelor, la care poți depune plângere.',
+    nosotrosTitulo: 'Și ContactDPO?',
+    nosotrosTexto: 'Ne poți scrie la {correo}, dar nu suntem un canal oficial: actualizăm fișele cu ce publică entitățile afectate, site-urile care urmăresc scurgerile de date și presa.',
+  },
 }
 
 export default casos

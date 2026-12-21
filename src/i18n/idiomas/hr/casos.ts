@@ -62,6 +62,24 @@ const casos: Casos = {
     escribir: 'Pišite ContactDPO-u',
     asunto: 'Stranica: {x}',
   },
+  avisar: {
+    titulo: 'Gdje prijaviti curenje podataka',
+    lema: 'Ako znate za curenje podataka ili ste dobili obavijest, ovdje je gdje u svojoj zemlji možete dobiti pomoć ili ga prijaviti.',
+    pais: 'Vaša zemlja',
+    oficial: 'Službeno tijelo',
+    telefono: 'Telefon',
+    gratuito: 'besplatno',
+    policia: 'Tijelo za kibernetičku sigurnost u ovoj zemlji radi samo s organizacijama, pa upućujemo na policiju.',
+    encargo: 'Vodi ga organizacija s javnim ovlastima, a ne sama uprava.',
+    independiente: 'Neovisni registar',
+    brechasEs: 'Prikuplja curenja podataka u Španjolskoj i prima anonimne prijave šifrirane u pregledniku.',
+    bonjour: 'Prikuplja curenja podataka u Francuskoj. Prijave se šalju e-poštom i mogu se šifrirati.',
+    sinDatos: 'Za ovu zemlju još nemamo provjerenu poveznicu.',
+    urgencia: 'U hitnom slučaju nazovite 112.',
+    autoridad: 'Ako su pogođeni osobni podaci, organizacija to mora prijaviti nadzornom tijelu za zaštitu podataka, kojem možete podnijeti pritužbu.',
+    nosotrosTitulo: 'A ContactDPO?',
+    nosotrosTexto: 'Možete nam pisati na {correo}, ali nismo službeni kanal: stranice ažuriramo prema onome što objave pogođene organizacije, stranice koje prate curenja podataka i mediji.',
+  },
 }
 
 export default casos

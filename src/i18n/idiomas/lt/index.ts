@@ -22,6 +22,7 @@ const idioma: DefinicionIdioma = {
     recientes: 'naujausi',
     proveedores: 'tiekejai',
     queHacer: 'ka-daryti',
+    avisar: 'kur-pranesti',
   },
   textos: { ...interfaz, ...paginas, ...casos },
   legal,

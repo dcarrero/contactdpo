@@ -22,6 +22,7 @@ const idioma: DefinicionIdioma = {
     recientes: 'ricenti',
     proveedores: 'fornituri',
     queHacer: 'x-taghmel',
+    avisar: 'fejn-tirrapporta',
   },
   textos: { ...interfaz, ...paginas, ...casos },
   legal,

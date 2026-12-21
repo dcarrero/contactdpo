@@ -62,6 +62,24 @@ const casos: Casos = {
     escribir: 'Napisz do ContactDPO',
     asunto: 'Strona o {x}',
   },
+  avisar: {
+    titulo: 'Gdzie zgłosić wyciek',
+    lema: 'Jeśli wiesz o wycieku albo dostałeś powiadomienie, tu znajdziesz, gdzie w Twoim kraju szukać pomocy lub to zgłosić.',
+    pais: 'Twój kraj',
+    oficial: 'Instytucja publiczna',
+    telefono: 'Telefon',
+    gratuito: 'bezpłatny',
+    policia: 'Instytucja cyberbezpieczeństwa w tym kraju zajmuje się tylko organizacjami, dlatego podajemy link do policji.',
+    encargo: 'Prowadzony przez podmiot działający na zlecenie państwa, a nie przez administrację.',
+    independiente: 'Niezależny rejestr',
+    brechasEs: 'Zbiera wycieki w Hiszpanii i przyjmuje anonimowe zgłoszenia, szyfrowane w przeglądarce.',
+    bonjour: 'Zbiera wycieki we Francji. Zgłoszenia wysyła się e-mailem i można je zaszyfrować.',
+    sinDatos: 'Nie mamy jeszcze sprawdzonego linku dla tego kraju.',
+    urgencia: 'W nagłym wypadku zadzwoń pod 112.',
+    autoridad: 'Jeśli chodzi o dane osobowe, podmiot musi zgłosić to organowi ochrony danych, do którego możesz złożyć skargę.',
+    nosotrosTitulo: 'A ContactDPO?',
+    nosotrosTexto: 'Możesz napisać do nas na {correo}, ale nie jesteśmy oficjalnym kanałem: aktualizujemy strony na podstawie tego, co publikują podmioty, których to dotyczy, serwisy śledzące wycieki i media.',
+  },
 }
 
 export default casos

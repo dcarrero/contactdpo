@@ -22,6 +22,7 @@ const idioma: DefinicionIdioma = {
     recientes: 'uusimmat',
     proveedores: 'toimittajat',
     queHacer: 'mita-tehda',
+    avisar: 'mihin-ilmoittaa',
   },
   textos: { ...interfaz, ...paginas, ...casos },
   legal,

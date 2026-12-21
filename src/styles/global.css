@@ -593,3 +593,11 @@ body { overflow-wrap: break-word; }
 .baja h2, .correccion h2 { margin-bottom: 0.5rem; }
 .baja-acciones { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem 1.5rem; margin-top: 1.25rem; }
 .correccion { padding-top: 2rem; border-top: 1px solid var(--linea); }
+
+/* Dónde avisar de una brecha. */
+.avisar-pais { max-width: 24rem; margin-top: 1.5rem; }
+.avisar section { margin-top: 2rem; }
+.avisar section h2 { margin-bottom: 0.75rem; }
+.avisar-tarjeta { border: 1px solid var(--linea-fuerte); border-radius: 14px; padding: 1.1rem 1.4rem; margin-bottom: 1rem; max-width: 46rem; }
+.avisar-tarjeta p { margin: 0.3rem 0; }
+.avisar-nombre { font-size: 1.2rem; font-weight: 600; }

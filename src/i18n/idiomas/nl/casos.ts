@@ -62,6 +62,24 @@ const casos: Casos = {
     escribir: 'Schrijf naar ContactDPO',
     asunto: 'Pagina over {x}',
   },
+  avisar: {
+    titulo: 'Waar meld je een datalek',
+    lema: 'Weet je van een datalek of heb je een melding gekregen? Hier zie je waar je in jouw land hulp krijgt of het meldt.',
+    pais: 'Jouw land',
+    oficial: 'Officiële instantie',
+    telefono: 'Telefoon',
+    gratuito: 'gratis',
+    policia: 'De cyberbeveiligingsinstantie van dit land helpt alleen organisaties, daarom verwijzen we naar de politie.',
+    encargo: 'Beheerd door een organisatie met een publieke opdracht, niet door de overheid zelf.',
+    independiente: 'Onafhankelijk register',
+    brechasEs: 'Houdt datalekken in Spanje bij en neemt anonieme meldingen aan, versleuteld in je browser.',
+    bonjour: 'Houdt datalekken in Frankrijk bij. Meldingen gaan per e-mail en kunnen versleuteld worden.',
+    sinDatos: 'We hebben nog geen gecontroleerde link voor dit land.',
+    urgencia: 'Bel bij nood 112.',
+    autoridad: 'Gaat het om persoonsgegevens, dan moet de organisatie dat melden bij de toezichthouder voor gegevensbescherming, waar je ook een klacht kunt indienen.',
+    nosotrosTitulo: 'En ContactDPO?',
+    nosotrosTexto: 'Je kunt ons schrijven op {correo}, maar we zijn geen officieel kanaal: we werken de pagina’s bij met wat de betrokken organisaties publiceren, sites die datalekken volgen en de media.',
+  },
 }
 
 export default casos

@@ -62,6 +62,24 @@ const casos: Casos = {
     escribir: 'Rašyti ContactDPO',
     asunto: 'Puslapis: {x}',
   },
+  avisar: {
+    titulo: 'Kur pranešti apie duomenų nutekėjimą',
+    lema: 'Jei žinote apie nutekėjimą ar gavote pranešimą, čia rasite, kur savo šalyje gauti pagalbos ar apie tai pranešti.',
+    pais: 'Jūsų šalis',
+    oficial: 'Oficiali institucija',
+    telefono: 'Telefonas',
+    gratuito: 'nemokamai',
+    policia: 'Šios šalies kibernetinio saugumo institucija dirba tik su organizacijomis, todėl nukreipiame į policiją.',
+    encargo: 'Ją valdo organizacija, vykdanti viešąją užduotį, o ne pati valdžia.',
+    independiente: 'Nepriklausomas registras',
+    brechasEs: 'Renka duomenų nutekėjimus Ispanijoje ir priima anoniminius pranešimus, užšifruotus naršyklėje.',
+    bonjour: 'Renka duomenų nutekėjimus Prancūzijoje. Pranešimai siunčiami el. paštu ir gali būti užšifruoti.',
+    sinDatos: 'Šiai šaliai dar neturime patikrintos nuorodos.',
+    urgencia: 'Skubiu atveju skambinkite 112.',
+    autoridad: 'Jei paveikti asmens duomenys, organizacija turi pranešti duomenų apsaugos institucijai, kuriai galite pateikti skundą.',
+    nosotrosTitulo: 'O ContactDPO?',
+    nosotrosTexto: 'Galite mums rašyti {correo}, tačiau nesame oficialus kanalas: puslapius atnaujiname pagal tai, ką skelbia susijusios organizacijos, nutekėjimus stebinčios svetainės ir žiniasklaida.',
+  },
 }
 
 export default casos

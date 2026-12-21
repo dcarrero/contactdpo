@@ -61,6 +61,24 @@ const casos = {
     escribir: 'Escribir a ContactDPO',
     asunto: 'Ficha de {x}',
   },
+  avisar: {
+    titulo: 'Dónde avisar de una brecha',
+    lema: 'Si sabes de una filtración o te ha llegado un aviso, aquí tienes dónde pedir ayuda o avisar en tu país.',
+    pais: 'Tu país',
+    oficial: 'Organismo oficial',
+    telefono: 'Teléfono',
+    gratuito: 'gratuito',
+    policia: 'El organismo de ciberseguridad de este país solo atiende a organizaciones, así que enlazamos a la policía.',
+    encargo: 'Lo gestiona una entidad con encargo público, no la Administración.',
+    independiente: 'Registro independiente',
+    brechasEs: 'Recoge brechas en España y acepta avisos sin nombre ni correo, cifrados en el navegador.',
+    bonjour: 'Recoge fugas en Francia. Los avisos se mandan por correo y se pueden cifrar.',
+    sinDatos: 'Aún no tenemos un enlace comprobado para este país.',
+    urgencia: 'Si es una urgencia, llama al 112.',
+    autoridad: 'Si hay datos personales afectados, la entidad debe notificarlo a la autoridad de protección de datos, y tú puedes reclamar ante ella.',
+    nosotrosTitulo: '¿Y a ContactDPO?',
+    nosotrosTexto: 'Puedes escribirnos a {correo}, pero no somos un canal oficial: actualizamos las fichas con lo que publican las entidades afectadas, los sitios que siguen las filtraciones y los medios.',
+  },
 }
 
 export type Casos = typeof casos

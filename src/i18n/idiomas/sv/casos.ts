@@ -62,6 +62,24 @@ const casos: Casos = {
     escribir: 'Skriv till ContactDPO',
     asunto: 'Sida om {x}',
   },
+  avisar: {
+    titulo: 'Var du anmäler en dataläcka',
+    lema: 'Om du vet om en läcka eller har fått ett meddelande ser du här var du får hjälp eller kan anmäla det i ditt land.',
+    pais: 'Ditt land',
+    oficial: 'Officiell myndighet',
+    telefono: 'Telefon',
+    gratuito: 'avgiftsfritt',
+    policia: 'Landets cybersäkerhetsmyndighet tar bara emot organisationer, så vi länkar till polisen.',
+    encargo: 'Drivs av en organisation på uppdrag av staten, inte av myndigheterna själva.',
+    independiente: 'Oberoende register',
+    brechasEs: 'Samlar dataläckor i Spanien och tar emot anonyma tips, krypterade i webbläsaren.',
+    bonjour: 'Samlar dataläckor i Frankrike. Tips skickas med e-post och kan krypteras.',
+    sinDatos: 'Vi har ännu ingen kontrollerad länk för det här landet.',
+    urgencia: 'Ring 112 vid nödsituation.',
+    autoridad: 'Om personuppgifter berörs måste organisationen anmäla det till dataskyddsmyndigheten, där du också kan klaga.',
+    nosotrosTitulo: 'Och ContactDPO?',
+    nosotrosTexto: 'Du kan skriva till oss på {correo}, men vi är ingen officiell kanal: vi uppdaterar sidorna utifrån vad de berörda organisationerna publicerar, webbplatser som följer dataläckor och nyhetsmedierna.',
+  },
 }
 
 export default casos

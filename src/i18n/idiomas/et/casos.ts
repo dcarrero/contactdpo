@@ -62,6 +62,24 @@ const casos: Casos = {
     escribir: 'Kirjuta ContactDPO-le',
     asunto: 'Leht: {x}',
   },
+  avisar: {
+    titulo: 'Kuhu andmeleket teatada',
+    lema: 'Kui tead andmelekkest või said teate, leiad siit, kust oma riigis abi saada või kuhu sellest teatada.',
+    pais: 'Sinu riik',
+    oficial: 'Ametlik asutus',
+    telefono: 'Telefon',
+    gratuito: 'tasuta',
+    policia: 'Selle riigi küberturbeasutus tegeleb ainult organisatsioonidega, seepärast viitame politseile.',
+    encargo: 'Seda haldab avaliku ülesandega organisatsioon, mitte riigiasutus ise.',
+    independiente: 'Sõltumatu register',
+    brechasEs: 'Kogub andmelekkeid Hispaanias ja võtab vastu anonüümseid teateid, mis krüpteeritakse brauseris.',
+    bonjour: 'Kogub andmelekkeid Prantsusmaal. Teated saadetakse e-postiga ja neid saab krüpteerida.',
+    sinDatos: 'Selle riigi kohta meil veel kontrollitud linki ei ole.',
+    urgencia: 'Hädaolukorras helista 112.',
+    autoridad: 'Kui puudutatud on isikuandmed, peab organisatsioon teatama andmekaitseasutusele, kellele saad ka kaebuse esitada.',
+    nosotrosTitulo: 'Aga ContactDPO?',
+    nosotrosTexto: 'Võid meile kirjutada aadressil {correo}, kuid me pole ametlik kanal: uuendame lehti selle põhjal, mida avaldavad asjaomased organisatsioonid, lekkeid jälgivad saidid ja meedia.',
+  },
 }
 
 export default casos

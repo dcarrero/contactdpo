@@ -1,0 +1,58 @@
+/**
+ * Dónde puede avisar o pedir ayuda una persona tras un incidente o una filtración, por país. No son las
+ * autoridades de protección de datos (esas están en autoridades.json). Enlaces abiertos uno a uno el 21-12-2026.
+ * Faltan Portugal (su web bloquea las comprobaciones) y Malta (sin canal para particulares). En Grecia solo
+ * se ha comprobado la portada.
+ */
+export interface Canal {
+  organismo: string
+  url: string
+  /** Idioma de la página enlazada. */
+  idioma: string
+  telefono?: string
+  gratuito?: boolean
+  /** Otros canales, tal cual los da el organismo. */
+  extra?: string
+  /** El organismo de ciberseguridad solo atiende a organizaciones: se enlaza a la policía. */
+  policia?: boolean
+  /** Lo gestiona una entidad privada o una fundación con encargo público. */
+  encargo?: boolean
+}
+
+export const canales: Record<string, Canal> = {
+  ES: { organismo: 'INCIBE: Tu Ayuda en Ciberseguridad', url: 'https://www.incibe.es/linea-de-ayuda-en-ciberseguridad', idioma: 'es', telefono: '017', gratuito: true, extra: 'WhatsApp 900 116 117 · Telegram @INCIBE017' },
+  AT: { organismo: 'CERT.at', url: 'https://www.cert.at/de/services/vorfall-melden/', idioma: 'de', telefono: '+43 1 5056416 78', encargo: true },
+  BE: { organismo: 'Safeonweb (Centre for Cybersecurity Belgium)', url: 'https://safeonweb.be/nl/meld-incident', idioma: 'nl', extra: 'verdacht@safeonweb.be' },
+  BG: { organismo: 'CERT Bulgaria', url: 'https://www.govcert.bg/en/contact-us/', idioma: 'en', telefono: '+359 2 445 77 66' },
+  CY: { organismo: 'National CSIRT-CY', url: 'https://csirt.cy/incident-reporting-form', idioma: 'en' },
+  CZ: { organismo: 'CSIRT.CZ', url: 'https://csirt.cz/cs/hlaseni-incidentu/', idioma: 'cs', encargo: true },
+  DE: { organismo: 'BSI Service-Center', url: 'https://www.bsi.bund.de/DE/Service-Navi/Kontakt/kontakt_node.html', idioma: 'de', telefono: '0800 274 1000', gratuito: true },
+  DK: { organismo: 'Cyberhotline for digital sikkerhed', url: 'https://www.sikkerdigital.dk/cyberhotline', idioma: 'da', telefono: '33 37 00 37' },
+  EE: { organismo: 'RIA / CERT-EE', url: 'https://www.ria.ee/en/cyber-security/handling-cyber-incidents-cert-ee/reporting-cyber-incident', idioma: 'en', telefono: '+372 663 0200' },
+  FI: { organismo: 'Kyberturvallisuuskeskus (Traficom)', url: 'https://www.kyberturvallisuuskeskus.fi/fi/ilmoitukset/ilmoita-meille-tietoturvaloukkauksesta', idioma: 'fi' },
+  FR: { organismo: '17Cyber · Cybermalveillance.gouv.fr', url: 'https://www.17cyber.gouv.fr/', idioma: 'fr' },
+  GR: { organismo: 'Διεύθυνση Δίωξης Ηλεκτρονικού Εγκλήματος', url: 'https://cyberalert.gr/', idioma: 'el', policia: true },
+  HR: { organismo: 'CERT.hr', url: 'https://www.cert.hr/prijava-incidenta/', idioma: 'hr', telefono: '+385 1 6661 650' },
+  HU: { organismo: 'Nemzeti Kibervédelmi Intézet', url: 'https://nki.gov.hu/intezet/tartalom/incidens-bejelentes/', idioma: 'hu' },
+  IE: { organismo: 'An Garda Síochána: Cyber Crime', url: 'https://www.garda.ie/en/crime/cyber-crime/', idioma: 'en', policia: true },
+  IT: { organismo: 'Polizia Postale: Commissariato di P.S. online', url: 'https://www.commissariatodips.it/segnalazioni/segnala-online/index.html', idioma: 'it', policia: true },
+  LT: { organismo: 'Nacionalinis kibernetinio saugumo centras', url: 'https://www.nksc.lt/pranesti.html', idioma: 'lt' },
+  LU: { organismo: 'BEE SECURE Helpline', url: 'https://www.bee-secure.lu/fr/helpline/', idioma: 'fr', telefono: '8002 1234', gratuito: true },
+  LV: { organismo: 'CERT.LV', url: 'https://cert.lv/lv/incidenti/zinot-par-incidentu', idioma: 'lv', telefono: '+371 67085888' },
+  NL: { organismo: 'Fraudehelpdesk', url: 'https://www.fraudehelpdesk.nl/', idioma: 'nl', telefono: '088 786 7372', encargo: true },
+  PL: { organismo: 'CERT Polska', url: 'https://incydent.cert.pl/', idioma: 'pl' },
+  RO: { organismo: 'Directoratul Național de Securitate Cibernetică', url: 'https://www.dnsc.ro/contact', idioma: 'ro', telefono: '1911' },
+  SE: { organismo: 'CERT-SE', url: 'https://www.cert.se/rapportera/', idioma: 'sv', telefono: '010-382 80 00' },
+  SI: { organismo: 'SI-CERT', url: 'https://www.cert.si/prijava-incidenta/', idioma: 'sl' },
+  SK: { organismo: 'SK-CERT', url: 'https://www.sk-cert.sk/sk/rady-a-navody/nahlasit-incident/index.html', idioma: 'sk' },
+  IS: { organismo: 'CERT-IS', url: 'https://island.is/tilkynna-oryggisatvik-til-cert-is', idioma: 'is' },
+  LI: { organismo: 'CSIRT.LI', url: 'https://www.llv.li/de/landesverwaltung/stabsstelle-cybersicherheit/csirt/contact', idioma: 'de', telefono: '+423 236 63 11' },
+  NO: { organismo: 'Nettvett.no', url: 'https://nettvett.no/id-tyveri/', idioma: 'no', encargo: true },
+  GB: { organismo: 'Report Fraud', url: 'https://www.reportfraud.police.uk/', idioma: 'en', telefono: '0300 123 2040', policia: true },
+}
+
+/** Registros independientes que recogen brechas y aceptan avisos de cualquiera. */
+export const independientes: Record<string, { nombre: string; url: string; idioma: string; clave: 'brechasEs' | 'bonjour' }> = {
+  ES: { nombre: 'brechas.es', url: 'https://brechas.es/avisar/', idioma: 'es', clave: 'brechasEs' },
+  FR: { nombre: 'Bonjour la fuite', url: 'https://bonjourlafuite.eu.org/', idioma: 'fr', clave: 'bonjour' },
+}

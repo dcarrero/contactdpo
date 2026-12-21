@@ -11,6 +11,8 @@ First version of the site, not published yet.
 
 ### Added
 
+- “Where to report a breach” page: the official body for each country (help line or reporting form), plus independent breach registers where they exist.
+- Footer and Contribute link to the source code repository.
 - Breach pages: “No longer a customer?” box to ask for erasure, linking the official template or authority website of the reader’s country.
 - Breach pages: how corrections work (we update from the organisation’s statements, leak trackers and the media).
 - Criteria: own notices now cover cases mainly in Spain and France.

@@ -22,6 +22,7 @@ const idioma: DefinicionIdioma = {
     recientes: 'senaste',
     proveedores: 'leverantorer',
     queHacer: 'vad-gora',
+    avisar: 'var-anmala',
   },
   textos: { ...interfaz, ...paginas, ...casos },
   legal,

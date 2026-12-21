@@ -22,6 +22,7 @@ const idioma: DefinicionIdioma = {
     recientes: 'is-deanai',
     proveedores: 'solathraithe',
     queHacer: 'cad-is-ceart-a-dheanamh',
+    avisar: 'ca-hait-le-tuairisc',
   },
   textos: { ...interfaz, ...paginas, ...casos },
   legal,

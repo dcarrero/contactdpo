@@ -62,6 +62,24 @@ const casos: Casos = {
     escribir: 'Write to ContactDPO',
     asunto: 'Page on {x}',
   },
+  avisar: {
+    titulo: 'Where to report a breach',
+    lema: 'If you know of a leak or have received a notice, here is where to get help or report it in your country.',
+    pais: 'Your country',
+    oficial: 'Official body',
+    telefono: 'Phone',
+    gratuito: 'free',
+    policia: 'This country’s cybersecurity body only deals with organisations, so we link to the police.',
+    encargo: 'Run by an organisation acting on behalf of the state, not by the government itself.',
+    independiente: 'Independent register',
+    brechasEs: 'Tracks breaches in Spain and accepts anonymous reports, encrypted in your browser.',
+    bonjour: 'Tracks leaks in France. Reports are sent by email and can be encrypted.',
+    sinDatos: 'We do not have a checked link for this country yet.',
+    urgencia: 'In an emergency, call 112.',
+    autoridad: 'If personal data are affected, the organisation must notify the data protection authority, and you can complain to it.',
+    nosotrosTitulo: 'What about ContactDPO?',
+    nosotrosTexto: 'You can write to us at {correo}, but we are not an official channel: we update our pages with what the affected organisations publish, sites that track leaks and the news media.',
+  },
 }
 
 export default casos

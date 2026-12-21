@@ -62,6 +62,24 @@ const casos: Casos = {
     escribir: 'Kirjoita ContactDPO:lle',
     asunto: 'Sivu: {x}',
   },
+  avisar: {
+    titulo: 'Mihin ilmoittaa tietovuodosta',
+    lema: 'Jos tiedät tietovuodosta tai olet saanut ilmoituksen, tästä näet, mistä saat apua tai mihin voit ilmoittaa omassa maassasi.',
+    pais: 'Maasi',
+    oficial: 'Viranomainen',
+    telefono: 'Puhelin',
+    gratuito: 'maksuton',
+    policia: 'Tämän maan kyberturvallisuusviranomainen palvelee vain organisaatioita, joten linkitämme poliisiin.',
+    encargo: 'Ylläpitäjänä on julkisen tehtävän hoitava organisaatio, ei viranomainen itse.',
+    independiente: 'Riippumaton rekisteri',
+    brechasEs: 'Kerää tietovuotoja Espanjasta ja ottaa vastaan nimettömiä ilmoituksia, jotka salataan selaimessa.',
+    bonjour: 'Kerää tietovuotoja Ranskasta. Ilmoitukset lähetetään sähköpostilla, ja ne voi salata.',
+    sinDatos: 'Tälle maalle ei ole vielä tarkistettua linkkiä.',
+    urgencia: 'Hätätilanteessa soita 112.',
+    autoridad: 'Jos henkilötietoja on mukana, organisaation on ilmoitettava siitä tietosuojaviranomaiselle, jolle voit myös tehdä valituksen.',
+    nosotrosTitulo: 'Entä ContactDPO?',
+    nosotrosTexto: 'Voit kirjoittaa meille osoitteeseen {correo}, mutta emme ole virallinen kanava: päivitämme sivut sen perusteella, mitä asianomaiset organisaatiot julkaisevat, tietovuotoja seuraavista sivustoista ja tiedotusvälineistä.',
+  },
 }
 
 export default casos

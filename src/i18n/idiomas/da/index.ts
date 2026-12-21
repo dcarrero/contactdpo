@@ -22,6 +22,7 @@ const idioma: DefinicionIdioma = {
     recientes: 'seneste',
     proveedores: 'leverandoerer',
     queHacer: 'hvad-goer-du',
+    avisar: 'hvor-anmelder-du',
   },
   textos: { ...interfaz, ...paginas, ...casos },
   legal,

@@ -5,7 +5,7 @@ import type { Paginas } from './idiomas/es/paginas'
 /** Todos los textos de un idioma. El castellano es la referencia: los demás deben tener las mismas claves. */
 export type Textos = Interfaz & Paginas & Casos
 
-export type Seccion = 'escribir' | 'como' | 'privacidad' | 'brecha' | 'manifiesto' | 'criterios' | 'colaborar' | 'recientes' | 'proveedores' | 'queHacer'
+export type Seccion = 'escribir' | 'como' | 'privacidad' | 'brecha' | 'manifiesto' | 'criterios' | 'colaborar' | 'recientes' | 'proveedores' | 'queHacer' | 'avisar'
 export type Pagina = 'inicio' | Seccion
 
 export interface Legal {

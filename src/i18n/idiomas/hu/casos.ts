@@ -62,6 +62,24 @@ const casos: Casos = {
     escribir: 'Írjon a ContactDPO-nak',
     asunto: 'Oldal: {x}',
   },
+  avisar: {
+    titulo: 'Hol jelentsen be egy adatszivárgást',
+    lema: 'Ha tud egy adatszivárgásról, vagy értesítést kapott, itt megtalálja, hol kérhet segítséget vagy tehet bejelentést az országában.',
+    pais: 'Az Ön országa',
+    oficial: 'Hivatalos szerv',
+    telefono: 'Telefon',
+    gratuito: 'ingyenes',
+    policia: 'Ennek az országnak a kiberbiztonsági szerve csak szervezetekkel foglalkozik, ezért a rendőrségre mutatunk.',
+    encargo: 'Állami megbízásból működő szervezet üzemelteti, nem maga a közigazgatás.',
+    independiente: 'Független nyilvántartás',
+    brechasEs: 'Spanyolországi adatszivárgásokat gyűjt, és névtelen, a böngészőben titkosított bejelentéseket fogad.',
+    bonjour: 'Franciaországi adatszivárgásokat gyűjt. A bejelentés e-mailben történik, és titkosítható.',
+    sinDatos: 'Ehhez az országhoz még nincs ellenőrzött hivatkozásunk.',
+    urgencia: 'Vészhelyzetben hívja a 112-t.',
+    autoridad: 'Ha személyes adatok érintettek, a szervezetnek be kell jelentenie az adatvédelmi hatóságnál, ahol Ön panaszt is tehet.',
+    nosotrosTitulo: 'És a ContactDPO?',
+    nosotrosTexto: 'Írhat nekünk a(z) {correo} címre, de nem vagyunk hivatalos csatorna: az oldalakat az érintett szervezetek közleményei, az adatszivárgásokat követő oldalak és a sajtó alapján frissítjük.',
+  },
 }
 
 export default casos

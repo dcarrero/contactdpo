@@ -22,6 +22,7 @@ const idioma: DefinicionIdioma = {
     recientes: 'prosfata',
     proveedores: 'promitheftes',
     queHacer: 'ti-na-kanete',
+    avisar: 'pou-na-anaferete',
   },
   textos: { ...interfaz, ...paginas, ...casos },
   legal,

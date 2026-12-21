@@ -22,6 +22,7 @@ const idioma: DefinicionIdioma = {
     recientes: 'najnovsie',
     proveedores: 'dodavatelia',
     queHacer: 'co-robit',
+    avisar: 'kde-nahlasit',
   },
   textos: { ...interfaz, ...paginas, ...casos },
   legal,

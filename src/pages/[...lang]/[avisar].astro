@@ -1,0 +1,72 @@
+---
+import Base from '../../layouts/Base.astro'
+import SelectorPais from '../../components/SelectorPais.astro'
+import { definiciones, idiomas, ruta, rutas, t, idiomaDeParam, paramIdioma } from '../../i18n'
+import { canales, independientes } from '../../data/avisar'
+import { sitio } from '../../data/sitio'
+import { PAISES_EEE, PAISES_UE } from '../../lib/marcos'
+
+export const getStaticPaths = () => idiomas.map((lang) => ({ params: { lang: paramIdioma(lang), avisar: rutas[lang].avisar } }))
+const lang = idiomaDeParam(Astro.params.lang)
+const d = t(lang)
+const a = d.avisar
+const nombres = new Intl.DisplayNames([lang], { type: 'region' })
+const inicial = definiciones[lang].residencia
+// Todos los países, el del idioma primero; sin JavaScript se leen todos, con él solo el elegido.
+const paises = [...PAISES_UE, ...PAISES_EEE, 'GB']
+  .map((p) => ({ p, n: nombres.of(p) ?? p }))
+  .sort((x, y) => Number(y.p === inicial) - Number(x.p === inicial) || x.n.localeCompare(y.n, lang))
+const [antes, despues] = a.nosotrosTexto.split('{correo}')
+---
+
+<Base titulo={a.titulo} descripcion={a.lema} {lang} pagina="avisar">
+  <header class="ficha-cabecera">
+    <a class="volver" href={ruta(lang, 'inicio')}><span class="ic ic-atras" aria-hidden="true"></span> {d.ficha.volver}</a>
+    <h1>{a.titulo}</h1>
+    <p class="entradilla">{a.lema}</p>
+  </header>
+
+  <div class="campo avisar-pais" data-solo-js hidden>
+    <label for="avisar-pais">{a.pais}</label>
+    <SelectorPais {lang} id="avisar-pais" nombre="pais" valor={inicial} vacio={a.pais} />
+  </div>
+
+  <div class="avisar" data-avisar aria-live="polite">
+    {paises.map(({ p, n }) => {
+      const c = canales[p]
+      const i = independientes[p]
+      return (
+        <section data-pais={p}>
+          <h2>{n}</h2>
+          {c ? (
+            <div class="avisar-tarjeta">
+              <p class="antetitulo">{a.oficial}</p>
+              <p class="avisar-nombre"><a href={c.url} hreflang={c.idioma} rel="noopener noreferrer">{c.organismo}</a></p>
+              {c.telefono && <p>{a.telefono}: <a href={`tel:${c.telefono.replace(/[^\d+]/g, '')}`}>{c.telefono}</a>{c.gratuito && ` (${a.gratuito})`}</p>}
+              {c.extra && <p>{c.extra}</p>}
+              {c.policia && <p class="apagado">{a.policia}</p>}
+              {c.encargo && <p class="apagado">{a.encargo}</p>}
+            </div>
+          ) : (
+            <p class="apagado">{a.sinDatos}</p>
+          )}
+          {i && (
+            <div class="avisar-tarjeta">
+              <p class="antetitulo">{a.independiente}</p>
+              <p class="avisar-nombre"><a href={i.url} hreflang={i.idioma} rel="noopener">{i.nombre}</a></p>
+              <p>{a[i.clave]}</p>
+            </div>
+          )}
+        </section>
+      )
+    })}
+  </div>
+
+  <p>{a.urgencia} {a.autoridad}</p>
+  <h2>{a.nosotrosTitulo}</h2>
+  <p>{antes}<a href={`mailto:${sitio.correo}`}>{sitio.correo}</a>{despues}</p>
+</Base>
+
+<script>
+  import '../../scripts/avisar'
+</script>

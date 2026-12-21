@@ -22,6 +22,7 @@ const idioma: DefinicionIdioma = {
     recientes: 'latest',
     proveedores: 'suppliers',
     queHacer: 'what-to-do',
+    avisar: 'where-to-report',
   },
   textos: { ...interfaz, ...paginas, ...casos },
   legal,

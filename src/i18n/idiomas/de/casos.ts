@@ -62,6 +62,24 @@ const casos: Casos = {
     escribir: 'An ContactDPO schreiben',
     asunto: 'Seite zu {x}',
   },
+  avisar: {
+    titulo: 'Wo Sie ein Datenleck melden',
+    lema: 'Wenn Sie von einem Datenleck wissen oder benachrichtigt wurden, finden Sie hier, wo Sie in Ihrem Land Hilfe bekommen oder es melden können.',
+    pais: 'Ihr Land',
+    oficial: 'Offizielle Stelle',
+    telefono: 'Telefon',
+    gratuito: 'kostenlos',
+    policia: 'Die Cybersicherheitsbehörde dieses Landes ist nur für Organisationen zuständig, daher verlinken wir die Polizei.',
+    encargo: 'Betrieben von einer Organisation im staatlichen Auftrag, nicht von der Verwaltung selbst.',
+    independiente: 'Unabhängiges Register',
+    brechasEs: 'Sammelt Datenlecks in Spanien und nimmt anonyme Hinweise an, im Browser verschlüsselt.',
+    bonjour: 'Sammelt Datenlecks in Frankreich. Hinweise gehen per E-Mail und können verschlüsselt werden.',
+    sinDatos: 'Für dieses Land haben wir noch keinen geprüften Link.',
+    urgencia: 'Im Notfall rufen Sie 112 an.',
+    autoridad: 'Sind personenbezogene Daten betroffen, muss die Organisation dies der Datenschutzbehörde melden, bei der Sie sich auch beschweren können.',
+    nosotrosTitulo: 'Und ContactDPO?',
+    nosotrosTexto: 'Sie können uns an {correo} schreiben, wir sind aber kein offizieller Meldeweg: Wir aktualisieren die Seiten mit dem, was die betroffenen Organisationen veröffentlichen, mit Websites, die Datenlecks verfolgen, und mit Medienberichten.',
+  },
 }
 
 export default casos

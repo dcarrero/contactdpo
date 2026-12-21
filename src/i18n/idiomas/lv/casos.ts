@@ -62,6 +62,24 @@ const casos: Casos = {
     escribir: 'Rakstīt ContactDPO',
     asunto: 'Lapa: {x}',
   },
+  avisar: {
+    titulo: 'Kur ziņot par datu noplūdi',
+    lema: 'Ja zini par noplūdi vai saņēmi paziņojumu, šeit atradīsi, kur savā valstī saņemt palīdzību vai par to ziņot.',
+    pais: 'Tava valsts',
+    oficial: 'Oficiālā iestāde',
+    telefono: 'Tālrunis',
+    gratuito: 'bez maksas',
+    policia: 'Šīs valsts kiberdrošības iestāde strādā tikai ar organizācijām, tāpēc norādām uz policiju.',
+    encargo: 'To pārvalda organizācija ar valsts uzdevumu, nevis pati pārvalde.',
+    independiente: 'Neatkarīgs reģistrs',
+    brechasEs: 'Apkopo datu noplūdes Spānijā un pieņem anonīmus ziņojumus, kas šifrēti pārlūkā.',
+    bonjour: 'Apkopo datu noplūdes Francijā. Ziņojumus sūta pa e-pastu, un tos var šifrēt.',
+    sinDatos: 'Šai valstij mums vēl nav pārbaudītas saites.',
+    urgencia: 'Ārkārtas gadījumā zvani 112.',
+    autoridad: 'Ja skarti personas dati, organizācijai par to jāziņo datu aizsardzības iestādei, kurai vari iesniegt sūdzību.',
+    nosotrosTitulo: 'Un ContactDPO?',
+    nosotrosTexto: 'Vari mums rakstīt uz {correo}, taču mēs neesam oficiāls kanāls: lapas atjaunojam pēc tā, ko publicē skartās organizācijas, vietnes, kas seko datu noplūdēm, un plašsaziņas līdzekļi.',
+  },
 }
 
 export default casos

@@ -22,6 +22,7 @@ const idioma: DefinicionIdioma = {
     recientes: 'najnowsze',
     proveedores: 'dostawcy',
     queHacer: 'co-robic',
+    avisar: 'gdzie-zglosic',
   },
   textos: { ...interfaz, ...paginas, ...casos },
   legal,

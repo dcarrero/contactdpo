@@ -62,6 +62,24 @@ const casos: Casos = {
     escribir: 'Ikteb lil ContactDPO',
     asunto: 'Paġna dwar {x}',
   },
+  avisar: {
+    titulo: 'Fejn tirrapporta ksur tad-data',
+    lema: 'Jekk taf b’tnixxija jew irċevejt avviż, hawn issib fejn tista’ titlob għajnuna jew tirrapportaha f’pajjiżek.',
+    pais: 'Pajjiżek',
+    oficial: 'Korp uffiċjali',
+    telefono: 'Telefon',
+    gratuito: 'b’xejn',
+    policia: 'Il-korp taċ-ċibersigurtà ta’ dan il-pajjiż jieħu ħsieb l-organizzazzjonijiet biss, għalhekk nagħtu link għall-pulizija.',
+    encargo: 'Immexxi minn entità b’inkarigu pubbliku, mhux mill-amministrazzjoni nnifisha.',
+    independiente: 'Reġistru indipendenti',
+    brechasEs: 'Jiġbor tnixxijiet fi Spanja u jaċċetta rapporti anonimi, ikkriptati fil-browser.',
+    bonjour: 'Jiġbor tnixxijiet fi Franza. Ir-rapporti jintbagħtu bl-email u jistgħu jiġu kkriptati.',
+    sinDatos: 'Għad m’għandniex link ivverifikat għal dan il-pajjiż.',
+    urgencia: 'F’emerġenza, ċempel 112.',
+    autoridad: 'Jekk tkun affettwata data personali, l-entità trid tinnotifika lill-awtorità tal-protezzjoni tad-data, fejn tista’ tressaq ilment.',
+    nosotrosTitulo: 'U ContactDPO?',
+    nosotrosTexto: 'Tista’ tiktbilna fuq {correo}, iżda m’aħniex kanal uffiċjali: naġġornaw il-paġni b’dak li jippubblikaw l-entitajiet ikkonċernati, is-siti li jsegwu t-tnixxijiet u l-midja.',
+  },
 }
 
 export default casos

@@ -22,6 +22,7 @@ const idioma: DefinicionIdioma = {
     recientes: 'legujabb',
     proveedores: 'beszallitok',
     queHacer: 'mi-a-teendo',
+    avisar: 'hol-jelentse',
   },
   textos: { ...interfaz, ...paginas, ...casos },
   legal,
