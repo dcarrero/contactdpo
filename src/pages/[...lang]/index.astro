@@ -11,6 +11,9 @@ export const getStaticPaths = () => idiomas.map((lang) => ({ params: { lang: par
 const lang = idiomaDeParam(Astro.params.lang)
 const d = t(lang)
 const pais = paisInicial(lang)
+const ayuda = d.portada.buscarAyuda(d.numero(brechas.length + entidadesIco.length), conBrechasEs, conBonjour)
+// En castellano, el nombre de brechas.es lleva a su web.
+const [antes, despues] = lang === 'es' && conBrechasEs ? ayuda.split('brechas.es') : [ayuda]
 ---
 
 <Base titulo={d.portada.titulo} descripcion={d.portada.lema} {lang} pagina="inicio">
@@ -26,7 +29,7 @@ const pais = paisInicial(lang)
         <span class="ic ic-lupa" aria-hidden="true"></span>
         <input id="q" name="entidad" type="search" autocomplete="off" spellcheck="false" placeholder={d.portada.buscar} aria-describedby="q-ayuda" aria-controls="resultados" />
       </div>
-      <p id="q-ayuda" class="ayuda">{d.portada.buscarAyuda(d.numero(brechas.length + entidadesIco.length), conBrechasEs, conBonjour)}</p>
+      <p id="q-ayuda" class="ayuda">{antes}{despues !== undefined && <><a href="https://brechas.es/" target="_blank" rel="noopener">brechas.es<span class="visualmente-oculto"> (se abre en otra pestaña)</span></a>{despues}</>}</p>
     </form>
     <p class="visualmente-oculto" role="status" data-estado></p>
     <ul id="resultados" class="filas" data-resultados hidden></ul>
