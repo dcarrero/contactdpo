@@ -11,6 +11,7 @@
     "preview": "astro preview",
     "check": "astro check",
     "imagenes": "node scripts/imagenes-redes.mjs",
+    "bd": "node scripts/bd-cli.mjs",
     "idiomas": "node scripts/comprobar-idiomas.mjs"
   },
   "dependencies": {
@@ -27,6 +28,6 @@
   },
   "license": "MIT",
   "engines": {
-    "node": ">=22.12"
+    "node": ">=22.13"
   }
 }

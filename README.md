@@ -29,7 +29,7 @@ Son orientativas y no sustituyen el asesoramiento legal. Una traducción debe re
 Qué ley cita cada escrito (`src/lib/marcos.ts`), separando dos preguntas que no deben mezclarse:
 
 - **¿Dónde está la entidad?** decide la ley de la carta al DPD. Por defecto solo el RGPD; la LOPDGDD solo si la entidad está en España; el UK GDPR y la Data Protection Act 2018 si está en el Reino Unido (y, si la persona vive en el EEE, una frase sobre el art. 3.2 RGPD y su representante); si está fuera de Europa, una frase sobre el art. 3.2 y el art. 27.
-- **¿Dónde vives?** decide la autoridad ante la que reclamar (art. 77: la de la residencia habitual) y la ley que cita esa reclamación. Las autoridades comprobadas están en `src/data/autoridades.ts`; si falta la de un país, se enlaza la lista del CEPD. Si la entidad es británica y la persona vive fuera del Reino Unido, se ofrece también el ICO.
+- **¿Dónde vives?** decide la autoridad ante la que reclamar (art. 77: la de la residencia habitual) y la ley que cita esa reclamación. Las autoridades comprobadas están en `src/data/autoridades.json`; si falta la de un país, se enlaza la lista del CEPD. Si la entidad es británica y la persona vive fuera del Reino Unido, se ofrece también el ICO.
 
 Los artículos citados conservan su número en el UK GDPR. Pendiente de revisión jurídica.
 
@@ -43,27 +43,36 @@ Los artículos citados conservan su número en el UK GDPR. Pendiente de revisió
 - [Bonjour la fuite](https://bonjourlafuite.eu.org/) (Francia): brechas que afectan a personas en Francia, en `leaks/*.yml` de su [repositorio](https://framagit.org/aeris/bonjour-la-fuite). **Sus datos no tienen licencia**: se ha pedido permiso a su autor. Solo se importan a mano, para verlas en local: `node scripts/importar.mjs --rapido --con-bonjourlafuite`. `pnpm build` no las incluye. No se usan las fichas `untrusted` ni sus imágenes.
 - [ICO](https://ico.org.uk/action-weve-taken/complaints-and-concerns-data-sets/self-reported-personal-data-breach-cases/) (Reino Unido): casos de brechas notificados a la autoridad británica, CSV trimestral con licencia Open Government Licence v3.0. Se leen de cy.ico.org.uk (ico.org.uk rechaza a los clientes automáticos). Solo los incidentes de ciberseguridad, agrupados por entidad, en `src/data/ico.json` (`scripts/importar-ico.mjs`). No tienen ficha propia: se sirven en trozos en `/datos/ico/<letra>.json` y se muestran en la página de escribir.
 
-## Directorio de DPD
+## Base de datos privada
 
-`src/data/dpd.json`. Cada entrada debe citar la página de la entidad donde se ha comprobado el correo (`fuente`) y la fecha (`revisado`). Se enlaza con las brechas por `brechas_es`, `hibp` o `dominio`.
+Las brechas importadas, nuestras correcciones, el directorio de correos de DPD, las autoridades y los tipos de mensaje están en una base privada: Cloudflare D1 en producción y un SQLite en `.datos/` (sin versionar) para trabajar en local. Las tablas están en `bd/migraciones/`. **Nunca se guarda nada de quien visita la web.**
 
-```json
-{ "entidad": "Ejemplo, S.A.", "pais": "ES", "correo": "dpd@ejemplo.es", "fuente": "https://ejemplo.es/privacidad", "revisado": "2026-12-20", "brechas_es": "ejemplo", "dominio": "ejemplo.es" }
+La web sigue siendo estática: `pnpm importar` actualiza la base y genera los JSON de `src/data/` con los que compila Astro.
+
+```bash
+pnpm bd estado                 # filas de cada tabla
+pnpm bd sql "SELECT …"         # consultar o editar
+pnpm bd exportar               # pasar los cambios a src/data
+pnpm bd volcar [archivo]       # copia completa en JSON
+pnpm bd cargar <archivo>       # cargarla en otra base
 ```
 
-## Autoridades de control
+- **`dpd`**: cada correo cita la página de la propia entidad donde se ha comprobado (`fuente`) y la fecha (`revisado`). Solo se publican los de estado `comprobado`; `notas` es interno. Se enlaza con las brechas por `brechas_es`, `hibp` o `dominio`.
+- **`correcciones`**: cambios nuestros sobre una ficha (`campo`, `valor` en JSON y `motivo`), que la importación no pisa. `oculta` con valor `true` la quita de la web.
+- **`autoridades`** y **`tipos_mensaje`**: se exportan a `autoridades.json` y `tipos.json`, que sí se versionan. Solo se añade una autoridad cuando se ha comprobado su web de reclamaciones.
 
-`src/data/autoridades.ts`. Solo se añade una autoridad cuando se ha comprobado su web de reclamaciones.
+**Sin acceso a la base** también se puede compilar: `pnpm importar` usa las fuentes públicas y deja vacío el directorio de DPD. Las cartas y traducciones están en `src/i18n`, no en la base.
 
 ## Desarrollo
 
-Con Node 22.12 o posterior y pnpm:
+Con Node 22.13 o posterior y pnpm:
 
 ```bash
 pnpm install
 pnpm importar   # descarga las brechas
 pnpm dev
-pnpm build      # importa y compila en dist/
+pnpm build:local   # compila en dist/
+pnpm build         # importa, comprueba y compila para publicar (necesita la base)
 ```
 
 Se publica como archivos estáticos en un servidor propio (RunCloud con OpenLiteSpeed y despliegue atómico), con Cloudflare delante como CDN: los pasos están en [DESPLIEGUE.md](DESPLIEGUE.md). `public/_headers` es la referencia de las cabeceras de seguridad (una CSP sin scripts de terceros y `form-action 'none'`), que en producción pone Cloudflare.

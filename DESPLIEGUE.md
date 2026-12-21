@@ -16,12 +16,29 @@ Si la importación o la compilación fallan, RunCloud no activa la versión nuev
 
 ## 1. Servidor
 
-1. **Node 22.12 o posterior** para el usuario de sistema de la web, con [nvm](https://github.com/nvm-sh/nvm):
+1. **Node 22.13 o posterior** para el usuario de sistema de la web, con [nvm](https://github.com/nvm-sh/nvm):
    entra por SSH como ese usuario, instala nvm siguiendo su README y ejecuta
    `nvm install 22 && nvm alias default 22`. pnpm no hace falta: el script instala la versión que fija `package.json`.
 2. **Memoria:** la compilación genera decenas de miles de páginas. Mejor 2 GB de RAM libres como mínimo.
 3. **Disco:** cada versión ocupa unos 1,5 GB entre `node_modules` y `dist`. En RunCloud, deja que guarde
    pocas versiones antiguas (2 o 3).
+
+4. **Base de datos (Cloudflare D1).** El servidor solo la usa al compilar; las visitas no la tocan.
+   1. En Cloudflare, *Storage & Databases → D1*, crea la base `contactdpo` con ubicación en Europa.
+   2. En *My Profile → API Tokens*, crea un token con un único permiso: *Account → D1 → Edit*.
+   3. En el servidor, como el usuario de la web, crea `~/.contactdpo/env` con permisos 600:
+
+      ```bash
+      D1_CUENTA=<id de la cuenta>
+      D1_BASE=<id de la base>
+      D1_TOKEN=<token>
+      ```
+
+   4. Carga los datos una vez desde el equipo donde está la base local: `pnpm bd volcar .datos/inicial.json`,
+      pon esas tres variables en `.env` (no se versiona) y ejecuta `pnpm bd cargar .datos/inicial.json`.
+
+   Las tablas se crean solas. Tras cada importación se guarda una copia en `~/.contactdpo/ultima-copia.json`; si D1
+   no responde, se compila con ella.
 
 ## 2. Aplicación web en RunCloud
 
@@ -41,8 +58,8 @@ Si la importación o la compilación fallan, RunCloud no activa la versión nuev
 8. Copia la URL del webhook y añádela en GitHub (*Settings → Webhooks*).
 
 `pnpm build` hace todo el trabajo: importa brechas.es y Have I Been Pwned (`scripts/importar.mjs`), el ICO
-(`scripts/importar-ico.mjs`), comprueba los datos (`scripts/comprobar-publicacion.mjs`) y compila.
-La comprobación frena el despliegue si entran datos de Bonjour la fuite, que aún no ha dado permiso, si alguna
+(`scripts/importar-ico.mjs`), los guarda en la base, comprueba los datos (`scripts/comprobar-publicacion.mjs`) y compila.
+La comprobación frena el despliegue si entran datos de Bonjour la fuite, que aún no ha dado permiso, si falta el directorio de DPD, si alguna
 fuente trae muchas menos entradas de lo normal o si las fichas de brechas.es llegan sin texto. Si una fuente baja
 de verdad, se ajustan los mínimos en `scripts/comprobar-publicacion.mjs`.
 

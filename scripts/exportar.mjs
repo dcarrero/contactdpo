@@ -1,0 +1,86 @@
+// Escribe los JSON de src/data con los que compila Astro, a partir de la base o de las fuentes si no hay base.
+import { writeFileSync } from 'node:fs'
+
+const escribir = (f, datos, sangria) =>
+  writeFileSync(new URL(`../src/data/${f}`, import.meta.url), JSON.stringify(datos, null, sangria) + (sangria ? '\n' : ''))
+const sinNulos = (o) => Object.fromEntries(Object.entries(o).filter(([, v]) => v !== null))
+
+// Si la ficha de brechas.es da un correo de protección de datos en sus consejos, se usa mientras el
+// directorio propio no tenga uno comprobado. Se marca su origen para decirlo en la página.
+const CORREO = /[\w.+-]+@[\w-]+(?:\.[\w-]+)+/g
+const PISTA_DPD = /dpd|dpo|lopd|rgpd|gdpr|privac|proteccion|protecciondatos|datos|delegado|privacy/i
+function dpdDeBrechasEs(brecha) {
+  if (brecha.fuente !== 'brechas.es' || !brecha.consejo) return null
+  const correo = (brecha.consejo.match(CORREO) ?? []).map((c) => c.replace(/\.$/, '')).find((c) => PISTA_DPD.test(c.split('@')[0]))
+  return correo ? { correo, comprobado: brecha.url, revisado: null, origen: 'brechas.es' } : null
+}
+function correoDpd(brecha, directorio) {
+  const d = directorio.find(
+    (d) =>
+      (brecha.fuente === 'brechas.es' && d.brechas_es === brecha.clave) ||
+      (brecha.fuente === 'hibp' && d.hibp === brecha.clave) ||
+      (brecha.dominio && d.dominio === brecha.dominio),
+  )
+  if (d) return { correo: d.correo, comprobado: d.fuente, revisado: d.revisado, origen: 'directorio' }
+  return dpdDeBrechasEs(brecha)
+}
+
+export function escribirBrechas(lista, directorio = []) {
+  const brechas = lista
+    .map((b) => ({ ...b, dpd: correoDpd(b, directorio) }))
+    .sort((a, b) => b.fecha.localeCompare(a.fecha) || a.id.localeCompare(b.id))
+  // El identificador es la ruta de la ficha: ni caracteres raros ni repetidos.
+  const ids = new Set()
+  for (const b of brechas) {
+    if (!/^[a-z0-9][a-z0-9._-]*$/i.test(b.id) || ids.has(b.id)) throw new Error(`Identificador no válido o repetido: «${b.id}» (${b.fuente})`)
+    ids.add(b.id)
+  }
+  escribir('brechas.json', { generado: new Date().toISOString(), brechas })
+  for (const [fuente, l] of Object.entries(Object.groupBy(brechas, (b) => b.fuente))) console.log(`✓ ${fuente}: ${l.length}`)
+  const de = (o) => brechas.filter((b) => b.dpd?.origen === o).length
+  console.log(`✓ con correo de DPD: ${de('directorio')} del directorio y ${de('brechas.es')} de brechas.es`)
+}
+
+export function escribirIco(entidades) {
+  escribir('ico.json', {
+    generado: new Date().toISOString(),
+    entidades: entidades.toSorted((a, b) => b.fecha.localeCompare(a.fecha) || a.id.localeCompare(b.id)),
+  })
+  console.log(`✓ ico: ${entidades.length} entidades`)
+}
+
+export async function exportarBrechas(bd, { conBonjourlafuite = false } = {}) {
+  const filas = await bd.consultar(
+    `SELECT id, datos FROM brechas WHERE retirada IS NULL${conBonjourlafuite ? '' : " AND fuente <> 'bonjourlafuite'"}`,
+  )
+  const cambios = Object.groupBy(await bd.consultar('SELECT brecha_id, campo, valor FROM correcciones'), (c) => c.brecha_id)
+  const lista = filas
+    .map((f) => {
+      const b = JSON.parse(f.datos)
+      for (const c of cambios[f.id] ?? []) b[c.campo] = JSON.parse(c.valor)
+      return b
+    })
+    .filter((b) => b.oculta !== true)
+  escribirBrechas(lista, await bd.consultar("SELECT * FROM dpd WHERE estado = 'comprobado' ORDER BY id"))
+}
+
+export async function exportarIco(bd) {
+  escribirIco((await bd.consultar('SELECT datos FROM ico WHERE retirada IS NULL')).map((f) => JSON.parse(f.datos)))
+}
+
+/** Autoridades y tipos de mensaje: son públicos y van en el repositorio, para compilar sin la base. */
+export async function exportarFijos(bd) {
+  const filas = await bd.consultar('SELECT * FROM autoridades ORDER BY id')
+  if (filas.length)
+    escribir('autoridades.json', {
+      paises: filas.filter((a) => a.ambito === 'pais').map((a) => sinNulos({
+        pais: a.pais, nombre: a.nombre, siglas: a.siglas, web: a.web, reclamar: a.reclamar, reclamarEn: a.reclamar_en,
+        idiomas: JSON.parse(a.idiomas), aviso: a.aviso, listaLander: a.lista_lander,
+      })),
+      autonomicas: filas.filter((a) => a.ambito === 'region').map((a) => ({ nombre: a.nombre, reclamar: a.reclamar })),
+    }, 2)
+  const tipos = (await bd.consultar('SELECT tipo FROM tipos_mensaje WHERE activo = 1 ORDER BY orden')).map((t) => t.tipo)
+  // El formulario propone uno de estos dos al abrirse.
+  for (const t of ['brecha', 'acceso']) if (!tipos.includes(t)) throw new Error(`El tipo de mensaje «${t}» no se puede desactivar.`)
+  escribir('tipos.json', tipos, 2)
+}

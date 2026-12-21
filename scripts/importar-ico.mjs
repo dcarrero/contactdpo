@@ -4,12 +4,14 @@
 //
 // Solo se guardan los casos marcados como incidente de ciberseguridad, agrupados por entidad. Los demás
 // (un correo enviado a quien no era, papeles perdidos…) son decenas de miles de casos menores.
-import { writeFileSync } from 'node:fs'
+import { abrirParaCompilar, guardarCopia, sincronizar } from './bd.mjs'
+import { escribirIco, exportarIco } from './exportar.mjs'
+
+const bd = await abrirParaCompilar()
 
 const AGENTE = 'Mozilla/5.0 (compatible; ContactDPO importer)'
 const BASE = 'https://cy.ico.org.uk'
 const PAGINA = `${BASE}/action-weve-taken/complaints-and-concerns-data-sets/self-reported-personal-data-breach-cases/`
-const SALIDA = new URL('../src/data/ico.json', import.meta.url)
 
 const leer = async (url) => {
   const r = await fetch(url, { headers: { 'User-Agent': AGENTE } })
@@ -94,5 +96,9 @@ const entidades = [...porEntidad.values()]
   })
   .sort((a, b) => b.fecha.localeCompare(a.fecha))
 
-writeFileSync(SALIDA, JSON.stringify({ generado: new Date().toISOString(), ficheros: enlaces.length, entidades }))
-console.log(`✓ ico: ${entidades.length} entidades, ${casos.size} incidentes de ciberseguridad (${enlaces.length} ficheros)`)
+console.log(`  ico: ${casos.size} incidentes de ciberseguridad en ${enlaces.length} ficheros`)
+if (bd) {
+  await sincronizar(bd, 'ico', entidades.map((e) => ({ id: e.id, entidad: e.entidad, fecha: e.fecha, datos: JSON.stringify(e) })))
+  await exportarIco(bd)
+  await guardarCopia(bd)
+} else escribirIco(entidades)

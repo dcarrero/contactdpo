@@ -1,14 +1,14 @@
-// Descarga las brechas de las fuentes abiertas y las une en src/data/brechas.json.
+// Descarga las brechas de las fuentes abiertas, las guarda en la base privada (si la hay) y escribe src/data/brechas.json.
 // Solo se ejecuta al compilar: quien visita la web no hace ninguna petición a estas fuentes.
 import { execFileSync } from 'node:child_process'
 import { mkdtempSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { parse as leerYaml } from 'yaml'
+import { abrirParaCompilar, sincronizar } from './bd.mjs'
+import { escribirBrechas, exportarBrechas, exportarFijos } from './exportar.mjs'
 
 const AGENTE = 'ContactDPO (importador de brechas públicas)'
-const SALIDA = new URL('../src/data/brechas.json', import.meta.url)
-const DIRECTORIO = new URL('../src/data/dpd.json', import.meta.url)
 
 const riesgosBrechasEs = ['muy-alto', 'alto', 'medio', 'bajo']
 const CACHE_DETALLE = new URL('../src/data/brechas-es-detalle.json', import.meta.url)
@@ -23,6 +23,12 @@ async function detallesBrechasEs() {
   try {
     cache = JSON.parse(readFileSync(CACHE_DETALLE, 'utf8'))
   } catch {}
+  // En un servidor recién clonado no hay copia en disco: sirven los textos de la base.
+  if (bd && !Object.keys(cache).length)
+    for (const { datos } of await bd.consultar("SELECT datos FROM brechas WHERE fuente = 'brechas.es'")) {
+      const { titulo, quePaso, datosTexto, respuesta, consejo, fuentes, url } = JSON.parse(datos)
+      if (quePaso) cache[url] = { titulo, quePaso, datosTexto, respuesta, consejo, fuentes }
+    }
   if (process.argv.includes('--rapido')) return cache
   const detalle = {}
   let offset = 0
@@ -75,7 +81,7 @@ async function leerJson(url) {
 
 // brechas.es publica un índice compacto: { e: [id, nombre, ibex35, gran_empresa, publica,
 // participacion_publica, sector], b: [índice de empresa, fecha, riesgo, resumen, texto, revisar, datos] }.
-// No incluye el correo del DPD: ese dato sale de nuestro directorio.
+// No incluye el correo del DPD: ese dato sale de nuestro directorio, en la base.
 async function brechasEs() {
   const { e, b } = await leerJson('https://brechas.es/datos/registro.json')
   const detalle = await detallesBrechasEs()
@@ -195,50 +201,25 @@ async function bonjourLaFuite() {
   }
 }
 
-const directorio = JSON.parse(readFileSync(DIRECTORIO, 'utf8')).entidades
-
-// Si la ficha de brechas.es da un correo de protección de datos en sus consejos, se usa mientras el
-// directorio propio no tenga uno comprobado. Se marca su origen para decirlo en la página.
-const CORREO = /[\w.+-]+@[\w-]+(?:\.[\w-]+)+/g
-const PISTA_DPD = /dpd|dpo|lopd|rgpd|gdpr|privac|proteccion|protecciondatos|datos|delegado|privacy/i
-function dpdDeBrechasEs(brecha) {
-  if (brecha.fuente !== 'brechas.es' || !brecha.consejo) return null
-  const correo = (brecha.consejo.match(CORREO) ?? []).map((c) => c.replace(/\.$/, '')).find((c) => PISTA_DPD.test(c.split('@')[0]))
-  return correo ? { correo, comprobado: brecha.url, revisado: null, origen: 'brechas.es' } : null
-}
-
-function correoDpd(brecha) {
-  const entrada = directorio.find(
-    (d) =>
-      (brecha.fuente === 'brechas.es' && d.brechas_es === brecha.clave) ||
-      (brecha.fuente === 'hibp' && d.hibp === brecha.clave) ||
-      (brecha.dominio && d.dominio === brecha.dominio),
-  )
-  if (entrada) return { correo: entrada.correo, comprobado: entrada.fuente, revisado: entrada.revisado, origen: 'directorio' }
-  return dpdDeBrechasEs(brecha)
-}
-
+const bd = await abrirParaCompilar()
+const nombres = ['brechas.es', 'hibp', ...(CON_BLF ? ['bonjourlafuite'] : [])]
 const fuentes = await Promise.allSettled([brechasEs(), hibp(), ...(CON_BLF ? [bonjourLaFuite()] : [])])
 const fallos = fuentes.filter((f) => f.status === 'rejected')
 for (const f of fallos) console.error('✗', f.reason.message)
-if (fallos.length === fuentes.length) process.exit(1)
 
-const brechas = fuentes
-  .flatMap((f) => (f.status === 'fulfilled' ? f.value : []))
-  .map((b) => ({ ...b, dpd: correoDpd(b) }))
-  .sort((a, b) => b.fecha.localeCompare(a.fecha))
-
-// El identificador es la ruta de la ficha: ni caracteres raros ni repetidos.
-const ids = new Set()
-for (const b of brechas) {
-  if (!/^[a-z0-9][a-z0-9._-]*$/i.test(b.id) || ids.has(b.id)) {
-    console.error(`✗ Identificador no válido o repetido: «${b.id}» (${b.fuente})`)
-    process.exit(1)
+if (bd) {
+  // Si una fuente falla, siguen valiendo sus fichas de la base.
+  for (const [i, f] of fuentes.entries()) {
+    if (f.status === 'rejected') continue
+    const filas = f.value.map((b) => ({
+      id: b.id, fuente: b.fuente, clave: b.clave, entidad: b.entidad, dominio: b.dominio ?? null, pais: b.pais, fecha: b.fecha, datos: JSON.stringify(b),
+    }))
+    await sincronizar(bd, 'brechas', filas, nombres[i])
   }
-  ids.add(b.id)
+  await exportarBrechas(bd, { conBonjourlafuite: CON_BLF })
+  await exportarFijos(bd)
+} else {
+  if (fallos.length === fuentes.length) process.exit(1)
+  console.log('  Sin base de datos: se compila con las fuentes públicas y sin el directorio de DPD.')
+  escribirBrechas(fuentes.flatMap((f) => (f.status === 'fulfilled' ? f.value : [])))
 }
-
-writeFileSync(SALIDA, JSON.stringify({ generado: new Date().toISOString(), brechas }))
-const porFuente = Object.groupBy(brechas, (b) => b.fuente)
-for (const [fuente, lista] of Object.entries(porFuente)) console.log(`✓ ${fuente}: ${lista.length}`)
-console.log(`✓ con correo de DPD: ${brechas.filter((b) => b.dpd).length}`)

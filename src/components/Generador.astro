@@ -1,5 +1,6 @@
 ---
 import { definiciones, idiomas, ruta, t, type Idioma } from '../i18n'
+import tipos from '../data/tipos.json'
 import { enlacesAutonomicas } from '../data/autoridades'
 import SelectorPais from './SelectorPais.astro'
 
@@ -26,11 +27,12 @@ const residencia = definiciones[lang].residencia
 const tipoInicial = fija ? 'brecha' : 'acceso'
 // new URL() valida la dirección y escapa las comillas: el directorio admite propuestas de terceros.
 const urlDpd = dpdFuente ? new URL(dpdFuente).href.replaceAll('&', '&amp;') : ''
-if (urlDpd && !/^https?:/.test(urlDpd)) throw new Error(`dpd.json: dirección no válida «${dpdFuente}»`)
+if (urlDpd && !/^https?:/.test(urlDpd)) throw new Error(`directorio de DPD: dirección no válida «${dpdFuente}»`)
 const grupos = (['inicial', 'seguimiento'] as const).map((id) => ({
   id,
   titulo: g.grupos[id],
-  plantillas: d.plantillas.filter((p) => p.grupo === id),
+  // Qué tipos se ofrecen y en qué orden lo decide la base (tipos.json).
+  plantillas: tipos.flatMap((t) => d.plantillas.filter((p) => p.tipo === t && p.grupo === id)),
 }))
 const enlaceUe = 'https://www.edpb.europa.eu/about-edpb/about-edpb/members_en'
 ---

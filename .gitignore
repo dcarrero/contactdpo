@@ -5,3 +5,5 @@ dist/
 src/data/brechas.json
 src/data/brechas-es-detalle.json
 src/data/ico.json
+.datos/
+.env
