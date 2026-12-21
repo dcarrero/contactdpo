@@ -86,6 +86,8 @@ It is published as static files on our own server (RunCloud with OpenLiteSpeed a
 
 The repository is private for now. We give access to qualified people who want to help with translations, legal texts or code, once we have checked that the contact is genuine: write to hello@contactdpo.com. To report a vulnerability, see [SECURITY.md](SECURITY.md).
 
+Changes are listed in [CHANGELOG.md](CHANGELOG.md).
+
 ## Licence
 
 Code under the [MIT licence](LICENSE). The data from each source keep their own licence.

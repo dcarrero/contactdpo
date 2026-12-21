@@ -84,6 +84,8 @@ Se publica como archivos estáticos en un servidor propio (RunCloud con OpenLite
 
 El repositorio es privado por ahora. Damos acceso a personas cualificadas que quieran colaborar en traducciones, textos legales o código, después de comprobar que el contacto es real: escribe a hello@contactdpo.com. Para avisar de una vulnerabilidad, mira [SECURITY-es.md](SECURITY-es.md).
 
+Los cambios están en [CHANGELOG.md](CHANGELOG.md), solo en inglés.
+
 ## Licencia
 
 Código bajo [licencia MIT](LICENSE). Los datos de cada fuente conservan su licencia.

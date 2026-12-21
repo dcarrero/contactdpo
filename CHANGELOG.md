@@ -1,0 +1,46 @@
+# Changelog
+
+All notable changes to this project are documented in this file.
+
+The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Once the site is published, versions
+will follow [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
+
+## [Unreleased]
+
+First version of the site, not published yet.
+
+### Added
+
+- Search of breaches from brechas.es, Have I Been Pwned and the ICO (United Kingdom), with a page for each breach from
+  the first two and a panel with the cases reported to the ICO.
+- Letter generator that runs entirely in the browser: request about a breach, right of access, right to erasure,
+  reminder and complaint to the supervisory authority. It opens the person's own email, or copies or prints the text.
+- The law cited depends on where the organisation is (GDPR, Spanish LOPDGDD, UK GDPR), and the authority on where the
+  person lives. The language of the letter can differ from that of the site.
+- 30 supervisory authorities from the EU, the EEA and the United Kingdom, plus the regional ones of Andalusia,
+  Catalonia and the Basque Country for their public bodies.
+- Warning when the one-month period to reply has not ended yet: the reminder cannot be opened in the email and the
+  complaint does not claim that the period has expired.
+- Calendar reminder created in the browser, with only the name of the organisation and the link to the page.
+- The 24 official languages of the EU, with English at the root. All except Spanish are translated with AI and say so
+  until a native speaker reviews them.
+- Pages: how it works, privacy (controller, legal basis and rights), manifesto, criteria and contribute.
+- Social media image and sitemap for each language.
+- Private database for breaches, our corrections, the directory of DPO emails, authorities and message types. The site
+  is still static and can be built without access to it.
+- Checks before publishing: sources without permission, incomplete imports and a missing DPO directory stop the build.
+- Deployment script and guide for RunCloud with OpenLiteSpeed, with Cloudflare as CDN.
+- Documentation in English and Spanish, security policy and issue templates.
+
+### Fixed
+
+- Text wider than the screen on narrow phones in languages with long words, such as Finnish and Estonian.
+- Margins of the translation notice on phones.
+- Dates in Slovenian letters, which used the wrong grammatical case.
+
+### Security
+
+- Strict Content Security Policy: no third-party scripts and no form submissions.
+- Search and form parameters travel after the `#` in the address, so they never reach the server.
+- A check before every commit rejects credentials, `.env` files and copies of the database.
+- `css-what` pinned to 8.1.0 to fix three moderate vulnerabilities in a build dependency of Astro.
