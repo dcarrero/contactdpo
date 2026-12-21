@@ -12,7 +12,9 @@ const MIGRACIONES = raiz('bd/migraciones')
 const COPIA = process.env.BD_COPIA ?? join(homedir(), '.contactdpo', 'ultima-copia.json')
 export const TABLAS = { brechas: ['id'], correcciones: ['brecha_id', 'campo'], ico: ['id'], dpd: ['id'], autoridades: ['id'], tipos_mensaje: ['tipo'] }
 
-if (existsSync(raiz('.env'))) process.loadEnvFile(raiz('.env'))
+// Las credenciales nunca van en la carpeta del proyecto, ni siquiera en un .env ignorado por git.
+const CREDENCIALES = join(homedir(), '.contactdpo', 'env')
+if (existsSync(CREDENCIALES)) process.loadEnvFile(CREDENCIALES)
 
 async function sqlite(ruta) {
   const { DatabaseSync } = await import('node:sqlite')

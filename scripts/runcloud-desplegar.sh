@@ -17,14 +17,6 @@ fi
 command -v node >/dev/null || { echo "✗ No encuentro Node. Instálalo con nvm (ver DESPLIEGUE.md)."; exit 1; }
 echo "Node $(node -v)"
 
-# Credenciales de la base (D1_CUENTA, D1_BASE y D1_TOKEN), fuera del repositorio (ver DESPLIEGUE.md).
-if [ -f "$HOME/.contactdpo/env" ]; then
-  set -a
-  # shellcheck disable=SC1091
-  . "$HOME/.contactdpo/env"
-  set +a
-fi
-
 # pnpm, en la versión que fija package.json («packageManager»).
 export PATH="$HOME/.local/bin:$PATH"
 PNPM="$(node -p "require('./package.json').packageManager")"

@@ -61,6 +61,8 @@ pnpm bd cargar <archivo>       # cargarla en otra base
 - **`correcciones`**: cambios nuestros sobre una ficha (`campo`, `valor` en JSON y `motivo`), que la importación no pisa. `oculta` con valor `true` la quita de la web.
 - **`autoridades`** y **`tipos_mensaje`**: se exportan a `autoridades.json` y `tipos.json`, que sí se versionan. Solo se añade una autoridad cuando se ha comprobado su web de reclamaciones.
 
+**Las credenciales de la base nunca van en el repositorio**: solo en `~/.contactdpo/env`. Un control previo a cada commit (`.githooks/pre-commit`, que activa `pnpm install`) rechaza secretos, archivos `.env` y copias de la base.
+
 **Sin acceso a la base** también se puede compilar: `pnpm importar` usa las fuentes públicas y deja vacío el directorio de DPD. Las cartas y traducciones están en `src/i18n`, no en la base.
 
 ## Desarrollo

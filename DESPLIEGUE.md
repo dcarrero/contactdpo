@@ -24,7 +24,8 @@ Si la importación o la compilación fallan, RunCloud no activa la versión nuev
    pocas versiones antiguas (2 o 3).
 
 4. **Base de datos (Cloudflare D1).** El servidor solo la usa al compilar; las visitas no la tocan.
-   1. En Cloudflare, *Storage & Databases → D1*, crea la base `contactdpo` con ubicación en Europa.
+   1. La base ya está creada y cargada en Cloudflare, con jurisdicción de la UE. Para otra instalación:
+      `wrangler d1 create <nombre> --jurisdiction eu` (la jurisdicción no se puede cambiar después).
    2. En *My Profile → API Tokens*, crea un token con un único permiso: *Account → D1 → Edit*.
    3. En el servidor, como el usuario de la web, crea `~/.contactdpo/env` con permisos 600:
 
@@ -34,8 +35,11 @@ Si la importación o la compilación fallan, RunCloud no activa la versión nuev
       D1_TOKEN=<token>
       ```
 
-   4. Carga los datos una vez desde el equipo donde está la base local: `pnpm bd volcar .datos/inicial.json`,
-      pon esas tres variables en `.env` (no se versiona) y ejecuta `pnpm bd cargar .datos/inicial.json`.
+   4. Solo si la base es nueva, carga los datos una vez desde el equipo donde está la base local: `pnpm bd volcar .datos/inicial.json`,
+      crea también ahí `~/.contactdpo/env` y ejecuta `pnpm bd cargar .datos/inicial.json`.
+
+   **Las credenciales no se escriben nunca en el repositorio**, ni en un `.env` del proyecto, ni en una incidencia.
+   Si alguna se filtra, se revoca en Cloudflare en ese momento: borrarla del historial no basta.
 
    Las tablas se crean solas. Tras cada importación se guarda una copia en `~/.contactdpo/ultima-copia.json`; si D1
    no responde, se compila con ella.

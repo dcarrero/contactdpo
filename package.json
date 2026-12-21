@@ -12,6 +12,8 @@
     "check": "astro check",
     "imagenes": "node scripts/imagenes-redes.mjs",
     "bd": "node scripts/bd-cli.mjs",
+    "prepare": "git config core.hooksPath .githooks || true",
+    "secretos": "sh .githooks/pre-commit --todo",
     "idiomas": "node scripts/comprobar-idiomas.mjs"
   },
   "dependencies": {

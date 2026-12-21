@@ -1,4 +1,4 @@
-// pnpm bd <orden>. Trabaja con D1 si están D1_CUENTA, D1_BASE y D1_TOKEN; si no, con .datos/contactdpo.sqlite.
+// pnpm bd <orden>. Trabaja con D1 si están D1_CUENTA, D1_BASE y D1_TOKEN (en ~/.contactdpo/env); si no, con .datos/contactdpo.sqlite.
 import { existsSync, readFileSync, writeFileSync } from 'node:fs'
 import { abrir, cargar, TABLAS, volcar } from './bd.mjs'
 import { exportarBrechas, exportarFijos, exportarIco } from './exportar.mjs'
