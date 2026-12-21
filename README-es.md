@@ -88,4 +88,4 @@ Los cambios están en [CHANGELOG.md](CHANGELOG.md), solo en inglés.
 
 ## Licencia
 
-Código bajo [licencia MIT](LICENSE). Los datos de cada fuente conservan su licencia.
+Código bajo [licencia MIT](LICENSE). La licencia MIT no cubre los datos: los de cada fuente conservan la suya. Los permisos que recibamos de brechas.es o Bonjour la fuite son solo para contactdpo.com y no se extienden a copias de este proyecto ni a otras webs. Si montas la tuya, pide permiso a esas fuentes o no las uses.

@@ -90,4 +90,4 @@ Changes are listed in [CHANGELOG.md](CHANGELOG.md).
 
 ## Licence
 
-Code under the [MIT licence](LICENSE). The data from each source keep their own licence.
+Code under the [MIT licence](LICENSE). The MIT licence does not cover the data: those from each source keep their own licence. Any permission we receive from brechas.es or Bonjour la fuite is for contactdpo.com only and does not extend to copies of this project or other sites. If you run your own, ask those sources for permission or leave them out.
