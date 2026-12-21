@@ -144,6 +144,7 @@ const nl: Interfaz = {
       correo: 'je e-mailadres',
       fechaSolicitud: 'de datum van je verzoek',
     },
+    plazoVigente: (hasta: string) => `Er is nog geen maand verstreken sinds je verzoek. Wacht tot de termijn voorbij is, tenzij je al een ontoereikend antwoord hebt gekregen. Uiterste datum: ${hasta}.`,
     listoEnviar: 'Klaar om te versturen.',
     listoCopiar: 'Klaar om te kopiëren.',
     autoridad: (enlace: string) => `Kopieer het in je klacht bij de ${enlace}. Voeg je verzoek en het bewijs dat je het hebt verstuurd bij.`,

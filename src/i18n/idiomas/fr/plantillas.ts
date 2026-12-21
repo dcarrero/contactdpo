@@ -131,7 +131,7 @@ Faits :
 ${numerar([
   d.brecha && `${d.fechaAviso ? `Le ${fecha(d.fechaAviso)}, l'organisme a annoncé` : "L'organisme a subi"} une violation de sécurité susceptible de concerner mes données personnelles.`,
   `Le ${d.fechaSolicitud ? fecha(d.fechaSolicitud) : '[date de votre demande]'}, j'ai adressé à son délégué à la protection des données une demande d'exercice de mes droits, en application des articles 15 à 22 du RGPD.`,
-  `Le délai d'un mois prévu à l'article 12, paragraphe 3, du RGPD a expiré sans réponse complète.`,
+  !d.plazoVigente && `Le délai d'un mois prévu à l'article 12, paragraphe 3, du RGPD a expiré sans réponse complète.`,
 ])}
 
 ${d.brecha ? `Je demande que l'organisme soit mis en demeure de répondre à ma demande et que soit examiné le respect de ses obligations de sécurité et de notification (articles 32, 33 et 34 du RGPD).` : `Je demande que l'organisme soit mis en demeure de répondre à ma demande.`}

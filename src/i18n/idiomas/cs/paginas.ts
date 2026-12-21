@@ -184,6 +184,7 @@ const paginas: Paginas = {
     fuera: 'Mimo Evropu',
     autoridadDe: (enlace: string) => `Zkopírujte ho do stížnosti u svého úřadu pro ochranu osobních údajů: ${enlace}. Přiložte svou žádost a doklad o jejím odeslání.`,
     tambienIco: (enlace: string) => `Protože je subjekt ve Spojeném království, můžete podat stížnost také u ${enlace}.`,
+    autonomicas: (lista: string) => `Stížnost na regionální nebo místní veřejný subjekt v Andalusii, Katalánsku nebo Baskicku se podává u úřadu daného regionu, nikoli u AEPD: ${lista}.`,
     fueraAyuda: 'Pokud bydlíte mimo Evropu, můžete podat stížnost u úřadu země, kde se subjekt nachází, nebo země, kde k porušení došlo.',
   },
 

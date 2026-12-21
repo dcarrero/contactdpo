@@ -175,6 +175,7 @@ const paginas: Paginas = {
     fuera: 'Outside Europe',
     autoridadDe: (enlace: string) => `Copy it into your complaint to your data protection authority: ${enlace}. Attach your request and proof that you sent it.`,
     tambienIco: (enlace: string) => `As the organisation is in the United Kingdom, you can also complain to the ${enlace}.`,
+    autonomicas: (lista: string) => `Complaints against a regional or local public body in Andalusia, Catalonia or the Basque Country go to that region’s authority, not to the AEPD: ${lista}.`,
     fueraAyuda: 'If you live outside Europe, you can complain to the authority of the country where the organisation is or where the infringement took place.',
   },
 

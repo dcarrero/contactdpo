@@ -181,6 +181,7 @@ const paginas: Paginas = {
     fuera: 'În afara Europei',
     autoridadDe: (enlace: string) => `Copiază-l în plângerea ta către autoritatea ta pentru protecția datelor: ${enlace}. Atașează cererea ta și dovada că ai trimis-o.`,
     tambienIco: (enlace: string) => `Deoarece entitatea se află în Regatul Unit, poți depune plângere și la ${enlace}.`,
+    autonomicas: (lista: string) => `Plângerile împotriva unui organism public regional sau local din Andaluzia, Catalonia sau Țara Bascilor se depun la autoritatea acelei regiuni, nu la AEPD: ${lista}.`,
     fueraAyuda: 'Dacă locuiești în afara Europei, poți depune plângere la autoritatea țării în care se află entitatea sau a țării în care a avut loc încălcarea.',
   },
 

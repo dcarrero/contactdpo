@@ -133,7 +133,7 @@ Situația de fapt:
 ${numerar([
   d.brecha && `${d.fechaAviso ? `La data de ${fecha(d.fechaAviso)}, entitatea a comunicat` : 'Entitatea a suferit'} o încălcare a securității care poate afecta datele mele cu caracter personal.`,
   `La data de ${d.fechaSolicitud ? fecha(d.fechaSolicitud) : '[data cererii tale]'}, am transmis responsabilului cu protecția datelor al entității o cerere de exercitare a drepturilor mele, în temeiul articolelor 15-22 din RGPD.`,
-  `Termenul de o lună prevăzut la articolul 12 alineatul (3) din RGPD a expirat fără să fi primit un răspuns complet.`,
+  !d.plazoVigente && `Termenul de o lună prevăzut la articolul 12 alineatul (3) din RGPD a expirat fără să fi primit un răspuns complet.`,
 ])}
 
 ${d.brecha ? `Solicit să i se ceară entității să dea curs cererii mele și să se investigheze dacă și-a respectat obligațiile privind securitatea și notificarea (articolele 32, 33 și 34 din RGPD).` : `Solicit să i se ceară entității să dea curs cererii mele.`}

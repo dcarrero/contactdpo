@@ -144,6 +144,7 @@ const fr: Interfaz = {
       correo: 'votre e-mail',
       fechaSolicitud: 'la date de votre demande',
     },
+    plazoVigente: (hasta: string) => `Un mois ne s’est pas encore écoulé depuis votre demande. Attendez la fin du délai, sauf si vous avez déjà reçu une réponse insuffisante. Date limite : ${hasta}.`,
     listoEnviar: 'Prêt à envoyer.',
     listoCopiar: 'Prêt à copier.',
     autoridad: (enlace: string) => `Copiez-le dans votre réclamation auprès de l’${enlace}. Joignez votre demande et la preuve de son envoi.`,

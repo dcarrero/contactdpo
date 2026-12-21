@@ -144,6 +144,7 @@ const pt: Interfaz = {
       correo: 'o seu e-mail',
       fechaSolicitud: 'a data do seu pedido',
     },
+    plazoVigente: (hasta: string) => `Ainda não passou um mês desde o seu pedido. Espere pelo fim do prazo, a não ser que já tenha recebido uma resposta insuficiente. Data-limite: ${hasta}.`,
     listoEnviar: 'Pronto para enviar.',
     listoCopiar: 'Pronto para copiar.',
     autoridad: (enlace: string) => `Copie-o e cole-o na reclamação da ${enlace}. Anexe o seu pedido e a prova de que o enviou.`,

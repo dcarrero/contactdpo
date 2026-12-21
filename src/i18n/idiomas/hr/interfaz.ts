@@ -149,6 +149,7 @@ const hr: Interfaz = {
       correo: 'vaša adresa e-pošte',
       fechaSolicitud: 'datum vašeg zahtjeva',
     },
+    plazoVigente: (hasta: string) => `Od vašeg zahtjeva još nije prošlo mjesec dana. Pričekajte istek roka, osim ako ste već dobili nedostatan odgovor. Posljednji dan roka: ${hasta}.`,
     listoEnviar: 'Spremno za slanje.',
     listoCopiar: 'Spremno za kopiranje.',
     autoridad: (enlace: string) => `Kopirajte ga u pritužbu koju podnosite tijelu: ${enlace}. Priložite svoj zahtjev i dokaz da ste ga poslali.`,

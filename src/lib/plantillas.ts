@@ -11,6 +11,8 @@ export interface Datos {
   fechaSolicitud: string
   /** Si consta o se afirma una brecha; si no, la reclamación ante la autoridad no la menciona. */
   brecha?: boolean
+  /** Aún no ha pasado el mes del art. 12.3: la carta no puede afirmar que el plazo ha vencido. */
+  plazoVigente?: boolean
 }
 
 export type TipoPlantilla = 'brecha' | 'acceso' | 'supresion' | 'recordatorio' | 'autoridad'
@@ -26,6 +28,14 @@ export interface Plantilla {
   campos: (keyof Datos)[]
   asunto: (d: Datos) => string
   cuerpo: (d: Datos) => string
+}
+
+/** Último día del plazo de un mes (AAAA-MM-DD); si ese mes no tiene el día, el último que tenga. */
+export const finDePlazo = (iso: string) => {
+  const [a, m, d] = iso.split('-').map(Number)
+  if (!a || !m || !d) return ''
+  const ultimo = new Date(Date.UTC(a, m + 1, 0)).getUTCDate()
+  return new Date(Date.UTC(a, m, Math.min(d, ultimo))).toISOString().slice(0, 10)
 }
 
 /** Lista numerada; omite los puntos que no procedan. */

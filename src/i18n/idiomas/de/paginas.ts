@@ -169,6 +169,7 @@ const paginas: Paginas = {
     fuera: 'Außerhalb Europas',
     autoridadDe: (enlace: string) => `Kopieren Sie ihn in Ihre Beschwerde bei Ihrer Datenschutzbehörde: ${enlace}. Fügen Sie Ihre Anfrage und einen Versandnachweis bei.`,
     tambienIco: (enlace: string) => `Da die Organisation im Vereinigten Königreich sitzt, können Sie sich auch beim ${enlace} beschweren.`,
+    autonomicas: (lista: string) => `Beschwerden gegen regionale oder kommunale öffentliche Stellen in Andalusien, Katalonien oder dem Baskenland gehen an die Behörde der jeweiligen Region, nicht an die AEPD: ${lista}.`,
     fueraAyuda: 'Wenn Sie außerhalb Europas wohnen, können Sie sich an die Behörde des Landes wenden, in dem die Organisation sitzt oder der Verstoß stattfand.',
   },
 

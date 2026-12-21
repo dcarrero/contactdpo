@@ -183,6 +183,7 @@ const paginas: Paginas = {
     fuera: 'Už Europos ribų',
     autoridadDe: (enlace: string) => `Nukopijuokite jį į skundą savo duomenų apsaugos priežiūros institucijai: ${enlace}. Pridėkite savo prašymą ir įrodymą, kad jį išsiuntėte.`,
     tambienIco: (enlace: string) => `Kadangi organizacija yra Jungtinėje Karalystėje, skundą taip pat galite pateikti šiai institucijai: ${enlace}.`,
+    autonomicas: (lista: string) => `Skundas dėl Andalūzijos, Katalonijos ar Baskų krašto regioninės arba vietos viešosios įstaigos teikiamas to regiono institucijai, o ne AEPD: ${lista}.`,
     fueraAyuda: 'Jei gyvenate už Europos ribų, skundą galite pateikti šalies, kurioje yra organizacija arba kurioje įvyko pažeidimas, institucijai.',
   },
 

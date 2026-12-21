@@ -132,7 +132,7 @@ Omständigheter:
 ${numerar([
   d.brecha && `${d.fechaAviso ? `Den ${fecha(d.fechaAviso)} meddelade organisationen` : 'Organisationen har drabbats av'} en säkerhetsincident som kan påverka mina personuppgifter.`,
   `Den ${d.fechaSolicitud ? fecha(d.fechaSolicitud) : '[datum för din begäran]'} skickade jag en begäran till organisationens dataskyddsombud om att utöva mina rättigheter enligt artiklarna 15–22 i dataskyddsförordningen.`,
-  `Tidsfristen på en månad enligt artikel 12.3 i dataskyddsförordningen har löpt ut utan ett fullständigt svar.`,
+  !d.plazoVigente && `Tidsfristen på en månad enligt artikel 12.3 i dataskyddsförordningen har löpt ut utan ett fullständigt svar.`,
 ])}
 
 ${d.brecha ? `Jag begär att organisationen föreläggs att besvara min begäran och att det utreds om den har fullgjort sina skyldigheter avseende säkerhet och anmälan (artiklarna 32, 33 och 34 i dataskyddsförordningen).` : `Jag begär att organisationen föreläggs att besvara min begäran.`}

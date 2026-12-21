@@ -151,7 +151,7 @@ Tényállás:
 ${numerar([
   d.brecha && `${d.fechaAviso ? `${fecha(d.fechaAviso)} napján a szervezet olyan biztonsági incidenst jelentett be` : 'A szervezetnél olyan biztonsági incidens történt'}, amely érintheti a személyes adataimat.`,
   `${nap(d.fechaSolicitud)} kérelmet nyújtottam be a szervezet adatvédelmi tisztviselőjéhez a GDPR 15–22. cikke szerinti jogaim gyakorlására.`,
-  `A GDPR 12. cikkének (3) bekezdésében előírt egyhónapos határidő teljes körű válasz nélkül telt el.`,
+  !d.plazoVigente && `A GDPR 12. cikkének (3) bekezdésében előírt egyhónapos határidő teljes körű válasz nélkül telt el.`,
 ])}
 
 ${d.brecha ? `Kérem, hogy a hatóság kötelezze a szervezetet a kérelmem teljesítésére, és vizsgálja meg, hogy eleget tett-e az adatbiztonsággal és az incidensbejelentéssel kapcsolatos kötelezettségeinek (a GDPR 32., 33. és 34. cikke).` : `Kérem, hogy a hatóság kötelezze a szervezetet a kérelmem teljesítésére.`}

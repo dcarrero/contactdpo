@@ -136,7 +136,7 @@ Tosiseikat:
 ${numerar([
   d.brecha && `${d.fechaAviso ? `Organisaatio ilmoitti ${fecha(d.fechaAviso)} tietoturvaloukkauksesta` : 'Organisaatiossa on tapahtunut tietoturvaloukkaus'}, joka saattaa koskea henkilötietojani.`,
   `Lähetin ${d.fechaSolicitud ? fecha(d.fechaSolicitud) : '[pyyntösi päivämäärä]'} organisaation tietosuojavastaavalle pyynnön, joka koskee oikeuksieni käyttämistä tietosuoja-asetuksen 15–22 artiklan nojalla.`,
-  `Kuukauden määräaika, josta säädetään tietosuoja-asetuksen 12 artiklan 3 kohdassa, on kulunut ilman täydellistä vastausta.`,
+  !d.plazoVigente && `Kuukauden määräaika, josta säädetään tietosuoja-asetuksen 12 artiklan 3 kohdassa, on kulunut ilman täydellistä vastausta.`,
 ])}
 
 ${d.brecha ? `Pyydän, että organisaatio velvoitetaan vastaamaan pyyntööni ja että selvitetään, onko se noudattanut tietoturvaa ja ilmoittamista koskevia velvollisuuksiaan (tietosuoja-asetuksen 32, 33 ja 34 artikla).` : `Pyydän, että organisaatio velvoitetaan vastaamaan pyyntööni.`}

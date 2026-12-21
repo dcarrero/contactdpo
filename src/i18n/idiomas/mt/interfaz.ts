@@ -144,6 +144,7 @@ const mt: Interfaz = {
       correo: 'l-email tiegħek',
       fechaSolicitud: 'id-data tat-talba tiegħek',
     },
+    plazoVigente: (hasta: string) => `Għadu ma għaddiex xahar mit-talba tiegħek. Stenna sa tmiem il-perjodu, sakemm ma tkunx diġà rċivejt risposta mhux biżżejjed. Data tal-għeluq: ${hasta}.`,
     listoEnviar: 'Lest biex jintbagħat.',
     listoCopiar: 'Lest biex jiġi kkupjat.',
     autoridad: (enlace: string) => `Ikkopjah u waħħlu fl-ilment quddiem ${enlace}. Ehmeż it-talba tiegħek u l-prova li bgħattha.`,

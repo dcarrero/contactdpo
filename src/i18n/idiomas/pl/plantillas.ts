@@ -137,7 +137,7 @@ Stan faktyczny:
 ${numerar([
   d.brecha && `${d.fechaAviso ? `Dnia ${fecha(d.fechaAviso)} r. administrator poinformował o naruszeniu` : 'U administratora doszło do naruszenia'} ochrony danych, które może dotyczyć moich danych osobowych.`,
   `Dnia ${d.fechaSolicitud ? `${fecha(d.fechaSolicitud)} r.` : '[data Twojego wniosku]'} skierowano do inspektora ochrony danych administratora mój wniosek o realizację praw na podstawie art. 15–22 RODO.`,
-  `Upłynął miesięczny termin określony w art. 12 ust. 3 RODO, a wniosek nie doczekał się pełnej odpowiedzi.`,
+  !d.plazoVigente && `Upłynął miesięczny termin określony w art. 12 ust. 3 RODO, a wniosek nie doczekał się pełnej odpowiedzi.`,
 ])}
 
 ${d.brecha ? `Wnoszę o zobowiązanie administratora do rozpatrzenia mojego wniosku oraz o zbadanie, czy wypełnił on swoje obowiązki w zakresie bezpieczeństwa danych i zgłaszania naruszeń (art. 32, 33 i 34 RODO).` : `Wnoszę o zobowiązanie administratora do rozpatrzenia mojego wniosku.`}

@@ -184,6 +184,7 @@ const paginas: Paginas = {
     fuera: 'Poza Europą',
     autoridadDe: (enlace: string) => `Skopiuj je do skargi składanej do Twojego organu ochrony danych: ${enlace}. Dołącz swój wniosek i dowód jego wysłania.`,
     tambienIco: (enlace: string) => `Ponieważ podmiot znajduje się w Wielkiej Brytanii, możesz też złożyć skargę do: ${enlace}.`,
+    autonomicas: (lista: string) => `Skargę na regionalny lub lokalny podmiot publiczny z Andaluzji, Katalonii lub Kraju Basków składa się do organu tego regionu, a nie do AEPD: ${lista}.`,
     fueraAyuda: 'Jeśli mieszkasz poza Europą, możesz złożyć skargę do organu państwa, w którym znajduje się podmiot, lub państwa, w którym doszło do naruszenia przepisów.',
   },
 

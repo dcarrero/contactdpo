@@ -144,6 +144,7 @@ const it: Interfaz = {
       correo: 'la tua e-mail',
       fechaSolicitud: 'la data della tua richiesta',
     },
+    plazoVigente: (hasta: string) => `Non è ancora passato un mese dalla tua richiesta. Attendi la fine del termine, a meno che tu non abbia già ricevuto una risposta insufficiente. Scadenza: ${hasta}.`,
     listoEnviar: 'Pronta da inviare.',
     listoCopiar: 'Pronta da copiare.',
     autoridad: (enlace: string) => `Copialo e incollalo nel reclamo alla ${enlace}. Allega la tua richiesta e la prova di averla inviata.`,

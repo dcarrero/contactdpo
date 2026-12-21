@@ -132,7 +132,7 @@ Faktiske forhold:
 ${numerar([
   d.brecha && `${d.fechaAviso ? `Den ${fecha(d.fechaAviso)} meddelte organisationen` : 'Organisationen har været udsat for'} et sikkerhedsbrud, der kan omfatte mine personoplysninger.`,
   `Den ${d.fechaSolicitud ? fecha(d.fechaSolicitud) : '[dato for din anmodning]'} sendte jeg organisationens databeskyttelsesrådgiver en anmodning om udøvelse af mine rettigheder i henhold til artikel 15-22 i databeskyttelsesforordningen.`,
-  `Fristen på en måned i artikel 12, stk. 3, i databeskyttelsesforordningen er udløbet uden et fyldestgørende svar.`,
+  !d.plazoVigente && `Fristen på en måned i artikel 12, stk. 3, i databeskyttelsesforordningen er udløbet uden et fyldestgørende svar.`,
 ])}
 
 ${d.brecha ? `Jeg anmoder om, at organisationen pålægges at besvare min anmodning, og at det undersøges, om den har overholdt sine forpligtelser vedrørende sikkerhed og anmeldelse (artikel 32, 33 og 34 i databeskyttelsesforordningen).` : `Jeg anmoder om, at organisationen pålægges at besvare min anmodning.`}

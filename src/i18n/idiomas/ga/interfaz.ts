@@ -144,6 +144,7 @@ const ga: Interfaz = {
       correo: 'do ríomhphost',
       fechaSolicitud: 'dáta d’iarratais',
     },
+    plazoVigente: (hasta: string) => `Níl mí caite fós ó d’iarratas. Fan go deireadh na tréimhse, ach amháin má tá freagra neamhleor faighte agat cheana. Spriocdháta: ${hasta}.`,
     listoEnviar: 'Réidh le seoladh.',
     listoCopiar: 'Réidh le cóipeáil.',
     autoridad: (enlace: string) => `Cóipeáil isteach é i do ghearán chuig ${enlace}. Cuir d’iarratas agus cruthúnas gur sheol tú é i gceangal leis.`,

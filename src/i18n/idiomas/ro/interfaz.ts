@@ -144,6 +144,7 @@ const ro: Interfaz = {
       correo: 'e-mailul tău',
       fechaSolicitud: 'data cererii tale',
     },
+    plazoVigente: (hasta: string) => `Nu a trecut încă o lună de la cererea ta. Așteaptă până la sfârșitul termenului, cu excepția cazului în care ai primit deja un răspuns insuficient. Termen-limită: ${hasta}.`,
     listoEnviar: 'Gata de trimis.',
     listoCopiar: 'Gata de copiat.',
     autoridad: (enlace: string) => `Copiază-l și lipește-l în plângerea către ${enlace}. Atașează cererea ta și dovada că ai trimis-o.`,

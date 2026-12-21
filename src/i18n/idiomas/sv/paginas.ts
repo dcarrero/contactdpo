@@ -181,6 +181,7 @@ const paginas: Paginas = {
     fuera: 'Utanför Europa',
     autoridadDe: (enlace: string) => `Kopiera in det i ditt klagomål till din dataskyddsmyndighet: ${enlace}. Bifoga din begäran och bevis på att du har skickat den.`,
     tambienIco: (enlace: string) => `Eftersom organisationen finns i Storbritannien kan du också klaga hos ${enlace}.`,
+    autonomicas: (lista: string) => `Klagomål mot ett regionalt eller lokalt offentligt organ i Andalusien, Katalonien eller Baskien lämnas till den regionens myndighet, inte till AEPD: ${lista}.`,
     fueraAyuda: 'Om du bor utanför Europa kan du klaga hos myndigheten i det land där organisationen finns eller där överträdelsen skedde.',
   },
 

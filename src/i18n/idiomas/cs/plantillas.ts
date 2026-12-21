@@ -149,7 +149,7 @@ Skutkový stav:
 ${numerar([
   d.brecha && `${d.fechaAviso ? `Dne ${fecha(d.fechaAviso)} správce oznámil` : 'U správce došlo k'} porušení zabezpečení, které se může týkat mých osobních údajů.`,
   `Dne ${d.fechaSolicitud ? fecha(d.fechaSolicitud) : '[datum vaší žádosti]'} byla jeho pověřenci pro ochranu osobních údajů zaslána moje žádost o uplatnění práv podle článků 15 až 22 GDPR.`,
-  `Uplynula jednoměsíční lhůta podle čl. 12 odst. 3 GDPR, aniž by byla poskytnuta úplná odpověď.`,
+  !d.plazoVigente && `Uplynula jednoměsíční lhůta podle čl. 12 odst. 3 GDPR, aniž by byla poskytnuta úplná odpověď.`,
 ])}
 
 ${d.brecha ? `Žádám, aby byl správce vyzván k vyřízení mé žádosti a aby bylo prošetřeno, zda splnil své povinnosti v oblasti zabezpečení a ohlašování (články 32, 33 a 34 GDPR).` : `Žádám, aby byl správce vyzván k vyřízení mé žádosti.`}

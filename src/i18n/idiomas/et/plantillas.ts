@@ -136,7 +136,7 @@ Asjaolud:
 ${numerar([
   d.brecha && `${d.fechaAviso ? `Organisatsioon teatas ${fecha(d.fechaAviso)} turvarikkumisest` : 'Organisatsioonis on toimunud turvarikkumine'}, mis võib puudutada minu isikuandmeid.`,
   `Esitasin ${d.fechaSolicitud ? fecha(d.fechaSolicitud) : '[sinu taotluse kuupäev]'} organisatsiooni andmekaitseametnikule taotluse oma õiguste kasutamiseks IKÜM artiklite 15–22 alusel.`,
-  `IKÜM artikli 12 lõikes 3 sätestatud ühekuuline tähtaeg on möödunud ilma täieliku vastuseta.`,
+  !d.plazoVigente && `IKÜM artikli 12 lõikes 3 sätestatud ühekuuline tähtaeg on möödunud ilma täieliku vastuseta.`,
 ])}
 
 ${d.brecha ? `Palun kohustada organisatsiooni minu taotlusele vastama ning uurida, kas see on täitnud oma turvalisuse ja teavitamisega seotud kohustusi (IKÜM artiklid 32, 33 ja 34).` : `Palun kohustada organisatsiooni minu taotlusele vastama.`}

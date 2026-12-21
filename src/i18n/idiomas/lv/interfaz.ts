@@ -146,6 +146,7 @@ const lv: Interfaz = {
       correo: 'tava e-pasta adrese',
       fechaSolicitud: 'tava pieprasījuma datums',
     },
+    plazoVigente: (hasta: string) => `Kopš tava pieprasījuma vēl nav pagājis mēnesis. Sagaidi termiņa beigas, ja vien jau neesi saņēmis nepietiekamu atbildi. Termiņš: ${hasta}.`,
     listoEnviar: 'Gatavs nosūtīšanai.',
     listoCopiar: 'Gatavs kopēšanai.',
     autoridad: (enlace: string) => `Iekopē to savā sūdzībā, ko iesniedz šai iestādei: ${enlace}. Pievieno savu pieprasījumu un pierādījumu, ka to nosūtīji.`,

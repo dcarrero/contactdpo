@@ -150,6 +150,7 @@ const pl: Interfaz = {
       correo: 'Twojego adresu e-mail',
       fechaSolicitud: 'daty Twojego wniosku',
     },
+    plazoVigente: (hasta: string) => `Od Twojego wniosku nie minął jeszcze miesiąc. Poczekaj do końca terminu, chyba że masz już niewystarczającą odpowiedź. Ostatni dzień terminu: ${hasta}.`,
     listoEnviar: 'Gotowe do wysłania.',
     listoCopiar: 'Gotowe do skopiowania.',
     autoridad: (enlace: string) => `Skopiuj je i wklej do skargi składanej do: ${enlace}. Dołącz swój wniosek i dowód jego wysłania.`,

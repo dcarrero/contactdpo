@@ -134,7 +134,7 @@ Faktinės aplinkybės:
 ${numerar([
   d.brecha && `${d.fechaAviso ? `${fecha(d.fechaAviso)} organizacija pranešė apie saugumo pažeidimą` : 'Organizacijoje įvyko saugumo pažeidimas'}, kuris gali būti susijęs su mano asmens duomenimis.`,
   `${d.fechaSolicitud ? fecha(d.fechaSolicitud) : '[prašymo data]'} pateikiau jos duomenų apsaugos pareigūnui prašymą įgyvendinti mano teises pagal BDAR 15–22 straipsnius.`,
-  `BDAR 12 straipsnio 3 dalyje nustatytas vieno mėnesio terminas praėjo, o išsamaus atsakymo negauta.`,
+  !d.plazoVigente && `BDAR 12 straipsnio 3 dalyje nustatytas vieno mėnesio terminas praėjo, o išsamaus atsakymo negauta.`,
 ])}
 
 ${d.brecha ? `Prašau įpareigoti organizaciją įvykdyti mano prašymą ir ištirti, ar ji laikėsi savo saugumo ir pranešimo pareigų (BDAR 32, 33 ir 34 straipsniai).` : `Prašau įpareigoti organizaciją įvykdyti mano prašymą.`}

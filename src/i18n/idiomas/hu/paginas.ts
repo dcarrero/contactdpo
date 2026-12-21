@@ -181,6 +181,7 @@ const paginas: Paginas = {
     fuera: 'Európán kívül',
     autoridadDe: (enlace: string) => `Másolja be az adatvédelmi hatóságához benyújtott panaszába: ${enlace}. Csatolja a kérelmét és annak igazolását, hogy elküldte.`,
     tambienIco: (enlace: string) => `Mivel a szervezet az Egyesült Királyságban van, panaszt tehet itt is: ${enlace}.`,
+    autonomicas: (lista: string) => `Andalúzia, Katalónia vagy Baszkföld regionális vagy helyi közigazgatási szerve elleni panaszt az adott régió hatóságánál kell benyújtani, nem az AEPD-nél: ${lista}.`,
     fueraAyuda: 'Ha Európán kívül él, annak az országnak a hatóságánál tehet panaszt, ahol a szervezet található, vagy ahol a jogsértés történt.',
   },
 

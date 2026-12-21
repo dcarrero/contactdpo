@@ -181,6 +181,7 @@ const paginas: Paginas = {
     fuera: 'Buiten Europa',
     autoridadDe: (enlace: string) => `Kopieer het in je klacht bij je gegevensbeschermingsautoriteit: ${enlace}. Voeg je verzoek en het bewijs dat je het hebt verstuurd bij.`,
     tambienIco: (enlace: string) => `Omdat de organisatie in het Verenigd Koninkrijk zit, kun je ook een klacht indienen bij de ${enlace}.`,
+    autonomicas: (lista: string) => `Een klacht tegen een regionale of lokale overheidsinstantie in Andalusië, Catalonië of Baskenland dien je in bij de autoriteit van die regio, niet bij de AEPD: ${lista}.`,
     fueraAyuda: 'Als je buiten Europa woont, kun je een klacht indienen bij de autoriteit van het land waar de organisatie zit of van het land waar de inbreuk plaatsvond.',
   },
 

@@ -176,6 +176,7 @@ const paginas: Paginas = {
     fuera: 'Euroopan ulkopuolella',
     autoridadDe: (enlace: string) => `Kopioi se valitukseesi, jonka teet tietosuojaviranomaisellesi: ${enlace}. Liitä mukaan pyyntösi ja todiste sen lähettämisestä.`,
     tambienIco: (enlace: string) => `Koska organisaatio sijaitsee Yhdistyneessä kuningaskunnassa, voit tehdä valituksen myös tälle viranomaiselle: ${enlace}.`,
+    autonomicas: (lista: string) => `Andalusian, Katalonian tai Baskimaan alueellista tai paikallista julkista elintä koskeva valitus tehdään kyseisen alueen viranomaiselle, ei AEPD:lle: ${lista}.`,
     fueraAyuda: 'Jos asut Euroopan ulkopuolella, voit tehdä valituksen sen maan viranomaiselle, jossa organisaatio sijaitsee tai jossa rikkomus tapahtui.',
   },
 

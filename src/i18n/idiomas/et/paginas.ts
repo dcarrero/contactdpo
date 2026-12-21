@@ -176,6 +176,7 @@ const paginas: Paginas = {
     fuera: 'Väljaspool Euroopat',
     autoridadDe: (enlace: string) => `Kopeeri see oma kaebusse, mille esitad oma andmekaitseasutusele: ${enlace}. Lisa oma taotlus ja tõend selle saatmise kohta.`,
     tambienIco: (enlace: string) => `Kuna organisatsioon asub Ühendkuningriigis, võid esitada kaebuse ka sellele asutusele: ${enlace}.`,
+    autonomicas: (lista: string) => `Kaebus Andaluusia, Kataloonia või Baskimaa piirkondliku või kohaliku avaliku asutuse peale esitatakse selle piirkonna asutusele, mitte AEPD-le: ${lista}.`,
     fueraAyuda: 'Kui elad väljaspool Euroopat, võid esitada kaebuse selle riigi asutusele, kus organisatsioon asub või kus rikkumine toimus.',
   },
 

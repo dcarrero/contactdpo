@@ -1,7 +1,7 @@
 // Rellena la plantilla en el navegador. No guarda nada (ni localStorage ni cookies) y solo pide al
 // propio sitio los textos del idioma elegido: lo escrito solo sale del equipo cuando la persona lo envía desde su propio correo.
 import { cargarIdioma, idiomaCargado } from '../i18n/cliente'
-import type { Datos, TipoPlantilla } from '../lib/plantillas'
+import { finDePlazo, type Datos, type TipoPlantilla } from '../lib/plantillas'
 import { adaptar, FUERA, type Contexto } from '../lib/marcos'
 import { autoridades as listaAutoridades } from '../data/autoridades'
 
@@ -10,6 +10,8 @@ import { autoridades as listaAutoridades } from '../data/autoridades'
  * el correo solo con destinatario y asunto, y el mensaje se copia para pegarlo.
  */
 const LIMITE_MAILTO = /Windows/i.test(navigator.userAgent) ? 2000 : Infinity
+/** Hoy, AAAA-MM-DD, en la hora del equipo. */
+const hoyLocal = () => new Date().toLocaleDateString('sv-SE')
 const esCorreo = (t: string) => /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(t)
 
 /** DNI (8 cifras y letra) o NIE (X, Y o Z, 7 cifras y letra), con su letra de control. */
@@ -78,6 +80,8 @@ async function iniciar(raiz: HTMLElement) {
     }
     $('[data-autoridad-generica]').hidden = Boolean(propia) || ctx.residencia === FUERA
     $('[data-autoridad-fuera]').hidden = ctx.residencia !== FUERA
+    // Organismos públicos andaluces, catalanes y vascos: su autoridad no es la AEPD.
+    $('[data-autoridad-autonomicas]').hidden = !(ctx.entidad === 'ES' || (!ctx.entidad && ctx.residencia === 'ES'))
     // Entidad británica y persona que vive fuera del Reino Unido: también puede ir al ICO.
     const ico = ctx.entidad === 'GB' && ctx.residencia !== 'GB' ? autoridades.GB : undefined
     const cajaIco = $('[data-autoridad-ico]')
@@ -88,6 +92,7 @@ async function iniciar(raiz: HTMLElement) {
   const leer = () => {
     const f = new FormData(form)
     const v = (k: string) => String(f.get(k) ?? '').trim()
+    const limite = finDePlazo(v('fechaSolicitud'))
     const datos: Datos = {
       nombre: v('nombre'),
       correo: v('correo'),
@@ -97,6 +102,7 @@ async function iniciar(raiz: HTMLElement) {
       fechaAviso: v('fechaAviso'),
       fechaSolicitud: v('fechaSolicitud'),
       brecha: conBrecha || Boolean(v('fechaAviso')),
+      plazoVigente: Boolean(limite) && hoyLocal() <= limite,
     }
     // La carta puede ir en otro idioma que la web; mientras se descarga, se usa el de la web.
     const tipo = v('tipo') as TipoPlantilla
@@ -148,14 +154,19 @@ async function iniciar(raiz: HTMLElement) {
     if (plantilla.campos.includes('correo') && !esCorreo(datos.correo)) faltan.push(g.faltas.correo)
     if (plantilla.campos.includes('fechaSolicitud') && !datos.fechaSolicitud) faltan.push(g.faltas.fechaSolicitud)
     // Solo se toca si cambia: si no, el lector de pantalla lo repetiría en cada tecla.
-    const estado = faltan.length ? g.falta(faltan) : plantilla.porCorreo ? g.listoEnviar : g.listoCopiar
+    const pronto = plantilla.campos.includes('fechaSolicitud') && datos.plazoVigente
+    const estado = [
+      pronto && g.plazoVigente(d.fecha(finDePlazo(datos.fechaSolicitud))),
+      faltan.length ? g.falta(faltan) : !pronto && (plantilla.porCorreo ? g.listoEnviar : g.listoCopiar),
+    ].filter(Boolean).join(' ')
     if (pendientes.textContent !== estado) pendientes.textContent = estado
-    pendientes.classList.toggle('listo', !faltan.length)
+    pendientes.classList.toggle('listo', !faltan.length && !pronto)
 
     // No se puede abrir el correo con la carta a medias: saldría firmada como «[nombre y apellidos]».
     const corto = `mailto:${encodeURIComponent(dpd).replace('%40', '@')}?subject=${encodeURIComponent(asunto)}`
     const enlace = `${corto}&body=${encodeURIComponent(cuerpo.replaceAll('\n', '\r\n'))}`
-    const valido = plantilla.porCorreo && !faltan.length
+    // El recordatorio dice que el plazo ha pasado: tampoco se abre si aún no es cierto.
+    const valido = plantilla.porCorreo && !faltan.length && !pronto
     const largo = enlace.length > LIMITE_MAILTO
     enviar.hidden = !valido
     if (valido) enviar.href = largo ? corto : enlace
@@ -256,7 +267,7 @@ async function iniciar(raiz: HTMLElement) {
     cartaElegida = true
     cargarCarta()
   })
-  $<HTMLInputElement>('input[name="fechaSolicitud"]').max = new Date().toISOString().slice(0, 10)
+  $<HTMLInputElement>('input[name="fechaSolicitud"]').max = hoyLocal()
   // Al cambiar de idioma se conserva la entidad con la que se llegó.
   if (params.has('entidad'))
     for (const a of document.querySelectorAll<HTMLAnchorElement>('[data-menu-idiomas] a')) a.hash = params.toString()

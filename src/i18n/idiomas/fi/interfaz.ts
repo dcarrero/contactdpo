@@ -143,6 +143,7 @@ const fi: Interfaz = {
       correo: 'sähköpostiosoitteesi',
       fechaSolicitud: 'pyyntösi päivämäärä',
     },
+    plazoVigente: (hasta: string) => `Pyynnöstäsi ei ole vielä kulunut kuukautta. Odota määräajan päättymistä, ellet ole jo saanut riittämätöntä vastausta. Määräaika päättyy: ${hasta}.`,
     listoEnviar: 'Valmis lähetettäväksi.',
     listoCopiar: 'Valmis kopioitavaksi.',
     autoridad: (enlace: string) => `Kopioi se valitukseesi, jonka teet tälle viranomaiselle: ${enlace}. Liitä mukaan pyyntösi ja todiste sen lähettämisestä.`,

@@ -144,6 +144,7 @@ const lt: Interfaz = {
       correo: 'jūsų el. pašto',
       fechaSolicitud: 'prašymo datos',
     },
+    plazoVigente: (hasta: string) => `Nuo jūsų prašymo dar nepraėjo mėnuo. Palaukite termino pabaigos, nebent jau gavote nepakankamą atsakymą. Terminas: ${hasta}.`,
     listoEnviar: 'Galima siųsti.',
     listoCopiar: 'Galima kopijuoti.',
     autoridad: (enlace: string) => `Nukopijuokite ir įklijuokite į skundą, kurį teikiate: ${enlace}. Pridėkite savo prašymą ir įrodymą, kad jį išsiuntėte.`,

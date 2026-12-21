@@ -1,5 +1,6 @@
 ---
 import { definiciones, idiomas, ruta, t, type Idioma } from '../i18n'
+import { enlacesAutonomicas } from '../data/autoridades'
 import SelectorPais from './SelectorPais.astro'
 
 interface Props {
@@ -193,6 +194,7 @@ const enlaceUe = 'https://www.edpb.europa.eu/about-edpb/about-edpb/members_en'
         <p data-autoridad-aviso="suspendida" hidden>{d.marco.avisoSuspendida}</p>
         <p data-autoridad-aviso="lander" hidden></p>
         <template data-plantilla-lander><Fragment set:html={d.marco.avisoLander(`<a rel="noopener noreferrer">${d.marco.listaLander}</a>`)} /></template>
+        <p data-autoridad-autonomicas hidden><Fragment set:html={d.marco.autonomicas(enlacesAutonomicas)} /></p>
         <p data-autoridad-ico hidden></p>
         <template data-plantilla-autoridad><Fragment set:html={d.marco.autoridadDe('<a rel="noopener noreferrer"></a>')} /></template>
         <template data-plantilla-ico><Fragment set:html={d.marco.tambienIco('<a rel="noopener noreferrer"></a>')} /></template>

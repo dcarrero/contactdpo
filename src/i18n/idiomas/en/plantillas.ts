@@ -131,7 +131,7 @@ Facts:
 ${numerar([
   d.brecha && `${d.fechaAviso ? `On ${fecha(d.fechaAviso)} the organisation disclosed` : 'The organisation has suffered'} a security breach that may affect my personal data.`,
   `On ${d.fechaSolicitud ? fecha(d.fechaSolicitud) : '[date of your request]'} I sent its Data Protection Officer a request to exercise my rights under Articles 15 to 22 GDPR.`,
-  `The one-month period set by Article 12(3) GDPR has passed without a complete reply.`,
+  !d.plazoVigente && `The one-month period set by Article 12(3) GDPR has passed without a complete reply.`,
 ])}
 
 ${d.brecha ? `I request that the organisation be required to answer my request and that it be investigated whether it has complied with its security and notification obligations (Articles 32, 33 and 34 GDPR).` : `I request that the organisation be required to answer my request.`}

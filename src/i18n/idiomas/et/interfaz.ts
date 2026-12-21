@@ -143,6 +143,7 @@ const et: Interfaz = {
       correo: 'sinu e-posti aadress',
       fechaSolicitud: 'sinu taotluse kuupäev',
     },
+    plazoVigente: (hasta: string) => `Sinu taotlusest ei ole veel kuu aega möödunud. Oota tähtaja lõpuni, välja arvatud juhul, kui oled juba saanud ebapiisava vastuse. Tähtaeg: ${hasta}.`,
     listoEnviar: 'Valmis saatmiseks.',
     listoCopiar: 'Valmis kopeerimiseks.',
     autoridad: (enlace: string) => `Kopeeri see oma kaebusse, mille esitad sellele asutusele: ${enlace}. Lisa oma taotlus ja tõend selle saatmise kohta.`,

@@ -1,12 +1,15 @@
 /** Textos de la interfaz: menús, portada, ficha, formulario… */
 import { formatoFecha } from '../../comun'
 import type { Interfaz } from '../es/interfaz'
-import plantillas, { fecha, locale } from './plantillas'
+import plantillas, { locale } from './plantillas'
+
+const fecha = (iso: string) => formatoFecha(locale, iso)
 
 const sl: Interfaz = {
   codigo: 'sl',
   nombre: 'Slovenščina',
   locale,
+  /** Suelta va en nominativo; las cartas usan el genitivo de plantillas.ts. */
   fecha,
   fechaCorta: (iso: string) => formatoFecha(locale, iso, 'corta'),
   numero: (n: number) => n.toLocaleString(locale),
@@ -149,6 +152,7 @@ const sl: Interfaz = {
       correo: 'vaš e-poštni naslov',
       fechaSolicitud: 'datum vaše zahteve',
     },
+    plazoVigente: (hasta: string) => `Od vaše zahteve še ni minil en mesec. Počakajte do konca roka, razen če ste že prejeli nezadosten odgovor. Zadnji dan roka: ${hasta}.`,
     listoEnviar: 'Pripravljeno za pošiljanje.',
     listoCopiar: 'Pripravljeno za kopiranje.',
     autoridad: (enlace: string) => `Kopirajte ga v pritožbo, ki jo vložite pri organu: ${enlace}. Priložite svojo zahtevo in dokazilo, da ste jo poslali.`,

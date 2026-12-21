@@ -1,13 +1,11 @@
 import { numerar, type Datos, type Plantilla } from '../../../lib/plantillas'
 
 export const locale = 'sl-SI'
-/** Datum v slovenski obliki (»1. december 2026«), s piko za dnevom. */
+const MESECI = ['januarja', 'februarja', 'marca', 'aprila', 'maja', 'junija', 'julija', 'avgusta', 'septembra', 'oktobra', 'novembra', 'decembra']
+/** Fecha en genitivo («1. decembra 2026»), como pide «dne» en las cartas. Intl solo da el nominativo. */
 export const fecha = (iso: string) => {
   const [a, m, d] = iso.split('-').map(Number)
-  if (!a || !m || !d) return ''
-  return new Intl.DateTimeFormat(locale, { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' }).format(
-    new Date(Date.UTC(a, m - 1, d)),
-  )
+  return a && m && d ? `${d}. ${MESECI[m - 1]} ${a}` : ''
 }
 const o = (valor: string, hueco: string) => valor.trim() || `[${hueco}]`
 
@@ -143,7 +141,7 @@ Dejstva:
 ${numerar([
   d.brecha && `${d.fechaAviso ? `Upravljavec je dne ${fecha(d.fechaAviso)} sporočil, da je prišlo do` : 'Pri upravljavcu je prišlo do'} kršitve varnosti, ki lahko zadeva moje osebne podatke.`,
   `Dne ${d.fechaSolicitud ? fecha(d.fechaSolicitud) : '[datum vaše zahteve]'} je pooblaščena oseba za varstvo podatkov upravljavca prejela mojo zahtevo za uveljavljanje pravic v skladu s členi 15 do 22 GDPR.`,
-  `Enomesečni rok iz člena 12(3) GDPR je potekel brez popolnega odgovora.`,
+  !d.plazoVigente && `Enomesečni rok iz člena 12(3) GDPR je potekel brez popolnega odgovora.`,
 ])}
 
 ${d.brecha ? `Predlagam, da se upravljavcu naloži, naj odgovori na mojo zahtevo, in da se preveri, ali je izpolnil svoje obveznosti glede varnosti in uradnega obveščanja (členi 32, 33 in 34 GDPR).` : `Predlagam, da se upravljavcu naloži, naj odgovori na mojo zahtevo.`}

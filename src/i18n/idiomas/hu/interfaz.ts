@@ -143,6 +143,7 @@ const hu: Interfaz = {
       correo: 'az Ön e-mail-címe',
       fechaSolicitud: 'a kérelem dátuma',
     },
+    plazoVigente: (hasta: string) => `A kérelme óta még nem telt el egy hónap. Várja meg a határidő végét, kivéve, ha már kapott választ, és az nem elegendő. Határidő: ${hasta}.`,
     listoEnviar: 'Küldésre kész.',
     listoCopiar: 'Másolásra kész.',
     autoridad: (enlace: string) => `Másolja be a panaszába, amelyet itt nyújthat be: ${enlace}. Csatolja a kérelmét és annak igazolását, hogy elküldte.`,

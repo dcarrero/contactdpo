@@ -183,6 +183,7 @@ const paginas: Paginas = {
     fuera: 'Lasmuigh den Eoraip',
     autoridadDe: (enlace: string) => `Cóipeáil isteach é i do ghearán chuig d’údarás cosanta sonraí: ${enlace}. Cuir d’iarratas agus cruthúnas gur sheol tú é i gceangal leis.`,
     tambienIco: (enlace: string) => `Ós rud é go bhfuil an eagraíocht sa Ríocht Aontaithe, is féidir leat gearán a dhéanamh freisin chuig ${enlace}.`,
+    autonomicas: (lista: string) => `Déantar gearán faoi chomhlacht poiblí réigiúnach nó áitiúil san Andalúis, sa Chatalóin nó i dTír na mBascach le húdarás an réigiúin sin, ní leis an AEPD: ${lista}.`,
     fueraAyuda: 'Má tá cónaí ort lasmuigh den Eoraip, is féidir leat gearán a dhéanamh le húdarás na tíre ina bhfuil an eagraíocht nó na tíre inar tharla an sárú.',
   },
 

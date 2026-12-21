@@ -179,6 +179,7 @@ const paginas: Paginas = {
     fuera: 'Ārpus Eiropas',
     autoridadDe: (enlace: string) => `Iekopē to savā sūdzībā, ko iesniedz savai datu aizsardzības iestādei: ${enlace}. Pievieno savu pieprasījumu un pierādījumu, ka to nosūtīji.`,
     tambienIco: (enlace: string) => `Tā kā organizācija atrodas Apvienotajā Karalistē, sūdzību vari iesniegt arī šai iestādei: ${enlace}.`,
+    autonomicas: (lista: string) => `Sūdzību par Andalūzijas, Katalonijas vai Basku zemes reģionālu vai vietēju publisku iestādi iesniedz attiecīgā reģiona iestādei, nevis AEPD: ${lista}.`,
     fueraAyuda: 'Ja dzīvo ārpus Eiropas, vari iesniegt sūdzību tās valsts iestādei, kurā atrodas organizācija vai kurā notika pārkāpums.',
   },
 

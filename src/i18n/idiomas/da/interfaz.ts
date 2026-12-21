@@ -144,6 +144,7 @@ const da: Interfaz = {
       correo: 'din e-mail',
       fechaSolicitud: 'datoen for din anmodning',
     },
+    plazoVigente: (hasta: string) => `Der er endnu ikke gået en måned siden din anmodning. Vent, til fristen er udløbet, medmindre du allerede har fået et utilstrækkeligt svar. Frist: ${hasta}.`,
     listoEnviar: 'Klar til at sende.',
     listoCopiar: 'Klar til at kopiere.',
     autoridad: (enlace: string) => `Kopiér det ind i din klage til ${enlace}. Vedlæg din anmodning og dokumentation for, at du har sendt den.`,

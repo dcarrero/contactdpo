@@ -143,6 +143,7 @@ const cs: Interfaz = {
       correo: 'váš e-mail',
       fechaSolicitud: 'datum vaší žádosti',
     },
+    plazoVigente: (hasta: string) => `Od vaší žádosti ještě neuplynul měsíc. Počkejte do konce lhůty, pokud jste už nedostali nedostatečnou odpověď. Konec lhůty: ${hasta}.`,
     listoEnviar: 'Připraveno k odeslání.',
     listoCopiar: 'Připraveno ke zkopírování.',
     autoridad: (enlace: string) => `Zkopírujte ho a vložte do stížnosti, kterou podáváte (${enlace}). Přiložte svou žádost a doklad o jejím odeslání.`,

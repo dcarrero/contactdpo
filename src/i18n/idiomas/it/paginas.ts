@@ -181,6 +181,7 @@ const paginas: Paginas = {
     fuera: 'Fuori dall’Europa',
     autoridadDe: (enlace: string) => `Copialo nel tuo reclamo all’autorità per la protezione dei dati: ${enlace}. Allega la tua richiesta e la prova di averla inviata.`,
     tambienIco: (enlace: string) => `Poiché l’organizzazione si trova nel Regno Unito, puoi presentare reclamo anche all’${enlace}.`,
+    autonomicas: (lista: string) => `Contro un ente pubblico regionale o locale dell’Andalusia, della Catalogna o dei Paesi Baschi si presenta reclamo all’autorità di quella regione, non all’AEPD: ${lista}.`,
     fueraAyuda: 'Se vivi fuori dall’Europa, puoi presentare reclamo all’autorità del Paese in cui si trova l’organizzazione o del Paese in cui è avvenuta la violazione.',
   },
 

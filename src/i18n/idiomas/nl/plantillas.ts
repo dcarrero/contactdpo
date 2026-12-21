@@ -133,7 +133,7 @@ Feiten:
 ${numerar([
   d.brecha && `${d.fechaAviso ? `Op ${fecha(d.fechaAviso)} meldde de organisatie` : 'De organisatie had te maken met'} een inbreuk op de beveiliging die mijn persoonsgegevens kan raken.`,
   `Op ${d.fechaSolicitud ? fecha(d.fechaSolicitud) : '[datum van je verzoek]'} heb ik bij haar functionaris voor gegevensbescherming een verzoek ingediend om mijn rechten uit te oefenen op grond van de artikelen 15 tot en met 22 AVG.`,
-  `De termijn van een maand van artikel 12, lid 3, AVG is verstreken zonder volledig antwoord.`,
+  !d.plazoVigente && `De termijn van een maand van artikel 12, lid 3, AVG is verstreken zonder volledig antwoord.`,
 ])}
 
 ${d.brecha ? `Ik verzoek u de organisatie op te dragen mijn verzoek te beantwoorden en te onderzoeken of zij haar verplichtingen inzake beveiliging en melding (artikelen 32, 33 en 34 AVG) is nagekomen.` : `Ik verzoek u de organisatie op te dragen mijn verzoek te beantwoorden.`}

@@ -144,6 +144,7 @@ const de: Interfaz = {
       correo: 'Ihre E-Mail',
       fechaSolicitud: 'das Datum Ihrer Anfrage',
     },
+    plazoVigente: (hasta: string) => `Seit Ihrer Anfrage ist noch kein Monat vergangen. Warten Sie das Ende der Frist ab, es sei denn, Sie haben bereits eine unzureichende Antwort erhalten. Fristende: ${hasta}.`,
     listoEnviar: 'Bereit zum Senden.',
     listoCopiar: 'Bereit zum Kopieren.',
     autoridad: (enlace: string) => `Kopieren Sie ihn in Ihre Beschwerde bei der ${enlace}. Fügen Sie Ihre Anfrage und einen Versandnachweis bei.`,

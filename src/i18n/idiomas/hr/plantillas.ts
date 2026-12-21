@@ -142,7 +142,7 @@ ${firma(d)}`,
 ${numerar([
   d.brecha && `${d.fechaAviso ? `Voditelj obrade je dana ${fecha(d.fechaAviso)} objavio da je došlo do` : 'Kod voditelja obrade došlo je do'} povrede sigurnosti koja može zahvatiti moje osobne podatke.`,
   `Dana ${d.fechaSolicitud ? fecha(d.fechaSolicitud) : '[datum vašeg zahtjeva]'} službenik za zaštitu podataka voditelja obrade zaprimio je moj zahtjev za ostvarivanje prava u skladu s člancima 15. do 22. GDPR-a.`,
-  `Rok od mjesec dana iz članka 12. stavka 3. GDPR-a istekao je bez potpunog odgovora.`,
+  !d.plazoVigente && `Rok od mjesec dana iz članka 12. stavka 3. GDPR-a istekao je bez potpunog odgovora.`,
 ])}
 
 ${d.brecha ? `Predlažem da se voditelju obrade naloži da odgovori na moj zahtjev te da se ispita je li ispunio svoje obveze u pogledu sigurnosti i izvješćivanja (članci 32., 33. i 34. GDPR-a).` : `Predlažem da se voditelju obrade naloži da odgovori na moj zahtjev.`}

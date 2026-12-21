@@ -138,7 +138,7 @@ Fíorais:
 ${numerar([
   d.brecha && `${d.fechaAviso ? `Ar an ${fecha(d.fechaAviso)} d’fhógair an eagraíocht` : 'D’fhulaing an eagraíocht'} sárú slándála a d’fhéadfadh tionchar a bheith aige ar mo shonraí pearsanta.`,
   `Ar an ${d.fechaSolicitud ? fecha(d.fechaSolicitud) : '[dáta d’iarratais]'} chuir mé iarratas chuig a hOifigeach Cosanta Sonraí chun mo chearta a fheidhmiú faoi Airteagail 15 go 22 den RGCS.`,
-  `Tá an tréimhse míosa a leagtar síos in Airteagal 12(3) den RGCS caite gan freagra iomlán a fháil.`,
+  !d.plazoVigente && `Tá an tréimhse míosa a leagtar síos in Airteagal 12(3) den RGCS caite gan freagra iomlán a fháil.`,
 ])}
 
 ${d.brecha ? `Iarraim go gceanglófaí ar an eagraíocht freagra a thabhairt ar m’iarratas agus go ndéanfaí imscrúdú i dtaobh ar chomhlíon sí a hoibleagáidí slándála agus fógartha (Airteagail 32, 33 agus 34 den RGCS).` : `Iarraim go gceanglófaí ar an eagraíocht freagra a thabhairt ar m’iarratas.`}

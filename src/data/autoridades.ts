@@ -345,5 +345,18 @@ export const autoridades: Autoridad[] = [
   }
 ]
 
+/**
+ * Autoridades autonómicas españolas (art. 57 LOPDGDD): solo para el sector público de su territorio.
+ * Competencias según las preguntas frecuentes 1305, 1306 y 1307 de la AEPD, consultadas el 21-12-2026.
+ */
+export const autonomicas = [
+  { nombre: 'Consejo de Transparencia y Protección de Datos de Andalucía', reclamar: 'https://www.ctpdandalucia.es/tramites-ante-el-consejo' },
+  { nombre: 'Autoritat Catalana de Protecció de Dades', reclamar: 'https://www.apdcat.cat/es/persones/reclama-i-denuncia' },
+  { nombre: 'Autoridad Vasca de Protección de Datos', reclamar: 'https://www.avpd.eus/avpd-como-reclamar/webavpd01-content/es/' },
+]
+export const enlacesAutonomicas = autonomicas
+  .map((a) => `<a href="${a.reclamar}" rel="noopener noreferrer">${a.nombre}</a>`)
+  .join(' · ')
+
 export const autoridadDe = (pais: string) => (pais ? autoridades.find((a) => a.pais === pais) : undefined)
 

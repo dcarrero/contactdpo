@@ -181,6 +181,7 @@ const paginas: Paginas = {
     fuera: 'Barra mill-Ewropa',
     autoridadDe: (enlace: string) => `Ikkopjah fl-ilment tiegħek quddiem l-awtorità tal-protezzjoni tad-data tiegħek: ${enlace}. Ehmeż it-talba tiegħek u l-prova li bgħattha.`,
     tambienIco: (enlace: string) => `Peress li l-entità tinsab fir-Renju Unit, tista’ tressaq ilment ukoll quddiem ${enlace}.`,
+    autonomicas: (lista: string) => `Ilmenti kontra korp pubbliku reġjonali jew lokali fl-Andalusija, fil-Katalonja jew fil-Pajjiż Bask jitressqu quddiem l-awtorità ta’ dak ir-reġjun, mhux quddiem l-AEPD: ${lista}.`,
     fueraAyuda: 'Jekk tgħix barra mill-Ewropa, tista’ tressaq ilment quddiem l-awtorità tal-pajjiż fejn tinsab l-entità jew tal-pajjiż fejn seħħ il-ksur allegat.',
   },
 

@@ -144,6 +144,7 @@ const sv: Interfaz = {
       correo: 'din e-postadress',
       fechaSolicitud: 'datum för din begäran',
     },
+    plazoVigente: (hasta: string) => `Det har ännu inte gått en månad sedan din begäran. Vänta tills tidsfristen har löpt ut, om du inte redan har fått ett otillräckligt svar. Sista dag: ${hasta}.`,
     listoEnviar: 'Klart att skicka.',
     listoCopiar: 'Klart att kopiera.',
     autoridad: (enlace: string) => `Kopiera in det i ditt klagomål till ${enlace}. Bifoga din begäran och bevis på att du har skickat den.`,

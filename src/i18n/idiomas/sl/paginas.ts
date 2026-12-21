@@ -184,6 +184,7 @@ const paginas: Paginas = {
     fuera: 'Zunaj Evrope',
     autoridadDe: (enlace: string) => `Kopirajte ga v pritožbo pri svojem organu za varstvo podatkov: ${enlace}. Priložite svojo zahtevo in dokazilo, da ste jo poslali.`,
     tambienIco: (enlace: string) => `Ker je organizacija v Združenem kraljestvu, se lahko pritožite tudi pri organu ${enlace}.`,
+    autonomicas: (lista: string) => `Pritožba zoper regionalni ali lokalni javni organ v Andaluziji, Kataloniji ali Baskiji se vloži pri organu te regije, ne pri AEPD: ${lista}.`,
     fueraAyuda: 'Če prebivate zunaj Evrope, se lahko pritožite pri organu države, v kateri je organizacija, ali države, v kateri je prišlo do kršitve.',
   },
 

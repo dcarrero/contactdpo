@@ -144,6 +144,7 @@ const en: Interfaz = {
       correo: 'your email',
       fechaSolicitud: 'the date of your request',
     },
+    plazoVigente: (hasta: string) => `A month has not yet passed since your request. Wait until the deadline, unless they have already replied and the answer is not enough. Deadline: ${hasta}.`,
     listoEnviar: 'Ready to send.',
     listoCopiar: 'Ready to copy.',
     autoridad: (enlace: string) => `Copy it into your complaint to the ${enlace}. Attach your request and proof that you sent it.`,

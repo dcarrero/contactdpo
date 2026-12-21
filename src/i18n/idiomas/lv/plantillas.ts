@@ -136,7 +136,7 @@ Fakti:
 ${numerar([
   d.brecha && `${d.fechaAviso ? `Organizācija ${fecha(d.fechaAviso)} paziņoja par drošības pārkāpumu` : 'Organizācijā ir noticis drošības pārkāpums'}, kas var skart manus personas datus.`,
   `${d.fechaSolicitud ? fecha(d.fechaSolicitud) : '[tava pieprasījuma datums]'} iesniedzu organizācijas datu aizsardzības speciālistam pieprasījumu par savu tiesību īstenošanu saskaņā ar VDAR 15.–22. pantu.`,
-  `VDAR 12. panta 3. punktā noteiktais viena mēneša termiņš ir pagājis, bet pilnīga atbilde nav saņemta.`,
+  !d.plazoVigente && `VDAR 12. panta 3. punktā noteiktais viena mēneša termiņš ir pagājis, bet pilnīga atbilde nav saņemta.`,
 ])}
 
 ${d.brecha ? `Lūdzu uzdot organizācijai izpildīt manu pieprasījumu un izmeklēt, vai tā ir izpildījusi savus drošības un paziņošanas pienākumus (VDAR 32., 33. un 34. pants).` : `Lūdzu uzdot organizācijai izpildīt manu pieprasījumu.`}

@@ -134,7 +134,7 @@ Sachverhalt:
 ${numerar([
   d.brecha && `${d.fechaAviso ? `Am ${fecha(d.fechaAviso)} hat die Organisation` : 'Die Organisation hat'} eine Sicherheitsverletzung ${d.fechaAviso ? 'bekannt gegeben' : 'erlitten'}, die meine personenbezogenen Daten betreffen kann.`,
   `Am ${d.fechaSolicitud ? fecha(d.fechaSolicitud) : '[Datum Ihrer Anfrage]'} habe ich bei ihrer/ihrem Datenschutzbeauftragten meine Rechte nach den Art. 15 bis 22 DSGVO geltend gemacht.`,
-  `Die Monatsfrist nach Art. 12 Abs. 3 DSGVO ist ohne vollständige Antwort verstrichen.`,
+  !d.plazoVigente && `Die Monatsfrist nach Art. 12 Abs. 3 DSGVO ist ohne vollständige Antwort verstrichen.`,
 ])}
 
 ${d.brecha ? `Ich beantrage, die Organisation zur Beantwortung meiner Anfrage aufzufordern und zu prüfen, ob sie ihre Pflichten zur Sicherheit und zur Meldung (Art. 32, 33 und 34 DSGVO) erfüllt hat.` : `Ich beantrage, die Organisation zur Beantwortung meiner Anfrage aufzufordern.`}

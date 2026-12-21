@@ -184,6 +184,7 @@ const paginas: Paginas = {
     fuera: 'Izvan Europe',
     autoridadDe: (enlace: string) => `Kopirajte ga u pritužbu svojem tijelu za zaštitu podataka: ${enlace}. Priložite svoj zahtjev i dokaz da ste ga poslali.`,
     tambienIco: (enlace: string) => `Budući da je organizacija u Ujedinjenoj Kraljevini, pritužbu možete podnijeti i tijelu ${enlace}.`,
+    autonomicas: (lista: string) => `Pritužba protiv regionalnog ili lokalnog javnog tijela u Andaluziji, Kataloniji ili Baskiji podnosi se tijelu te regije, a ne AEPD-u: ${lista}.`,
     fueraAyuda: 'Ako boravite izvan Europe, pritužbu možete podnijeti tijelu države u kojoj se nalazi organizacija ili države u kojoj je došlo do kršenja.',
   },
 
