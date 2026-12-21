@@ -192,6 +192,7 @@ const de: Interfaz = {
     parrafos: [
       'Um Ihnen die Seiten auszuliefern und sie vor Angriffen zu schützen, laufen Ihre IP-Adresse und weitere technische Daten der Anfrage über Cloudflare, das die Website hostet und verteilt. Wir führen kein Besucherprotokoll. Cloudflare kann diese Daten gemäß seiner Datenschutzrichtlinie für begrenzte Zeit speichern.',
       'Ihr Browser kann anbieten, Name oder E-Mail automatisch auszufüllen: Das ist eine Browserfunktion, und die Daten bleiben auf Ihrem Gerät.',
+      'Links zu den Quellen auf den Seiten der einzelnen Fälle können „?ref=contactdpo.com“ enthalten: Das Medium erfährt so, dass der Besuch von dieser Website kommt, nicht aber, welche Seite Sie angesehen haben oder wer Sie sind.',
     ],
     h2c: 'Verantwortlicher und Ihre Rechte',
     responsable: 'Verantwortlich für diese Website:',

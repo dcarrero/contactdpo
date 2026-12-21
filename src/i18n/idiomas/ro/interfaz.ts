@@ -192,6 +192,7 @@ const ro: Interfaz = {
     parrafos: [
       'Ca să îți livrăm paginile și să le protejăm de atacuri, adresa ta IP și alte date tehnice ale cererii trec prin Cloudflare, care găzduiește și distribuie site-ul. Nu ținem un registru al vizitelor. Cloudflare poate păstra aceste date o perioadă limitată, conform politicii sale de confidențialitate.',
       'Browserul tău se poate oferi să completeze automat numele sau e-mailul: este o funcție a sa, iar aceste date rămân pe dispozitivul tău.',
+      'Linkurile către sursele din fiecare fișă pot conține „?ref=contactdpo.com”: publicația află că vizita vine de pe acest site, nu și ce pagină era consultată sau cine sunteți.',
     ],
     h2c: 'Operator și drepturi',
     responsable: 'Operatorul acestui site:',

@@ -192,6 +192,7 @@ const lt: Interfaz = {
     parrafos: [
       'Kad pristatytume puslapius ir apsaugotume juos nuo atakų, jūsų IP adresas ir kiti techniniai užklausos duomenys keliauja per Cloudflare, kuri talpina ir platina svetainę. Lankymosi žurnalo nevedame. Cloudflare gali saugoti šiuos duomenis ribotą laiką pagal savo privatumo politiką.',
       'Jūsų naršyklė gali pasiūlyti automatiškai įrašyti jūsų vardą ar el. paštą: tai jos funkcija, o tie duomenys lieka jūsų įrenginyje.',
+      'Kiekvieno atvejo šaltinių nuorodose gali būti „?ref=contactdpo.com“: tai parodo žiniasklaidos priemonei, kad apsilankymas yra iš šios svetainės, bet ne kurį puslapį žiūrėjote ar kas esate.',
     ],
     h2c: 'Duomenų valdytojas ir jūsų teisės',
     responsable: 'Šios svetainės duomenų valdytojas:',

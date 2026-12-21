@@ -192,6 +192,7 @@ const en: Interfaz = {
     parrafos: [
       'To deliver the pages and protect them from attacks, your IP address and other technical request data pass through Cloudflare, which hosts and distributes the site. We do not keep a log of visits. Cloudflare may retain this data for a limited time, under its privacy policy.',
       'Your browser may offer to autofill your name or email: that is a browser feature, and the data stay on your device.',
+      'Links to the sources on each breach page may carry “?ref=contactdpo.com”: it tells the outlet that the visit comes from this website, not which page you were viewing or who you are.',
     ],
     h2c: 'Controller and your rights',
     responsable: 'Controller of this website:',

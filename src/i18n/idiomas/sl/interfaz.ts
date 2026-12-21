@@ -200,6 +200,7 @@ const sl: Interfaz = {
     parrafos: [
       'Da vam dostavimo strani in jih zaščitimo pred napadi, vaš naslov IP in drugi tehnični podatki zahteve gredo prek Cloudflara, ki gosti in razširja spletno mesto. Ne vodimo dnevnika obiskov. Cloudflare lahko te podatke hrani omejen čas v skladu s svojim pravilnikom o zasebnosti.',
       'Vaš brskalnik vam lahko ponudi samodejno izpolnjevanje imena ali e-poštnega naslova: to je njegova funkcija in ti podatki ostanejo v vaši napravi.',
+      'Povezave do virov pri posameznih primerih lahko vsebujejo »?ref=contactdpo.com«: medij izve, da obisk prihaja s tega spletnega mesta, ne pa, katero stran ste gledali ali kdo ste.',
     ],
     h2c: 'Upravljavec in vaše pravice',
     responsable: 'Upravljavec tega spletnega mesta:',

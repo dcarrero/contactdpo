@@ -192,6 +192,7 @@ const nl: Interfaz = {
     parrafos: [
       'Om je de pagina’s te leveren en ze tegen aanvallen te beschermen, gaan je IP-adres en andere technische gegevens van het verzoek via Cloudflare, dat de site host en verspreidt. We houden geen bezoekerslog bij. Cloudflare kan die gegevens een beperkte tijd bewaren, volgens zijn privacybeleid.',
       'Je browser kan aanbieden je naam of e-mailadres automatisch in te vullen: dat is een functie van de browser, en die gegevens blijven op je apparaat.',
+      'Links naar de bronnen op de pagina van elk lek kunnen ‘?ref=contactdpo.com’ bevatten: dat vertelt het medium dat het bezoek van deze website komt, niet welke pagina werd bekeken of wie u bent.',
     ],
     h2c: 'Verantwoordelijke en je rechten',
     responsable: 'Verantwoordelijke voor deze website:',

@@ -192,6 +192,7 @@ const sv: Interfaz = {
     parrafos: [
       'För att leverera sidorna och skydda dem mot attacker passerar din IP-adress och andra tekniska uppgifter i förfrågan genom Cloudflare, som driftar och distribuerar webbplatsen. Vi för ingen besökslogg. Cloudflare kan spara uppgifterna under en begränsad tid enligt sin integritetspolicy.',
       'Din webbläsare kan erbjuda att fylla i ditt namn eller din e-postadress automatiskt: det är en funktion i webbläsaren, och uppgifterna stannar på din enhet.',
+      'Länkar till källorna på sidan för varje incident kan innehålla ”?ref=contactdpo.com”: det visar mediet att besöket kommer från den här webbplatsen, men inte vilken sida du tittade på eller vem du är.',
     ],
     h2c: 'Personuppgiftsansvarig och dina rättigheter',
     responsable: 'Personuppgiftsansvarig för webbplatsen:',

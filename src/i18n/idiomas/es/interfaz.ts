@@ -194,6 +194,7 @@ const es = {
     parrafos: [
       'Para entregarte las páginas y protegerlas de ataques, tu dirección IP y otros datos técnicos de la petición pasan por Cloudflare, que aloja y distribuye la web. No guardamos un registro de visitas. Cloudflare puede conservar esos datos durante un tiempo limitado, según su política de privacidad.',
       'Tu navegador puede ofrecerte autocompletar tu nombre o tu correo: es una función suya, y esos datos se quedan en tu equipo.',
+      'Los enlaces a las fuentes de cada ficha pueden llevar «?ref=contactdpo.com»: le dice al medio que la visita viene de esta web, no qué página mirabas ni quién eres.',
     ],
     h2c: 'Responsable y derechos',
     responsable: 'Responsable de esta web:',

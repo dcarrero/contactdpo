@@ -192,6 +192,7 @@ const fr: Interfaz = {
     parrafos: [
       'Pour vous servir les pages et les protéger des attaques, votre adresse IP et d’autres données techniques de la requête passent par Cloudflare, qui héberge et diffuse le site. Nous ne tenons pas de journal des visites. Cloudflare peut conserver ces données pendant une durée limitée, selon sa politique de confidentialité.',
       'Votre navigateur peut proposer de remplir votre nom ou votre e-mail : c’est une fonction du navigateur, et ces données restent sur votre appareil.',
+      'Les liens vers les sources de chaque fiche peuvent contenir « ?ref=contactdpo.com » : cela indique au média que la visite vient de ce site, pas quelle page vous consultiez ni qui vous êtes.',
     ],
     h2c: 'Responsable et droits',
     responsable: 'Responsable de ce site :',

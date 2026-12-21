@@ -5,6 +5,7 @@ import Baja from '../../../components/Baja.astro'
 import Generador from '../../../components/Generador.astro'
 import { idiomas, nombreIdioma, ruta, rutas, t, idiomaDeParam, paramIdioma } from '../../../i18n'
 import { brechas, estadoDe, nombresFuente, type Brecha } from '../../../lib/datos'
+import { conRef } from '../../../lib/enlaces'
 import { proveedorAtacado, proveedorDe } from '../../../lib/proveedores'
 
 export const getStaticPaths = () =>
@@ -169,14 +170,14 @@ const riesgo = b.riesgo ? f.riesgos[b.riesgo] : null
             <ul class="lista-fuentes">
               {(b.fuentes ?? []).map((x) =>
                 x.url ? (
-                  <li lang={x.idioma ?? b.idioma}><a href={x.url} rel="noopener noreferrer">{x.titulo}</a></li>
+                  <li lang={x.idioma ?? b.idioma}><a href={conRef(x.url)} rel="noopener noreferrer">{x.titulo}</a></li>
                 ) : (
                   <li lang={b.idioma}>{x.titulo}</li>
                 ),
               )}
               {!propia && (
                 <li>
-                  {f.fichaDe} <a href={b.url} rel="noopener">{fuente.nombre}</a>{fuente.licencia && <span class="apagado"> ({fuente.avisoLicencia ? <a href={fuente.avisoLicencia}>{fuente.licencia}</a> : fuente.licencia})</span>}
+                  {f.fichaDe} <a href={conRef(b.url)} rel="noopener">{fuente.nombre}</a>{fuente.licencia && <span class="apagado"> ({fuente.avisoLicencia ? <a href={fuente.avisoLicencia}>{fuente.licencia}</a> : fuente.licencia})</span>}
                 </li>
               )}
             </ul>

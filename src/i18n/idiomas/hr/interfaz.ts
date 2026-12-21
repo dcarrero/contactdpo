@@ -197,6 +197,7 @@ const hr: Interfaz = {
     parrafos: [
       'Kako bismo vam isporučili stranice i zaštitili ih od napada, vaša IP adresa i drugi tehnički podaci zahtjeva prolaze kroz Cloudflare, koji hostira i distribuira stranicu. Ne vodimo evidenciju posjeta. Cloudflare te podatke može čuvati ograničeno vrijeme, u skladu sa svojim pravilima o privatnosti.',
       'Vaš preglednik može ponuditi automatsko popunjavanje imena ili adrese e-pošte: to je njegova funkcija i ti podaci ostaju na vašem uređaju.',
+      'Poveznice na izvore uz pojedini slučaj mogu sadržavati „?ref=contactdpo.com”: medij tako saznaje da posjet dolazi s ove stranice, ali ne i koju ste stranicu gledali ni tko ste.',
     ],
     h2c: 'Voditelj obrade i vaša prava',
     responsable: 'Voditelj obrade ove stranice:',

@@ -194,6 +194,7 @@ const lv: Interfaz = {
     parrafos: [
       'Lai tev piegādātu lapas un aizsargātu tās no uzbrukumiem, tava IP adrese un citi pieprasījuma tehniskie dati iet caur Cloudflare, kas mitina un izplata vietni. Mēs neveidojam apmeklējumu žurnālu. Cloudflare var glabāt šos datus ierobežotu laiku saskaņā ar savu privātuma politiku.',
       'Tavs pārlūks var piedāvāt automātiski aizpildīt tavu vārdu vai e-pastu: tā ir pārlūka funkcija, un dati paliek tavā ierīcē.',
+      'Saitēs uz katra gadījuma avotiem var būt “?ref=contactdpo.com”: tas norāda medijam, ka apmeklējums nāk no šīs vietnes, bet ne to, kuru lapu skatījāt vai kas esat.',
     ],
     h2c: 'Pārzinis un tavas tiesības',
     responsable: 'Šīs vietnes pārzinis:',

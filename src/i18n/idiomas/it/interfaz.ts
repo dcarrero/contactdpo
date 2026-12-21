@@ -192,6 +192,7 @@ const it: Interfaz = {
     parrafos: [
       'Per consegnarti le pagine e proteggerle dagli attacchi, il tuo indirizzo IP e altri dati tecnici della richiesta passano per Cloudflare, che ospita e distribuisce il sito. Non teniamo un registro delle visite. Cloudflare può conservare questi dati per un periodo limitato, secondo la sua informativa sulla privacy.',
       'Il tuo browser può proporti di compilare automaticamente il tuo nome o la tua e-mail: è una sua funzione, e quei dati restano sul tuo dispositivo.',
+      'I link alle fonti di ogni scheda possono contenere «?ref=contactdpo.com»: indica alla testata che la visita proviene da questo sito, non quale pagina stavi guardando né chi sei.',
     ],
     h2c: 'Titolare e diritti',
     responsable: 'Titolare di questo sito:',

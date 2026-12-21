@@ -198,6 +198,7 @@ const pl: Interfaz = {
     parrafos: [
       'Aby dostarczyć Ci strony i chronić je przed atakami, Twój adres IP i inne dane techniczne żądania przechodzą przez Cloudflare, który hostuje i rozpowszechnia witrynę. Nie prowadzimy rejestru odwiedzin. Cloudflare może przechowywać te dane przez ograniczony czas, zgodnie ze swoją polityką prywatności.',
       'Twoja przeglądarka może proponować autouzupełnianie imienia lub adresu e-mail: to jej funkcja, a te dane pozostają na Twoim urządzeniu.',
+      'Linki do źródeł na stronie każdego naruszenia mogą zawierać „?ref=contactdpo.com”: informuje to serwis, że wizyta pochodzi z tej strony, ale nie, która podstrona była oglądana ani kto ją oglądał.',
     ],
     h2c: 'Administrator i Twoje prawa',
     responsable: 'Administrator tej strony:',

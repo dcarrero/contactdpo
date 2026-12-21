@@ -191,6 +191,7 @@ const cs: Interfaz = {
     parrafos: [
       'Abychom vám mohli doručit stránky a chránit je před útoky, vaše IP adresa a další technické údaje požadavku procházejí přes Cloudflare, který web hostuje a šíří. Nevedeme záznam návštěv. Cloudflare může tyto údaje uchovávat po omezenou dobu podle svých zásad ochrany soukromí.',
       'Váš prohlížeč vám může nabídnout automatické vyplnění jména nebo e-mailu: je to jeho funkce a tyto údaje zůstávají ve vašem zařízení.',
+      'Odkazy na zdroje u jednotlivých případů mohou obsahovat „?ref=contactdpo.com“: médium se dozví, že návštěva přichází z tohoto webu, nikoli kterou stránku jste si prohlíželi ani kdo jste.',
     ],
     h2c: 'Správce a vaše práva',
     responsable: 'Správce tohoto webu:',

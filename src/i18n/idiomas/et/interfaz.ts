@@ -191,6 +191,7 @@ const et: Interfaz = {
     parrafos: [
       'Lehtede edastamiseks ja rünnakute eest kaitsmiseks liiguvad sinu IP-aadress ja muud päringu tehnilised andmed läbi Cloudflare’i, mis majutab ja levitab veebisaiti. Me ei pea külastuste logi. Cloudflare võib neid andmeid oma privaatsuspoliitika kohaselt piiratud aja säilitada.',
       'Sinu brauser võib pakkuda sinu nime või e-posti aadressi automaatset täitmist: see on brauseri funktsioon ja andmed jäävad sinu seadmesse.',
+      'Iga juhtumi lehel olevad allikalingid võivad sisaldada osa „?ref=contactdpo.com“: see näitab väljaandele, et külastus tuleb sellelt veebisaidilt, kuid mitte seda, millist lehte vaatasite või kes te olete.',
     ],
     h2c: 'Vastutav töötleja ja sinu õigused',
     responsable: 'Selle veebisaidi vastutav töötleja:',

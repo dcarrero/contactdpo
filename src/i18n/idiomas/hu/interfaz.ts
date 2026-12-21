@@ -191,6 +191,7 @@ const hu: Interfaz = {
     parrafos: [
       'Az oldalak kiszolgálásához és a támadások elleni védelemhez az Ön IP-címe és a kérés egyéb technikai adatai a Cloudflare-en haladnak át, amely a webhelyet tárolja és terjeszti. Nem vezetünk látogatási naplót. A Cloudflare adatvédelmi szabályzata szerint korlátozott ideig megőrizheti ezeket az adatokat.',
       'A böngészője felajánlhatja a neve vagy az e-mail-címe automatikus kitöltését: ez a böngésző saját funkciója, és ezek az adatok az Ön eszközén maradnak.',
+      'Az egyes esetek forrásaira mutató hivatkozások tartalmazhatják a „?ref=contactdpo.com” részt: ez jelzi a médiumnak, hogy a látogatás erről a webhelyről érkezik, de azt nem, hogy melyik oldalt nézte, vagy hogy Ön kicsoda.',
     ],
     h2c: 'Adatkezelő és az Ön jogai',
     responsable: 'A weboldal adatkezelője:',

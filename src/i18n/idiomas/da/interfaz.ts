@@ -192,6 +192,7 @@ const da: Interfaz = {
     parrafos: [
       'For at levere siderne og beskytte dem mod angreb går din IP-adresse og andre tekniske oplysninger om forespørgslen gennem Cloudflare, som hoster og distribuerer webstedet. Vi fører ikke en log over besøg. Cloudflare kan opbevare oplysningerne i en begrænset periode i henhold til sin privatlivspolitik.',
       'Din browser kan tilbyde at udfylde dit navn eller din e-mail automatisk: det er en funktion i browseren, og oplysningerne bliver på din enhed.',
+      'Links til kilderne på siden for hvert brud kan indeholde »?ref=contactdpo.com«: Det fortæller mediet, at besøget kommer fra denne hjemmeside, men ikke hvilken side du så på, eller hvem du er.',
     ],
     h2c: 'Dataansvarlig og dine rettigheder',
     responsable: 'Dataansvarlig for denne hjemmeside:',

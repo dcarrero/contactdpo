@@ -192,6 +192,7 @@ const ga: Interfaz = {
     parrafos: [
       'Chun na leathanaigh a sheachadadh chugat agus iad a chosaint ar ionsaithe, téann do sheoladh IP agus sonraí teicniúla eile an iarratais trí Cloudflare, a óstálann agus a dháileann an suíomh. Ní choinnímid loga cuairteanna. Féadfaidh Cloudflare na sonraí sin a choinneáil ar feadh tréimhse theoranta, de réir a pholasaí príobháideachais.',
       'Féadfaidh do bhrabhsálaí d’ainm nó do ríomhphost a líonadh isteach go huathoibríoch: is gné den bhrabhsálaí é sin, agus fanann na sonraí sin ar do ghléas.',
+      'D’fhéadfadh “?ref=contactdpo.com” a bheith sna naisc chuig foinsí gach cáis: insíonn sé don mheán gur ón suíomh seo a thagann an chuairt, ach ní insíonn sé cén leathanach a bhí á fhéachaint agat ná cé thú féin.',
     ],
     h2c: 'Rialaitheoir agus do chearta',
     responsable: 'Rialaitheoir an tsuímh seo:',

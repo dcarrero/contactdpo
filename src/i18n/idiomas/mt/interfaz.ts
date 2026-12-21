@@ -192,6 +192,7 @@ const mt: Interfaz = {
     parrafos: [
       'Biex inwasslulek il-paġni u nipproteġuhom minn attakki, l-indirizz IP tiegħek u data teknika oħra tat-talba jgħaddu minn Cloudflare, li jospita u jxerred is-sit. Ma nżommux reġistru taż-żjarat. Cloudflare jista’ jżomm din id-data għal żmien limitat, skont il-politika tal-privatezza tiegħu.',
       'Il-browser tiegħek jista’ joffrilek li jimla awtomatikament ismek jew l-email tiegħek: din hija funzjoni tiegħu, u dik id-data tibqa’ fuq l-apparat tiegħek.',
+      'Il-links għas-sorsi ta’ kull każ jista’ jkun fihom “?ref=contactdpo.com”: dan jgħid lill-mezz tax-xandir li ż-żjara ġejja minn dan is-sit, mhux liema paġna kont qed tara jew min int.',
     ],
     h2c: 'Kontrollur u drittijiet',
     responsable: 'Kontrollur ta’ dan is-sit:',

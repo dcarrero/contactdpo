@@ -191,6 +191,7 @@ const fi: Interfaz = {
     parrafos: [
       'Jotta sivut voidaan toimittaa sinulle ja suojata hyökkäyksiltä, IP-osoitteesi ja muut pyynnön tekniset tiedot kulkevat Cloudflaren kautta, joka ylläpitää ja jakelee sivustoa. Emme pidä kirjaa käynneistä. Cloudflare voi säilyttää tietoja rajoitetun ajan tietosuojakäytäntönsä mukaisesti.',
       'Selaimesi voi tarjoutua täyttämään nimesi tai sähköpostiosoitteesi automaattisesti: se on selaimen ominaisuus, ja tiedot pysyvät laitteellasi.',
+      'Kunkin tapauksen lähdelinkeissä voi olla ”?ref=contactdpo.com”: se kertoo julkaisulle, että käynti tulee tältä sivustolta, mutta ei sitä, mitä sivua katsoit tai kuka olet.',
     ],
     h2c: 'Rekisterinpitäjä ja oikeutesi',
     responsable: 'Tämän sivuston rekisterinpitäjä:',
