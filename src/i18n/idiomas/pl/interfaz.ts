@@ -31,8 +31,8 @@ const pl: Interfaz = {
     entradilla:
       'Wyszukaj podmiot, wpisz swoje dane, a my przygotujemy pismo do jego inspektora ochrony danych z powołaniem na przepisy. Wysyłasz je samodzielnie, ze swojej poczty.',
     buscar: 'Firma lub instytucja',
-    buscarAyuda: (total: string, conBrechasEs: boolean) =>
-      `Wśród ${total} naruszeń z ${conBrechasEs ? 'brechas.es, ' : ''}Have I Been Pwned i brytyjskiego ICO. To, co wpisujesz, nie opuszcza Twojej przeglądarki.`,
+    buscarAyuda: (total: string, conBrechasEs: boolean, conBonjour: boolean) =>
+      `Wśród ${total} naruszeń z własnych źródeł, od firm i z mediów, z ${conBrechasEs ? 'brechas.es, ' : ''}${conBonjour ? 'Bonjour la fuite, ' : ''}Have I Been Pwned i brytyjskiego ICO. To, co wpisujesz, nie opuszcza Twojej przeglądarki.`,
     sinResultados: 'Nie znaleźliśmy tego podmiotu. Mimo to możesz napisać do jego IOD, korzystając z ogólnego szablonu.',
     escribirSinBrecha: 'Napisz do dowolnego podmiotu',
     resultados: (n: number) => {

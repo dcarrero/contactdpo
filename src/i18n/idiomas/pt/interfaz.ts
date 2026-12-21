@@ -31,8 +31,8 @@ const pt: Interfaz = {
     entradilla:
       'Procure a entidade, preencha os seus dados e preparamos a carta para o seu Encarregado da Proteção de Dados, com a lei citada. É o próprio a enviá-la, a partir do seu e-mail.',
     buscar: 'Empresa ou organismo',
-    buscarAyuda: (total: string, conBrechasEs: boolean) =>
-      `Entre ${total} violações de dados do ${conBrechasEs ? 'brechas.es, do ' : ''}Have I Been Pwned e do ICO britânico. O que escreve não sai do seu navegador.`,
+    buscarAyuda: (total: string, conBrechasEs: boolean, conBonjour: boolean) =>
+      `Entre ${total} violações de dados de fontes próprias, empresas e meios de comunicação, do ${conBrechasEs ? 'brechas.es, do ' : ''}${conBonjour ? 'Bonjour la fuite, do ' : ''}Have I Been Pwned e do ICO britânico. O que escreve não sai do seu navegador.`,
     sinResultados: 'Não encontrámos essa entidade. Pode escrever na mesma ao seu EPD com o modelo geral.',
     escribirSinBrecha: 'Escrever a qualquer entidade',
     resultados: (n: number) => (n ? `${n} ${n === 1 ? 'resultado' : 'resultados'}` : 'Sem resultados'),

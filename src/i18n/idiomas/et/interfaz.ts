@@ -30,8 +30,8 @@ const et: Interfaz = {
     entradilla:
       'Otsi organisatsioon, sisesta oma andmed ja me koostame kirja selle andmekaitseametnikule koos viidetega õigusaktile. Saadad selle ise, oma e-postist.',
     buscar: 'Ettevõte või asutus',
-    buscarAyuda: (total: string, conBrechasEs: boolean) =>
-      `Otsing hõlmab ${total} rikkumist allikatest ${conBrechasEs ? 'brechas.es, ' : ''}Have I Been Pwned ja ICO. See, mida kirjutad, ei lahku sinu brauserist.`,
+    buscarAyuda: (total: string, conBrechasEs: boolean, conBonjour: boolean) =>
+      `Otsing hõlmab ${total} rikkumist meie enda allikatest, ettevõtetelt ja meediast ning allikatest ${conBrechasEs ? 'brechas.es, ' : ''}${conBonjour ? 'Bonjour la fuite, ' : ''}Have I Been Pwned ja ICO. See, mida kirjutad, ei lahku sinu brauserist.`,
     sinResultados: 'Me ei leidnud seda organisatsiooni. Võid siiski kirjutada selle andmekaitseametnikule üldise malli abil.',
     escribirSinBrecha: 'Kirjuta mis tahes organisatsioonile',
     resultados: (n: number) => (n ? `${n} ${n === 1 ? 'tulemus' : 'tulemust'}` : 'Tulemusi ei ole'),

@@ -136,7 +136,7 @@ const riesgo = b.riesgo ? f.riesgos[b.riesgo] : null
               )}
               {(b.fuentes ?? []).map((x) =>
                 x.url ? (
-                  <li lang={b.idioma}><a href={x.url} rel="noopener noreferrer">{x.titulo}</a></li>
+                  <li lang={x.idioma ?? b.idioma}><a href={x.url} rel="noopener noreferrer">{x.titulo}</a></li>
                 ) : (
                   <li lang={b.idioma}>{x.titulo}</li>
                 ),

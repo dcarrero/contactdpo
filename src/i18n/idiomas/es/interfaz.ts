@@ -31,8 +31,8 @@ const es = {
     entradilla:
       'Busca la entidad, rellena tus datos y te preparamos el escrito a su Delegado de Protección de Datos con la ley citada. Lo envías tú, desde tu correo.',
     buscar: 'Empresa u organismo',
-    buscarAyuda: (total: string, conBrechasEs: boolean) =>
-      `Entre ${total} brechas de ${conBrechasEs ? 'brechas.es, ' : ''}Have I Been Pwned y el ICO británico. Lo que escribes no sale de tu navegador.`,
+    buscarAyuda: (total: string, conBrechasEs: boolean, conBonjour: boolean) =>
+      `Entre ${total} brechas de fuentes propias, empresas y medios, ${conBrechasEs ? 'brechas.es, ' : ''}${conBonjour ? 'Bonjour la fuite, ' : ''}Have I Been Pwned y el ICO británico. Lo que escribes no sale de tu navegador.`,
     sinResultados: 'No encontramos esa entidad. Puedes escribir igualmente a su DPD con la plantilla general.',
     escribirSinBrecha: 'Escribir a cualquier entidad',
     resultados: (n: number) => (n ? `${n} ${n === 1 ? 'resultado' : 'resultados'}` : 'Sin resultados'),

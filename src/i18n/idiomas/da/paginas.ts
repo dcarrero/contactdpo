@@ -49,7 +49,7 @@ const paginas: Paginas = {
         id: 'fuentes',
         h2: 'Hvor databruddene kommer fra',
         parrafos: [
-          'ContactDPO: vores egne beskrivelser af sager i Spanien, skrevet ud fra officielle meddelelser og pressen, med link til hver kilde. Vi bruger aldrig de lister over ofre, som kriminelle offentliggør.',
+          'ContactDPO: vores egne beskrivelser af sager i Spanien, skrevet ud fra officielle meddelelser og pressen, med link til hver kilde. Vi bruger aldrig de lister over ofre, som kriminelle offentliggør. Når de findes, viser vi først artikler fra opensecurity.es, revistacloud.com og cloudnews.tech, som er medier med samme ansvarlige som dette websted.',
           'brechas.es: en redaktionel oversigt over databrud, der rammer personer i Spanien, med kildeangivelse. Vi bruger dens offentlige indeks og meddelelserne fra dens offentlige MCP-server og linker altid til den oprindelige meddelelse.',
           'Have I Been Pwned: en offentlig liste over databrud fra hele verden med licensen CC BY 4.0. Vi udelader dem, den markerer som følsomme, spamlister samt opdigtede og tilbagetrukne brud.',
           'Kilderne opdateres, hver gang en ny version af hjemmesiden offentliggøres.',

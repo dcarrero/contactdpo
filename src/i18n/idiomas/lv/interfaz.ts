@@ -33,8 +33,8 @@ const lv: Interfaz = {
     entradilla:
       'Atrodi organizāciju, ievadi savus datus, un mēs sagatavosim vēstuli tās datu aizsardzības speciālistam ar atsaucēm uz tiesību aktiem. Tu to nosūti no sava e-pasta.',
     buscar: 'Uzņēmums vai iestāde',
-    buscarAyuda: (total: string, conBrechasEs: boolean) =>
-      `Meklē starp ${total} pārkāpumiem no ${conBrechasEs ? 'brechas.es, ' : ''}Have I Been Pwned un ICO. Tas, ko ieraksti, nepamet tavu pārlūku.`,
+    buscarAyuda: (total: string, conBrechasEs: boolean, conBonjour: boolean) =>
+      `Meklē starp ${total} pārkāpumiem no pašu avotiem, uzņēmumiem un medijiem, ${conBrechasEs ? 'brechas.es, ' : ''}${conBonjour ? 'Bonjour la fuite, ' : ''}Have I Been Pwned un ICO. Tas, ko ieraksti, nepamet tavu pārlūku.`,
     sinResultados: 'Mēs neatradām šo organizāciju. Tu tik un tā vari rakstīt tās datu aizsardzības speciālistam, izmantojot vispārīgo veidni.',
     escribirSinBrecha: 'Rakstīt jebkurai organizācijai',
     resultados: (n: number) => (n ? `${n} ${vienskaitlis(n) ? 'rezultāts' : 'rezultāti'}` : 'Nav rezultātu'),

@@ -1,0 +1,400 @@
+{
+  "es-adif-2026-09-29": [
+    {
+      "titulo": "Open Security: Un ciberataque con IA golpea a Adif y Renfe y habría sustraído 500 GB de datos",
+      "url": "https://www.opensecurity.es/un-ciberataque-con-ia-golpea-a-adif-y-renfe-y-habria-sustraido-500-gb-de-datos/",
+      "idioma": "es"
+    }
+  ],
+  "es-agenciatributaria-2026-12-17": [
+    {
+      "titulo": "Open Security: Hacienda reconoce consultas masivas no autorizadas de nombres a partir del NIF en su sede electrónica",
+      "url": "https://www.opensecurity.es/agencia-tributaria-consultas-no-autorizadas-nif-nombres-modelo-289/",
+      "idioma": "es"
+    }
+  ],
+  "es-aireuropa-2023-10-10": [
+    {
+      "titulo": "Open Security: Air Europa sufre un ciberataque y recomienda a sus clientes cancelar sus tarjetas",
+      "url": "https://www.opensecurity.es/air-europa-sufre-un-ciberataque-y-recomienda-a-sus-clientes-cancelar-sus-tarjetas/",
+      "idioma": "es"
+    }
+  ],
+  "es-asac-2021-05-10": [
+    {
+      "titulo": "Revista Cloud: Comunicado sobre el ciberataque Ransomware a la empresa asturiana Asac Comunicaciones",
+      "url": "https://revistacloud.com/comunicado-ransomware-asac-comunicaciones/",
+      "idioma": "es"
+    }
+  ],
+  "es-booking-2026-12-16": [
+    {
+      "titulo": "Open Security: Filtración en Booking.com: qué se sabe del acceso a pasaportes y documentos de identidad",
+      "url": "https://www.opensecurity.es/filtracion-booking-com-pasaportes-documentos-identidad/",
+      "idioma": "es"
+    }
+  ],
+  "es-cnmc-2024-12-12": [
+    {
+      "titulo": "Open Security: La Audiencia Nacional investiga un ciberataque masivo contra la CNMC que comprometió 240 GB de datos sensibles",
+      "url": "https://www.opensecurity.es/la-audiencia-nacional-investiga-un-ciberataque-masivo-contra-la-cnmc-que-comprometio-240-gb-de-datos-sensibles/",
+      "idioma": "es"
+    },
+    {
+      "titulo": "Revista Cloud: Ciberataque masivo a la CNMC: 240 GB de datos de titulares de líneas telefónicas, en manos de atacantes",
+      "url": "https://revistacloud.com/ciberataque-masivo-a-la-cnmc-240-gb-de-datos-de-titulares-de-lineas-telefonicas-en-manos-de-atacantes/",
+      "idioma": "es"
+    },
+    {
+      "titulo": "Cloud News: Massive Cyberattack on the CNMC: 240 GB of Data from Phone Line Holders in the Hands of Attackers",
+      "url": "https://cloudnews.tech/massive-cyberattack-on-the-cnmc-240-gb-of-data-from-phone-line-holders-in-the-hands-of-attackers/",
+      "idioma": "en"
+    }
+  ],
+  "es-dgt-2024-05-31": [
+    {
+      "titulo": "Open Security: Agujero masivo en la DGT: ponen a la venta todos los datos de 34 millones de conductores",
+      "url": "https://www.opensecurity.es/agujero-masivo-en-la-dgt-ponen-a-la-venta-todos-los-datos-de-34-millones-de-conductores/",
+      "idioma": "es"
+    },
+    {
+      "titulo": "Revista Cloud: Agujero masivo en la DGT: ponen a la venta los datos de 34 millones de conductores",
+      "url": "https://revistacloud.com/agujero-masivo-en-la-dgt-ponen-a-la-venta-los-datos-de-34-millones-de-conductores/",
+      "idioma": "es"
+    }
+  ],
+  "es-digi-2023-04-21": [
+    {
+      "titulo": "Open Security: Digi mobil sufre ciberataque que pone en riesgo datos personales de sus clientes",
+      "url": "https://www.opensecurity.es/digi-mobil-sufre-ciberataque-que-pone-en-riesgo-datos-personales-de-sus-clientes/",
+      "idioma": "es"
+    }
+  ],
+  "es-efe-2025-03-19": [
+    {
+      "titulo": "Open Security: Ciberataque a la Agencia EFE: los sistemas informativos no se vieron comprometidos, pero se investiga una brecha en infraestructura externa",
+      "url": "https://www.opensecurity.es/ciberataque-a-la-agencia-efe-los-sistemas-informativos-no-se-vieron-comprometidos-pero-se-investiga-una-brecha-en-infraestructura-externa/",
+      "idioma": "es"
+    },
+    {
+      "titulo": "Open Security: Un ciberataque expone 330 GB de datos confidenciales en la Agencia EFE",
+      "url": "https://www.opensecurity.es/un-ciberataque-expone-330-gb-de-datos-confidenciales-en-la-agencia-efe/",
+      "idioma": "es"
+    }
+  ],
+  "es-gls-2026-12-18": [
+    {
+      "titulo": "Open Security: GLS confirma el robo de datos de destinatarios y proveedores desde su extranet: qué se llevaron y cómo evitar las estafas",
+      "url": "https://www.opensecurity.es/gls-spain-robo-datos-extranet-destinatarios-proveedores/",
+      "idioma": "es"
+    }
+  ],
+  "es-hmhospitales-2026-12-11": [
+    {
+      "titulo": "Open Security: HM Hospitales confirma la publicación de datos de pacientes con información de historia clínica: qué se sabe y qué falta",
+      "url": "https://www.opensecurity.es/hm-hospitales-datos-pacientes-publicados-historia-clinica/",
+      "idioma": "es"
+    }
+  ],
+  "es-iberdrola-2024-05-29": [
+    {
+      "titulo": "Open Security: Iberdrola sufre un nuevo robo de datos que podría afectar a más un millón de clientes",
+      "url": "https://www.opensecurity.es/iberdrola-sufre-nuevo-robo-datos-clientes/",
+      "idioma": "es"
+    },
+    {
+      "titulo": "Revista Cloud: Los datos robados a Iberdrola a la venta en Internet, más de 1 millón de clientes afectados",
+      "url": "https://revistacloud.com/datos-robados-iberdrola-venta-internet-clientes-afectados/",
+      "idioma": "es"
+    },
+    {
+      "titulo": "Cloud News: The stolen data from Iberdrola for sale on the Internet, more than 1 million affected customers.",
+      "url": "https://cloudnews.tech/the-stolen-data-from-iberdrola-for-sale-on-the-internet-more-than-1-million-affected-customers/",
+      "idioma": "en"
+    }
+  ],
+  "es-ionos-2026-12-07": [
+    {
+      "titulo": "Open Security: IONOS confirma un ataque a su nube pública: accedieron a credenciales y configuración, y pide rotar claves y certificados",
+      "url": "https://www.opensecurity.es/ionos-ataque-nube-publica-credenciales-rotar-claves/",
+      "idioma": "es"
+    },
+    {
+      "titulo": "Revista Cloud: El ataque a la nube de IONOS y lo que enseña a quien elige proveedor: la soberanía no basta",
+      "url": "https://revistacloud.com/ionos-ataque-nube-publica-lecciones-proveedor-cloud-soberania/",
+      "idioma": "es"
+    },
+    {
+      "titulo": "Cloud News: IONOS confirms a breach of its public cloud: attackers reached credentials and configuration data, customers told to rotate keys",
+      "url": "https://cloudnews.tech/ionos-public-cloud-breach-credentials-configuration-rotate-keys/",
+      "idioma": "en"
+    }
+  ],
+  "es-laliga-2026-11-23": [
+    {
+      "titulo": "Open Security: LaLiga sufre un ciberataque con robo de datos de aficionados de varios clubes",
+      "url": "https://www.opensecurity.es/laliga-ciberataque-datos-personales-aficionados-clubes/",
+      "idioma": "es"
+    },
+    {
+      "titulo": "Open Security: LaLiga detalla qué datos se llevaron en el ciberataque: qué dice el aviso y qué hacer según tu dato",
+      "url": "https://www.opensecurity.es/laliga-aviso-afectados-datos-filtrados-que-hacer/",
+      "idioma": "es"
+    }
+  ],
+  "es-lidl-2026-07-10": [
+    {
+      "titulo": "Open Security: Lidl confirma el robo de datos de clientes tras atacar a un proveedor",
+      "url": "https://www.opensecurity.es/lidl-confirma-el-robo-de-datos-de-clientes-tras-atacar-a-un-proveedor/",
+      "idioma": "es"
+    }
+  ],
+  "es-pccomponentes-2026-01-21": [
+    {
+      "titulo": "Open Security: PcComponentes, ante la sombra de una filtración masiva: qué se sabe, qué riesgos abre y qué deberían hacer usuarios y empresa",
+      "url": "https://www.opensecurity.es/pccomponentes-ante-la-sombra-de-una-filtracion-masiva-que-se-sabe-que-riesgos-abre-y-que-deberian-hacer-usuarios-y-empresa/",
+      "idioma": "es"
+    },
+    {
+      "titulo": "Revista Cloud: La filtración que pone a prueba al ecommerce español: PcComponentes, el riesgo real tras los “16,3 millones” y la carrera contrarreloj del incidente",
+      "url": "https://revistacloud.com/filtracion-pone-prueba-pccomponentes-riesgo-real/",
+      "idioma": "es"
+    },
+    {
+      "titulo": "Cloud News: The breach testing Spanish e-commerce: PcComponentes, the real risk behind the “16.3 million,” and the race against time after the incident",
+      "url": "https://cloudnews.tech/the-breach-testing-spanish-e-commerce-pccomponentes-the-real-risk-behind-the-16-3-million-and-the-race-against-time-after-the-incident/",
+      "idioma": "en"
+    }
+  ],
+  "es-pcloud-2026-12-01": [
+    {
+      "titulo": "Open Security: pCloud confirma un ciberataque contra su gestor de contraseñas pCloud Pass",
+      "url": "https://www.opensecurity.es/pcloud-pass-ciberataque-gestor-contrasenas-correos-expuestos/",
+      "idioma": "es"
+    }
+  ],
+  "es-psoe-2025-09-10": [
+    {
+      "titulo": "Open Security: Un hacker asegura haber robado 10 GB de datos del PSOE y denuncia “corrupción sistémica”",
+      "url": "https://www.opensecurity.es/un-hacker-asegura-haber-robado-10-gb-de-datos-del-psoe-y-denuncia-corrupcion-sistemica/",
+      "idioma": "es"
+    }
+  ],
+  "es-redes-2026-12-19": [
+    {
+      "titulo": "Open Security: Red.es confirma un acceso no autorizado a sus sistemas: qué ha contado y qué falta por saber",
+      "url": "https://www.opensecurity.es/red-es-acceso-no-autorizado-sistemas-ciberataque/",
+      "idioma": "es"
+    },
+    {
+      "titulo": "Revista Cloud: Red.es sufre un acceso no autorizado: qué revisar si tu infraestructura depende de un dominio .es",
+      "url": "https://revistacloud.com/red-es-acceso-no-autorizado-que-revisar-dominios-es-infraestructura/",
+      "idioma": "es"
+    }
+  ],
+  "es-redsys-2026-12-14": [
+    {
+      "titulo": "Open Security: Redsys reconoce una incidencia en su pasarela de pago en pleno Black Friday: qué está confirmado y qué hacer con tu tarjeta",
+      "url": "https://www.opensecurity.es/redsys-incidencia-pasarela-pago-tarjetas-black-friday/",
+      "idioma": "es"
+    }
+  ],
+  "es-renfe-2026-09-25": [
+    {
+      "titulo": "Open Security: Renfe avisa a sus clientes: DNI, contraseñas y viajes pudieron quedar expuestos",
+      "url": "https://www.opensecurity.es/renfe-avisa-a-sus-clientes-dni-contrasenas-y-viajes-pudieron-quedar-expuestos/",
+      "idioma": "es"
+    },
+    {
+      "titulo": "Open Security: Un ciberataque con IA golpea a Adif y Renfe y habría sustraído 500 GB de datos",
+      "url": "https://www.opensecurity.es/un-ciberataque-con-ia-golpea-a-adif-y-renfe-y-habria-sustraido-500-gb-de-datos/",
+      "idioma": "es"
+    }
+  ],
+  "es-renfe-2026-12-18": [
+    {
+      "titulo": "Open Security: Renfe confirma un nuevo robo de datos de usuarios de su web: correos, teléfonos, contraseñas y tarjetas Más Renfe",
+      "url": "https://www.opensecurity.es/renfe-robo-datos-usuarios-web-diciembre-contrasenas-mas-renfe/",
+      "idioma": "es"
+    }
+  ],
+  "es-repsol-2024-09-19": [
+    {
+      "titulo": "Open Security: Ciberataque expone datos personales de clientes de Repsol en España",
+      "url": "https://www.opensecurity.es/ciberataque-expone-datos-personales-de-clientes-de-repsol-en-espana/",
+      "idioma": "es"
+    }
+  ],
+  "es-ryanair-2026-12-11": [
+    {
+      "titulo": "Open Security: Ryanair avisa de una filtración en su proveedor de pagos APEXX que afecta a unos 500.000 pasajeros",
+      "url": "https://www.opensecurity.es/ryanair-filtracion-datos-proveedor-pagos-apexx/",
+      "idioma": "es"
+    }
+  ],
+  "es-santander-2024-05-14": [
+    {
+      "titulo": "Open Security: Banco Santander sufre un ciberataque a su base de datos de clientes y empleados alojada en un proveedor externo",
+      "url": "https://www.opensecurity.es/banco-santander-sufre-un-ciberataque-a-su-base-de-datos-de-clientes-y-empleados-alojada-en-un-proveedor-externo/",
+      "idioma": "es"
+    }
+  ],
+  "es-seur-2026-12-12": [
+    {
+      "titulo": "Open Security: SEUR confirma una filtración de datos de envíos por la vulnerabilidad de un tercero: qué se sabe y cómo protegerte",
+      "url": "https://www.opensecurity.es/seur-geopost-filtracion-datos-envios-vulnerabilidad-tercero/",
+      "idioma": "es"
+    }
+  ],
+  "es-telefonica-2025-01-10": [
+    {
+      "titulo": "Open Security: Ciberataque a Telefónica: se filtran datos de clientes y documentos internos",
+      "url": "https://www.opensecurity.es/ciberataque-a-telefonica-se-filtran-datos-de-clientes-y-documentos-internos/",
+      "idioma": "es"
+    }
+  ],
+  "es-yoigo-2023-04-02": [
+    {
+      "titulo": "Open Security: Yoigo sufre ciberataque: especialista en ciberseguridad ofrece recomendaciones para evitar el ‘phishing’",
+      "url": "https://www.opensecurity.es/yoigo-sufre-ciberataque-especialista-en-ciberseguridad-ofrece-recomendaciones-para-evitar-el-phishing/",
+      "idioma": "es"
+    }
+  ],
+  "fr-20240428-ticketmaster": [
+    {
+      "titulo": "Open Security: Brecha de seguridad en Ticketmaster: Roban datos de más de 550 millones de clientes",
+      "url": "https://www.opensecurity.es/brecha-de-seguridad-en-ticketmaster-roban-datos-de-mas-de-550-millones-de-clientes/",
+      "idioma": "es"
+    }
+  ],
+  "fr-20250327-oracle-cloud": [
+    {
+      "titulo": "Revista Cloud: Filtración Masiva de 6 Millones de Registros de Oracle Cloud: Un Ataque a la Seguridad",
+      "url": "https://revistacloud.com/filtracion-masiva-de-6-millones-de-registros-de-oracle-cloud-un-ataque-a-la-seguridad/",
+      "idioma": "es"
+    },
+    {
+      "titulo": "Cloud News: Massive Leak of 6 Million Oracle Cloud Records: A Security Breach",
+      "url": "https://cloudnews.tech/massive-leak-of-6-million-oracle-cloud-records-a-security-breach/",
+      "idioma": "en"
+    }
+  ],
+  "fr-20250813-google": [
+    {
+      "titulo": "Open Security: Google confirma una brecha de seguridad tras un ciberataque vinculado a ShinyHunters que expuso datos corporativos",
+      "url": "https://www.opensecurity.es/google-confirma-una-brecha-de-seguridad-tras-un-ciberataque-vinculado-a-shinyhunters-que-expuso-datos-corporativos/",
+      "idioma": "es"
+    }
+  ],
+  "fr-20261117-contabo": [
+    {
+      "titulo": "Open Security: Contabo encuentra otra vía de acceso en el incidente de noviembre y vuelve a avisar a los clientes de más riesgo",
+      "url": "https://www.opensecurity.es/contabo-incidente-seguridad-nueva-via-acceso-clientes-riesgo/",
+      "idioma": "es"
+    }
+  ],
+  "fr-20261124-decathlon": [
+    {
+      "titulo": "Open Security: Decathlon confirma una brecha en un proveedor con datos de clientes franceses",
+      "url": "https://www.opensecurity.es/decathlon-brecha-proveedor-datos-clientes-francia/",
+      "idioma": "es"
+    }
+  ],
+  "fr-20261126-1password": [
+    {
+      "titulo": "Open Security: Una entrevista de trabajo falsa fue el origen del ataque a 1Password",
+      "url": "https://www.opensecurity.es/1password-entrevista-trabajo-falsa-causa-incidente-noviembre/",
+      "idioma": "es"
+    },
+    {
+      "titulo": "Open Security: 1Password sufre un acceso por el GitHub de un empleado; las bóvedas, a salvo",
+      "url": "https://www.opensecurity.es/1password-incidente-seguridad-github-empleado-datos-administrativos/",
+      "idioma": "es"
+    }
+  ],
+  "fr-20261210-nestle": [
+    {
+      "titulo": "Open Security: Nestlé confirma una brecha de datos: qué está probado y qué solo dicen los atacantes",
+      "url": "https://www.opensecurity.es/nestle-brecha-datos-empleados-consumidores/",
+      "idioma": "es"
+    }
+  ],
+  "fr-20261217-booking": [
+    {
+      "titulo": "Open Security: Filtración en Booking.com: qué se sabe del acceso a pasaportes y documentos de identidad",
+      "url": "https://www.opensecurity.es/filtracion-booking-com-pasaportes-documentos-identidad/",
+      "idioma": "es"
+    }
+  ],
+  "hibp-decathlon": [
+    {
+      "titulo": "Open Security: Decathlon confirma una brecha en un proveedor con datos de clientes franceses",
+      "url": "https://www.opensecurity.es/decathlon-brecha-proveedor-datos-clientes-francia/",
+      "idioma": "es"
+    }
+  ],
+  "hibp-duolingo": [
+    {
+      "titulo": "Open Security: Filtración masiva en Duolingo: Más de 2,6 millones de datos expuestos",
+      "url": "https://www.opensecurity.es/filtracion-masiva-en-duolingo-mas-de-26-millones-de-datos-expuestos/",
+      "idioma": "es"
+    }
+  ],
+  "hibp-internetarchive": [
+    {
+      "titulo": "Revista Cloud: El Internet Archive sufre un ataque y expone los datos de 31 millones de usuarios",
+      "url": "https://revistacloud.com/el-internet-archive-sufre-un-ataque-y-expone-los-datos-de-31-millones-de-usuarios/",
+      "idioma": "es"
+    },
+    {
+      "titulo": "Cloud News: Internet Archive Suffers Attack, Exposes Data of 31 Million Users",
+      "url": "https://cloudnews.tech/internet-archive-suffers-attack-exposes-data-of-31-million-users/",
+      "idioma": "en"
+    }
+  ],
+  "hibp-nestle": [
+    {
+      "titulo": "Open Security: Nestlé confirma una brecha de datos: qué está probado y qué solo dicen los atacantes",
+      "url": "https://www.opensecurity.es/nestle-brecha-datos-empleados-consumidores/",
+      "idioma": "es"
+    }
+  ],
+  "hibp-otelier": [
+    {
+      "titulo": "Open Security: Ciberataque a Otelier expone datos y reservas de millones de huéspedes de hoteles",
+      "url": "https://www.opensecurity.es/ciberataque-a-otelier-expone-datos-y-reservas-de-millones-de-huespedes-de-hoteles/",
+      "idioma": "es"
+    },
+    {
+      "titulo": "Revista Cloud: Ciberataque a Otelier compromete datos de reservas y huéspedes de cadenas hoteleras internacionales",
+      "url": "https://revistacloud.com/ciberataque-a-otelier-compromete-datos-de-reservas-y-huespedes-de-cadenas-hoteleras-internacionales/",
+      "idioma": "es"
+    },
+    {
+      "titulo": "Cloud News: Cyberattack on Otelier Compromises Reservation and Guest Data of International Hotel Chains",
+      "url": "https://cloudnews.tech/cyberattack-on-otelier-compromises-reservation-and-guest-data-of-international-hotel-chains/",
+      "idioma": "en"
+    }
+  ],
+  "hibp-suno": [
+    {
+      "titulo": "Open Security: Un hack a Suno expone cómo recopiló música y datos de sus usuarios",
+      "url": "https://www.opensecurity.es/un-hack-a-suno-expone-como-recopilo-musica-y-datos-de-sus-usuarios/",
+      "idioma": "es"
+    }
+  ],
+  "iberdrola-2024-05": [
+    {
+      "titulo": "Cloud News: The stolen data from Iberdrola for sale on the Internet, more than 1 million affected customers.",
+      "url": "https://cloudnews.tech/the-stolen-data-from-iberdrola-for-sale-on-the-internet-more-than-1-million-affected-customers/",
+      "idioma": "en"
+    }
+  ],
+  "santander-2024-05": [
+    {
+      "titulo": "Open Security: Banco Santander sufre un ciberataque a su base de datos de clientes y empleados alojada en un proveedor externo",
+      "url": "https://www.opensecurity.es/banco-santander-sufre-un-ciberataque-a-su-base-de-datos-de-clientes-y-empleados-alojada-en-un-proveedor-externo/",
+      "idioma": "es"
+    }
+  ]
+}

@@ -4,7 +4,7 @@
 import { guardar } from './bd.mjs'
 import { VETADAS } from './fuentes.mjs'
 
-const NUESTROS = /(^|\.)(opensecurity\.es|revistacloud\.com)$/
+const NUESTROS = /(^|\.)(opensecurity\.es|revistacloud\.com|cloudnews\.tech)$/
 const sitio = (url) => new URL(url).hostname.replace(/^www\./, '')
 const FECHA = /^\d{4}-\d{2}-\d{2}$/
 const TEXTOS = ['titulo', 'resumen', 'quePaso', 'datosTexto', 'respuesta', 'consejo']

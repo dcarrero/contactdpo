@@ -31,8 +31,8 @@ const bg: Interfaz = {
     entradilla:
       'Намерете организацията, попълнете данните си и ние ще подготвим писмото до нейното длъжностно лице по защита на данните, с посочени правни основания. Изпращате го сами, от своя имейл.',
     buscar: 'Дружество или орган',
-    buscarAyuda: (total: string, conBrechasEs: boolean) =>
-      `Търсене сред ${total} нарушения от ${conBrechasEs ? 'brechas.es, ' : ''}Have I Been Pwned и британския ICO. Това, което пишете, не напуска браузъра ви.`,
+    buscarAyuda: (total: string, conBrechasEs: boolean, conBonjour: boolean) =>
+      `Търсене сред ${total} нарушения от собствени източници, компании и медии, ${conBrechasEs ? 'brechas.es, ' : ''}${conBonjour ? 'Bonjour la fuite, ' : ''}Have I Been Pwned и британския ICO. Това, което пишете, не напуска браузъра ви.`,
     sinResultados: 'Не намерихме тази организация. Все пак можете да пишете на нейното ДЛЗД с общия шаблон.',
     escribirSinBrecha: 'Пишете на произволна организация',
     resultados: (n: number) => (n ? `${n} ${n === 1 ? 'резултат' : 'резултата'}` : 'Няма резултати'),

@@ -1,4 +1,5 @@
 import fuente from '../data/brechas.json'
+import medios from '../data/medios.json'
 
 export interface Brecha {
   id: string
@@ -27,7 +28,7 @@ export interface Brecha {
   datosTexto?: string
   respuesta?: string
   consejo?: string
-  fuentes?: { titulo: string; url: string | null }[]
+  fuentes?: { titulo: string; url: string | null; idioma?: string }[]
   /** Bonjour la fuite: volumen en texto libre, subcontratista y si hay datos sensibles (art. 9). */
   volumen?: string
   subcontratista?: string
@@ -35,13 +36,19 @@ export interface Brecha {
   dpd: { correo: string; comprobado: string; revisado: string | null; origen: 'directorio' | 'brechas.es' } | null
 }
 
-const todas = fuente.brechas as Brecha[]
+/** Artículos de nuestros medios sobre cada brecha, por id de ficha. Van delante y sobreviven a cada importación. */
+const deMedios = medios as Record<string, { titulo: string; url: string; idioma?: string }[]>
+const todas = (fuente.brechas as Brecha[]).map((b) => {
+  const nuestros = (deMedios[b.id] ?? []).filter((m) => !b.fuentes?.some((x) => x.url === m.url))
+  return nuestros.length ? { ...b, fuentes: [...nuestros, ...(b.fuentes ?? [])] } : b
+})
 /** Un caso con ficha nuestra no se repite con la de otra fuente: cada ficha propia dice a cuáles sustituye. */
 const sustituidas = new Set(todas.flatMap((b) => b.repite ?? []))
 export const brechas = todas.filter((b) => !sustituidas.has(b.id))
 export const generado = fuente.generado
 /** brechas.es se importa solo con permiso (scripts/fuentes.mjs): si no está, los textos no la nombran. */
 export const conBrechasEs = brechas.some((b) => b.fuente === 'brechas.es')
+export const conBonjour = brechas.some((b) => b.fuente === 'bonjourlafuite')
 
 export const conPropias = brechas.some((b) => b.fuente === 'contactdpo')
 

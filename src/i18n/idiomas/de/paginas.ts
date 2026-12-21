@@ -49,7 +49,7 @@ const paginas: Paginas = {
         id: 'fuentes',
         h2: 'Woher die Datenpannen stammen',
         parrafos: [
-          'ContactDPO: eigene Einträge zu Fällen in Spanien, von uns anhand offizieller Mitteilungen und der Presse verfasst, mit Link zu jeder Quelle. Von Kriminellen veröffentlichte Opferlisten verwenden wir nie.',
+          'ContactDPO: eigene Einträge zu Fällen in Spanien, von uns anhand offizieller Mitteilungen und der Presse verfasst, mit Link zu jeder Quelle. Von Kriminellen veröffentlichte Opferlisten verwenden wir nie. Sofern vorhanden, stehen Artikel von opensecurity.es, revistacloud.com und cloudnews.tech an erster Stelle; diese Medien haben denselben Betreiber wie diese Website.',
           'brechas.es: ein redaktionelles Register von Datenpannen, die Menschen in Spanien betreffen, mit Quellen. Wir nutzen seinen öffentlichen Index und die Einträge seines öffentlichen MCP-Servers und verlinken immer auf den Originaleintrag.',
           'Have I Been Pwned: eine öffentliche Liste von Datenpannen weltweit unter der Lizenz CC BY 4.0. Wir lassen als sensibel markierte Einträge, Spam-Listen sowie erfundene und zurückgezogene Datenpannen weg.',
           'Die Quellen werden bei jeder neuen Version der Website aktualisiert.',

@@ -15,6 +15,7 @@ First version of the site, not published yet.
   the first two and a panel with the cases reported to the ICO.
 - Our own notices on cases in Spain, written from official statements and the press. They replace those of other sources
   about the same case.
+- Links to articles about each breach from outlets run by the same person as the site, disclosed on the criteria page.
 - Filter of recent breaches by country. Each language opens with its own country when there are enough breaches; English
   shows them all.
 - Letter generator that runs entirely in the browser: request about a breach, right of access, right to erasure,

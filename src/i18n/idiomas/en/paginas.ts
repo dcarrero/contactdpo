@@ -49,7 +49,7 @@ const paginas: Paginas = {
         id: 'fuentes',
         h2: 'Where the breaches come from',
         parrafos: [
-          'ContactDPO: our own notices on cases in Spain, written by us from official statements and the press, with a link to each source. We never use the lists of victims published by criminals.',
+          'ContactDPO: our own notices on cases in Spain, written by us from official statements and the press, with a link to each source. We never use the lists of victims published by criminals. Where available, articles from opensecurity.es, revistacloud.com and cloudnews.tech come first; these outlets are run by the same person as this website.',
           'brechas.es: an editorial register of breaches affecting people in Spain, with their sources. We use its public index and the notices from its public MCP server, and always link to the original notice.',
           'Have I Been Pwned: a public list of breaches worldwide, licensed CC BY 4.0. We exclude those it flags as sensitive, spam lists, fabricated and retired breaches.',
           'Sources are updated every time a new version of the website is published.',

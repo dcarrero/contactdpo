@@ -6,7 +6,7 @@ import FiltroPais from '../../components/FiltroPais.astro'
 import Paginacion from '../../components/Paginacion.astro'
 import { entidadesIco } from '../../lib/ico'
 import { idiomas, ruta, t, idiomaDeParam, paramIdioma } from '../../i18n'
-import { brechas, conBrechasEs } from '../../lib/datos'
+import { brechas, conBonjour, conBrechasEs } from '../../lib/datos'
 import { paginaDe, paginasDe, paisInicial } from '../../lib/listado'
 
 export const getStaticPaths = () => idiomas.map((lang) => ({ params: { lang: paramIdioma(lang) } }))
@@ -28,7 +28,7 @@ const pais = paisInicial(lang)
         <span class="ic ic-lupa" aria-hidden="true"></span>
         <input id="q" name="entidad" type="search" autocomplete="off" spellcheck="false" placeholder={d.portada.buscar} aria-describedby="q-ayuda" aria-controls="resultados" />
       </div>
-      <p id="q-ayuda" class="ayuda">{d.portada.buscarAyuda(d.numero(brechas.length + entidadesIco.length), conBrechasEs)}</p>
+      <p id="q-ayuda" class="ayuda">{d.portada.buscarAyuda(d.numero(brechas.length + entidadesIco.length), conBrechasEs, conBonjour)}</p>
     </form>
     <p class="visualmente-oculto" role="status" data-estado></p>
     <ul id="resultados" class="filas" data-resultados hidden></ul>

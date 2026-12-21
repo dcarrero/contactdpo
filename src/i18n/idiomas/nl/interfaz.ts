@@ -31,8 +31,8 @@ const nl: Interfaz = {
     entradilla:
       'Zoek de organisatie, vul je gegevens in en wij stellen de brief aan haar functionaris voor gegevensbescherming op, met verwijzing naar de wet. Je verstuurt hem zelf, vanuit je eigen e-mail.',
     buscar: 'Bedrijf of organisatie',
-    buscarAyuda: (total: string, conBrechasEs: boolean) =>
-      `Zoek in ${total} datalekken van ${conBrechasEs ? 'brechas.es, ' : ''}Have I Been Pwned en de Britse ICO. Wat je typt, verlaat je browser niet.`,
+    buscarAyuda: (total: string, conBrechasEs: boolean, conBonjour: boolean) =>
+      `Zoek in ${total} datalekken van eigen bronnen, bedrijven en media, ${conBrechasEs ? 'brechas.es, ' : ''}${conBonjour ? 'Bonjour la fuite, ' : ''}Have I Been Pwned en de Britse ICO. Wat je typt, verlaat je browser niet.`,
     sinResultados: 'We hebben die organisatie niet gevonden. Je kunt haar FG toch schrijven met de algemene voorbeeldbrief.',
     escribirSinBrecha: 'Schrijf een willekeurige organisatie',
     resultados: (n: number) => (n ? `${n} ${n === 1 ? 'resultaat' : 'resultaten'}` : 'Geen resultaten'),

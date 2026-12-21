@@ -48,7 +48,7 @@ const paginas = {
         id: 'fuentes',
         h2: 'De dónde salen las brechas',
         parrafos: [
-          'ContactDPO: fichas propias de casos en España, escritas por nosotros a partir de comunicados oficiales y de la prensa, con enlace a cada fuente. No usamos nunca las listas de víctimas que publican los delincuentes.',
+          'ContactDPO: fichas propias de casos en España, escritas por nosotros a partir de comunicados oficiales y de la prensa, con enlace a cada fuente. No usamos nunca las listas de víctimas que publican los delincuentes. Cuando los hay, van primero los artículos de opensecurity.es, revistacloud.com y cloudnews.tech, medios del mismo responsable que esta web.',
           'brechas.es: registro editorial de brechas que afectan a personas en España, con sus fuentes. Usamos su índice público y las fichas de su servidor MCP público, y enlazamos siempre a la ficha original.',
           'Have I Been Pwned: lista pública de filtraciones de todo el mundo, con licencia CC BY 4.0. Excluimos las que marca como sensibles, las listas de spam, las inventadas y las retiradas.',
           'Las fuentes se actualizan cada vez que se publica una nueva versión de la web.',

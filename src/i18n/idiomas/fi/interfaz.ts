@@ -30,8 +30,8 @@ const fi: Interfaz = {
     entradilla:
       'Etsi organisaatio, täytä tietosi, niin laadimme kirjeen sen tietosuojavastaavalle lainkohtineen. Lähetät sen itse omasta sähköpostistasi.',
     buscar: 'Yritys tai organisaatio',
-    buscarAyuda: (total: string, conBrechasEs: boolean) =>
-      `Haku kattaa ${total} tietoturvaloukkausta lähteistä ${conBrechasEs ? 'brechas.es, ' : ''}Have I Been Pwned ja ICO. Kirjoittamasi teksti ei poistu selaimestasi.`,
+    buscarAyuda: (total: string, conBrechasEs: boolean, conBonjour: boolean) =>
+      `Haku kattaa ${total} tietoturvaloukkausta omista lähteistämme, yrityksiltä ja mediasta sekä lähteistä ${conBrechasEs ? 'brechas.es, ' : ''}${conBonjour ? 'Bonjour la fuite, ' : ''}Have I Been Pwned ja ICO. Kirjoittamasi teksti ei poistu selaimestasi.`,
     sinResultados: 'Emme löytäneet organisaatiota. Voit silti kirjoittaa sen tietosuojavastaavalle yleisellä mallipohjalla.',
     escribirSinBrecha: 'Kirjoita mille tahansa organisaatiolle',
     resultados: (n: number) => (n ? `${n} ${n === 1 ? 'tulos' : 'tulosta'}` : 'Ei tuloksia'),

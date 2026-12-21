@@ -31,8 +31,8 @@ const fr: Interfaz = {
     entradilla:
       'Trouvez l’organisme, saisissez vos informations et nous rédigeons le courrier à son délégué à la protection des données, avec les articles de loi. Vous l’envoyez vous-même, depuis votre messagerie.',
     buscar: 'Entreprise ou organisme',
-    buscarAyuda: (total: string, conBrechasEs: boolean) =>
-      `Parmi ${total} fuites issues de ${conBrechasEs ? 'brechas.es, de ' : ''}Have I Been Pwned et de l’ICO. Ce que vous tapez ne quitte pas votre navigateur.`,
+    buscarAyuda: (total: string, conBrechasEs: boolean, conBonjour: boolean) =>
+      `Parmi ${total} fuites issues de nos propres sources, d’entreprises et de médias, de ${conBrechasEs ? 'brechas.es, de ' : ''}${conBonjour ? 'Bonjour la fuite, de ' : ''}Have I Been Pwned et de l’ICO. Ce que vous tapez ne quitte pas votre navigateur.`,
     sinResultados: 'Nous n’avons pas trouvé cet organisme. Vous pouvez quand même écrire à son DPD avec le modèle général.',
     escribirSinBrecha: 'Écrire à n’importe quel organisme',
     resultados: (n: number) => (n ? `${n} ${n === 1 ? 'résultat' : 'résultats'}` : 'Aucun résultat'),

@@ -31,8 +31,8 @@ const it: Interfaz = {
     entradilla:
       'Cerca l’organizzazione, inserisci i tuoi dati e ti prepariamo la lettera per il suo Responsabile della protezione dei dati, con la normativa citata. La invii tu, dalla tua e-mail.',
     buscar: 'Azienda o ente',
-    buscarAyuda: (total: string, conBrechasEs: boolean) =>
-      `Tra ${total} violazioni di ${conBrechasEs ? 'brechas.es, ' : ''}Have I Been Pwned e dell’ICO britannico. Ciò che scrivi non esce dal tuo browser.`,
+    buscarAyuda: (total: string, conBrechasEs: boolean, conBonjour: boolean) =>
+      `Tra ${total} violazioni da fonti proprie, aziende e media, ${conBrechasEs ? 'brechas.es, ' : ''}${conBonjour ? 'Bonjour la fuite, ' : ''}Have I Been Pwned e dall’ICO britannico. Ciò che scrivi non esce dal tuo browser.`,
     sinResultados: 'Non abbiamo trovato questa organizzazione. Puoi comunque scrivere al suo RPD con il modello generale.',
     escribirSinBrecha: 'Scrivi a qualsiasi organizzazione',
     resultados: (n: number) => (n ? `${n} ${n === 1 ? 'risultato' : 'risultati'}` : 'Nessun risultato'),

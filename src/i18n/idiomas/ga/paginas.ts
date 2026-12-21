@@ -49,7 +49,7 @@ const paginas: Paginas = {
         id: 'fuentes',
         h2: 'Cad as a dtagann na sáruithe',
         parrafos: [
-          'ContactDPO: ár gcuntais féin ar chásanna sa Spáinn, scríofa againn bunaithe ar ráitis oifigiúla agus ar an bpreas, le nasc chuig gach foinse. Ní úsáidimid riamh na liostaí íospartach a fhoilsíonn coirpigh.',
+          'ContactDPO: ár gcuntais féin ar chásanna sa Spáinn, scríofa againn bunaithe ar ráitis oifigiúla agus ar an bpreas, le nasc chuig gach foinse. Ní úsáidimid riamh na liostaí íospartach a fhoilsíonn coirpigh. Nuair atá siad ann, cuirtear ailt ó opensecurity.es, revistacloud.com agus cloudnews.tech ar dtús; is é an duine céanna atá freagrach as na meáin sin agus as an suíomh seo.',
           'brechas.es: clár eagarthóireachta de sháruithe a dhéanann difear do dhaoine sa Spáinn, agus a bhfoinsí. Úsáidimid a innéacs poiblí agus na fógraí óna fhreastalaí MCP poiblí, agus bíonn nasc againn i gcónaí chuig an bhfógra bunaidh.',
           'Have I Been Pwned: liosta poiblí de sceitheanna ar fud an domhain, faoi cheadúnas CC BY 4.0. Fágaimid ar lár na cinn a mharcálann sé mar íogair, liostaí turscair, agus sáruithe cumtha nó aistarraingthe.',
           'Nuashonraítear na foinsí gach uair a fhoilsítear leagan nua den suíomh.',
