@@ -21,7 +21,7 @@ const fr: Interfaz = {
   pie: {
     lema: 'Gratuit, sans inscription, et rien de ce que vous écrivez n’est conservé.',
     fuentes: 'Sources des fuites',
-    aviso: 'Ces modèles sont fournis à titre indicatif et ne remplacent pas l’avis d’un professionnel du droit.',
+    aviso: 'Avant d’envoyer une réclamation, assurez-vous que vous pouvez le faire dans votre cas. Ce site ne donne pas de conseil juridique et ne vous recommande aucun envoi : il suggère seulement ce que vous pourriez faire si cela s’applique à vous.',
   },
 
   portada: {
@@ -69,6 +69,7 @@ const fr: Interfaz = {
     dpdDerechos: 'E-mail pour exercer vos droits',
     dpdPostal: 'Uniquement par courrier postal',
     pendiente: 'Portée à confirmer : l’organisme n’a pas encore précisé quelles données sont touchées.',
+    esperar: 'Pour l’instant, il ne sert à rien d’envoyer la lettre sur la fuite : l’organisme ne sait peut-être pas encore si vous êtes concerné. Attendez qu’il le précise ou qu’il vous prévienne.',
     noVerificada: 'Have I Been Pwned n’a pas pu vérifier cette fuite.',
     quePaso: 'Ce qui s’est passé',
     datos: 'Données touchées',

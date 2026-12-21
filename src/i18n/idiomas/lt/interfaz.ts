@@ -21,7 +21,7 @@ const lt: Interfaz = {
   pie: {
     lema: 'Nemokamai, be registracijos ir nesaugant to, ką rašote.',
     fuentes: 'Pažeidimų šaltiniai',
-    aviso: 'Šie šablonai yra orientaciniai ir nepakeičia teisininko konsultacijos.',
+    aviso: 'Prieš siųsdami skundą įsitikinkite, kad savo atveju galite jį pateikti. Ši svetainė neteikia teisinių konsultacijų ir nerekomenduoja nieko siųsti: ji tik parodo, ką galėtumėte daryti, jei tai jums taikoma.',
   },
 
   portada: {
@@ -69,6 +69,7 @@ const lt: Interfaz = {
     dpdDerechos: 'El. paštas teisėms įgyvendinti',
     dpdPostal: 'Tik paštu',
     pendiente: 'Mastas nepatvirtintas: organizacija dar nepatikslino, kurie duomenys buvo paveikti.',
+    esperar: 'Kol kas nėra prasmės siųsti rašto dėl pažeidimo: organizacija galbūt dar nežino, ar jis jus paveikė. Palaukite, kol ji tai patikslins arba jums praneš.',
     noVerificada: 'Have I Been Pwned nepavyko patvirtinti šio pažeidimo.',
     quePaso: 'Kas nutiko',
     datos: 'Kurie duomenys buvo paveikti',

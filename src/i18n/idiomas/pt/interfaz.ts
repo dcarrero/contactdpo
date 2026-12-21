@@ -21,7 +21,7 @@ const pt: Interfaz = {
   pie: {
     lema: 'Gratuito, sem registo e sem guardar o que escreve.',
     fuentes: 'Fontes das violações de dados',
-    aviso: 'Estes modelos são meramente orientativos e não substituem o aconselhamento de um profissional do direito.',
+    aviso: 'Antes de enviar uma reclamação, certifique-se de que a pode apresentar no seu caso. Este site não presta aconselhamento jurídico nem recomenda qualquer envio: apenas sugere o que poderia fazer se for aplicável ao seu caso.',
   },
 
   portada: {
@@ -69,6 +69,7 @@ const pt: Interfaz = {
     dpdDerechos: 'E-mail para exercer direitos',
     dpdPostal: 'Apenas por correio postal',
     pendiente: 'Alcance por confirmar: a entidade ainda não esclareceu que dados foram afetados.',
+    esperar: 'Por agora não faz sentido enviar a reclamação por violação de dados: a entidade pode ainda não saber se é afetado. Espere que o esclareça ou que o avise.',
     noVerificada: 'O Have I Been Pwned não conseguiu verificar esta violação de dados.',
     quePaso: 'O que aconteceu',
     datos: 'Que dados foram afetados',

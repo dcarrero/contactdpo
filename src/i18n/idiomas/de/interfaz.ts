@@ -21,7 +21,7 @@ const de: Interfaz = {
   pie: {
     lema: 'Kostenlos, ohne Anmeldung, und nichts von dem, was Sie eingeben, wird gespeichert.',
     fuentes: 'Quellen der Datenpannen',
-    aviso: 'Diese Vorlagen dienen nur zur Orientierung und ersetzen keine Rechtsberatung.',
+    aviso: 'Vergewissern Sie sich vor dem Absenden einer Beschwerde, dass Sie in Ihrem Fall dazu berechtigt sind. Diese Website bietet keine Rechtsberatung und empfiehlt keinen Versand: Sie zeigt nur, was Sie tun könnten, falls es auf Sie zutrifft.',
   },
 
   portada: {
@@ -69,6 +69,7 @@ const de: Interfaz = {
     dpdDerechos: 'E-Mail für Betroffenenrechte',
     dpdPostal: 'Nur per Post',
     pendiente: 'Umfang unklar: Die Organisation hat noch nicht mitgeteilt, welche Daten betroffen sind.',
+    esperar: 'Im Moment ist es nicht sinnvoll, das Schreiben zur Datenpanne zu senden: Die Organisation weiß womöglich selbst noch nicht, ob Sie betroffen sind. Warten Sie, bis sie das klärt oder Sie benachrichtigt.',
     noVerificada: 'Have I Been Pwned konnte diese Datenpanne nicht verifizieren.',
     quePaso: 'Was passiert ist',
     datos: 'Betroffene Daten',

@@ -21,7 +21,7 @@ const pl: Interfaz = {
   pie: {
     lema: 'Za darmo, bez rejestracji i bez zapisywania tego, co wpisujesz.',
     fuentes: 'Źródła informacji o naruszeniach',
-    aviso: 'Te szablony mają charakter pomocniczy i nie zastępują porady prawnika.',
+    aviso: 'Przed wysłaniem skargi upewnij się, że możesz ją złożyć w swojej sprawie. Ta strona nie udziela porad prawnych i nie zaleca wysyłania pism: podpowiada tylko, co możesz zrobić, jeśli Cię to dotyczy.',
   },
 
   portada: {
@@ -75,6 +75,7 @@ const pl: Interfaz = {
     dpdDerechos: 'E-mail do realizacji praw',
     dpdPostal: 'Tylko pocztą tradycyjną',
     pendiente: 'Zakres do potwierdzenia: podmiot nie wyjaśnił jeszcze, których danych dotyczy naruszenie.',
+    esperar: 'Na razie nie ma sensu wysyłać pisma w sprawie naruszenia: podmiot może jeszcze nie wiedzieć, czy dotyczy ono Twoich danych. Poczekaj, aż to wyjaśni lub Cię powiadomi.',
     noVerificada: 'Have I Been Pwned nie zdołał zweryfikować tego naruszenia.',
     quePaso: 'Co się stało',
     datos: 'Których danych dotyczy',

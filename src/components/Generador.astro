@@ -21,14 +21,16 @@ interface Props {
   fechaAviso?: string
   /** País de la entidad, si se conoce (ES para brechas.es, GB para el ICO). */
   pais?: string | null
+  /** La entidad no ha confirmado si hay datos afectados: se propone el derecho de acceso y no la carta por brecha. */
+  sinConfirmar?: boolean
 }
-const { lang, entidad = '', dpd = '', dpdFuente, dpdTipo = 'dpd', dpdOrigen, postal, fechaAviso = '', pais } = Astro.props
+const { lang, entidad = '', dpd = '', dpdFuente, dpdTipo = 'dpd', dpdOrigen, postal, fechaAviso = '', pais, sinConfirmar = false } = Astro.props
 const d = t(lang)
 const g = d.generador
 const fija = Boolean(entidad)
 const residencia = definiciones[lang].residencia
 // Sin una brecha conocida se propone el derecho de acceso: la otra carta afirma que la hubo.
-const tipoInicial = fija ? 'brecha' : 'acceso'
+const tipoInicial = fija && !sinConfirmar ? 'brecha' : 'acceso'
 // new URL() valida la dirección y escapa las comillas: el directorio admite propuestas de terceros.
 const pagina = dpdFuente ?? postal?.comprobado
 const urlDpd = pagina ? new URL(pagina).href.replaceAll('&', '&amp;') : ''
@@ -44,10 +46,11 @@ const grupos = (['inicial', 'seguimiento'] as const).map((id) => ({
 const enlaceUe = 'https://www.edpb.europa.eu/about-edpb/about-edpb/members_en'
 ---
 
-<section class="generador" data-generador data-idioma={lang} data-brecha={fija ? '' : undefined} data-etiqueta-dpd={etiquetaDpd} data-postal={postal?.direccion} aria-labelledby="generador-titulo">
+<section class="generador" data-generador data-idioma={lang} data-brecha={fija && !sinConfirmar ? '' : undefined} data-etiqueta-dpd={etiquetaDpd} data-postal={postal?.direccion} aria-labelledby="generador-titulo">
   <div class="generador-cabecera">
     <h2 id="generador-titulo">{g.titulo}</h2>
     <p class="nota-privada"><span class="ic ic-candado" aria-hidden="true"></span> {g.privacidad}</p>
+    <p class="aviso-legal">{d.pie.aviso}</p>
   </div>
 
   <noscript><p class="aviso-pendiente">{g.sinJs}</p></noscript>

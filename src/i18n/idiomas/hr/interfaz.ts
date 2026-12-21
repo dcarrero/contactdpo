@@ -21,7 +21,7 @@ const hr: Interfaz = {
   pie: {
     lema: 'Besplatno, bez registracije i bez spremanja onoga što napišete.',
     fuentes: 'Izvori o povredama',
-    aviso: 'Ovi predlošci služe samo kao smjernica i ne zamjenjuju pravni savjet.',
+    aviso: 'Prije slanja pritužbe provjerite možete li je podnijeti u svom slučaju. Ova stranica ne daje pravne savjete i ne preporučuje slanje: samo predlaže što biste mogli učiniti ako se to odnosi na vas.',
   },
 
   portada: {
@@ -74,6 +74,7 @@ const hr: Interfaz = {
     dpdDerechos: 'E-pošta za ostvarivanje prava',
     dpdPostal: 'Samo poštom',
     pendiente: 'Opseg još nije potvrđen: organizacija još nije pojasnila koji su podaci zahvaćeni.',
+    esperar: 'Zasad nema smisla slati dopis o povredi podataka: organizacija možda još ne zna odnosi li se na vas. Pričekajte da to pojasni ili da vas obavijesti.',
     noVerificada: 'Have I Been Pwned nije mogao provjeriti ovu povredu.',
     quePaso: 'Što se dogodilo',
     datos: 'Zahvaćeni podaci',

@@ -21,7 +21,7 @@ const da: Interfaz = {
   pie: {
     lema: 'Gratis, uden oprettelse og uden at gemme det, du skriver.',
     fuentes: 'Kilder til databruddene',
-    aviso: 'Skabelonerne er vejledende og erstatter ikke juridisk rådgivning.',
+    aviso: 'Sørg for, at du kan klage i dit tilfælde, før du sender noget. Webstedet yder ikke juridisk rådgivning og anbefaler ikke, at du sender noget: Det foreslår kun, hvad du kunne gøre, hvis det er relevant for dig.',
   },
 
   portada: {
@@ -69,6 +69,7 @@ const da: Interfaz = {
     dpdDerechos: 'E-mail til anmodninger om rettigheder',
     dpdPostal: 'Kun med almindelig post',
     pendiente: 'Omfang ikke afklaret: organisationen har endnu ikke oplyst, hvilke oplysninger der er ramt.',
+    esperar: 'Lige nu giver det ikke mening at sende brevet om bruddet: organisationen ved måske endnu ikke, om du er berørt. Vent, til den afklarer det eller giver dig besked.',
     noVerificada: 'Have I Been Pwned har ikke kunnet bekræfte dette databrud.',
     quePaso: 'Hvad skete der',
     datos: 'Hvilke oplysninger er ramt',

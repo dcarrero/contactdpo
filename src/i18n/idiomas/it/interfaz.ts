@@ -21,7 +21,7 @@ const it: Interfaz = {
   pie: {
     lema: 'Gratis, senza registrazione e senza conservare ciò che scrivi.',
     fuentes: 'Fonti delle violazioni',
-    aviso: 'Questi modelli sono indicativi e non sostituiscono la consulenza di un professionista legale.',
+    aviso: 'Prima di inviare un reclamo, assicurati di poterlo presentare nel tuo caso. Questo sito non offre consulenza legale e non raccomanda alcun invio: suggerisce solo che cosa potresti fare se ti riguarda.',
   },
 
   portada: {
@@ -69,6 +69,7 @@ const it: Interfaz = {
     dpdDerechos: 'E-mail per esercitare i diritti',
     dpdPostal: 'Solo per posta ordinaria',
     pendiente: 'Portata da confermare: l’organizzazione non ha ancora chiarito quali dati sono stati coinvolti.',
+    esperar: 'Per ora non ha senso inviare la lettera sulla violazione: l’organizzazione potrebbe non sapere ancora se sei coinvolto. Aspetta che lo chiarisca o che ti avvisi.',
     noVerificada: 'Have I Been Pwned non è riuscito a verificare questa violazione.',
     quePaso: 'Cosa è successo',
     datos: 'Quali dati sono stati coinvolti',

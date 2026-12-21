@@ -3416,5 +3416,24 @@
       "url": "https://www.criptonoticias.com/seguridad-bitcoin/hackean-tarjetas-gnosis-pay-datos-clientes/",
       "idioma": "es"
     }
+  ],
+  "es-kutxabank-2026-12-21": [
+    {
+      "titulo": "Crónica Vasca: Kutxabank sufre un ciberataque en ciertos servidores y formularios",
+      "url": "https://cronicavasca.elespanol.com/empresas/20261221/kutxabank-sufre-ciberataque-ciertos-servidores-formularios/1003742822538_0.html",
+      "idioma": "es"
+    },
+    {
+      "titulo": "elEconomista: la ola de ciberataques alcanza a Kutxabank",
+      "url": "https://www.eleconomista.es/banca-finanzas/noticias/14038726/12/26/la-ola-de-ciberataques-alcanza-a-kutxabank-aunque-no-a-su-web-principal.html",
+      "idioma": "es"
+    }
+  ],
+  "es-bricodepot-2026-12-21": [
+    {
+      "titulo": "BandaAncha: Brico Dépôt también avisa de una brecha de seguridad",
+      "url": "https://bandaancha.eu/foros/brico-depot-tambien-avisa-brecha-1761720",
+      "idioma": "es"
+    }
   ]
 }

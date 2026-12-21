@@ -20,7 +20,7 @@ const hu: Interfaz = {
   pie: {
     lema: 'Ingyenes, regisztráció nélkül, és nem tároljuk, amit beír.',
     fuentes: 'Az incidensek forrásai',
-    aviso: 'Ezek a minták csak tájékoztató jellegűek, és nem helyettesítik a jogi szakember tanácsát.',
+    aviso: 'Panasz küldése előtt győződjön meg arról, hogy az Ön esetében benyújthatja-e. Ez a webhely nem ad jogi tanácsot, és nem javasolja a levél elküldését: csak azt mutatja meg, mit tehetne, ha ez Önre vonatkozik.',
   },
 
   portada: {
@@ -68,6 +68,7 @@ const hu: Interfaz = {
     dpdDerechos: 'E-mail-cím a jogok gyakorlásához',
     dpdPostal: 'Csak postai úton',
     pendiente: 'Az érintett kör még nem ismert: a szervezet még nem tisztázta, mely adatokat érintette az incidens.',
+    esperar: 'Egyelőre nincs értelme elküldeni az incidensről szóló levelet: lehet, hogy a szervezet még maga sem tudja, érinti-e Önt. Várja meg, amíg tisztázza vagy értesíti Önt.',
     noVerificada: 'A Have I Been Pwned nem tudta ellenőrizni ezt az incidenst.',
     quePaso: 'Mi történt',
     datos: 'Mely adatokat érintette',

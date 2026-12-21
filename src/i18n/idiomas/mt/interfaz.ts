@@ -21,7 +21,7 @@ const mt: Interfaz = {
   pie: {
     lema: 'B’xejn, mingħajr reġistrazzjoni u mingħajr ma nżommu dak li tikteb.',
     fuentes: 'Sorsi tal-ksur',
-    aviso: 'Dawn il-mudelli huma ta’ gwida biss u ma jissostitwixxux il-parir ta’ professjonist legali.',
+    aviso: 'Qabel ma tibgħat ilment, kun żgur li tista’ tressqu fil-każ tiegħek. Dan is-sit ma jagħtix parir legali u ma jirrakkomandax li tibgħat xejn: jissuġġerixxi biss x’tista’ tagħmel jekk japplika għalik.',
   },
 
   portada: {
@@ -69,6 +69,7 @@ const mt: Interfaz = {
     dpdDerechos: 'Email biex teżerċita d-drittijiet',
     dpdPostal: 'Bil-posta biss',
     pendiente: 'Il-portata għadha trid tiġi kkonfermata: l-entità għadha ma ċċaraticx liema data intlaqtet.',
+    esperar: 'Għalissa ma jagħmilx sens li tibgħat l-ittra dwar il-ksur: l-entità forsi għadha ma tafx jekk intlaqattx. Stenna sakemm tiċċara dan jew tavżak.',
     noVerificada: 'Have I Been Pwned ma setax jivverifika dan il-ksur.',
     quePaso: 'X’ġara',
     datos: 'Liema data intlaqtet',

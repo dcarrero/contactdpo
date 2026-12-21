@@ -20,7 +20,7 @@ const fi: Interfaz = {
   pie: {
     lema: 'Maksuton, ei rekisteröitymistä, eikä kirjoittamaasi tallenneta.',
     fuentes: 'Tietoturvaloukkausten lähteet',
-    aviso: 'Nämä mallipohjat ovat suuntaa antavia eivätkä korvaa oikeudellista neuvontaa.',
+    aviso: 'Varmista ennen valituksen lähettämistä, että voit tehdä sen omassa tapauksessasi. Tämä sivusto ei anna oikeudellista neuvontaa eikä suosittele lähettämistä: se vain ehdottaa, mitä voisit tehdä, jos asia koskee sinua.',
   },
 
   portada: {
@@ -68,6 +68,7 @@ const fi: Interfaz = {
     dpdDerechos: 'Sähköposti oikeuksien käyttämiseen',
     dpdPostal: 'Vain postitse',
     pendiente: 'Laajuus selvittämättä: organisaatio ei ole vielä kertonut, mitä tietoja loukkaus koski.',
+    esperar: 'Tietoturvaloukkausta koskevaa kirjettä ei kannata vielä lähettää: organisaatio ei ehkä vielä tiedä, koskeeko asia sinua. Odota, että se selvittää asian tai ilmoittaa sinulle.',
     noVerificada: 'Have I Been Pwned ei ole pystynyt vahvistamaan tätä tietoturvaloukkausta.',
     quePaso: 'Mitä tapahtui',
     datos: 'Vaarantuneet tiedot',

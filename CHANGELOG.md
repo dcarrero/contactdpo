@@ -23,6 +23,9 @@ First version of the site, not published yet.
   JavaScript the full list and the country filter still work.
 - Indicative risk level for each breach, based on the most delicate data involved, with the criterion on the page.
   Incidents where the organisation has not said whether personal data is affected carry a notice and no risk level.
+  They also advise waiting before sending the breach letter, which is no longer the one selected by default.
+- A reminder next to the letter and in the footer: check that you are entitled to complain; the site gives no legal
+  advice and does not recommend sending anything.
 - Letter generator that runs entirely in the browser: request about a breach, right of access, right to erasure,
   reminder and complaint to the supervisory authority. It opens the person's own email, or copies or prints the text.
 - Mailboxes for data rights requests are labelled as such, not as the DPO's email. When a DPO can only be reached by post,

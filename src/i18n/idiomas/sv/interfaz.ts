@@ -21,7 +21,7 @@ const sv: Interfaz = {
   pie: {
     lema: 'Gratis, utan registrering och utan att spara det du skriver.',
     fuentes: 'Källor till dataläckorna',
-    aviso: 'Mallarna är vägledande och ersätter inte juridisk rådgivning.',
+    aviso: 'Kontrollera att du har rätt att klaga i ditt fall innan du skickar något. Webbplatsen ger inte juridisk rådgivning och rekommenderar inga utskick: den föreslår bara vad du skulle kunna göra om det gäller dig.',
   },
 
   portada: {
@@ -69,6 +69,7 @@ const sv: Interfaz = {
     dpdDerechos: 'E-post för att utöva rättigheter',
     dpdPostal: 'Endast via vanlig post',
     pendiente: 'Omfattningen är oklar: organisationen har ännu inte meddelat vilka uppgifter som har påverkats.',
+    esperar: 'Just nu är det ingen mening med att skicka brevet om incidenten: organisationen vet kanske inte ännu om du är drabbad. Vänta tills den klargör det eller meddelar dig.',
     noVerificada: 'Have I Been Pwned har inte kunnat verifiera denna dataläcka.',
     quePaso: 'Vad som hände',
     datos: 'Vilka uppgifter som påverkades',

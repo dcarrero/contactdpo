@@ -21,7 +21,7 @@ const en: Interfaz = {
   pie: {
     lema: 'Free, no sign-up, and nothing you type is stored.',
     fuentes: 'Breach sources',
-    aviso: 'These templates are for guidance only and are not a substitute for legal advice.',
+    aviso: 'Before sending a complaint, make sure you are entitled to make one in your case. This site does not give legal advice or recommend that you send anything: it only suggests what you could do if it applies to you.',
   },
 
   portada: {
@@ -69,6 +69,7 @@ const en: Interfaz = {
     dpdDerechos: 'Email for data rights requests',
     dpdPostal: 'By post only',
     pendiente: 'Scope pending: the organisation has not yet clarified which data were affected.',
+    esperar: 'For now there is no point in sending the breach letter: the organisation may not yet know whether you are affected. Wait until it clarifies this or notifies you.',
     noVerificada: 'Have I Been Pwned has not been able to verify this breach.',
     quePaso: 'What happened',
     datos: 'Data affected',

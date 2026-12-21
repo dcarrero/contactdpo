@@ -21,7 +21,7 @@ const ga: Interfaz = {
   pie: {
     lema: 'Saor in aisce, gan chlárú, agus ní stóráiltear an méid a scríobhann tú.',
     fuentes: 'Foinsí na sáruithe',
-    aviso: 'Is treoir amháin iad na teimpléid seo agus ní comhairle dlí iad.',
+    aviso: 'Sula seolann tú gearán, déan cinnte gur féidir leat é a dhéanamh i do chás féin. Ní thugann an suíomh seo comhairle dlí ná ní mholann sé aon rud a sheoladh: ní dhéanann sé ach a léiriú cad a d’fhéadfá a dhéanamh má bhaineann sé leat.',
   },
 
   portada: {
@@ -69,6 +69,7 @@ const ga: Interfaz = {
     dpdDerechos: 'Ríomhphost chun cearta a fheidhmiú',
     dpdPostal: 'Tríd an bpost amháin',
     pendiente: 'Raon le deimhniú: níor shoiléirigh an eagraíocht fós cé na sonraí a ndearnadh difear dóibh.',
+    esperar: 'Níl aon chiall leis an litir faoin sárú a sheoladh faoi láthair: b’fhéidir nach bhfuil a fhios ag an eagraíocht fós an ndearnadh difear duit. Fan go soiléireoidh sí é nó go gcuirfidh sí ar an eolas thú.',
     noVerificada: 'Níor éirigh le Have I Been Pwned an sárú seo a fhíorú.',
     quePaso: 'Cad a tharla',
     datos: 'Na sonraí a ndearnadh difear dóibh',

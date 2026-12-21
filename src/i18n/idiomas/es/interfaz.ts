@@ -21,7 +21,7 @@ const es = {
   pie: {
     lema: 'Gratis, sin registro y sin guardar lo que escribes.',
     fuentes: 'Fuentes de las brechas',
-    aviso: 'Estas plantillas son orientativas y no sustituyen el asesoramiento de un profesional del derecho.',
+    aviso: 'Antes de enviar una reclamación, asegúrate bien de que puedes presentarla en tu caso. Esta web no da asesoramiento legal ni te recomienda enviarla: solo sugiere qué podrías hacer si te corresponde.',
   },
 
   portada: {
@@ -69,6 +69,7 @@ const es = {
     dpdDerechos: 'Correo para ejercer derechos',
     dpdPostal: 'Solo por correo postal',
     pendiente: 'Alcance por confirmar: la entidad aún no ha aclarado qué datos se vieron afectados.',
+    esperar: 'Por ahora no tiene sentido enviar la reclamación por brecha: puede que la entidad aún no sepa si te afecta. Espera a que lo aclare o te avise.',
     noVerificada: 'Have I Been Pwned no ha podido verificar esta brecha.',
     quePaso: 'Qué pasó',
     datos: 'Qué datos se vieron afectados',

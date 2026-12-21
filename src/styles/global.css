@@ -219,6 +219,7 @@ p { margin: 0 0 1rem; }
 .generador-cabecera { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 0.5rem 2rem; margin-bottom: 1.5rem; }
 .generador-cabecera h2 { margin: 0; }
 .nota-privada { display: inline-flex; align-items: center; gap: 0.45rem; margin: 0; font-size: 0.9rem; color: var(--verde); background: #e8f5ec; padding: 0.45rem 0.8rem; border-radius: 999px; }
+.aviso-legal { flex-basis: 100%; margin: 0; max-width: 68ch; color: var(--apagado); font-size: 0.9rem; }
 .generador-rejilla { display: grid; gap: 2rem; grid-template-columns: minmax(0, 1fr); }
 @media (min-width: 62rem) {
   .generador-rejilla { grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); gap: 3rem; align-items: start; }

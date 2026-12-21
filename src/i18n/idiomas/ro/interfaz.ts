@@ -21,7 +21,7 @@ const ro: Interfaz = {
   pie: {
     lema: 'Gratuit, fără cont și fără să păstrăm ce scrii.',
     fuentes: 'Sursele încălcărilor de date',
-    aviso: 'Aceste modele au caracter orientativ și nu înlocuiesc consultanța unui jurist.',
+    aviso: 'Înainte de a trimite o plângere, asigură-te că o poți depune în cazul tău. Acest site nu oferă consultanță juridică și nu recomandă trimiterea: sugerează doar ce ai putea face dacă ți se aplică.',
   },
 
   portada: {
@@ -69,6 +69,7 @@ const ro: Interfaz = {
     dpdDerechos: 'E-mail pentru exercitarea drepturilor',
     dpdPostal: 'Doar prin poștă',
     pendiente: 'Amploare neconfirmată: entitatea nu a clarificat încă ce date au fost afectate.',
+    esperar: 'Deocamdată nu are sens să trimiți scrisoarea privind încălcarea: este posibil ca entitatea să nu știe încă dacă ești afectat. Așteaptă să clarifice acest lucru sau să te anunțe.',
     noVerificada: 'Have I Been Pwned nu a putut verifica această încălcare de date.',
     quePaso: 'Ce s-a întâmplat',
     datos: 'Ce date au fost afectate',

@@ -26,6 +26,8 @@ const bloques = [
   { id: 'respuesta', titulo: f.respuesta, texto: b.respuesta },
   { id: 'consejo', titulo: f.consejo, texto: b.consejo },
 ].filter((x) => x.texto)
+// La entidad aún no ha dicho qué datos hay afectados: ni se propone la carta por brecha ni conviene enviarla todavía.
+const sinConfirmar = b.pendiente && b.fuente !== 'hibp'
 const riesgo = b.riesgo ? f.riesgos[b.riesgo] : null
 ---
 
@@ -91,7 +93,7 @@ const riesgo = b.riesgo ? f.riesgos[b.riesgo] : null
       <p><a href={ruta(lang, 'como') + '#aviso'}>{d.avisoCompleto.enlace}</a></p>
 
       {b.pendiente && (
-        <p class="aviso-pendiente">{b.fuente === 'hibp' ? f.noVerificada : b.fuente === 'bonjourlafuite' ? d.blf.reivindicada : f.pendiente}</p>
+        <p class="aviso-pendiente">{b.fuente === 'hibp' ? f.noVerificada : b.fuente === 'bonjourlafuite' ? d.blf.reivindicada : f.pendiente}{sinConfirmar && ` ${f.esperar}`}</p>
       )}
       {b.sensible && <p class="aviso-pendiente">{d.blf.sensibles}</p>}
     </header>
@@ -152,5 +154,5 @@ const riesgo = b.riesgo ? f.riesgos[b.riesgo] : null
     </div>
   </div>
 
-  <Generador {lang} entidad={b.entidad} dpd={b.dpd?.correo} dpdFuente={b.dpd?.comprobado} dpdTipo={b.dpd?.tipo} dpdOrigen={b.dpd?.origen} postal={b.postal} fechaAviso={conAviso ? b.fecha : undefined} pais={b.pais} />
+  <Generador {lang} entidad={b.entidad} dpd={b.dpd?.correo} dpdFuente={b.dpd?.comprobado} dpdTipo={b.dpd?.tipo} dpdOrigen={b.dpd?.origen} postal={b.postal} fechaAviso={conAviso && !sinConfirmar ? b.fecha : undefined} pais={b.pais} {sinConfirmar} />
 </Base>

@@ -24,7 +24,7 @@ const sl: Interfaz = {
   pie: {
     lema: 'Brezplačno, brez registracije in brez shranjevanja tega, kar napišete.',
     fuentes: 'Viri o kršitvah',
-    aviso: 'Te predloge so zgolj v pomoč in ne nadomeščajo pravnega svetovanja.',
+    aviso: 'Preden pošljete pritožbo, se prepričajte, da jo v svojem primeru lahko vložite. To spletno mesto ne daje pravnih nasvetov in pošiljanja ne priporoča: le predlaga, kaj bi lahko storili, če to velja za vas.',
   },
 
   portada: {
@@ -77,6 +77,7 @@ const sl: Interfaz = {
     dpdDerechos: 'E-naslov za uveljavljanje pravic',
     dpdPostal: 'Samo po navadni pošti',
     pendiente: 'Obseg še ni potrjen: organizacija še ni pojasnila, kateri podatki so bili prizadeti.',
+    esperar: 'Za zdaj nima smisla pošiljati dopisa o kršitvi: organizacija morda še ne ve, ali vas zadeva. Počakajte, da to pojasni ali vas obvesti.',
     noVerificada: 'Have I Been Pwned te kršitve ni mogel preveriti.',
     quePaso: 'Kaj se je zgodilo',
     datos: 'Prizadeti podatki',

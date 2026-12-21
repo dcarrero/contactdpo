@@ -49,10 +49,10 @@ const IDIOMAS = {
         dudosa && 'El alcance está por confirmar.',
         `Aquí solo resumimos los hechos básicos. Los detalles están en la ficha de brechas.es${enlaces ? ' y en las demás fuentes enlazadas' : ''}.`,
       ],
-    datos: (l) =>
+    datos: (l, dudosa) =>
       l
         ? `Según la clasificación de brechas.es, el caso incluye ${l}. Puede haber otros: la entidad debe decirte cuáles son los tuyos.`
-        : 'No consta que haya documentos de identidad, contraseñas ni datos bancarios, de tarjetas, de salud o de contacto, o aún no se ha confirmado. Pregunta a la entidad qué datos tuyos están afectados.',
+        : 'No consta que haya documentos de identidad, contraseñas ni datos bancarios, de tarjetas, de salud o de contacto, o aún no se ha confirmado.' + (dudosa ? '' : ' Pregunta a la entidad qué datos tuyos están afectados.'),
     consejos: {
       salud: 'Desconfía de quien mencione tu salud para pedirte dinero o más datos, aunque conozca detalles reales.',
       tarjeta: 'Revisa los cargos de tu tarjeta y pregunta a tu banco si conviene cambiarla.',
@@ -62,6 +62,7 @@ const IDIOMAS = {
       contacto: 'Desconfía de llamadas, mensajes o correos que citen este caso o datos tuyos para pedirte claves o pagos.',
     },
     final: 'Puedes preguntar a su DPD si te afecta con el escrito de esta página.',
+    finalDudosa: 'Espera a que la entidad aclare qué ha pasado o te avise antes de reclamar.',
   },
   fr: {
     lista: new Intl.ListFormat('fr', { type: 'conjunction' }),
@@ -90,6 +91,7 @@ const IDIOMAS = {
       contacto: 'Méfiez-vous des appels, SMS ou e-mails qui citent cette fuite ou vos données pour obtenir des codes ou un paiement.',
     },
     final: 'Vous pouvez demander à son DPO si vous êtes concerné avec la lettre de cette page.',
+    finalDudosa: 'Attendez que l’organisme précise ce qui s’est passé ou vous prévienne avant de réclamer.',
   },
 }
 
@@ -106,7 +108,7 @@ export function redactar(idioma, { entidad, fecha, tipos, datos = [], dudosa = f
     resumen: nombres.length ? mayuscula(t.lista.format(nombres.slice(0, 3))) : datos.slice(0, 3).join(', ') || t.sinTipos,
     quePaso: t.quePaso({ entidad, fecha: t.fecha.format(new Date(fecha)), dudosa, enlaces, encargado, nota }).filter(Boolean).join(' '),
     // En las francesas la lista de datos ya sale en su propio bloque.
-    ...(t.datos && { datosTexto: t.datos(nombres.length ? t.lista.format(nombres) : '') }),
-    consejo: [...(consejos.length ? consejos : [t.consejos.contacto]), t.final].join(' '),
+    ...(t.datos && { datosTexto: t.datos(nombres.length ? t.lista.format(nombres) : '', dudosa) }),
+    consejo: [...(consejos.length ? consejos : [t.consejos.contacto]), dudosa ? t.finalDudosa : t.final].join(' '),
   }
 }

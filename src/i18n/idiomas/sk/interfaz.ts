@@ -20,7 +20,7 @@ const sk: Interfaz = {
   pie: {
     lema: 'Zadarmo, bez registrácie a bez ukladania toho, čo napíšete.',
     fuentes: 'Zdroje údajov o únikoch',
-    aviso: 'Tieto šablóny sú len orientačné a nenahrádzajú radu právnika.',
+    aviso: 'Skôr než sťažnosť odošlete, uistite sa, že ju vo svojom prípade môžete podať. Tento web neposkytuje právne poradenstvo a odoslanie neodporúča: iba naznačuje, čo by ste mohli urobiť, ak sa vás to týka.',
   },
 
   portada: {
@@ -68,6 +68,7 @@ const sk: Interfaz = {
     dpdDerechos: 'E-mail na uplatnenie práv',
     dpdPostal: 'Iba poštou',
     pendiente: 'Rozsah treba potvrdiť: subjekt zatiaľ neobjasnil, ktorých údajov sa únik týkal.',
+    esperar: 'Zatiaľ nemá zmysel posielať list o úniku údajov: subjekt možno ešte sám nevie, či sa vás týka. Počkajte, kým to objasní alebo vás upovedomí.',
     noVerificada: 'Have I Been Pwned tento únik nedokázal overiť.',
     quePaso: 'Čo sa stalo',
     datos: 'Ktorých údajov sa únik týkal',

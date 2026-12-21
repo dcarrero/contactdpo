@@ -11,13 +11,20 @@ const sinNulos = (o) => Object.fromEntries(Object.entries(o).filter(([, v]) => v
 // comprobado. Se marca su origen para decirlo en la página.
 const dpdDeBrechasEs = (b) =>
   b.correoIndicado ? { correo: b.correoIndicado, tipo: 'dpd', comprobado: b.url, revisado: null, origen: 'brechas.es' } : null
+const nombre = (s) => (s ?? '').trim().toLocaleLowerCase('es')
 function correoDpd(brecha, directorio) {
-  const d = directorio.find(
+  const porClave = directorio.find(
     (d) =>
       (brecha.fuente === 'brechas.es' && d.brechas_es === brecha.clave) ||
       (brecha.fuente === 'hibp' && d.hibp === brecha.clave) ||
       (brecha.dominio && d.dominio === brecha.dominio),
   )
+  // brechas.es no da el dominio: se cruza por nombre y país idénticos, y solo si no hay dos correos entre los que dudar.
+  const iguales =
+    porClave || brecha.fuente !== 'brechas.es'
+      ? []
+      : directorio.filter((d) => d.pais === brecha.pais && nombre(d.entidad) === nombre(brecha.entidad))
+  const d = porClave ?? (iguales.length === 1 ? iguales[0] : undefined)
   if (d) return { correo: d.correo, tipo: d.tipo, comprobado: d.fuente, revisado: d.revisado, origen: 'directorio' }
   return dpdDeBrechasEs(brecha)
 }
