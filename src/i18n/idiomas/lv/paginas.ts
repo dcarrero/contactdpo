@@ -149,6 +149,8 @@ const paginas: Paginas = {
     riesgos: 'Visi riska līmeņi',
     notaRiesgo: 'Risks ir orientējošs un ir atkarīgs no jutīgākajiem datiem katrā gadījumā: ļoti augsts, ja ir veselības vai citi īpaši aizsargāti dati vai pilni kartes dati; augsts, ja ir dokumentu numuri, bankas konti vai paroles; vidējs, ja ir kontaktinformācija; zems, ja ir tikai e-pasta adrese. Ja avots norāda savu riska līmeni, rādām to. Tas neliecina par to, cik cilvēku ir skarti.',
     mas: 'Rādīt vairāk',
+    filtros: 'Filtri',
+    limpiar: 'Notīrīt filtrus',
     nada: 'Šiem filtriem nekas neatbilst.',
     nota: 'Valsts noteikta pēc ieraksta vai organizācijas tīmekļa adreses. Pārkāpumi bez skaidras valsts ir sadaļā “Visas valstis”.',
   },

@@ -152,6 +152,8 @@ const paginas: Paginas = {
     riesgos: 'Alle risikoniveauer',
     notaRiesgo: 'Risikoen er vejledende og afhænger af den mest følsomme oplysning i hver sag: meget høj ved helbredsoplysninger eller andre særligt beskyttede oplysninger eller fulde kortoplysninger; høj ved id-numre, bankkonti eller adgangskoder; middel ved kontaktoplysninger; lav, hvis det kun er e-mailadressen. Hvis kilden selv angiver en risiko, viser vi den. Den siger ikke, hvor mange der er berørt.',
     mas: 'Vis flere',
+    filtros: 'Filtre',
+    limpiar: 'Ryd filtre',
     nada: 'Intet matcher disse filtre.',
     nota: 'Landet kommer fra opslaget eller fra organisationens webadresse. Brud uden et tydeligt land findes under »Alle lande«.',
   },

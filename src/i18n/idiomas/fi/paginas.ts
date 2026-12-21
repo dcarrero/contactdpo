@@ -146,6 +146,8 @@ const paginas: Paginas = {
     riesgos: 'Kaikki riskitasot',
     notaRiesgo: 'Riski on suuntaa antava ja riippuu tapauksen arkaluonteisimmasta tiedosta: erittäin suuri, jos mukana on terveystietoja tai muita erityisesti suojattuja tietoja tai täydellisiä korttitietoja; suuri, jos mukana on henkilötunnuksia, pankkitilejä tai salasanoja; kohtalainen yhteystiedoissa; pieni, jos kyse on vain sähköpostiosoitteesta. Jos lähde ilmoittaa oman riskinsä, näytämme sen. Se ei kerro, kuinka monta ihmistä asia koskee.',
     mas: 'Näytä lisää',
+    filtros: 'Suodattimet',
+    limpiar: 'Tyhjennä suodattimet',
     nada: 'Mikään ei vastaa näitä suodattimia.',
     nota: 'Maa perustuu ilmoitukseen tai organisaation verkko-osoitteeseen. Tietoturvaloukkaukset, joiden maa ei ole selvä, ovat kohdassa ”Kaikki maat”.',
   },

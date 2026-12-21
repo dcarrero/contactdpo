@@ -152,6 +152,8 @@ const paginas: Paginas = {
     riesgos: 'Sve razine rizika',
     notaRiesgo: 'Rizik je okviran i ovisi o najosjetljivijem podatku u svakom slučaju: vrlo visok kod zdravstvenih ili drugih posebno zaštićenih podataka ili potpunih podataka o kartici; visok kod brojeva dokumenata, bankovnih računa ili lozinki; srednji kod podataka za kontakt; nizak ako je riječ samo o e-pošti. Ako izvor navodi svoj rizik, prikazujemo njegov. Ne govori koliko je ljudi pogođeno.',
     mas: 'Prikaži više',
+    filtros: 'Filtri',
+    limpiar: 'Očisti filtre',
     nada: 'Ništa ne odgovara ovim filtrima.',
     nota: 'Država je preuzeta iz zapisa ili iz web-adrese organizacije. Povrede bez jasne države nalaze se pod „Sve države”.',
   },

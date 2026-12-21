@@ -151,6 +151,8 @@ const paginas = {
     riesgos: 'Todos los riesgos',
     notaRiesgo: 'El riesgo es orientativo y depende del dato más delicado de cada caso: muy alto con datos de salud u otros especialmente protegidos, o tarjetas completas; alto con DNI, cuenta bancaria o contraseñas; medio con datos de contacto; bajo si solo es el correo. Si la fuente ya indica un riesgo, mostramos el suyo. No dice cuántas personas están afectadas.',
     mas: 'Mostrar más',
+    filtros: 'Filtros',
+    limpiar: 'Limpiar filtros',
     nada: 'Nada coincide con estos filtros.',
     nota: 'El país sale de la ficha o de la dirección web de la entidad. Las brechas sin un país claro están en «Todos los países».',
   },

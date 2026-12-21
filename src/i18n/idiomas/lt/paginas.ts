@@ -152,6 +152,8 @@ const paginas: Paginas = {
     riesgos: 'Visi rizikos lygiai',
     notaRiesgo: 'Rizika yra orientacinė ir priklauso nuo jautriausių kiekvieno atvejo duomenų: labai didelė, jei yra sveikatos ar kitų ypač saugomų duomenų arba visi kortelės duomenys; didelė, jei yra dokumentų numeriai, banko sąskaitos ar slaptažodžiai; vidutinė, jei yra kontaktiniai duomenys; maža, jei tik el. pašto adresas. Jei šaltinis nurodo savo rizikos lygį, rodome jį. Tai nepasako, kiek žmonių paveikta.',
     mas: 'Rodyti daugiau',
+    filtros: 'Filtrai',
+    limpiar: 'Išvalyti filtrus',
     nada: 'Pagal šiuos filtrus nieko nerasta.',
     nota: 'Šalis nustatoma pagal įrašą arba organizacijos svetainės adresą. Pažeidimai be aiškios šalies yra skiltyje „Visos šalys“.',
   },

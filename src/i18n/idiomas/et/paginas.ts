@@ -146,6 +146,8 @@ const paginas: Paginas = {
     riesgos: 'Kõik riskitasemed',
     notaRiesgo: 'Risk on ligikaudne ja sõltub juhtumi kõige tundlikumatest andmetest: väga suur terviseandmete või muude eriliselt kaitstud andmete või täielike kaardiandmete korral; suur isikut tõendavate numbrite, pangakontode või paroolide korral; keskmine kontaktandmete korral; väike, kui tegu on ainult e-posti aadressiga. Kui allikas annab oma riskitaseme, näitame seda. See ei ütle, kui palju inimesi on mõjutatud.',
     mas: 'Näita rohkem',
+    filtros: 'Filtrid',
+    limpiar: 'Tühjenda filtrid',
     nada: 'Nende filtritega tulemusi ei ole.',
     nota: 'Riik pärineb kirjest või organisatsiooni veebiaadressist. Selge riigita lekked on jaotises „Kõik riigid“.',
   },

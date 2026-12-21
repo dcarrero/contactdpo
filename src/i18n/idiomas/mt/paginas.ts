@@ -152,6 +152,8 @@ const paginas: Paginas = {
     riesgos: 'Il-livelli kollha ta’ riskju',
     notaRiesgo: 'Ir-riskju huwa indikattiv u jiddependi mill-aktar data delikata f’kull każ: għoli ħafna għal data dwar is-saħħa jew data oħra protetta b’mod speċjali, jew dettalji sħaħ tal-karta; għoli għal numri tal-identità, kontijiet bankarji jew passwords; medju għal dettalji ta’ kuntatt; baxx jekk ikun biss l-indirizz tal-email. Jekk is-sors jagħti l-livell tar-riskju tiegħu, nuru dak. Ma jgħidx kemm-il persuna hija affettwata.',
     mas: 'Uri aktar',
+    filtros: 'Filtri',
+    limpiar: 'Neħħi l-filtri',
     nada: 'Xejn ma jaqbel ma’ dawn il-filtri.',
     nota: 'Il-pajjiż jittieħed mir-rekord jew mill-indirizz web tal-entità. Il-ksur mingħajr pajjiż ċar jinsab taħt “Il-pajjiżi kollha”.',
   },

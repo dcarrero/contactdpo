@@ -12,7 +12,6 @@ if (caja) iniciar(caja)
 function iniciar(caja: HTMLElement) {
   const uno = <T extends HTMLElement>(s: string) => caja.querySelector<T>(s)!
   const { rutaBrecha, idioma } = caja.dataset as Record<string, string>
-  const nombres = JSON.parse(caja.dataset.fuentes!) as Record<string, string>
   const botones = [...caja.querySelectorAll<HTMLButtonElement>('[data-vista]')]
   const anio = uno<HTMLSelectElement>('[data-anio]')
   const riesgo = uno<HTMLSelectElement>('[data-riesgo]')
@@ -39,7 +38,7 @@ function iniciar(caja: HTMLElement) {
   }
   const fechaCon = (fecha: string, fuente = '') => {
     const s = span('fila-fecha', d.fechaCorta(fecha))
-    if (fuente) s.append(Object.assign(document.createElement('small'), { textContent: nombres[fuente] }))
+    if (fuente) s.append(Object.assign(document.createElement('small'), { textContent: fuente }))
     return s
   }
   const etiquetas = (nivel: string, conDpd: boolean) => {
@@ -101,6 +100,9 @@ function iniciar(caja: HTMLElement) {
     uno('[data-cuenta=empresas]').textContent = d.numero(empresas.size)
     for (const b of botones) b.setAttribute('aria-pressed', String(b.dataset.vista === vista))
 
+    const activos = [anio.value, riesgo.value, dpd.checked].filter(Boolean).length
+    uno('[data-activos]').textContent = String(activos)
+    uno('[data-activos]').hidden = uno('[data-limpiar]').hidden = !activos
     estatico.hidden = !partida
     dinamico.hidden = partida
     // Las empresas, de más a menos filtraciones; a igualdad, la más reciente primero.
@@ -128,6 +130,18 @@ function iniciar(caja: HTMLElement) {
   anio.addEventListener('change', cambiar)
   riesgo.addEventListener('change', cambiar)
   dpd.addEventListener('change', cambiar)
+  const abrir = uno<HTMLButtonElement>('[data-abrir]')
+  abrir.addEventListener('click', () => {
+    const panel = uno('[data-panel]')
+    panel.hidden = !panel.hidden
+    abrir.setAttribute('aria-expanded', String(!panel.hidden))
+  })
+  uno('[data-limpiar]').addEventListener('click', () => {
+    anio.value = riesgo.value = ''
+    dpd.checked = false
+    anio.focus()
+    cambiar()
+  })
   mas.addEventListener('click', async () => {
     const antes = limite
     limite += TANDA

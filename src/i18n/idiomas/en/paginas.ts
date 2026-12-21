@@ -146,6 +146,8 @@ const paginas: Paginas = {
     riesgos: 'All risk levels',
     notaRiesgo: 'The risk is only a guide and depends on the most delicate data in each case: very high for health or other specially protected data, or full card details; high for ID numbers, bank accounts or passwords; medium for contact details; low if it is only the email address. If the source gives its own risk level, we show that one. It does not say how many people are affected.',
     mas: 'Show more',
+    filtros: 'Filters',
+    limpiar: 'Clear filters',
     nada: 'Nothing matches these filters.',
     nota: 'The country comes from the notice or from the organisation’s web address. Breaches with no clear country are under “All countries”.',
   },

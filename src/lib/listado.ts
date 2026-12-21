@@ -1,6 +1,6 @@
 /** Listado de brechas recientes y su filtro por país. Son páginas estáticas: funciona sin JavaScript. */
 import { definiciones, IDIOMA_RAIZ, ruta, type Idioma } from '../i18n'
-import { brechas, POR_PAGINA, type Brecha } from './datos'
+import { brechas, nombresFuente, POR_PAGINA, type Brecha } from './datos'
 import { PAISES_EEE, PAISES_UE } from './marcos'
 
 /** Con menos brechas que estas, la portada de un idioma enseña las de todos los países. */
@@ -30,6 +30,10 @@ export const claveEntidad = (nombre: string) => nombre.normalize('NFD').replace(
 export const cuentaEntidades = (pais: string) => new Set(lista(pais).map((b) => claveEntidad(b.entidad))).size
 export const cuenta = (pais: string) => lista(pais).length
 export const anios = [...new Set(brechas.map((b) => b.fecha.slice(0, 4)))].sort().reverse()
+
+/** Etiqueta de la fuente en el listado: las fichas propias dicen si el caso está en los avisos de INCIBE. */
+export const conIncibe = (b: Brecha) => b.fuente === 'contactdpo' && !!b.fuentes?.some((f) => f.url?.startsWith('https://www.incibe.es/'))
+export const fuenteDe = (b: Brecha) => nombresFuente[b.fuente].nombre + (conIncibe(b) ? ' · INCIBE' : '')
 
 export const resumenDe = (b: Brecha) => (b.fuente === 'hibp' ? b.datos.slice(0, 3).join(', ') : b.resumen)
 

@@ -152,6 +152,8 @@ const paginas: Paginas = {
     riesgos: 'Wszystkie poziomy ryzyka',
     notaRiesgo: 'Ryzyko jest orientacyjne i zależy od najbardziej wrażliwych danych w danej sprawie: bardzo wysokie przy danych o zdrowiu lub innych szczególnie chronionych albo pełnych danych karty; wysokie przy numerach dokumentów, kontach bankowych lub hasłach; średnie przy danych kontaktowych; niskie, gdy chodzi tylko o adres e-mail. Jeśli źródło podaje własny poziom ryzyka, pokazujemy ten poziom. Nie mówi to, ilu osób dotyczy sprawa.',
     mas: 'Pokaż więcej',
+    filtros: 'Filtry',
+    limpiar: 'Wyczyść filtry',
     nada: 'Brak wyników dla tych filtrów.',
     nota: 'Kraj pochodzi z wpisu lub z adresu strony podmiotu. Naruszenia bez jasno określonego kraju są w sekcji „Wszystkie kraje”.',
   },

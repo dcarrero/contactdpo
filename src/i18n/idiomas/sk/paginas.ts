@@ -152,6 +152,8 @@ const paginas: Paginas = {
     riesgos: 'Všetky úrovne rizika',
     notaRiesgo: 'Riziko je orientačné a závisí od najcitlivejšieho údaja v danom prípade: veľmi vysoké pri údajoch o zdraví alebo iných osobitne chránených údajoch či úplných údajoch o karte; vysoké pri číslach dokladov, bankových účtoch alebo heslách; stredné pri kontaktných údajoch; nízke, ak ide len o e-mail. Ak zdroj uvádza vlastné riziko, zobrazujeme to jeho. Nehovorí, koľkých ľudí sa prípad týka.',
     mas: 'Zobraziť ďalšie',
+    filtros: 'Filtre',
+    limpiar: 'Vymazať filtre',
     nada: 'Týmto filtrom nič nezodpovedá.',
     nota: 'Krajina vychádza zo záznamu alebo z webovej adresy subjektu. Úniky bez jasnej krajiny nájdete v časti „Všetky krajiny“.',
   },

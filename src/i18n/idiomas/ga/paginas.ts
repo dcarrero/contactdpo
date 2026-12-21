@@ -152,6 +152,8 @@ const paginas: Paginas = {
     riesgos: 'Gach leibhéal riosca',
     notaRiesgo: 'Níl sa riosca ach treoir agus braitheann sé ar na sonraí is íogaire i ngach cás: an-ard do shonraí sláinte nó sonraí eile atá faoi chosaint ar leith, nó sonraí iomlána cárta; ard d’uimhreacha aitheantais, cuntais bhainc nó pasfhocail; meánach do shonraí teagmhála; íseal mura bhfuil i gceist ach an seoladh ríomhphoist. Má thugann an fhoinse a leibhéal riosca féin, taispeánaimid é sin. Ní deir sé cé mhéad duine atá buailte.',
     mas: 'Taispeáin tuilleadh',
+    filtros: 'Scagairí',
+    limpiar: 'Glan na scagairí',
     nada: 'Níl aon rud ag teacht leis na scagairí seo.',
     nota: 'Tagann an tír ón taifead nó ó sheoladh gréasáin na heagraíochta. Tá sáruithe gan tír shoiléir faoi “Gach tír”.',
   },

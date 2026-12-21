@@ -140,6 +140,8 @@ const paginas: Paginas = {
     riesgos: 'Alle Risikostufen',
     notaRiesgo: 'Das Risiko ist nur ein Anhaltspunkt und richtet sich nach den heikelsten Daten des Falls: sehr hoch bei Gesundheits- oder anderen besonders geschützten Daten oder vollständigen Kartendaten; hoch bei Ausweisnummern, Bankkonten oder Passwörtern; mittel bei Kontaktdaten; niedrig, wenn es nur um die E-Mail-Adresse geht. Nennt die Quelle ein eigenes Risiko, zeigen wir dieses. Es sagt nichts darüber aus, wie viele Personen betroffen sind.',
     mas: 'Mehr anzeigen',
+    filtros: 'Filter',
+    limpiar: 'Filter zurücksetzen',
     nada: 'Nichts entspricht diesen Filtern.',
     nota: 'Das Land ergibt sich aus dem Eintrag oder der Webadresse der Organisation. Datenpannen ohne eindeutiges Land stehen unter „Alle Länder“.',
   },

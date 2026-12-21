@@ -152,6 +152,8 @@ const paginas: Paginas = {
     riesgos: 'Alle risiconiveaus',
     notaRiesgo: 'Het risico is indicatief en hangt af van het gevoeligste gegeven in elke zaak: zeer hoog bij gezondheidsgegevens of andere extra beschermde gegevens, of volledige kaartgegevens; hoog bij identiteitsnummers, bankrekeningen of wachtwoorden; gemiddeld bij contactgegevens; laag als het alleen om het e-mailadres gaat. Als de bron zelf een risico vermeldt, tonen we dat. Het zegt niet hoeveel mensen zijn getroffen.',
     mas: 'Meer tonen',
+    filtros: 'Filters',
+    limpiar: 'Filters wissen',
     nada: 'Niets gevonden met deze filters.',
     nota: 'Het land komt uit de vermelding of uit het webadres van de organisatie. Datalekken zonder duidelijk land staan onder ‘Alle landen’.',
   },

@@ -6,6 +6,8 @@ import { VETADAS } from './fuentes.mjs'
 
 const NUESTROS = /(^|\.)(opensecurity\.es|revistacloud\.com|cloudnews\.tech)$/
 const sitio = (url) => new URL(url).hostname.replace(/^www\./, '')
+/** Primero los medios de casa, después los comunicados oficiales y al final el resto de la prensa. */
+const orden = (x) => (NUESTROS.test(sitio(x.url)) ? 0 : x.oficial ? 1 : 2)
 const FECHA = /^\d{4}-\d{2}-\d{2}$/
 const TEXTOS = ['titulo', 'resumen', 'quePaso', 'datosTexto', 'respuesta', 'consejo']
 
@@ -32,7 +34,7 @@ export async function guardarFichas(bd, { fichas = [], dpd = [] }) {
   const ajena = fichas.find((f) => altas.has(f.id) && altas.get(f.id).fuente !== 'contactdpo')
   if (ajena) throw new Error(`El id «${ajena.id}» ya es de otra fuente`)
   await guardar(bd, 'brechas', fichas.map((f) => {
-    const fuentes = f.fuentes.map(({ titulo, url }) => ({ titulo, url })).sort((a, b) => NUESTROS.test(sitio(b.url)) - NUESTROS.test(sitio(a.url)))
+    const fuentes = [...f.fuentes].sort((a, b) => orden(a) - orden(b)).map(({ titulo, url }) => ({ titulo, url }))
     const datos = {
       sector: null, idioma: 'es', riesgo: null, pendiente: false, datos: [], afectados: null, ...f,
       fuente: 'contactdpo', clave: f.id, url: fuentes[0].url, fuentes,

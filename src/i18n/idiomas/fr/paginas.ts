@@ -140,6 +140,8 @@ const paginas: Paginas = {
     riesgos: 'Tous les niveaux de risque',
     notaRiesgo: 'Le risque est indicatif et dépend de la donnée la plus délicate de chaque cas : très élevé pour des données de santé ou d’autres données particulièrement protégées, ou des cartes bancaires complètes ; élevé pour des numéros d’identité, des comptes bancaires ou des mots de passe ; moyen pour des coordonnées ; faible s’il ne s’agit que de l’e-mail. Si la source indique déjà un risque, nous affichons le sien. Il ne dit pas combien de personnes sont touchées.',
     mas: 'Afficher plus',
+    filtros: 'Filtres',
+    limpiar: 'Effacer les filtres',
     nada: 'Aucun résultat avec ces filtres.',
     nota: 'Le pays vient de la fiche ou de l’adresse web de l’organisme. Les fuites sans pays clair figurent dans « Tous les pays ».',
   },
