@@ -4,11 +4,11 @@ import Pasos from '../../components/Pasos.astro'
 import FilaBrecha from '../../components/FilaBrecha.astro'
 import Paginacion from '../../components/Paginacion.astro'
 import { entidadesIco } from '../../lib/ico'
-import { idiomas, ruta, t, type Idioma } from '../../i18n'
+import { idiomas, ruta, t, idiomaDeParam, paramIdioma } from '../../i18n'
 import { brechas, POR_PAGINA } from '../../lib/datos'
 
-export const getStaticPaths = () => idiomas.map((lang) => ({ params: { lang } }))
-const lang = Astro.params.lang as Idioma
+export const getStaticPaths = () => idiomas.map((lang) => ({ params: { lang: paramIdioma(lang) } }))
+const lang = idiomaDeParam(Astro.params.lang)
 const d = t(lang)
 const recientes = brechas.slice(0, POR_PAGINA)
 const total = Math.ceil(brechas.length / POR_PAGINA)

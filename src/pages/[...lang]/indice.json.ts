@@ -1,8 +1,8 @@
-import { idiomas } from '../../i18n'
 import { brechas } from '../../lib/datos'
 import { entidadesIco } from '../../lib/ico'
 
-export const getStaticPaths = () => idiomas.map((lang) => ({ params: { lang } }))
+// Un solo índice, en /indice.json: es igual en todos los idiomas.
+export const getStaticPaths = () => [{ params: { lang: undefined } }]
 
 // Índice ligero del buscador: [id, entidad, dominio, fecha, fuente, tiene DPD]. Igual en todos los idiomas.
 // Las entidades del ICO no tienen ficha propia: se abren en la página de escribir con sus datos.

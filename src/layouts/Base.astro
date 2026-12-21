@@ -73,7 +73,7 @@ const enlaces = (['escribir', 'como', 'privacidad'] as const).map((p) => ({
     <meta name="description" content={descripcion} />
     <link rel="canonical" href={canonica} />
     {indexar && idiomas.map((l) => <link rel="alternate" hreflang={l} href={new URL(ruta(l, pagina, id), Astro.site)} />)}
-    {indexar && <link rel="alternate" hreflang="x-default" href={new URL('/', Astro.site)} />}
+    {indexar && <link rel="alternate" hreflang="x-default" href={new URL(ruta('en', pagina, id), Astro.site)} />}
     <link rel="icon" href="/icono.svg" type="image/svg+xml" />
     {!indexar && <meta name="robots" content="noindex" />}
     <meta name="referrer" content="no-referrer" />
@@ -162,7 +162,7 @@ const enlaces = (['escribir', 'como', 'privacidad'] as const).map((p) => ({
               <h2>{pp.idioma}</h2>
               <ul>
                 <li><a href={ruta(lang, pagina, id)} aria-current="true">{d.nombre}</a></li>
-                <li><a href="/">{d.traduccion.todos} ({idiomas.length})</a></li>
+                <li><a href="/languages/">{d.traduccion.todos} ({idiomas.length})</a></li>
               </ul>
             </div>
           </nav>

@@ -3,7 +3,7 @@ import Base from '../../layouts/Base.astro'
 import Generador from '../../components/Generador.astro'
 import Pasos from '../../components/Pasos.astro'
 import { autoridadDe } from '../../data/autoridades'
-import { idiomas, ruta, rutas, t, type Idioma } from '../../i18n'
+import { idiomas, ruta, rutas, t, idiomaDeParam, paramIdioma } from '../../i18n'
 import { sitio } from '../../data/sitio'
 import { reclamarIco, webIco } from '../../lib/ico'
 
@@ -12,11 +12,11 @@ type Tipo = 'escribir' | 'como' | 'privacidad' | 'manifiesto' | 'criterios' | 'c
 // getStaticPaths no ve las variables del resto del archivo: la lista va dentro.
 export const getStaticPaths = () =>
   idiomas.flatMap((lang) =>
-    (['escribir', 'como', 'privacidad', 'manifiesto', 'criterios', 'colaborar'] as const).map((tipo) => ({ params: { lang, pagina: rutas[lang][tipo] }, props: { tipo } })),
+    (['escribir', 'como', 'privacidad', 'manifiesto', 'criterios', 'colaborar'] as const).map((tipo) => ({ params: { lang: paramIdioma(lang), pagina: rutas[lang][tipo] }, props: { tipo } })),
   )
 
 const { tipo } = Astro.props as { tipo: Tipo }
-const lang = Astro.params.lang as Idioma
+const lang = idiomaDeParam(Astro.params.lang)
 const d = t(lang)
 const aepd = autoridadDe('ES')!
 ---

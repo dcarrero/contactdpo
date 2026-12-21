@@ -66,7 +66,7 @@ if (form) {
   })
   entrada.addEventListener('input', async () => {
     d ??= (await cargarIdioma(idioma)).textos
-    indice ??= await fetch(`/${idioma}/indice.json`).then((r) => r.json())
+    indice ??= await fetch('/indice.json').then((r) => r.json())
     pintar(entrada.value)
   })
 }

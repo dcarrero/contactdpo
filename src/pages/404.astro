@@ -2,14 +2,15 @@
 import Base from '../layouts/Base.astro'
 import { ruta, t } from '../i18n'
 
-const d = t('es')
+// La raíz es inglesa: la 404 va en inglés, con la salida en castellano debajo.
 const en = t('en')
+const es = t('es')
 ---
 
-<Base titulo={`${d.noEncontrada.titulo} · ${en.noEncontrada.titulo}`} descripcion={d.noEncontrada.h1} lang="es" pagina="inicio" indexar={false}>
+<Base titulo={`${en.noEncontrada.titulo} · ${es.noEncontrada.titulo}`} descripcion={en.noEncontrada.h1} lang="en" pagina="inicio" indexar={false}>
   <article class="texto">
-    <h1>{d.noEncontrada.h1}</h1>
-    <p><a href={ruta('es', 'inicio')}>{d.noEncontrada.volver}</a></p>
-    <p lang="en"><a href={ruta('en', 'inicio')} hreflang="en">{en.noEncontrada.h1}. {en.noEncontrada.volver}</a></p>
+    <h1>{en.noEncontrada.h1}</h1>
+    <p><a href={ruta('en', 'inicio')}>{en.noEncontrada.volver}</a></p>
+    <p lang="es"><a href={ruta('es', 'inicio')} hreflang="es">{es.noEncontrada.h1}. {es.noEncontrada.volver}</a></p>
   </article>
 </Base>

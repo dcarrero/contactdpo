@@ -1,16 +1,16 @@
 ---
 import Base from '../../../layouts/Base.astro'
 import Generador from '../../../components/Generador.astro'
-import { idiomas, nombreIdioma, ruta, rutas, t, type Idioma } from '../../../i18n'
+import { idiomas, nombreIdioma, ruta, rutas, t, idiomaDeParam, paramIdioma } from '../../../i18n'
 import { brechas, nombresFuente, type Brecha } from '../../../lib/datos'
 
 export const getStaticPaths = () =>
   idiomas.flatMap((lang) =>
-    brechas.map((b) => ({ params: { lang, seccion: rutas[lang].brecha, id: b.id }, props: { b } })),
+    brechas.map((b) => ({ params: { lang: paramIdioma(lang), seccion: rutas[lang].brecha, id: b.id }, props: { b } })),
   )
 
 const { b } = Astro.props as { b: Brecha }
-const lang = Astro.params.lang as Idioma
+const lang = idiomaDeParam(Astro.params.lang)
 const d = t(lang)
 const f = d.ficha
 const fuente = nombresFuente[b.fuente]

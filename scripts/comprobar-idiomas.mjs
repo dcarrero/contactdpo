@@ -37,6 +37,11 @@ try {
     const slugs = Object.values(def.rutas)
     for (const s of slugs) if (!/^[a-z0-9]+(-[a-z0-9]+)*$/.test(s)) mal(`ruta no válida «${s}»: solo a-z, 0-9 y guiones`)
     if (new Set(slugs).size !== slugs.length) mal('hay dos páginas con la misma ruta')
+    // El inglés vive en la raíz: sus rutas no pueden coincidir con un código de idioma ni con carpetas fijas.
+    if (codigo === 'en') {
+      const reservadas = [...Object.keys(definiciones), 'languages', 'datos', '_astro', 'indice.json']
+      for (const s of slugs) if (reservadas.includes(s)) mal(`la ruta «${s}» choca con /${s}/ en la raíz`)
+    }
 
     const propias = new Set(claves(def.textos))
     for (const k of clavesBase) if (!propias.has(k)) mal(`falta el texto ${k}`)

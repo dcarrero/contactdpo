@@ -1,5 +1,5 @@
 ---
-// Portada neutra: cada persona elige su idioma. Cloudflare no puede redirigir por idioma con _redirects.
+// Lista de los idiomas de la web, en /languages/. La portada (/) es la inglesa.
 import '@fontsource-variable/inter'
 import '@fontsource-variable/source-serif-4'
 import '../styles/global.css'
@@ -8,17 +8,15 @@ import { idiomas, ruta, t } from '../i18n'
 ---
 
 <!doctype html>
-<html lang="es">
+<html lang="en">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="color-scheme" content="light" />
-    <title>{sitio.marca} · {t('es').descriptor} · {t('en').descriptor}</title>
+    <title>{sitio.marca} · Languages · Idiomas</title>
     <meta name="description" content={`${t('es').portada.lema} ${t('en').portada.lema}`} />
     <link rel="icon" href="/icono.svg" type="image/svg+xml" />
-    {idiomas.map((l) => <link rel="alternate" hreflang={l} href={new URL(ruta(l, 'inicio'), Astro.site)} />)}
-    <link rel="alternate" hreflang="x-default" href={new URL('/', Astro.site)} />
-    <link rel="canonical" href={new URL('/', Astro.site)} />
+    <link rel="canonical" href={new URL('/languages/', Astro.site)} />
   </head>
   <body>
     <main class="envoltura elegir-idioma">

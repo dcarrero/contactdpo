@@ -31,7 +31,14 @@ export const diccionarios = Object.fromEntries(idiomas.map((c) => [c, definicion
 export const t = (lang: Idioma) => diccionarios[lang]
 export const rutas = Object.fromEntries(idiomas.map((c) => [c, definiciones[c].rutas])) as Record<string, DefinicionIdioma['rutas']>
 
+/** El inglés vive en la raíz (/, /write/…); el resto, bajo su código (/es/, /es/escribir/…). */
+export const IDIOMA_RAIZ = 'en'
+export const prefijo = (lang: Idioma) => (lang === IDIOMA_RAIZ ? '' : `/${lang}`)
+/** Para getStaticPaths de src/pages/[...lang]: el idioma raíz no lleva segmento. */
+export const paramIdioma = (lang: Idioma) => (lang === IDIOMA_RAIZ ? undefined : lang)
+export const idiomaDeParam = (p: string | undefined): Idioma => p ?? IDIOMA_RAIZ
+
 export function ruta(lang: Idioma, pagina: Pagina, id?: string) {
-  if (pagina === 'inicio') return `/${lang}/`
-  return `/${lang}/${rutas[lang][pagina]}/${id ? id + '/' : ''}`
+  if (pagina === 'inicio') return `${prefijo(lang)}/`
+  return `${prefijo(lang)}/${rutas[lang][pagina]}/${id ? id + '/' : ''}`
 }
