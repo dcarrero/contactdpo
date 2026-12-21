@@ -28,6 +28,8 @@ First version of the site, not published yet.
 - Social media image and sitemap for each language.
 - Private database for breaches, our corrections, the directory of DPO emails, authorities and message types. The site
   is still static and can be built without access to it.
+- Sources without an open licence (brechas.es and Bonjour la fuite) are off by default and cannot be published without
+  permission.
 - Checks before publishing: sources without permission, incomplete imports and a missing DPO directory stop the build.
 - Deployment script and guide for RunCloud with OpenLiteSpeed, with Cloudflare as CDN.
 - Documentation in English and Spanish, security policy and issue templates.

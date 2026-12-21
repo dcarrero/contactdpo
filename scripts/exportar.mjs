@@ -1,6 +1,7 @@
 // Escribe los JSON de src/data con los que compila Astro, a partir de la base o de las fuentes si no hay base.
 import { writeFileSync } from 'node:fs'
 import { leer } from './bd.mjs'
+import { fuentesActivas } from './fuentes.mjs'
 
 const escribir = (f, datos, sangria) =>
   writeFileSync(new URL(`../src/data/${f}`, import.meta.url), JSON.stringify(datos, null, sangria) + (sangria ? '\n' : ''))
@@ -50,11 +51,14 @@ export function escribirIco(entidades) {
   console.log(`✓ ico: ${entidades.length} entidades`)
 }
 
-export async function exportarBrechas(bd, { conBonjourlafuite = false } = {}) {
+/** `sueltas`: fichas que no se guardan en la base (Bonjour la fuite, solo en local). */
+export async function exportarBrechas(bd, sueltas = []) {
+  const fuentes = fuentesActivas().filter((f) => f !== 'bonjourlafuite')
   const filas = await leer(
     bd,
-    `SELECT id, datos FROM brechas WHERE retirada IS NULL${conBonjourlafuite ? '' : " AND fuente <> 'bonjourlafuite'"}`,
+    `SELECT id, datos FROM brechas WHERE retirada IS NULL AND fuente IN (${fuentes.map(() => '?').join(', ')})`,
     'id',
+    ...fuentes,
   )
   const cambios = Object.groupBy(await bd.consultar('SELECT brecha_id, campo, valor FROM correcciones'), (c) => c.brecha_id)
   const lista = filas
@@ -64,7 +68,7 @@ export async function exportarBrechas(bd, { conBonjourlafuite = false } = {}) {
       return b
     })
     .filter((b) => b.oculta !== true)
-  escribirBrechas(lista, await bd.consultar("SELECT * FROM dpd WHERE estado = 'comprobado' ORDER BY id"))
+  escribirBrechas([...lista, ...sueltas], await bd.consultar("SELECT * FROM dpd WHERE estado = 'comprobado' ORDER BY id"))
 }
 
 export async function exportarIco(bd) {

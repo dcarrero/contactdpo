@@ -34,8 +34,8 @@ const sl: Interfaz = {
     entradilla:
       'Poiščite organizacijo, izpolnite svoje podatke in pripravimo vam dopis za njeno pooblaščeno osebo za varstvo podatkov z navedbo zakonske podlage. Pošljete ga sami, s svojega e-poštnega naslova.',
     buscar: 'Podjetje ali organ',
-    buscarAyuda: (total: string) =>
-      `Iskanje med ${total} kršitvami iz virov brechas.es, Have I Been Pwned in britanskega ICO. Kar napišete, ne zapusti vašega brskalnika.`,
+    buscarAyuda: (total: string, conBrechasEs: boolean) =>
+      `Iskanje med ${total} kršitvami iz virov ${conBrechasEs ? 'brechas.es, ' : ''}Have I Been Pwned in britanskega ICO. Kar napišete, ne zapusti vašega brskalnika.`,
     sinResultados: 'Te organizacije nismo našli. Njeni pooblaščeni osebi lahko vseeno pišete s splošno predlogo.',
     escribirSinBrecha: 'Pišite kateri koli organizaciji',
     resultados: (n: number) => {

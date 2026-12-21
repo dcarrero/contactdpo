@@ -37,11 +37,11 @@ Los artículos citados conservan su número en el UK GDPR. Pendiente de revisió
 
 ## Fuentes de brechas
 
-`pnpm importar` descarga las fuentes y genera `src/data/brechas.json` (no se versiona):
+`pnpm importar` descarga las fuentes y genera `src/data/brechas.json` (no se versiona). Por defecto solo están activas las que tienen licencia abierta: Have I Been Pwned y el ICO. brechas.es y Bonjour la fuite necesitan permiso de su autor: se activan con `FUENTES_EXTRA=brechas.es,bonjourlafuite` en `~/.contactdpo/env`, y `pnpm build` no deja publicar con ellas hasta que `scripts/fuentes.mjs` recoja ese permiso.
 
 - [brechas.es](https://brechas.es/): registro de brechas en España. El índice sale de `/datos/registro.json` y la ficha completa (qué pasó, datos, respuesta, consejo y fuentes), de su MCP público (`search_breaches`), con pausas para respetar su límite de 30 consultas por minuto. Se guarda en `src/data/brechas-es-detalle.json`; `pnpm importar --rapido` reutiliza esa copia. Su licencia MIT cubre el código, no los datos: **se ha pedido permiso a su autor (21 de diciembre de 2026) y la web no se publicará con ellos hasta que lo dé**.
 - [Have I Been Pwned](https://haveibeenpwned.com/): lista pública de brechas, licencia CC BY 4.0 con atribución. Se omiten las brechas sensibles, de spam, inventadas o retiradas.
-- [Bonjour la fuite](https://bonjourlafuite.eu.org/) (Francia): brechas que afectan a personas en Francia, en `leaks/*.yml` de su [repositorio](https://framagit.org/aeris/bonjour-la-fuite). **Sus datos no tienen licencia**: se ha pedido permiso a su autor. Solo se importan a mano, para verlas en local: `BD=local node scripts/importar.mjs --rapido --con-bonjourlafuite`. `pnpm build` no las incluye. No se usan las fichas `untrusted` ni sus imágenes.
+- [Bonjour la fuite](https://bonjourlafuite.eu.org/) (Francia): brechas que afectan a personas en Francia, en `leaks/*.yml` de su [repositorio](https://framagit.org/aeris/bonjour-la-fuite). **Sus datos no tienen licencia**: se ha pedido permiso a su autor. No se guardan nunca en la base. No se usan las fichas `untrusted` ni sus imágenes.
 - [ICO](https://ico.org.uk/action-weve-taken/complaints-and-concerns-data-sets/self-reported-personal-data-breach-cases/) (Reino Unido): casos de brechas notificados a la autoridad británica, CSV trimestral con licencia Open Government Licence v3.0. Se leen de cy.ico.org.uk (ico.org.uk rechaza a los clientes automáticos). Solo los incidentes de ciberseguridad, agrupados por entidad, en `src/data/ico.json` (`scripts/importar-ico.mjs`). No tienen ficha propia: se sirven en trozos en `/datos/ico/<letra>.json` y se muestran en la página de escribir.
 
 ## Base de datos privada

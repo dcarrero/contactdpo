@@ -31,8 +31,8 @@ const ro: Interfaz = {
     entradilla:
       'Caută entitatea, completează-ți datele și îți pregătim scrisoarea către responsabilul cu protecția datelor, cu legea citată. O trimiți tu, de pe e-mailul tău.',
     buscar: 'Companie sau instituție',
-    buscarAyuda: (total: string) =>
-      `Printre ${total} încălcări de date din brechas.es, Have I Been Pwned și ICO britanic. Ce scrii nu iese din browserul tău.`,
+    buscarAyuda: (total: string, conBrechasEs: boolean) =>
+      `Printre ${total} încălcări de date din ${conBrechasEs ? 'brechas.es, ' : ''}Have I Been Pwned și ICO britanic. Ce scrii nu iese din browserul tău.`,
     sinResultados: 'Nu am găsit această entitate. Poți scrie totuși DPO-ului ei cu modelul general.',
     escribirSinBrecha: 'Scrie oricărei entități',
     resultados: (n: number) => (n ? `${n} ${n === 1 ? 'rezultat' : 'rezultate'}` : 'Niciun rezultat'),

@@ -30,8 +30,8 @@ const hu: Interfaz = {
     entradilla:
       'Keresse meg a szervezetet, adja meg az adatait, mi pedig elkészítjük a levelet az adatvédelmi tisztviselőjének, a jogszabályi hivatkozásokkal együtt. A levelet Ön küldi el, a saját e-mail-címéről.',
     buscar: 'Cég vagy szervezet',
-    buscarAyuda: (total: string) =>
-      `${total} incidens között keres a brechas.es, a Have I Been Pwned és a brit ICO adataiból. Amit beír, nem hagyja el a böngészőjét.`,
+    buscarAyuda: (total: string, conBrechasEs: boolean) =>
+      `${total} incidens között keres a ${conBrechasEs ? 'brechas.es, a ' : ''}Have I Been Pwned és a brit ICO adataiból. Amit beír, nem hagyja el a böngészőjét.`,
     sinResultados: 'Nem találtuk ezt a szervezetet. Az általános mintával így is írhat az adatvédelmi tisztviselőjének.',
     escribirSinBrecha: 'Írjon bármely szervezetnek',
     resultados: (n: number) => (n ? `${n} találat` : 'Nincs találat'),

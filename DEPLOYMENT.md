@@ -63,7 +63,8 @@ If the import or the build fails, RunCloud does not activate the new version and
 
 `pnpm build` does all the work: it imports brechas.es and Have I Been Pwned (`scripts/importar.mjs`) and the ICO
 (`scripts/importar-ico.mjs`), saves them in the database, checks the data (`scripts/comprobar-publicacion.mjs`) and
-builds. The check stops the deployment if data from Bonjour la fuite get in, as it has not given permission yet, if the
+builds. The check stops the deployment if there are data from a source that has not given permission yet (see
+`scripts/fuentes.mjs`; they are turned on with `FUENTES_EXTRA` in `~/.contactdpo/env`), if the
 DPO directory is missing, if a source brings far fewer entries than usual or if the brechas.es entries arrive without
 text. If a source really shrinks, adjust the minimums in `scripts/comprobar-publicacion.mjs`.
 

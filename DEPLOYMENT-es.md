@@ -64,7 +64,8 @@ Si la importación o la compilación fallan, RunCloud no activa la versión nuev
 
 `pnpm build` hace todo el trabajo: importa brechas.es y Have I Been Pwned (`scripts/importar.mjs`), el ICO
 (`scripts/importar-ico.mjs`), los guarda en la base, comprueba los datos (`scripts/comprobar-publicacion.mjs`) y compila.
-La comprobación frena el despliegue si entran datos de Bonjour la fuite, que aún no ha dado permiso, si falta el directorio de DPD, si alguna
+La comprobación frena el despliegue si hay datos de una fuente que aún no ha dado permiso (ver `scripts/fuentes.mjs`;
+se activan con `FUENTES_EXTRA` en `~/.contactdpo/env`), si falta el directorio de DPD, si alguna
 fuente trae muchas menos entradas de lo normal o si las fichas de brechas.es llegan sin texto. Si una fuente baja
 de verdad, se ajustan los mínimos en `scripts/comprobar-publicacion.mjs`.
 

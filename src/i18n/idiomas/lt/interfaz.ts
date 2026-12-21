@@ -31,8 +31,8 @@ const lt: Interfaz = {
     entradilla:
       'Suraskite organizaciją, įrašykite savo duomenis, ir mes parengsime laišką jos duomenų apsaugos pareigūnui (DAP) su nuorodomis į teisės aktus. Jį išsiunčiate patys, iš savo el. pašto.',
     buscar: 'Įmonė ar institucija',
-    buscarAyuda: (total: string) =>
-      `Paieška tarp ${total} pažeidimų iš brechas.es, Have I Been Pwned ir JK ICO. Tai, ką rašote, neišeina už jūsų naršyklės ribų.`,
+    buscarAyuda: (total: string, conBrechasEs: boolean) =>
+      `Paieška tarp ${total} pažeidimų iš ${conBrechasEs ? 'brechas.es, ' : ''}Have I Been Pwned ir JK ICO. Tai, ką rašote, neišeina už jūsų naršyklės ribų.`,
     sinResultados: 'Tokios organizacijos neradome. Vis tiek galite parašyti jos DAP pagal bendrąjį šabloną.',
     escribirSinBrecha: 'Rašyti bet kuriai organizacijai',
     resultados: (n: number) => (n ? `Rezultatų: ${n}` : 'Rezultatų nėra'),

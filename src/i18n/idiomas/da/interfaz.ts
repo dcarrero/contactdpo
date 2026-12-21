@@ -31,8 +31,8 @@ const da: Interfaz = {
     entradilla:
       'Find organisationen, udfyld dine oplysninger, så skriver vi brevet til dens databeskyttelsesrådgiver med henvisning til loven. Du sender det selv fra din egen e-mail.',
     buscar: 'Virksomhed eller organisation',
-    buscarAyuda: (total: string) =>
-      `Søg blandt ${total} databrud fra brechas.es, Have I Been Pwned og den britiske ICO. Det, du skriver, forlader ikke din browser.`,
+    buscarAyuda: (total: string, conBrechasEs: boolean) =>
+      `Søg blandt ${total} databrud fra ${conBrechasEs ? 'brechas.es, ' : ''}Have I Been Pwned og den britiske ICO. Det, du skriver, forlader ikke din browser.`,
     sinResultados: 'Vi kunne ikke finde den organisation. Du kan stadig skrive til dens DPO med den generelle skabelon.',
     escribirSinBrecha: 'Skriv til en hvilken som helst organisation',
     resultados: (n: number) => (n ? `${n} ${n === 1 ? 'resultat' : 'resultater'}` : 'Ingen resultater'),

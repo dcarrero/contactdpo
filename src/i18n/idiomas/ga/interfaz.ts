@@ -31,8 +31,8 @@ const ga: Interfaz = {
     entradilla:
       'Aimsigh an eagraíocht, líon isteach do shonraí agus ullmhóimid an litir chuig a hOifigeach Cosanta Sonraí (OCS), agus an dlí luaite inti. Seolann tú féin í, ó do ríomhphost féin.',
     buscar: 'Cuideachta nó eagraíocht',
-    buscarAyuda: (total: string) =>
-      `Cuardaigh i measc ${total} sárú ó brechas.es, Have I Been Pwned agus an ICO sa Ríocht Aontaithe. Ní fhágann an méid a scríobhann tú do bhrabhsálaí.`,
+    buscarAyuda: (total: string, conBrechasEs: boolean) =>
+      `Cuardaigh i measc ${total} sárú ó ${conBrechasEs ? 'brechas.es, ' : ''}Have I Been Pwned agus an ICO sa Ríocht Aontaithe. Ní fhágann an méid a scríobhann tú do bhrabhsálaí.`,
     sinResultados: 'Níor aimsíomar an eagraíocht sin. Is féidir leat scríobh chuig a OCS fós leis an teimpléad ginearálta.',
     escribirSinBrecha: 'Scríobh chuig aon eagraíocht',
     resultados: (n: number) => (n ? `Torthaí: ${n}` : 'Gan torthaí'),

@@ -33,6 +33,8 @@ export interface Brecha {
 
 export const brechas = fuente.brechas as Brecha[]
 export const generado = fuente.generado
+/** brechas.es se importa solo con permiso (scripts/fuentes.mjs): si no está, los textos no la nombran. */
+export const conBrechasEs = brechas.some((b) => b.fuente === 'brechas.es')
 
 export const nombresFuente: Record<Brecha['fuente'], { nombre: string; web: string; licencia?: string }> = {
   'brechas.es': { nombre: 'brechas.es', web: 'https://brechas.es/' },

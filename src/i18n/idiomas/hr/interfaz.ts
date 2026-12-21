@@ -31,8 +31,8 @@ const hr: Interfaz = {
     entradilla:
       'Pronađite organizaciju, upišite svoje podatke i pripremit ćemo dopis za njezina službenika za zaštitu podataka, s navedenim propisima. Šaljete ga sami, sa svoje adrese e-pošte.',
     buscar: 'Tvrtka ili tijelo',
-    buscarAyuda: (total: string) =>
-      `Baza sadrži ${total} povreda iz izvora brechas.es, Have I Been Pwned i britanskog ICO-a. Ono što upišete ne napušta vaš preglednik.`,
+    buscarAyuda: (total: string, conBrechasEs: boolean) =>
+      `Baza sadrži ${total} povreda iz izvora ${conBrechasEs ? 'brechas.es, ' : ''}Have I Been Pwned i britanskog ICO-a. Ono što upišete ne napušta vaš preglednik.`,
     sinResultados: 'Tu organizaciju nismo pronašli. Njezinu službeniku za zaštitu podataka svejedno možete pisati pomoću općeg predloška.',
     escribirSinBrecha: 'Pišite bilo kojoj organizaciji',
     resultados: (n: number) => {

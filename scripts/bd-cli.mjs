@@ -2,6 +2,7 @@
 // si no, o con BD=local, con .datos/contactdpo.sqlite.
 import { existsSync, readFileSync, writeFileSync } from 'node:fs'
 import { abrir, cargar, TABLAS, volcar } from './bd.mjs'
+import { fuentesActivas } from './fuentes.mjs'
 import { exportarBrechas, exportarFijos, exportarIco } from './exportar.mjs'
 
 const [orden = 'estado', ...args] = process.argv.slice(2).filter((a) => a !== '--')
@@ -15,6 +16,7 @@ const ordenes = {
   },
   async exportar(bd) {
     await exportarBrechas(bd)
+    if (fuentesActivas().includes('bonjourlafuite')) console.log('  Bonjour la fuite no está en la base: para verla, pnpm importar --rapido')
     await exportarIco(bd)
     await exportarFijos(bd)
   },

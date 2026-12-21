@@ -6,6 +6,7 @@ import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { parse as leerYaml } from 'yaml'
 import { abrirParaCompilar, leer, sincronizar } from './bd.mjs'
+import { fuentesActivas, PERMISO } from './fuentes.mjs'
 import { escribirBrechas, exportarBrechas, exportarFijos } from './exportar.mjs'
 
 const AGENTE = 'ContactDPO (importador de brechas públicas)'
@@ -146,10 +147,8 @@ async function hibp() {
 }
 
 // Bonjour la fuite (Francia): fichas en leaks/*.yml de su repositorio público de Framagit.
-// SUS DATOS NO TIENEN LICENCIA: se ha pedido permiso a su autor (20-12-2026). Solo se importan con
-// `BD=local node scripts/importar.mjs --con-bonjourlafuite`, para verlas en local; no publicar con ellos hasta que lo autorice.
+// SUS DATOS NO TIENEN LICENCIA: se ha pedido permiso a su autor (20-12-2026). Ver fuentes.mjs.
 // No se usan las fichas «untrusted» ni sus imágenes.
-const CON_BLF = process.argv.includes('--con-bonjourlafuite')
 async function bonjourLaFuite() {
   // Framagit responde 406 al fetch de Node (por las cabeceras que añade), pero no a curl.
   const dir = mkdtempSync(join(tmpdir(), 'blf-'))
@@ -202,28 +201,30 @@ async function bonjourLaFuite() {
 }
 
 const bd = await abrirParaCompilar()
-if (CON_BLF && bd?.tipo === 'central') {
-  console.error('✗ Bonjour la fuite no ha dado permiso: solo se importa en la base local (BD=local pnpm importar …).')
-  process.exit(1)
+const activas = fuentesActivas()
+const importadores = { 'brechas.es': brechasEs, hibp, bonjourlafuite: bonjourLaFuite }
+const resultados = await Promise.allSettled(activas.map((f) => importadores[f]()))
+const traidas = {}
+for (const [i, r] of resultados.entries()) {
+  if (r.status === 'fulfilled') traidas[activas[i]] = r.value
+  else console.error(`✗ ${activas[i]}: ${r.reason.message}`)
 }
-const nombres = ['brechas.es', 'hibp', ...(CON_BLF ? ['bonjourlafuite'] : [])]
-const fuentes = await Promise.allSettled([brechasEs(), hibp(), ...(CON_BLF ? [bonjourLaFuite()] : [])])
-const fallos = fuentes.filter((f) => f.status === 'rejected')
-for (const f of fallos) console.error('✗', f.reason.message)
+for (const f of Object.keys(PERMISO).filter((f) => activas.includes(f) && !PERMISO[f]))
+  console.log(`  ${f}: sin permiso para publicarla todavía; solo para verla en local.`)
 
 if (bd) {
-  // Si una fuente falla, siguen valiendo sus fichas de la base.
-  for (const [i, f] of fuentes.entries()) {
-    if (f.status === 'rejected') continue
-    const filas = f.value.map((b) => ({
+  // Si una fuente falla, siguen valiendo sus fichas de la base. Bonjour la fuite no se guarda nunca en ella.
+  const { bonjourlafuite = [], ...guardar } = traidas
+  for (const [fuente, lista] of Object.entries(guardar)) {
+    const filas = lista.map((b) => ({
       id: b.id, fuente: b.fuente, clave: b.clave, entidad: b.entidad, dominio: b.dominio ?? null, pais: b.pais, fecha: b.fecha, datos: JSON.stringify(b),
     }))
-    await sincronizar(bd, 'brechas', filas, nombres[i])
+    await sincronizar(bd, 'brechas', filas, fuente)
   }
-  await exportarBrechas(bd, { conBonjourlafuite: CON_BLF })
+  await exportarBrechas(bd, bonjourlafuite)
   await exportarFijos(bd)
 } else {
-  if (fallos.length === fuentes.length) process.exit(1)
+  if (!Object.keys(traidas).length) process.exit(1)
   console.log('  Sin base de datos: se compila con las fuentes públicas y sin el directorio de DPD.')
-  escribirBrechas(fuentes.flatMap((f) => (f.status === 'fulfilled' ? f.value : [])))
+  escribirBrechas(Object.values(traidas).flat())
 }

@@ -31,8 +31,8 @@ const mt: Interfaz = {
     entradilla:
       'Fittex l-entità, imla d-dettalji tiegħek u aħna nħejjulek l-ittra lill-Uffiċjal tal-Protezzjoni tad-Data tagħha, bil-liġi kkwotata. Tibgħatha int, mill-email tiegħek.',
     buscar: 'Kumpanija jew organizzazzjoni',
-    buscarAyuda: (total: string) =>
-      `Fost ${total} ksur minn brechas.es, Have I Been Pwned u l-ICO Brittaniku. Dak li tikteb ma joħroġx mill-browser tiegħek.`,
+    buscarAyuda: (total: string, conBrechasEs: boolean) =>
+      `Fost ${total} ksur minn ${conBrechasEs ? 'brechas.es, ' : ''}Have I Been Pwned u l-ICO Brittaniku. Dak li tikteb ma joħroġx mill-browser tiegħek.`,
     sinResultados: 'Ma sibniex din l-entità. Xorta tista’ tikteb lid-DPO tagħha bil-mudell ġenerali.',
     escribirSinBrecha: 'Ikteb lil kwalunkwe entità',
     resultados: (n: number) => (n ? `${n} ${n === 1 ? 'riżultat' : 'riżultati'}` : 'L-ebda riżultat'),

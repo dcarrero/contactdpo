@@ -30,8 +30,8 @@ const cs: Interfaz = {
     entradilla:
       'Vyhledejte subjekt, vyplňte své údaje a my vám připravíme dopis jeho pověřenci pro ochranu osobních údajů s odkazem na právní předpisy. Odešlete ho sami, ze svého e-mailu.',
     buscar: 'Firma nebo instituce',
-    buscarAyuda: (total: string) =>
-      `Mezi ${total} úniky z brechas.es, Have I Been Pwned a britského ICO. Co napíšete, neopustí váš prohlížeč.`,
+    buscarAyuda: (total: string, conBrechasEs: boolean) =>
+      `Mezi ${total} úniky z ${conBrechasEs ? 'brechas.es, ' : ''}Have I Been Pwned a britského ICO. Co napíšete, neopustí váš prohlížeč.`,
     sinResultados: 'Tento subjekt jsme nenašli. Přesto můžete jeho pověřenci napsat pomocí obecné šablony.',
     escribirSinBrecha: 'Napsat jakémukoli subjektu',
     resultados: (n: number) => (n ? `${n} ${n === 1 ? 'výsledek' : n >= 2 && n <= 4 ? 'výsledky' : 'výsledků'}` : 'Žádné výsledky'),
