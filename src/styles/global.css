@@ -44,11 +44,13 @@ a:hover { text-decoration-thickness: 2px; }
 .saltar { position: absolute; left: 1rem; top: -4rem; z-index: 10; background: var(--tinta); color: #fff; padding: 0.6rem 1rem; border-radius: var(--radio); }
 .saltar:focus { top: 1rem; }
 
-.envoltura { width: 100%; max-width: 72rem; margin-inline: auto; padding-inline: clamp(1rem, 4vw, 2rem); }
+.envoltura { display: block; width: 100%; max-width: 72rem; margin-inline: auto; padding-inline: clamp(1rem, 4vw, 2rem); }
 .envoltura.lectura { max-width: 44rem; }
 
 /* Tipografía */
-h1, h2, h3 { font-family: var(--serif); font-weight: 600; line-height: 1.15; letter-spacing: -0.015em; text-wrap: balance; }
+h1, h2, h3 { font-family: var(--serif); font-weight: 600; line-height: 1.15; letter-spacing: -0.015em; text-wrap: balance; overflow-wrap: break-word; }
+/* Palabras muy largas en finés, estonio, alemán… en pantallas estrechas. */
+@media (max-width: 40rem) { h1, h2, h3, legend, .tipo-texto, .ayuda { hyphens: auto; hyphenate-limit-chars: 14 5 5; } }
 h1 { font-size: clamp(2rem, 5.5vw, 3.25rem); margin: 0.25rem 0 1rem; }
 h2 { font-size: clamp(1.4rem, 3vw, 1.75rem); margin: 2.75rem 0 1rem; }
 h3 { font-size: 1.15rem; margin: 0 0 0.35rem; }
@@ -147,7 +149,7 @@ p { margin: 0 0 1rem; }
 .generador-cabecera { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 0.5rem 2rem; margin-bottom: 1.5rem; }
 .generador-cabecera h2 { margin: 0; }
 .nota-privada { display: inline-flex; align-items: center; gap: 0.45rem; margin: 0; font-size: 0.9rem; color: var(--verde); background: #e8f5ec; padding: 0.45rem 0.8rem; border-radius: 999px; }
-.generador-rejilla { display: grid; gap: 2rem; }
+.generador-rejilla { display: grid; gap: 2rem; grid-template-columns: minmax(0, 1fr); }
 @media (min-width: 62rem) {
   .generador-rejilla { grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); gap: 3rem; align-items: start; }
 }
@@ -168,11 +170,11 @@ legend .paso-numero, .paso-titulo .paso-numero { margin: 0; flex-shrink: 0; }
 .tipo:has(input:checked) { border-color: var(--acento); background: var(--acento-fondo); }
 .tipo:has(input:focus-visible) { outline: 3px solid var(--foco); outline-offset: 2px; }
 .tipo input { width: 1.2rem; height: 1.2rem; margin: 0.2rem 0 0; accent-color: var(--acento); flex-shrink: 0; }
-.tipo-texto { display: flex; flex-direction: column; gap: 0.15rem; }
+.tipo-texto { min-width: 0; overflow-wrap: anywhere; display: flex; flex-direction: column; gap: 0.15rem; }
 .tipo small { font-size: 0.88rem; color: var(--apagado); line-height: 1.45; }
 
-.campos { display: grid; gap: 1.1rem; }
-@media (min-width: 40rem) { .campos { grid-template-columns: 1fr 1fr; } .campos [data-destino], .campos .campo:first-child { grid-column: 1 / -1; } }
+.campos { display: grid; gap: 1.1rem; grid-template-columns: minmax(0, 1fr); }
+@media (min-width: 40rem) { .campos { grid-template-columns: repeat(2, minmax(0, 1fr)); } .campos [data-destino], .campos .campo:first-child { grid-column: 1 / -1; } }
 .campo label { display: block; font-weight: 600; font-size: 0.95rem; margin-bottom: 0.35rem; }
 input {
   font: inherit; color: inherit; width: 100%; min-height: 48px; padding: 0.7rem 0.85rem;
@@ -205,7 +207,7 @@ input[aria-invalid='true'] { border-color: var(--rojo); }
 .tipos-grupo + .tipos-grupo { margin-top: 1rem; }
 .tipos-titulo { font-size: 0.75rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.06em; color: var(--apagado); margin: 0 0 0.45rem; }
 .tipo { padding: 0.75rem 0.9rem; }
-.tarjeta-campos { padding: 1.1rem; border: 1px solid var(--linea); border-radius: 14px; background: var(--fondo-suave); display: grid; gap: 1.1rem; }
+.tarjeta-campos { padding: 1.1rem; border: 1px solid var(--linea); border-radius: 14px; background: var(--fondo-suave); display: grid; gap: 1.1rem; grid-template-columns: minmax(0, 1fr); }
 .paso-ayuda { margin: -0.5rem 0 0.75rem; }
 .campo .ayuda { margin: 0 0 0.4rem; }
 .campo .error { margin: 0.4rem 0 0; display: flex; gap: 0.35rem; align-items: center; }
@@ -217,8 +219,8 @@ input[readonly] { background: transparent; border-style: dashed; }
 .entrada-con-boton { display: flex; gap: 0.5rem; align-items: center; }
 .entrada-con-boton input { flex: 1; }
 .opcionales { border-top: 1px solid var(--linea); padding-top: 0.75rem; }
-.opcionales summary { display: inline-flex; align-items: center; gap: 0.35rem; min-height: 44px; cursor: pointer; font-weight: 600; color: var(--acento); }
-.opcionales summary::before { content: '+'; display: inline-grid; place-items: center; width: 1.3rem; height: 1.3rem; border-radius: 50%; border: 1.5px solid currentColor; font-size: 0.95rem; line-height: 1; }
+.opcionales summary { display: inline-flex; flex-wrap: wrap; max-width: 100%; overflow-wrap: anywhere; align-items: center; gap: 0.35rem; min-height: 44px; cursor: pointer; font-weight: 600; color: var(--acento); }
+.opcionales summary::before { content: '+'; flex-shrink: 0; display: inline-grid; place-items: center; width: 1.3rem; height: 1.3rem; border-radius: 50%; border: 1.5px solid currentColor; font-size: 0.95rem; line-height: 1; }
 .opcionales[open] summary::before { content: '−'; }
 .opcionales .campos { margin-top: 0.75rem; }
 
@@ -344,7 +346,7 @@ mark { background: #fff1b8; color: inherit; border-radius: 3px; padding: 0 0.15e
   .cabecera ul { gap: 0; justify-content: space-between; }
   .cabecera nav a { padding: 0 0.4rem; font-size: 0.85rem; }
   .cabecera nav .ic { display: none; }
-  .fila { grid-template-columns: 1fr auto; grid-template-areas: 'entidad flecha' 'fecha flecha' 'resumen flecha' 'etiquetas flecha'; gap: 0.1rem 0.75rem; padding: 0.85rem 0.25rem; }
+  .fila { grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: 'entidad flecha' 'fecha flecha' 'resumen flecha' 'etiquetas flecha'; gap: 0.1rem 0.75rem; padding: 0.85rem 0.25rem; }
   .fila-entidad { grid-area: entidad; }
   .fila-fecha { grid-area: fecha; }
   .fila-resumen { grid-area: resumen; white-space: normal; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; }
@@ -390,7 +392,7 @@ mark { background: #fff1b8; color: inherit; border-radius: 3px; padding: 0 0.15e
 .paginacion .boton { gap: 0.4rem; }
 .paginacion .boton .ic { width: 16px; height: 16px; }
 @media (max-width: 40rem) {
-  .paginacion { grid-template-columns: 1fr 1fr; }
+  .paginacion { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .paginacion ol { grid-column: 1 / -1; order: -1; }
   .paginacion .boton { justify-content: center; }
 }
@@ -413,10 +415,10 @@ mark { background: #fff1b8; color: inherit; border-radius: 3px; padding: 0 0.15e
 }
 .campo select:hover { border-color: var(--apagado); }
 .campo select:focus { border-color: var(--acento); outline: 3px solid rgb(31 63 174 / 0.18); outline-offset: 0; }
-.campos.campos-carta { grid-template-columns: 1fr; padding-top: 1.1rem; border-top: 1px solid var(--linea); }
+.campos.campos-carta { grid-template-columns: minmax(0, 1fr); padding-top: 1.1rem; border-top: 1px solid var(--linea); }
 
 /* Aviso de traducción hecha con IA */
-.aviso-traduccion { margin: 0; padding: 0.55rem 0; background: #fff8e6; border-bottom: 1px solid #f0dfae; font-size: 0.85rem; color: #5c4a14; }
+.aviso-traduccion { margin: 0; padding-block: 0.55rem; background: #fff8e6; border-bottom: 1px solid #f0dfae; font-size: 0.85rem; color: #5c4a14; }
 .aviso-traduccion a { color: inherit; font-weight: 600; }
 /* Con muchos idiomas, el menú se desplaza */
 .cabecera .idiomas ul { max-height: min(70vh, 30rem); overflow-y: auto; }
@@ -438,3 +440,8 @@ html { scroll-padding-top: 5.5rem; }
 a.boton-mini { text-decoration: none; }
 .acciones-texto { align-items: center; }
 .correo-contacto { user-select: all; overflow-wrap: anywhere; }
+/* Nada puede ser más ancho que su columna, tampoco una palabra larga a 320 px (WCAG 1.4.10) */
+body { overflow-wrap: break-word; }
+.pie-columnas a, .fila > *, .paginacion .boton, .campo label, .campo .ayuda { min-width: 0; overflow-wrap: anywhere; }
+.campos > *, .tarjeta-campos > *, .campo > * { min-width: 0; max-width: 100%; }
+@media (max-width: 40rem) { .pie-columnas a { hyphens: auto; } .paginacion .boton { padding-inline: 0.6rem; } }
