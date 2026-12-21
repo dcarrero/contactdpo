@@ -1,0 +1,20 @@
+{
+  // Web estática servida por Cloudflare Workers (solo archivos, sin código de servidor ni acceso a D1).
+  // La base D1 se usa al compilar, desde el equipo de quien publica: sus claves no van aquí.
+  "$schema": "./node_modules/wrangler/config-schema.json",
+  "name": "contactdpo",
+  "compatibility_date": "2026-12-21",
+  "assets": {
+    "directory": "./dist",
+    // Astro genera carpeta/index.html y las URL acaban en «/» (trailingSlash: 'always').
+    "html_handling": "force-trailing-slash",
+    "not_found_handling": "404-page"
+  },
+  // Sin dirección *.workers.dev ni vistas previas: la web solo se sirve en su dominio.
+  "workers_dev": false,
+  "preview_urls": false,
+  "routes": [
+    { "pattern": "contactdpo.com", "custom_domain": true },
+    { "pattern": "www.contactdpo.com", "custom_domain": true }
+  ]
+}
