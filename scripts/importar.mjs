@@ -5,7 +5,7 @@ import { mkdtempSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'n
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { parse as leerYaml } from 'yaml'
-import { abrirParaCompilar, sincronizar } from './bd.mjs'
+import { abrirParaCompilar, leer, sincronizar } from './bd.mjs'
 import { escribirBrechas, exportarBrechas, exportarFijos } from './exportar.mjs'
 
 const AGENTE = 'ContactDPO (importador de brechas públicas)'
@@ -25,7 +25,7 @@ async function detallesBrechasEs() {
   } catch {}
   // En un servidor recién clonado no hay copia en disco: sirven los textos de la base.
   if (bd && !Object.keys(cache).length)
-    for (const { datos } of await bd.consultar("SELECT datos FROM brechas WHERE fuente = 'brechas.es'")) {
+    for (const { datos } of await leer(bd, "SELECT datos FROM brechas WHERE fuente = 'brechas.es'", 'id')) {
       const { titulo, quePaso, datosTexto, respuesta, consejo, fuentes, url } = JSON.parse(datos)
       if (quePaso) cache[url] = { titulo, quePaso, datosTexto, respuesta, consejo, fuentes }
     }
@@ -147,7 +147,7 @@ async function hibp() {
 
 // Bonjour la fuite (Francia): fichas en leaks/*.yml de su repositorio público de Framagit.
 // SUS DATOS NO TIENEN LICENCIA: se ha pedido permiso a su autor (20-12-2026). Solo se importan con
-// `pnpm importar -- --con-bonjourlafuite`, para verlas en local; no publicar con ellos hasta que lo autorice.
+// `BD=local node scripts/importar.mjs --con-bonjourlafuite`, para verlas en local; no publicar con ellos hasta que lo autorice.
 // No se usan las fichas «untrusted» ni sus imágenes.
 const CON_BLF = process.argv.includes('--con-bonjourlafuite')
 async function bonjourLaFuite() {
@@ -202,6 +202,10 @@ async function bonjourLaFuite() {
 }
 
 const bd = await abrirParaCompilar()
+if (CON_BLF && bd?.tipo === 'central') {
+  console.error('✗ Bonjour la fuite no ha dado permiso: solo se importa en la base local (BD=local pnpm importar …).')
+  process.exit(1)
+}
 const nombres = ['brechas.es', 'hibp', ...(CON_BLF ? ['bonjourlafuite'] : [])]
 const fuentes = await Promise.allSettled([brechasEs(), hibp(), ...(CON_BLF ? [bonjourLaFuite()] : [])])
 const fallos = fuentes.filter((f) => f.status === 'rejected')

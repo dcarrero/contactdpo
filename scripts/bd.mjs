@@ -1,5 +1,6 @@
 // Acceso a la base privada. El resto de scripts solo usa lo que exporta este módulo, así que cambiar de
-// motor se hace aquí. Orden: Cloudflare D1 si hay credenciales; si no, el SQLite local; si no, sin base.
+// motor se hace aquí. Orden: la base central (Cloudflare D1) si hay credenciales; si no, el SQLite
+// local; si no, sin base. Con BD=local se usa siempre la local.
 import { existsSync, mkdirSync, readdirSync, readFileSync, renameSync, writeFileSync } from 'node:fs'
 import { homedir } from 'node:os'
 import { dirname, join } from 'node:path'
@@ -8,7 +9,7 @@ import { fileURLToPath } from 'node:url'
 const raiz = (r) => fileURLToPath(new URL(`../${r}`, import.meta.url))
 export const LOCAL = raiz('.datos/contactdpo.sqlite')
 const MIGRACIONES = raiz('bd/migraciones')
-/** Última copia de D1, fuera de la versión desplegada: si D1 no responde, se compila con ella. */
+/** Última copia de la base central, fuera de la versión desplegada: si no responde, se compila con ella. */
 const COPIA = process.env.BD_COPIA ?? join(homedir(), '.contactdpo', 'ultima-copia.json')
 export const TABLAS = { brechas: ['id'], correcciones: ['brecha_id', 'campo'], ico: ['id'], dpd: ['id'], autoridades: ['id'], tipos_mensaje: ['tipo'] }
 
@@ -23,32 +24,34 @@ async function sqlite(ruta) {
   return { tipo: 'local', consultar: async (sql, ...p) => db.prepare(sql).all(...p), ejecutar: async (sql) => db.exec(sql) }
 }
 
-function d1({ D1_CUENTA, D1_BASE, D1_TOKEN }) {
-  const url = `https://api.cloudflare.com/client/v4/accounts/${D1_CUENTA}/d1/database/${D1_BASE}/query`
+/** Base central, a través del Worker de bd/worker. */
+function central({ BD_URL, BD_CLAVE }) {
   const pedir = async (cuerpo) => {
-    const r = await fetch(url, {
+    const r = await fetch(BD_URL, {
       method: 'POST',
-      headers: { Authorization: `Bearer ${D1_TOKEN}`, 'Content-Type': 'application/json' },
+      headers: { Authorization: `Bearer ${BD_CLAVE}`, 'Content-Type': 'application/json' },
       body: JSON.stringify(cuerpo),
       signal: AbortSignal.timeout(60_000),
+      redirect: 'error',
     })
     const j = await r.json().catch(() => null)
-    if (!r.ok || !j?.success) throw new Error(`D1 respondió ${r.status}: ${j?.errors?.map((e) => e.message).join('; ') ?? 'sin detalle'}`)
-    return j.result
+    if (!r.ok || !j?.filas) throw new Error(`La base central respondió ${r.status}: ${j?.error ?? (r.status === 404 ? 'clave o dirección no válidas' : 'sin detalle')}`)
+    return j.filas
   }
   return {
-    tipo: 'D1',
-    consultar: async (sql, ...params) => (await pedir({ sql, params })).at(-1).results,
-    ejecutar: async (sql) => void (await pedir({ sql })),
+    tipo: 'central',
+    consultar: (sql, ...params) => pedir({ sql, params }),
+    // D1 prepara las sentencias de una en una. En las migraciones, cada una acaba en «;» y fin de línea.
+    ejecutar: (sql) => pedir({ lote: sql.replace(/^\s*--.*$/gm, '').split(/;[ \t]*(?:\n|$)/).map((x) => x.trim()).filter(Boolean) }),
   }
 }
 
 /** Devuelve la base, ya migrada, o null si no hay ninguna configurada. */
 export async function abrir({ crear = false } = {}) {
-  const { D1_CUENTA, D1_BASE, D1_TOKEN } = process.env
-  if (D1_TOKEN || D1_BASE || D1_CUENTA) {
-    if (!(D1_TOKEN && D1_BASE && D1_CUENTA)) throw new Error('Faltan variables de D1: hacen falta D1_CUENTA, D1_BASE y D1_TOKEN.')
-    const bd = d1(process.env)
+  const { BD, BD_URL, BD_CLAVE } = process.env
+  if (BD !== 'local' && (BD_URL || BD_CLAVE)) {
+    if (!BD_URL?.startsWith('https://') || !BD_CLAVE) throw new Error('Hacen falta BD_URL (https) y BD_CLAVE.')
+    const bd = central(process.env)
     await migrar(bd)
     return bd
   }
@@ -58,7 +61,7 @@ export async function abrir({ crear = false } = {}) {
   return bd
 }
 
-/** Como abrir(), pero si D1 falla trabaja en memoria con la última copia. Solo para compilar. */
+/** Como abrir(), pero si la central falla trabaja en memoria con la última copia. Solo para compilar. */
 export async function abrirParaCompilar() {
   try {
     return await abrir()
@@ -83,6 +86,16 @@ async function migrar(bd) {
   }
 }
 
+/** Lee una consulta larga por páginas, para no pedir al Worker megas de una vez. */
+export async function leer(bd, sql, orden, ...params) {
+  const filas = []
+  for (let n = 0; ; n += 500) {
+    const pagina = await bd.consultar(`${sql} ORDER BY ${orden} LIMIT 500 OFFSET ${n}`, ...params)
+    filas.push(...pagina)
+    if (pagina.length < 500) return filas
+  }
+}
+
 /**
  * Inserta o actualiza filas. Van en bloques como un único parámetro JSON, porque D1 admite
  * 100 parámetros por consulta y cobra cada petición en tiempo.
@@ -102,7 +115,7 @@ export async function guardar(bd, tabla, filas) {
   for (const f of filas) {
     const t = JSON.stringify(columnas.map((c) => f[c] ?? null))
     const n = Buffer.byteLength(t)
-    if (peso + n > 500_000) await enviar()
+    if (peso + n > 200_000) await enviar()
     bloque.push(t); peso += n
   }
   await enviar()
@@ -115,7 +128,7 @@ export async function guardar(bd, tabla, filas) {
 export async function sincronizar(bd, tabla, nuevas, fuente) {
   const ahora = new Date().toISOString()
   const filtro = fuente ? ' WHERE fuente = ?' : ''
-  const actuales = new Map((await bd.consultar(`SELECT * FROM ${tabla}${filtro}`, ...(fuente ? [fuente] : []))).map((f) => [f.id, f]))
+  const actuales = new Map((await leer(bd, `SELECT * FROM ${tabla}${filtro}`, 'id', ...(fuente ? [fuente] : []))).map((f) => [f.id, f]))
   const ids = new Set(nuevas.map((f) => f.id))
   const cambios = nuevas
     .filter((f) => actuales.get(f.id)?.datos !== f.datos || actuales.get(f.id).retirada)
@@ -132,15 +145,15 @@ export async function sincronizar(bd, tabla, nuevas, fuente) {
 
 export async function volcar(bd) {
   const todo = {}
-  for (const t of Object.keys(TABLAS)) todo[t] = await bd.consultar(`SELECT * FROM ${t}`)
+  for (const t of Object.keys(TABLAS)) todo[t] = await leer(bd, `SELECT * FROM ${t}`, TABLAS[t].join(', '))
   return todo
 }
 export async function cargar(bd, todo) {
   for (const t of Object.keys(TABLAS)) await guardar(bd, t, todo[t] ?? [])
 }
-/** Guarda la copia de D1 que se usará si un día no responde. */
+/** Guarda la copia de la base central que se usará si un día no responde. */
 export async function guardarCopia(bd) {
-  if (bd.tipo !== 'D1') return
+  if (bd.tipo !== 'central') return
   mkdirSync(dirname(COPIA), { recursive: true, mode: 0o700 })
   writeFileSync(`${COPIA}.nueva`, JSON.stringify(await volcar(bd)), { mode: 0o600 })
   renameSync(`${COPIA}.nueva`, COPIA)

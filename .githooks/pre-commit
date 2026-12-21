@@ -11,7 +11,7 @@ fi
 mal=0
 f=$(printf '%s\n' "$archivos" | grep -E '(^|/)(\.env(\..*)?|env|dpd\.json|volcado-.*|ultima-copia\.json)$|^\.datos/|\.(sqlite|sqlite3|db|bundle|pem|key)(-wal|-shm)?$')
 [ -n "$f" ] && { echo "✗ Estos archivos no pueden ir al repositorio:"; echo "$f"; mal=1; }
-# D1_*=valor (los ejemplos van entre < >), claves de API y claves privadas. No se imprime lo encontrado.
-n=$(printf '%s\n' "$texto" | grep -cE "D1_(TOKEN|BASE|CUENTA)[\"']?[[:space:]]*[=:][[:space:]]*[\"']?[A-Za-z0-9_-]{16,}|(Bearer|_TOKEN|_SECRET|_KEY|api_key)[\"']?[[:space:]]*[=:]?[[:space:]]*[\"']?[A-Za-z0-9_-]{32,}|cf[a-z]{2}_[A-Za-z0-9_-]{30,}|gh[pousr]_[A-Za-z0-9]{30,}|BEGIN [A-Z ]*PRIVATE KEY")
+# BD_*=valor (los ejemplos van entre < >), claves de API y claves privadas. No se imprime lo encontrado.
+n=$(printf '%s\n' "$texto" | grep -cE "(BD_CLAVE|BD_URL|CLAVE_[A-Z]+|database_id|account_id)[\"']?[[:space:]]*[=:][[:space:]]*[\"']?[A-Za-z0-9_:/.-]{16,}|(Bearer|_TOKEN|_SECRET|_KEY|api_key)[\"']?[[:space:]]*[=:]?[[:space:]]*[\"']?[A-Za-z0-9_-]{32,}|cf[a-z]{2}_[A-Za-z0-9_-]{30,}|gh[pousr]_[A-Za-z0-9]{30,}|BEGIN [A-Z ]*PRIVATE KEY")
 [ "$n" -gt 0 ] && { echo "✗ Hay $n líneas que parecen credenciales."; mal=1; }
 [ "$mal" = 0 ] || { echo "Quítalo antes de seguir. Las credenciales van en ~/.contactdpo/env."; exit 1; }

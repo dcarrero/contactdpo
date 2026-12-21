@@ -23,26 +23,26 @@ Si la importación o la compilación fallan, RunCloud no activa la versión nuev
 3. **Disco:** cada versión ocupa unos 1,5 GB entre `node_modules` y `dist`. En RunCloud, deja que guarde
    pocas versiones antiguas (2 o 3).
 
-4. **Base de datos (Cloudflare D1).** El servidor solo la usa al compilar; las visitas no la tocan.
-   1. La base ya está creada y cargada en Cloudflare, con jurisdicción de la UE. Para otra instalación:
-      `wrangler d1 create <nombre> --jurisdiction eu` (la jurisdicción no se puede cambiar después).
-   2. En *My Profile → API Tokens*, crea un token con un único permiso: *Account → D1 → Edit*.
-   3. En el servidor, como el usuario de la web, crea `~/.contactdpo/env` con permisos 600:
+4. **Base de datos (Cloudflare D1).** El servidor solo la usa al compilar; las visitas no la tocan. No se conecta con
+   un token de Cloudflare, que valdría para todas las bases de la cuenta, sino con una clave de un Worker
+   (`bd/worker/`) unido solo a esta. En el servidor, como el usuario de la web:
 
-      ```bash
-      D1_CUENTA=<id de la cuenta>
-      D1_BASE=<id de la base>
-      D1_TOKEN=<token>
-      ```
+   ```bash
+   mkdir -p -m 700 ~/.contactdpo
+   nano ~/.contactdpo/env      # BD_URL=<dirección del Worker> y BD_CLAVE=<clave del servidor>
+   chmod 600 ~/.contactdpo/env
+   ```
 
-   4. Solo si la base es nueva, carga los datos una vez desde el equipo donde está la base local: `pnpm bd volcar .datos/inicial.json`,
-      crea también ahí `~/.contactdpo/env` y ejecuta `pnpm bd cargar .datos/inicial.json`.
+   Tras cada importación se guarda una copia en `~/.contactdpo/ultima-copia.json`; si la base no responde, se compila
+   con ella.
 
    **Las credenciales no se escriben nunca en el repositorio**, ni en un `.env` del proyecto, ni en una incidencia.
-   Si alguna se filtra, se revoca en Cloudflare en ese momento: borrarla del historial no basta.
+   Si una se filtra, se cambia en el Worker: borrarla del historial no basta.
 
-   Las tablas se crean solas. Tras cada importación se guarda una copia en `~/.contactdpo/ultima-copia.json`; si D1
-   no responde, se compila con ella.
+   La configuración del Worker (`wrangler.json`) tampoco está en el repositorio. Para otra instalación:
+   `wrangler d1 create <nombre> --jurisdiction eu`, un `wrangler.json` con `main` apuntando a `bd/worker/index.js` y la base
+   unida como `BD`, y los secretos `CLAVE_EQUIPO` y `CLAVE_SERVIDOR` (32 caracteres o más). Las tablas se crean solas y
+   los datos se cargan con `pnpm bd cargar <volcado.json>`.
 
 ## 2. Aplicación web en RunCloud
 

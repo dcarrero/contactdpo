@@ -24,7 +24,7 @@ for (const [fuente, minimo] of Object.entries(minimos)) {
 // 26 fichas tenían correo del directorio en diciembre de 2026. Sin él, el despliegue no ha leído la base.
 const conDirectorio = brechas.filter((b) => b.dpd?.origen === 'directorio').length
 if (conDirectorio < 20) {
-  console.error(`✗ Solo ${conDirectorio} fichas tienen correo del directorio de DPD. ¿Están bien D1_CUENTA, D1_BASE y D1_TOKEN?`)
+  console.error(`✗ Solo ${conDirectorio} fichas tienen correo del directorio de DPD. ¿Están bien BD_URL y BD_CLAVE en ~/.contactdpo/env?`)
   process.exit(1)
 }
 const propias = brechas.filter((b) => b.fuente === 'brechas.es')

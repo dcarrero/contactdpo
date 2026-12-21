@@ -1,5 +1,6 @@
 // Escribe los JSON de src/data con los que compila Astro, a partir de la base o de las fuentes si no hay base.
 import { writeFileSync } from 'node:fs'
+import { leer } from './bd.mjs'
 
 const escribir = (f, datos, sangria) =>
   writeFileSync(new URL(`../src/data/${f}`, import.meta.url), JSON.stringify(datos, null, sangria) + (sangria ? '\n' : ''))
@@ -50,8 +51,10 @@ export function escribirIco(entidades) {
 }
 
 export async function exportarBrechas(bd, { conBonjourlafuite = false } = {}) {
-  const filas = await bd.consultar(
+  const filas = await leer(
+    bd,
     `SELECT id, datos FROM brechas WHERE retirada IS NULL${conBonjourlafuite ? '' : " AND fuente <> 'bonjourlafuite'"}`,
+    'id',
   )
   const cambios = Object.groupBy(await bd.consultar('SELECT brecha_id, campo, valor FROM correcciones'), (c) => c.brecha_id)
   const lista = filas
@@ -65,7 +68,7 @@ export async function exportarBrechas(bd, { conBonjourlafuite = false } = {}) {
 }
 
 export async function exportarIco(bd) {
-  escribirIco((await bd.consultar('SELECT datos FROM ico WHERE retirada IS NULL')).map((f) => JSON.parse(f.datos)))
+  escribirIco((await leer(bd, 'SELECT datos FROM ico WHERE retirada IS NULL', 'id')).map((f) => JSON.parse(f.datos)))
 }
 
 /** Autoridades y tipos de mensaje: son públicos y van en el repositorio, para compilar sin la base. */
