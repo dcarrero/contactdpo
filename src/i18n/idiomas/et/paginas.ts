@@ -128,7 +128,7 @@ const paginas: Paginas = {
         parrafos: ['Veebisait on avatud lähtekoodiga MIT-litsentsi alusel.'],
       },
     ],
-    acceso: 'Hoidla on veel privaatne. Kui soovid kaasa lüüa, kirjuta autorile oma GitHubi kasutajanimi ja anname sulle ligipääsu.',
+    acceso: 'Hoidla on esialgu privaatne. Anname ligipääsu pädevatele inimestele, kes soovivad aidata tõlgete, õigustekstide või koodiga, kui oleme kontrollinud, et kontakt on ehtne. Kirjuta meile, kes sa oled, milles soovid aidata ja mis on sinu GitHubi kasutajanimi.',
     contacto: 'Võta autoriga ühendust',
     repositorio: 'Vaata hoidlat',
   },

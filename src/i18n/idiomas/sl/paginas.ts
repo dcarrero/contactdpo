@@ -134,7 +134,7 @@ const paginas: Paginas = {
         parrafos: ['Spletno mesto je odprtokodno z licenco MIT.'],
       },
     ],
-    acceso: 'Repozitorij je še zaseben. Če želite sodelovati, pišite avtorju in navedite svoje uporabniško ime na GitHubu, pa vam omogočimo dostop.',
+    acceso: 'Repozitorij je za zdaj zaseben. Dostop omogočimo usposobljenim osebam, ki želijo pomagati pri prevodih, pravnih besedilih ali kodi, ko preverimo, da je stik resničen. Pišite nam, kdo ste, pri čem želite pomagati in kakšno je vaše uporabniško ime na GitHubu.',
     contacto: 'Pišite avtorju',
     repositorio: 'Oglejte si repozitorij',
   },

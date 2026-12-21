@@ -134,7 +134,7 @@ const paginas: Paginas = {
         parrafos: ['Il-websajt hija open source b’liċenzja MIT.'],
       },
     ],
-    acceso: 'Ir-repożitorju għadu privat. Jekk trid tikkontribwixxi, ikteb lill-awtur bl-isem tal-utent tiegħek fuq GitHub u nagħtuk aċċess.',
+    acceso: 'Għalissa r-repożitorju huwa privat. Nagħtu aċċess lil persuni kkwalifikati li jridu jgħinu fit-traduzzjonijiet, fit-testi legali jew fil-kodiċi, wara li nivverifikaw li l-kuntatt huwa ġenwin. Iktbilna min int, f’xiex trid tgħin u l-isem tal-utent tiegħek fuq GitHub.',
     contacto: 'Ikteb lill-awtur',
     repositorio: 'Ara r-repożitorju',
   },

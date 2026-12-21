@@ -134,7 +134,7 @@ const paginas: Paginas = {
         parrafos: ['Site-ul are cod deschis, sub licența MIT.'],
       },
     ],
-    acceso: 'Depozitul este încă privat. Dacă vrei să contribui, scrie-i autorului cu numele tău de utilizator GitHub și îți dăm acces.',
+    acceso: 'Deocamdată, depozitul este privat. Oferim acces persoanelor calificate care vor să contribuie la traduceri, texte juridice sau cod, după ce verificăm că persoana de contact este reală. Scrie-ne cine ești, cu ce vrei să ajuți și numele tău de utilizator GitHub.',
     contacto: 'Scrie-i autorului',
     repositorio: 'Vezi depozitul',
   },

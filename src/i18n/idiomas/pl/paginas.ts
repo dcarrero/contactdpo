@@ -134,7 +134,7 @@ const paginas: Paginas = {
         parrafos: ['Strona ma otwarty kod na licencji MIT.'],
       },
     ],
-    acceso: 'Repozytorium jest jeszcze prywatne. Jeśli chcesz pomóc, napisz do autora, podając swoją nazwę użytkownika GitHub, a damy Ci dostęp.',
+    acceso: 'Na razie repozytorium jest prywatne. Dajemy dostęp osobom z odpowiednimi kwalifikacjami, które chcą pomóc w tłumaczeniach, tekstach prawnych lub kodzie, po sprawdzeniu, że kontakt jest prawdziwy. Napisz do nas, kim jesteś, w czym chcesz pomóc i jaka jest Twoja nazwa użytkownika GitHub.',
     contacto: 'Napisz do autora',
     repositorio: 'Zobacz repozytorium',
   },

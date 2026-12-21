@@ -133,7 +133,7 @@ const paginas = {
         parrafos: ['La web es de código abierto con licencia MIT.'],
       },
     ],
-    acceso: 'El repositorio aún es privado. Si quieres colaborar, escribe al autor con tu usuario de GitHub y te damos acceso.',
+    acceso: 'El repositorio es privado por ahora. Damos acceso a personas cualificadas que quieran colaborar en traducciones, textos legales o código, después de comprobar que el contacto es real. Escríbenos y cuéntanos quién eres, en qué quieres ayudar y tu usuario de GitHub.',
     contacto: 'Escribir al autor',
     repositorio: 'Ver el repositorio',
   },

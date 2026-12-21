@@ -134,7 +134,7 @@ const paginas: Paginas = {
         parrafos: ['Web je open source s licenciou MIT.'],
       },
     ],
-    acceso: 'Repozitár je zatiaľ súkromný. Ak chcete prispieť, napíšte autorovi svoje používateľské meno na GitHube a dáme vám prístup.',
+    acceso: 'Repozitár je zatiaľ súkromný. Prístup dávame kvalifikovaným ľuďom, ktorí chcú pomôcť s prekladmi, právnymi textami alebo kódom, po overení, že je kontakt skutočný. Napíšte nám, kto ste, s čím chcete pomôcť a svoje používateľské meno na GitHube.',
     contacto: 'Napísať autorovi',
     repositorio: 'Zobraziť repozitár',
   },

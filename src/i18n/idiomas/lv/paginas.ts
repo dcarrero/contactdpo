@@ -131,7 +131,7 @@ const paginas: Paginas = {
         parrafos: ['Vietnei ir atvērtais pirmkods ar MIT licenci.'],
       },
     ],
-    acceso: 'Repozitorijs vēl ir privāts. Ja vēlies piedalīties, uzraksti autoram savu GitHub lietotājvārdu, un mēs tev dosim piekļuvi.',
+    acceso: 'Pagaidām repozitorijs ir privāts. Piekļuvi dodam kvalificētiem cilvēkiem, kuri vēlas palīdzēt ar tulkojumiem, juridiskiem tekstiem vai kodu, kad esam pārbaudījuši, ka saziņa ir īsta. Uzraksti mums, kas tu esi, ar ko vēlies palīdzēt un kāds ir tavs GitHub lietotājvārds.',
     contacto: 'Sazināties ar autoru',
     repositorio: 'Skatīt repozitoriju',
   },

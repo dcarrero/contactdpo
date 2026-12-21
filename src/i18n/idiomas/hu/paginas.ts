@@ -134,7 +134,7 @@ const paginas: Paginas = {
         parrafos: ['A weboldal nyílt forráskódú, MIT-licenccel.'],
       },
     ],
-    acceso: 'A tároló egyelőre privát. Ha közreműködne, írja meg a szerzőnek a GitHub-felhasználónevét, és hozzáférést adunk.',
+    acceso: 'A tároló egyelőre privát. Olyan hozzáértő személyeknek adunk hozzáférést, akik fordításokban, jogi szövegekben vagy a kódban szeretnének segíteni, miután ellenőriztük, hogy valódi kapcsolatfelvételről van szó. Írja meg nekünk, ki Ön, miben szeretne segíteni, és mi a GitHub-felhasználóneve.',
     contacto: 'Írjon a szerzőnek',
     repositorio: 'A tároló megtekintése',
   },

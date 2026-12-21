@@ -134,7 +134,7 @@ const paginas: Paginas = {
         parrafos: ['Is foinse oscailte é an suíomh faoin gceadúnas MIT.'],
       },
     ],
-    acceso: 'Tá an stór príobháideach fós. Más mian leat cuidiú, scríobh chuig an údar le d’ainm úsáideora GitHub agus tabharfaimid rochtain duit.',
+    acceso: 'Tá an stór príobháideach faoi láthair. Tugaimid rochtain do dhaoine cáilithe ar mian leo cuidiú le haistriúcháin, téacsanna dlí nó cód, tar éis dúinn a dheimhniú gur teagmháil dhílis í. Scríobh chugainn agus inis dúinn cé tú féin, cad leis ar mhaith leat cuidiú agus d’ainm úsáideora GitHub.',
     contacto: 'Scríobh chuig an údar',
     repositorio: 'Féach ar an stór',
   },

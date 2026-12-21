@@ -128,7 +128,7 @@ const paginas: Paginas = {
         parrafos: ['Sivusto on avointa lähdekoodia MIT-lisenssillä.'],
       },
     ],
-    acceso: 'Tietovarasto on vielä yksityinen. Jos haluat osallistua, lähetä tekijälle GitHub-käyttäjänimesi, niin annamme sinulle pääsyn.',
+    acceso: 'Tietovarasto on toistaiseksi yksityinen. Annamme pääsyn päteville henkilöille, jotka haluavat auttaa käännöksissä, oikeudellisissa teksteissä tai koodissa, kun olemme varmistaneet, että yhteydenotto on aito. Kirjoita meille, kuka olet, missä haluat auttaa ja mikä on GitHub-käyttäjänimesi.',
     contacto: 'Ota yhteyttä tekijään',
     repositorio: 'Näytä tietovarasto',
   },

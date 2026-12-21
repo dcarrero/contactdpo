@@ -134,7 +134,7 @@ const paginas: Paginas = {
         parrafos: ['De website is open source onder de MIT-licentie.'],
       },
     ],
-    acceso: 'De repository is nog privé. Wil je meewerken? Schrijf de auteur met je GitHub-gebruikersnaam en we geven je toegang.',
+    acceso: 'De repository is voorlopig privé. We geven toegang aan gekwalificeerde mensen die willen meewerken aan vertalingen, juridische teksten of code, nadat we hebben gecontroleerd dat het contact echt is. Schrijf ons wie je bent, waarmee je wilt helpen en wat je GitHub-gebruikersnaam is.',
     contacto: 'Schrijf de auteur',
     repositorio: 'Bekijk de repository',
   },

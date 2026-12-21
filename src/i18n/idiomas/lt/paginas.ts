@@ -134,7 +134,7 @@ const paginas: Paginas = {
         parrafos: ['Svetainė yra atvirojo kodo, licencijuota pagal MIT licenciją.'],
       },
     ],
-    acceso: 'Saugykla dar privati. Jei norite prisidėti, parašykite autoriui savo „GitHub“ naudotojo vardą ir suteiksime prieigą.',
+    acceso: 'Kol kas saugykla privati. Prieigą suteikiame kvalifikuotiems žmonėms, norintiems padėti su vertimais, teisiniais tekstais ar kodu, kai patikriname, kad kontaktas tikras. Parašykite mums, kas esate, kuo norite padėti ir koks jūsų „GitHub“ naudotojo vardas.',
     contacto: 'Parašyti autoriui',
     repositorio: 'Peržiūrėti saugyklą',
   },

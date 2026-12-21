@@ -134,7 +134,7 @@ const paginas: Paginas = {
         parrafos: ['Webbplatsen är öppen källkod under MIT-licensen.'],
       },
     ],
-    acceso: 'Kodförrådet är fortfarande privat. Vill du bidra, skriv till upphovspersonen med ditt GitHub-användarnamn så ger vi dig åtkomst.',
+    acceso: 'Kodförrådet är privat tills vidare. Vi ger åtkomst till kvalificerade personer som vill bidra med översättningar, juridiska texter eller kod, efter att vi har kontrollerat att kontakten är äkta. Skriv till oss och berätta vem du är, vad du vill hjälpa till med och ditt GitHub-användarnamn.',
     contacto: 'Skriv till upphovspersonen',
     repositorio: 'Visa kodförrådet',
   },
