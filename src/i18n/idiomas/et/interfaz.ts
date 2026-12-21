@@ -78,6 +78,7 @@ const et: Interfaz = {
     textoEn: (idioma: string) => `Tekst keeles: ${idioma}, nii nagu allikas selle avaldas.`,
     /** Fichas escritas por nosotros. */
     textoPropio: (idioma: string, revisado: string) => `Tekst keeles: ${idioma}. Selle kirjutas ContactDPO viidatud allikate põhjal. Viimati üle vaadatud: ${revisado}.`,
+    textoGenerado: (idioma: string, fuente: string) => `Tekst keeles: ${idioma}. Selle koostas ContactDPO automaatselt allika ${fuente} kogutud faktide põhjal.`,
   },
 
   escribir: {

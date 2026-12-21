@@ -50,16 +50,18 @@ const paginas: Paginas = {
         h2: 'De onde vêm as violações de dados',
         parrafos: [
           'ContactDPO: fichas próprias sobre casos em Espanha, escritas por nós a partir de comunicados oficiais e da imprensa, com ligação a cada fonte. Nunca usamos as listas de vítimas publicadas por criminosos. Quando existem, aparecem primeiro os artigos de opensecurity.es, revistacloud.com e cloudnews.tech, meios do mesmo responsável que este site.',
-          'brechas.es: registo editorial de violações de dados que afetam pessoas em Espanha, com as respetivas fontes. Usamos o seu índice público e as fichas do seu servidor MCP público, e incluímos sempre uma ligação para a ficha original.',
+          'brechas.es: registo editorial de violações de dados que afetam pessoas em Espanha. Usamos apenas factos (entidade, data e tipos de dados) e ligações; o texto é nosso e citamos sempre a ficha original.',
+          'Bonjour la fuite: registo colaborativo de violações de dados que afetam pessoas em França, com licença MIT. Usamos os seus dados e ligações; o texto é nosso e citamos sempre a ficha original.',
           'Have I Been Pwned: lista pública de fugas de dados de todo o mundo, com licença CC BY 4.0. Excluímos as que assinala como sensíveis, as listas de spam, as inventadas e as retiradas.',
           'As fontes são atualizadas sempre que é publicada uma nova versão do site.',
+          'Nem estes projetos nem a ContactDPO são um canal oficial para notificar violações de dados: isso faz-se junto da autoridade de proteção de dados.',
         ],
       },
       {
         id: 'idioma',
         h2: 'Idioma dos textos',
         parrafos: [
-          'Os textos de cada violação de dados são apresentados tal como a fonte os publica, sem tradução, e indica-se em que idioma estão. As páginas e os modelos estão traduzidos.',
+          'Os textos do Have I Been Pwned são apresentados tal como publicados. Os restantes são escritos pela ContactDPO ou gerados automaticamente a partir dos factos de cada caso. Não são traduzidos e indica-se em que idioma estão. As páginas e os modelos estão traduzidos.',
         ],
       },
       {

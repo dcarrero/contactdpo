@@ -50,16 +50,18 @@ const paginas: Paginas = {
         h2: 'Mistä tietoturvaloukkaukset ovat peräisin',
         parrafos: [
           'ContactDPO: omat kuvauksemme Espanjassa sattuneista tapauksista, kirjoitettu virallisten tiedotteiden ja lehdistön perusteella ja linkitetty jokaiseen lähteeseen. Emme koskaan käytä rikollisten julkaisemia uhrilistoja. Jos saatavilla on artikkeleita julkaisuista opensecurity.es, revistacloud.com ja cloudnews.tech, ne näytetään ensin; niistä vastaa sama henkilö kuin tästä sivustosta.',
-          'brechas.es: toimitettu rekisteri Espanjassa asuviin ihmisiin vaikuttavista tietoturvaloukkauksista lähteineen. Käytämme sen julkista hakemistoa ja sen julkisen MCP-palvelimen ilmoituksia, ja linkitämme aina alkuperäiseen ilmoitukseen.',
+          'brechas.es: toimitettu rekisteri Espanjassa asuviin ihmisiin vaikuttavista tietoturvaloukkauksista. Käytämme siitä vain tosiasioita (organisaatio, päivämäärä ja tietotyypit) ja linkkejä; teksti on omaamme, ja viittaamme aina alkuperäiseen ilmoitukseen.',
+          'Bonjour la fuite: yhteisöllinen rekisteri Ranskassa asuviin ihmisiin vaikuttavista tietoturvaloukkauksista, MIT-lisenssillä. Käytämme sen tietoja ja linkkejä; teksti on omaamme, ja viittaamme aina alkuperäiseen ilmoitukseen.',
           'Have I Been Pwned: julkinen luettelo tietovuodoista eri puolilta maailmaa, lisenssillä CC BY 4.0. Jätämme pois ne, jotka se merkitsee arkaluonteisiksi, roskapostilistat sekä keksityt ja poistetut tietovuodot.',
           'Lähteet päivitetään aina, kun sivustosta julkaistaan uusi versio.',
+          'Nämä hankkeet ja ContactDPO eivät ole virallisia kanavia tietoturvaloukkauksista ilmoittamiseen: ilmoitus tehdään tietosuojaviranomaiselle.',
         ],
       },
       {
         id: 'idioma',
         h2: 'Tekstien kieli',
         parrafos: [
-          'Kunkin tietoturvaloukkauksen teksti näytetään sellaisena kuin lähde sen julkaisi, kääntämättä, ja sen kieli ilmoitetaan. Sivut ja mallipohjat on käännetty.',
+          'Have I Been Pwned -palvelun tekstit näytetään sellaisina kuin ne on julkaistu. Muut tekstit on kirjoittanut ContactDPO, tai ne on luotu automaattisesti kunkin tapauksen tietojen perusteella. Niitä ei käännetä, ja niiden kieli ilmoitetaan. Sivut ja mallipohjat on käännetty.',
         ],
       },
       {

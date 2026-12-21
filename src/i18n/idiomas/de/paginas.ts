@@ -50,15 +50,19 @@ const paginas: Paginas = {
         h2: 'Woher die Datenpannen stammen',
         parrafos: [
           'ContactDPO: eigene Einträge zu Fällen in Spanien, von uns anhand offizieller Mitteilungen und der Presse verfasst, mit Link zu jeder Quelle. Von Kriminellen veröffentlichte Opferlisten verwenden wir nie. Sofern vorhanden, stehen Artikel von opensecurity.es, revistacloud.com und cloudnews.tech an erster Stelle; diese Medien haben denselben Betreiber wie diese Website.',
-          'brechas.es: ein redaktionelles Register von Datenpannen, die Menschen in Spanien betreffen, mit Quellen. Wir nutzen seinen öffentlichen Index und die Einträge seines öffentlichen MCP-Servers und verlinken immer auf den Originaleintrag.',
+          'brechas.es: ein redaktionelles Register von Datenpannen, die Menschen in Spanien betreffen. Wir übernehmen nur Fakten (Organisation, Datum und Datenarten) und Links; der Text ist von uns, und wir nennen immer den Originaleintrag.',
+          'Bonjour la fuite: ein gemeinschaftliches Register von Datenpannen, die Menschen in Frankreich betreffen, unter MIT-Lizenz. Wir übernehmen Daten und Links; der Text ist von uns, und wir nennen immer den Originaleintrag.',
           'Have I Been Pwned: eine öffentliche Liste von Datenpannen weltweit unter der Lizenz CC BY 4.0. Wir lassen als sensibel markierte Einträge, Spam-Listen sowie erfundene und zurückgezogene Datenpannen weg.',
           'Die Quellen werden bei jeder neuen Version der Website aktualisiert.',
+          'Weder diese Projekte noch ContactDPO sind eine offizielle Stelle für die Meldung von Datenpannen: Dafür ist die Datenschutzaufsichtsbehörde zuständig.',
         ],
       },
       {
         id: 'idioma',
         h2: 'Sprache der Texte',
-        parrafos: ['Der Text jeder Datenpanne wird so angezeigt, wie die Quelle ihn veröffentlicht, unübersetzt und mit Angabe der Sprache. Die Seiten und Vorlagen sind übersetzt.'],
+        parrafos: [
+          'Die Texte von Have I Been Pwned werden so angezeigt, wie sie veröffentlicht wurden. Die übrigen schreibt ContactDPO, oder sie werden automatisch aus den Fakten des jeweiligen Falls erstellt. Sie werden nicht übersetzt, und ihre Sprache wird angegeben. Die Seiten und Vorlagen sind übersetzt.',
+        ],
       },
       {
         id: 'dpd',

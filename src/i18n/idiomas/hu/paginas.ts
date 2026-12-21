@@ -50,16 +50,18 @@ const paginas: Paginas = {
         h2: 'Honnan származnak az incidensek',
         parrafos: [
           'ContactDPO: saját leírások spanyolországi esetekről, amelyeket hivatalos közlemények és sajtóhírek alapján írunk, minden forrásra mutató hivatkozással. A bűnözők által közzétett áldozatlistákat soha nem használjuk. Ha vannak ilyenek, elsőként a következő oldalak cikkei szerepelnek: opensecurity.es, revistacloud.com és cloudnews.tech. Ezeket ugyanaz működteti, mint ezt a weboldalt.',
-          'brechas.es: a Spanyolországban élőket érintő incidensek szerkesztett nyilvántartása, forrásokkal. A nyilvános jegyzékét és a nyilvános MCP-szerverének adatlapjait használjuk, és mindig az eredeti adatlapra hivatkozunk.',
+          'brechas.es: a Spanyolországban élőket érintő incidensek szerkesztett nyilvántartása. Csak tényeket (szervezet, dátum és adattípusok) és hivatkozásokat veszünk át; a szöveg a miénk, és mindig megjelöljük az eredeti adatlapot.',
+          'Bonjour la fuite: a Franciaországban élőket érintő incidensek közösségi nyilvántartása, MIT-licenccel. Az adatait és a hivatkozásait vesszük át; a szöveg a miénk, és mindig megjelöljük az eredeti adatlapot.',
           'Have I Been Pwned: a világ adatszivárgásainak nyilvános listája, CC BY 4.0 licenccel. Kihagyjuk azokat, amelyeket érzékenynek jelöl, valamint a spamlistákat, a kitalált és a visszavont eseteket.',
           'A források a weboldal minden új verziójának közzétételekor frissülnek.',
+          'Sem ezek a projektek, sem a ContactDPO nem hivatalos csatorna az incidensek bejelentésére: azt az adatvédelmi hatóságnál kell megtenni.',
         ],
       },
       {
         id: 'idioma',
         h2: 'A szövegek nyelve',
         parrafos: [
-          'Az egyes incidensek szövegei úgy jelennek meg, ahogyan a forrásuk közzétette, fordítás nélkül, a nyelvük feltüntetésével. Az oldalak és a minták le vannak fordítva.',
+          'A Have I Been Pwned szövegei a közzétett formában jelennek meg. A többit a ContactDPO írja, vagy automatikusan készülnek az adott eset tényei alapján. Nem fordítjuk le őket, és feltüntetjük a nyelvüket. Az oldalak és a minták le vannak fordítva.',
         ],
       },
       {

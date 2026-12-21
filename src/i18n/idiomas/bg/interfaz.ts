@@ -79,6 +79,7 @@ const bg: Interfaz = {
     textoEn: (idioma: string) => `Текст на оригиналния език (${idioma}), както е публикуван от източника.`,
     /** Fichas escritas por nosotros. */
     textoPropio: (idioma: string, revisado: string) => `Текст на език: ${idioma}, написан от ContactDPO въз основа на посочените източници. Последна проверка: ${revisado}.`,
+    textoGenerado: (idioma: string, fuente: string) => `Текст на език: ${idioma}, създаден от ContactDPO въз основа на фактите, събрани от ${fuente}.`,
   },
 
   escribir: {

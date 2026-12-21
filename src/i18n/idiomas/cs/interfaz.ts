@@ -78,6 +78,7 @@ const cs: Interfaz = {
     textoEn: (idioma: string) => `Text v jazyce: ${idioma}, tak jak ho zveřejnil zdroj.`,
     /** Fichas escritas por nosotros. */
     textoPropio: (idioma: string, revisado: string) => `Text v jazyce: ${idioma}, napsaný ContactDPO podle uvedených zdrojů. Poslední kontrola: ${revisado}.`,
+    textoGenerado: (idioma: string, fuente: string) => `Text v jazyce: ${idioma}, vytvořený ContactDPO z faktů, které eviduje ${fuente}.`,
   },
 
   escribir: {

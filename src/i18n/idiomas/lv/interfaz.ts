@@ -81,6 +81,7 @@ const lv: Interfaz = {
     textoEn: (idioma: string) => `Teksts valodā: ${idioma}, tāds, kādu to publicējis avots.`,
     /** Fichas escritas por nosotros. */
     textoPropio: (idioma: string, revisado: string) => `Teksts valodā: ${idioma}. To uzrakstīja ContactDPO, izmantojot norādītos avotus. Pēdējā pārbaude: ${revisado}.`,
+    textoGenerado: (idioma: string, fuente: string) => `Teksts valodā: ${idioma}. To izveidoja ContactDPO, izmantojot ${fuente} apkopotos faktus.`,
   },
 
   escribir: {

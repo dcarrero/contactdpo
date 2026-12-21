@@ -50,16 +50,18 @@ const paginas: Paginas = {
         h2: 'Waar de datalekken vandaan komen',
         parrafos: [
           'ContactDPO: eigen beschrijvingen van gevallen in Spanje, door ons geschreven op basis van officiële verklaringen en de pers, met een link naar elke bron. We gebruiken nooit de slachtofferlijsten die criminelen publiceren. Als ze er zijn, staan artikelen van opensecurity.es, revistacloud.com en cloudnews.tech bovenaan; deze media hebben dezelfde beheerder als deze website.',
-          'brechas.es: een redactioneel overzicht van datalekken die mensen in Spanje treffen, met bronvermelding. We gebruiken de openbare index en de meldingen van de openbare MCP-server, en verwijzen altijd naar de oorspronkelijke melding.',
+          'brechas.es: een redactioneel overzicht van datalekken die mensen in Spanje treffen. We nemen alleen feiten (organisatie, datum en soorten gegevens) en links over; de tekst is van ons en we vermelden altijd de oorspronkelijke melding.',
+          'Bonjour la fuite: een gezamenlijk bijgehouden overzicht van datalekken die mensen in Frankrijk treffen, onder de MIT-licentie. We nemen de gegevens en links over; de tekst is van ons en we vermelden altijd de oorspronkelijke melding.',
           'Have I Been Pwned: een openbare lijst van datalekken wereldwijd, met een CC BY 4.0-licentie. We laten de lekken weg die als gevoelig zijn gemarkeerd, spamlijsten, verzonnen en ingetrokken lekken.',
           'De bronnen worden bijgewerkt telkens wanneer er een nieuwe versie van de website wordt gepubliceerd.',
+          'Deze projecten en ContactDPO zijn geen officieel kanaal om datalekken te melden: dat doe je bij de gegevensbeschermingsautoriteit.',
         ],
       },
       {
         id: 'idioma',
         h2: 'Taal van de teksten',
         parrafos: [
-          'De teksten over elk datalek worden getoond zoals de bron ze publiceert, zonder vertaling, met vermelding van de taal. De pagina’s en de voorbeeldbrieven zijn wel vertaald.',
+          'De teksten van Have I Been Pwned worden getoond zoals ze zijn gepubliceerd. De andere zijn door ContactDPO geschreven of automatisch gegenereerd op basis van de feiten van elk geval. Ze worden niet vertaald en de taal wordt vermeld. De pagina’s en de voorbeeldbrieven zijn wel vertaald.',
         ],
       },
       {

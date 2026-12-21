@@ -50,15 +50,19 @@ const paginas: Paginas = {
         h2: 'D’où viennent les fuites',
         parrafos: [
           'ContactDPO : nos propres fiches sur des cas en Espagne, rédigées à partir de communiqués officiels et de la presse, avec un lien vers chaque source. Nous n’utilisons jamais les listes de victimes publiées par les criminels. Lorsqu’ils existent, les articles de opensecurity.es, revistacloud.com et cloudnews.tech figurent en premier ; ces médias ont le même responsable que ce site.',
-          'brechas.es : registre éditorial des fuites touchant des personnes en Espagne, avec leurs sources. Nous utilisons son index public et les fiches de son serveur MCP public, avec toujours un lien vers la fiche d’origine.',
+          'brechas.es : registre éditorial des fuites touchant des personnes en Espagne. Nous n’en reprenons que des faits (organisme, date et types de données) et des liens ; le texte est de nous et nous citons toujours la fiche d’origine.',
+          'Bonjour la fuite : registre collaboratif des fuites touchant des personnes en France, sous licence MIT. Nous en reprenons les données et les liens ; le texte est de nous et nous citons toujours la fiche d’origine.',
           'Have I Been Pwned : liste publique de fuites dans le monde entier, sous licence CC BY 4.0. Nous excluons celles qu’il signale comme sensibles, les listes de spam, les fuites inventées et retirées.',
           'Les sources sont mises à jour à chaque publication d’une nouvelle version du site.',
+          'Ni ces projets ni ContactDPO ne sont un canal officiel pour notifier une violation : cela se fait auprès de l’autorité de protection des données.',
         ],
       },
       {
         id: 'idioma',
         h2: 'Langue des textes',
-        parrafos: ['Le texte de chaque fuite s’affiche tel que publié par sa source, sans traduction, avec l’indication de sa langue. Les pages et les modèles, eux, sont traduits.'],
+        parrafos: [
+          'Les textes de Have I Been Pwned sont affichés tels que publiés. Les autres sont rédigés par ContactDPO ou générés automatiquement à partir des faits de chaque cas. Ils ne sont pas traduits et leur langue est indiquée. Les pages et les modèles, eux, sont traduits.',
+        ],
       },
       {
         id: 'dpd',

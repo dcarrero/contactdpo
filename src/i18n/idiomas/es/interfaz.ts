@@ -80,6 +80,8 @@ const es = {
     textoEn: (idioma: string): string => `Texto en ${idioma}, tal como lo publica la fuente.`,
     /** Fichas escritas por nosotros. */
     textoPropio: (idioma: string, revisado: string) => `Texto en ${idioma}, escrito por ContactDPO a partir de las fuentes citadas. Última revisión: ${revisado}.`,
+    /** Fichas con hechos de otra fuente y texto generado por nosotros (scripts/redactar.mjs). */
+    textoGenerado: (idioma: string, fuente: string) => `Texto en ${idioma}, generado por ContactDPO a partir de los hechos que recoge ${fuente}.`,
   },
 
   escribir: {

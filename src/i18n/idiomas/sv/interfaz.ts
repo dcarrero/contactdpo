@@ -79,6 +79,7 @@ const sv: Interfaz = {
     textoEn: (idioma: string) => `Text på ${idioma}, så som källan har publicerat den.`,
     /** Fichas escritas por nosotros. */
     textoPropio: (idioma: string, revisado: string) => `Text på ${idioma}, skriven av ContactDPO utifrån de angivna källorna. Senast granskad: ${revisado}.`,
+    textoGenerado: (idioma: string, fuente: string) => `Text på ${idioma}, genererad av ContactDPO utifrån de fakta som ${fuente} har registrerat.`,
   },
 
   escribir: {

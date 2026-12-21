@@ -50,16 +50,18 @@ const paginas: Paginas = {
         h2: 'Varifrån dataläckorna kommer',
         parrafos: [
           'ContactDPO: våra egna beskrivningar av fall i Spanien, skrivna utifrån officiella meddelanden och pressen, med länk till varje källa. Vi använder aldrig de listor över offer som brottslingar publicerar. När sådana finns visas först artiklar från opensecurity.es, revistacloud.com och cloudnews.tech, medier med samma ansvarige som den här webbplatsen.',
-          'brechas.es: ett redaktionellt register över dataläckor som drabbar personer i Spanien, med källhänvisningar. Vi använder dess öppna index och meddelandena från dess öppna MCP-server, och länkar alltid till det ursprungliga meddelandet.',
+          'brechas.es: ett redaktionellt register över dataläckor som drabbar personer i Spanien. Vi använder bara fakta (organisation, datum och typer av uppgifter) och länkar; texten är vår egen och vi hänvisar alltid till det ursprungliga meddelandet.',
+          'Bonjour la fuite: ett gemensamt register över dataläckor som drabbar personer i Frankrike, under MIT-licens. Vi använder dess uppgifter och länkar; texten är vår egen och vi hänvisar alltid till det ursprungliga meddelandet.',
           'Have I Been Pwned: en öppen lista över dataläckor i hela världen, med licensen CC BY 4.0. Vi utesluter de läckor den markerar som känsliga, spamlistor samt påhittade och tillbakadragna läckor.',
           'Källorna uppdateras varje gång en ny version av webbplatsen publiceras.',
+          'Varken dessa projekt eller ContactDPO är en officiell kanal för att anmäla dataläckor: det görs hos dataskyddsmyndigheten.',
         ],
       },
       {
         id: 'idioma',
         h2: 'Texternas språk',
         parrafos: [
-          'Texterna om varje dataläcka visas så som källan har publicerat dem, utan översättning, och språket anges. Sidorna och mallarna är däremot översatta.',
+          'Texterna från Have I Been Pwned visas så som de har publicerats. Övriga texter är skrivna av ContactDPO eller genererade automatiskt utifrån fakta i varje fall. De översätts inte, och språket anges. Sidorna och mallarna är däremot översatta.',
         ],
       },
       {

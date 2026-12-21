@@ -11,8 +11,8 @@ First version of the site, not published yet.
 
 ### Added
 
-- Search of breaches from brechas.es, Have I Been Pwned and the ICO (United Kingdom), with a page for each breach from
-  the first two and a panel with the cases reported to the ICO.
+- Search of breaches from brechas.es, Bonjour la fuite, Have I Been Pwned and the ICO (United Kingdom), with a page for
+  each breach from the first three and a panel with the cases reported to the ICO.
 - Our own notices on cases in Spain, written from official statements (many of them from INCIBE, the Spanish
   national cybersecurity institute) and the press. They replace those of other sources about the same case.
 - Links to articles about each breach from outlets run by the same person as the site, disclosed on the criteria page.
@@ -40,9 +40,9 @@ First version of the site, not published yet.
 - Social media image and sitemap for each language.
 - Private database for breaches, our corrections, the directory of DPO emails, authorities and message types. The site
   is still static and can be built without access to it.
-- Sources without an open licence (brechas.es and Bonjour la fuite) are off by default and cannot be published without
-  permission.
-- Checks before publishing: sources without permission, incomplete imports and a missing DPO directory stop the build.
+- For cases from brechas.es and Bonjour la fuite, only facts and links are used. The text is our own, generated from those
+  facts and stored in the database, and each page says so and cites the original entry. brechas.es is optional.
+- Checks before publishing: texts copied from another source, incomplete imports and a missing DPO directory stop the build.
 - Deployment script and guide for RunCloud with OpenLiteSpeed, with Cloudflare as CDN.
 - Documentation in English and Spanish, security policy and issue templates.
 

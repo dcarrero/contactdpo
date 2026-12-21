@@ -50,16 +50,18 @@ const paginas: Paginas = {
         h2: 'Iš kur gaunami pažeidimai',
         parrafos: [
           'ContactDPO: mūsų pačių aprašymai apie atvejus Ispanijoje, parengti pagal oficialius pranešimus ir spaudą, su nuoroda į kiekvieną šaltinį. Niekada nenaudojame nusikaltėlių skelbiamų aukų sąrašų. Jei yra, pirmiausia pateikiami opensecurity.es, revistacloud.com ir cloudnews.tech straipsniai; už šias žiniasklaidos priemones atsako tas pats asmuo kaip ir už šią svetainę.',
-          'brechas.es: redakcinis pažeidimų, paveikusių žmones Ispanijoje, registras su šaltiniais. Naudojame jo viešą rodyklę ir viešojo MCP serverio įrašus ir visada pateikiame nuorodą į pirminį įrašą.',
+          'brechas.es: redakcinis pažeidimų, paveikusių žmones Ispanijoje, registras. Naudojame tik faktus (organizacija, data ir duomenų rūšys) ir nuorodas; tekstas yra mūsų, ir visada nurodome pirminį įrašą.',
+          'Bonjour la fuite: bendrai pildomas pažeidimų, paveikusių žmones Prancūzijoje, registras su MIT licencija. Naudojame jo duomenis ir nuorodas; tekstas yra mūsų, ir visada nurodome pirminį įrašą.',
           'Have I Been Pwned: viešas viso pasaulio duomenų nutekėjimų sąrašas, licencijuotas pagal CC BY 4.0. Neįtraukiame tų, kuriuos jis pažymi kaip jautrius, šlamšto sąrašų, išgalvotų ir pašalintų pažeidimų.',
           'Šaltiniai atnaujinami kaskart, kai paskelbiama nauja svetainės versija.',
+          'Nei šie projektai, nei „ContactDPO“ nėra oficialus kanalas pranešti apie pažeidimus: tai daroma duomenų apsaugos institucijoje.',
         ],
       },
       {
         id: 'idioma',
         h2: 'Tekstų kalba',
         parrafos: [
-          'Kiekvieno pažeidimo tekstai pateikiami taip, kaip juos paskelbė šaltinis, neišversti, nurodant jų kalbą. Puslapiai ir šablonai išversti.',
+          '„Have I Been Pwned“ tekstai pateikiami taip, kaip paskelbti. Kitus parašo „ContactDPO“ arba jie automatiškai sukuriami pagal kiekvieno atvejo faktus. Jie neverčiami, nurodoma jų kalba. Puslapiai ir šablonai išversti.',
         ],
       },
       {

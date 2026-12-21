@@ -50,16 +50,18 @@ const paginas: Paginas = {
         h2: 'Minn fejn ġej il-ksur',
         parrafos: [
           'ContactDPO: deskrizzjonijiet tagħna ta’ każijiet fi Spanja, miktuba abbażi ta’ stqarrijiet uffiċjali u l-istampa, b’link għal kull sors. Qatt ma nużaw il-listi ta’ vittmi ppubblikati mill-kriminali. Meta jkun hemm, l-ewwel jidhru l-artikli ta’ opensecurity.es, revistacloud.com u cloudnews.tech, mezzi tal-midja tal-istess responsabbli bħal dan is-sit.',
-          'brechas.es: reġistru editorjali ta’ ksur li jolqot persuni fi Spanja, bis-sorsi tiegħu. Nużaw l-indiċi pubbliku tiegħu u l-iskedi tas-server MCP pubbliku tiegħu, u dejjem nagħmlu link mal-iskeda oriġinali.',
+          'brechas.es: reġistru editorjali ta’ ksur li jolqot persuni fi Spanja. Nieħdu biss fatti (entità, data u tipi ta’ data) u links; it-test huwa tagħna u dejjem niċċitaw l-iskeda oriġinali.',
+          'Bonjour la fuite: reġistru kollaborattiv ta’ ksur li jolqot persuni fi Franza, b’liċenzja MIT. Nieħdu d-data u l-links tiegħu; it-test huwa tagħna u dejjem niċċitaw l-iskeda oriġinali.',
           'Have I Been Pwned: lista pubblika ta’ żvelar ta’ data mid-dinja kollha, b’liċenzja CC BY 4.0. Neskludu dawk li jimmarka bħala sensittivi, il-listi tal-ispam, dawk ivvintati u dawk irtirati.',
           'Is-sorsi jiġu aġġornati kull darba li tiġi ppubblikata verżjoni ġdida tal-websajt.',
+          'La dawn il-proġetti u lanqas ContactDPO m’huma mezz uffiċjali biex jiġi nnotifikat ksur: dan isir mal-awtorità tal-protezzjoni tad-data.',
         ],
       },
       {
         id: 'idioma',
         h2: 'Il-lingwa tat-testi',
         parrafos: [
-          'It-testi ta’ kull ksur jintwerew kif jippubblikahom is-sors tagħhom, mingħajr traduzzjoni, u jiġi indikat b’liema lingwa huma. Il-paġni u l-mudelli huma tradotti.',
+          'It-testi ta’ Have I Been Pwned jintwerew kif ġew ippubblikati. L-oħrajn jinkitbu minn ContactDPO jew jiġu ġġenerati awtomatikament mill-fatti ta’ kull każ. Ma jiġux tradotti, u tiġi indikata l-lingwa tagħhom. Il-paġni u l-mudelli huma tradotti.',
         ],
       },
       {

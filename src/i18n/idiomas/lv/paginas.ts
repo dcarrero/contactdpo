@@ -53,16 +53,18 @@ const paginas: Paginas = {
         h2: 'No kurienes nāk pārkāpumi',
         parrafos: [
           'ContactDPO: mūsu pašu apraksti par gadījumiem Spānijā, kas rakstīti, izmantojot oficiālus paziņojumus un presi, ar saiti uz katru avotu. Mēs nekad neizmantojam noziedznieku publicētos upuru sarakstus. Ja tādi ir, vispirms norādām rakstus no opensecurity.es, revistacloud.com un cloudnews.tech; par šiem medijiem atbild tā pati persona, kas par šo vietni.',
-          'brechas.es: redakcionāls reģistrs ar pārkāpumiem, kas skar cilvēkus Spānijā, ar to avotiem. Mēs izmantojam tā publisko rādītāju un tā publiskā MCP servera paziņojumus un vienmēr norādām saiti uz sākotnējo paziņojumu.',
+          'brechas.es: redakcionāls reģistrs ar pārkāpumiem, kas skar cilvēkus Spānijā. Mēs izmantojam tikai faktus (organizācija, datums un datu veidi) un saites; teksts ir mūsu, un mēs vienmēr norādām sākotnējo paziņojumu.',
+          'Bonjour la fuite: kopīgi veidots reģistrs ar pārkāpumiem, kas skar cilvēkus Francijā, ar MIT licenci. Mēs izmantojam tā datus un saites; teksts ir mūsu, un mēs vienmēr norādām sākotnējo paziņojumu.',
           'Have I Been Pwned: publisks datu noplūžu saraksts no visas pasaules ar licenci CC BY 4.0. Mēs izslēdzam tās noplūdes, ko tas atzīmē kā sensitīvas, surogātpasta sarakstus, kā arī izdomātas un atsauktas noplūdes.',
           'Avoti tiek atjaunināti ikreiz, kad tiek publicēta jauna vietnes versija.',
+          'Ne šie projekti, ne ContactDPO nav oficiāls kanāls pārkāpumu paziņošanai: to dara datu aizsardzības iestādē.',
         ],
       },
       {
         id: 'idioma',
         h2: 'Tekstu valoda',
         parrafos: [
-          'Katra pārkāpuma teksts tiek parādīts tā, kā to publicējis avots, netulkots, norādot tā valodu. Lapas un veidnes ir tulkotas.',
+          'Have I Been Pwned teksti tiek parādīti tā, kā tie publicēti. Pārējos raksta ContactDPO vai tie tiek automātiski izveidoti no katra gadījuma faktiem. Tie netiek tulkoti, un ir norādīta to valoda. Lapas un veidnes ir tulkotas.',
         ],
       },
       {

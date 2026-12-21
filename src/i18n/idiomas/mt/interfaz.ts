@@ -79,6 +79,7 @@ const mt: Interfaz = {
     textoEn: (idioma: string) => `Test bil-lingwa: ${idioma}, kif ippubblikat mis-sors.`,
     /** Fichas escritas por nosotros. */
     textoPropio: (idioma: string, revisado: string) => `Test bil-lingwa: ${idioma}, miktub minn ContactDPO abbażi tas-sorsi ċċitati. L-aħħar reviżjoni: ${revisado}.`,
+    textoGenerado: (idioma: string, fuente: string) => `Test bil-lingwa: ${idioma}, iġġenerat minn ContactDPO mill-fatti rreġistrati minn ${fuente}.`,
   },
 
   escribir: {

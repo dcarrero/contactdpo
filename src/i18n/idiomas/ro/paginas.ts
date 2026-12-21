@@ -50,16 +50,18 @@ const paginas: Paginas = {
         h2: 'De unde provin încălcările de date',
         parrafos: [
           'ContactDPO: fișe proprii despre cazuri din Spania, scrise de noi pe baza comunicatelor oficiale și a presei, cu link către fiecare sursă. Nu folosim niciodată listele de victime publicate de infractori. Când există, apar primele articolele din opensecurity.es, revistacloud.com și cloudnews.tech, publicații ale aceluiași responsabil ca acest site.',
-          'brechas.es: registru editorial al încălcărilor de date care afectează persoane din Spania, cu sursele lor. Folosim indexul său public și fișele de pe serverul său MCP public și includem întotdeauna linkul către fișa originală.',
+          'brechas.es: registru editorial al încălcărilor de date care afectează persoane din Spania. Preluăm doar fapte (entitatea, data și tipurile de date) și linkuri; textul este al nostru și cităm întotdeauna fișa originală.',
+          'Bonjour la fuite: registru colaborativ al încălcărilor de date care afectează persoane din Franța, sub licență MIT. Preluăm datele și linkurile sale; textul este al nostru și cităm întotdeauna fișa originală.',
           'Have I Been Pwned: listă publică a scurgerilor de date din întreaga lume, sub licența CC BY 4.0. Excludem pe cele marcate drept sensibile, listele de spam, pe cele fabricate și pe cele retrase.',
           'Sursele se actualizează de fiecare dată când se publică o nouă versiune a site-ului.',
+          'Nici aceste proiecte, nici ContactDPO nu sunt un canal oficial pentru notificarea încălcărilor: aceasta se face la autoritatea de protecție a datelor.',
         ],
       },
       {
         id: 'idioma',
         h2: 'Limba textelor',
         parrafos: [
-          'Textele fiecărei încălcări de date sunt afișate așa cum le publică sursa, fără traducere, cu indicarea limbii în care sunt scrise. Paginile și modelele sunt traduse.',
+          'Textele de la Have I Been Pwned sunt afișate așa cum au fost publicate. Celelalte sunt scrise de ContactDPO sau generate automat pe baza faptelor din fiecare caz. Nu sunt traduse, iar limba lor este indicată. Paginile și modelele sunt traduse.',
         ],
       },
       {

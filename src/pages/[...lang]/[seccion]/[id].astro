@@ -21,8 +21,7 @@ const idiomaTexto = nombreIdioma(lang, b.idioma)
 
 /** Bloques de texto de la ficha, en el orden en que se leen. */
 const bloques = [
-  // En Bonjour la fuite el resumen es la lista de datos: ya sale en su propio bloque.
-  { id: 'que-paso', titulo: f.quePaso, texto: b.quePaso ?? (b.fuente === 'bonjourlafuite' ? undefined : b.resumen) },
+  { id: 'que-paso', titulo: f.quePaso, texto: b.quePaso ?? b.resumen },
   { id: 'datos', titulo: f.datos, texto: b.datosTexto },
   { id: 'respuesta', titulo: f.respuesta, texto: b.respuesta },
   { id: 'consejo', titulo: f.consejo, texto: b.consejo },
@@ -98,7 +97,7 @@ const riesgo = b.riesgo ? f.riesgos[b.riesgo] : null
     </header>
 
     <div class="ficha-cuerpo">
-      <p class="idioma-texto"><span class="etiqueta-idioma" lang={b.idioma}>{b.idioma.toUpperCase()}</span> {propia && b.revisado ? f.textoPropio(idiomaTexto, d.fecha(b.revisado)) : f.textoEn(idiomaTexto)}</p>
+      <p class="idioma-texto"><span class="etiqueta-idioma" lang={b.idioma}>{b.idioma.toUpperCase()}</span> {propia && b.revisado ? f.textoPropio(idiomaTexto, d.fecha(b.revisado)) : b.generado ? f.textoGenerado(idiomaTexto, fuente.nombre) : f.textoEn(idiomaTexto)}</p>
       <div class="acordeon">
         {bloques.map((x, i) => (
           <details class="pliegue" open={bloques.length === 1}>
@@ -136,7 +135,7 @@ const riesgo = b.riesgo ? f.riesgos[b.riesgo] : null
             <ul class="lista-fuentes">
               {!propia && (
                 <li>
-                  {f.fichaDe} <a href={b.url} rel="noopener">{fuente.nombre}</a>{fuente.licencia && <span class="apagado"> ({fuente.licencia})</span>}
+                  {f.fichaDe} <a href={b.url} rel="noopener">{fuente.nombre}</a>{fuente.licencia && <span class="apagado"> ({fuente.avisoLicencia ? <a href={fuente.avisoLicencia}>{fuente.licencia}</a> : fuente.licencia})</span>}
                 </li>
               )}
               {(b.fuentes ?? []).map((x) =>

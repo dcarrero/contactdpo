@@ -7,15 +7,10 @@ const escribir = (f, datos, sangria) =>
   writeFileSync(new URL(`../src/data/${f}`, import.meta.url), JSON.stringify(datos, null, sangria) + (sangria ? '\n' : ''))
 const sinNulos = (o) => Object.fromEntries(Object.entries(o).filter(([, v]) => v !== null))
 
-// Si la ficha de brechas.es da un correo de protección de datos en sus consejos, se usa mientras el
-// directorio propio no tenga uno comprobado. Se marca su origen para decirlo en la página.
-const CORREO = /[\w.+-]+@[\w-]+(?:\.[\w-]+)+/g
-const PISTA_DPD = /dpd|dpo|lopd|rgpd|gdpr|privac|proteccion|protecciondatos|datos|delegado|privacy/i
-function dpdDeBrechasEs(brecha) {
-  if (brecha.fuente !== 'brechas.es' || !brecha.consejo) return null
-  const correo = (brecha.consejo.match(CORREO) ?? []).map((c) => c.replace(/\.$/, '')).find((c) => PISTA_DPD.test(c.split('@')[0]))
-  return correo ? { correo, tipo: 'dpd', comprobado: brecha.url, revisado: null, origen: 'brechas.es' } : null
-}
+// Si la ficha de brechas.es cita un correo de protección de datos, se usa mientras el directorio propio no tenga uno
+// comprobado. Se marca su origen para decirlo en la página.
+const dpdDeBrechasEs = (b) =>
+  b.correoIndicado ? { correo: b.correoIndicado, tipo: 'dpd', comprobado: b.url, revisado: null, origen: 'brechas.es' } : null
 function correoDpd(brecha, directorio) {
   const d = directorio.find(
     (d) =>
@@ -55,9 +50,8 @@ export function escribirIco(entidades) {
   console.log(`✓ ico: ${entidades.length} entidades`)
 }
 
-/** `sueltas`: fichas que no se guardan en la base (Bonjour la fuite, solo en local). */
-export async function exportarBrechas(bd, sueltas = []) {
-  const fuentes = fuentesActivas().filter((f) => f !== 'bonjourlafuite')
+export async function exportarBrechas(bd) {
+  const fuentes = fuentesActivas()
   const filas = await leer(
     bd,
     `SELECT id, datos FROM brechas WHERE retirada IS NULL AND fuente IN (${fuentes.map(() => '?').join(', ')})`,
@@ -73,7 +67,7 @@ export async function exportarBrechas(bd, sueltas = []) {
     })
     .filter((b) => b.oculta !== true)
   escribirBrechas(
-    [...lista, ...sueltas],
+    lista,
     await bd.consultar("SELECT * FROM dpd WHERE estado = 'comprobado' ORDER BY id"),
     await bd.consultar('SELECT * FROM dpd_postal ORDER BY id'),
   )

@@ -50,16 +50,18 @@ const paginas: Paginas = {
         h2: 'Cad as a dtagann na sáruithe',
         parrafos: [
           'ContactDPO: ár gcuntais féin ar chásanna sa Spáinn, scríofa againn bunaithe ar ráitis oifigiúla agus ar an bpreas, le nasc chuig gach foinse. Ní úsáidimid riamh na liostaí íospartach a fhoilsíonn coirpigh. Nuair atá siad ann, cuirtear ailt ó opensecurity.es, revistacloud.com agus cloudnews.tech ar dtús; is é an duine céanna atá freagrach as na meáin sin agus as an suíomh seo.',
-          'brechas.es: clár eagarthóireachta de sháruithe a dhéanann difear do dhaoine sa Spáinn, agus a bhfoinsí. Úsáidimid a innéacs poiblí agus na fógraí óna fhreastalaí MCP poiblí, agus bíonn nasc againn i gcónaí chuig an bhfógra bunaidh.',
+          'brechas.es: clár eagarthóireachta de sháruithe a dhéanann difear do dhaoine sa Spáinn. Ní thógaimid ach fíricí (eagraíocht, dáta agus cineálacha sonraí) agus naisc; is linn féin an téacs agus luaimid an fógra bunaidh i gcónaí.',
+          'Bonjour la fuite: clár comhoibríoch de sháruithe a dhéanann difear do dhaoine sa Fhrainc, faoi cheadúnas MIT. Tógaimid a shonraí agus a naisc; is linn féin an téacs agus luaimid an fógra bunaidh i gcónaí.',
           'Have I Been Pwned: liosta poiblí de sceitheanna ar fud an domhain, faoi cheadúnas CC BY 4.0. Fágaimid ar lár na cinn a mharcálann sé mar íogair, liostaí turscair, agus sáruithe cumtha nó aistarraingthe.',
           'Nuashonraítear na foinsí gach uair a fhoilsítear leagan nua den suíomh.',
+          'Ní bealach oifigiúil chun sáruithe a thuairisciú iad na tionscadail seo ná ContactDPO: déantar é sin leis an údarás cosanta sonraí.',
         ],
       },
       {
         id: 'idioma',
         h2: 'Teanga na dtéacsanna',
         parrafos: [
-          'Taispeántar téacs gach sáraithe mar a d’fhoilsigh a fhoinse é, gan aistriú, agus a theanga luaite. Tá na leathanaigh agus na teimpléid aistrithe.',
+          'Taispeántar téacsanna Have I Been Pwned mar a foilsíodh iad. ContactDPO a scríobhann na cinn eile, nó gintear go huathoibríoch iad ó fhíricí gach cáis. Ní aistrítear iad, agus luaitear a dteanga. Tá na leathanaigh agus na teimpléid aistrithe.',
         ],
       },
       {

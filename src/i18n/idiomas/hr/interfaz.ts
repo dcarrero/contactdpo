@@ -84,6 +84,7 @@ const hr: Interfaz = {
     textoEn: (idioma: string) => `Tekst na izvornom jeziku (${idioma}), kako ga je objavio izvor.`,
     /** Fichas escritas por nosotros. */
     textoPropio: (idioma: string, revisado: string) => `Tekst na jeziku: ${idioma}, koji je ContactDPO napisao na temelju navedenih izvora. Zadnja provjera: ${revisado}.`,
+    textoGenerado: (idioma: string, fuente: string) => `Tekst na jeziku: ${idioma}, koji je ContactDPO izradio iz činjenica koje navodi ${fuente}.`,
   },
 
   escribir: {

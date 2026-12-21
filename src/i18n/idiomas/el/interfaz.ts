@@ -79,6 +79,7 @@ const el: Interfaz = {
     textoEn: (idioma: string) => `Κείμενο στα ${idioma}, όπως το δημοσιεύει η πηγή.`,
     /** Fichas escritas por nosotros. */
     textoPropio: (idioma: string, revisado: string) => `Κείμενο στα ${idioma}, γραμμένο από το ContactDPO με βάση τις πηγές που αναφέρονται. Τελευταίος έλεγχος: ${revisado}.`,
+    textoGenerado: (idioma: string, fuente: string) => `Κείμενο στα ${idioma}, που δημιούργησε το ContactDPO με βάση τα στοιχεία που καταγράφει το ${fuente}.`,
   },
 
   escribir: {

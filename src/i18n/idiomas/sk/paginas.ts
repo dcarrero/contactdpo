@@ -50,16 +50,18 @@ const paginas: Paginas = {
         h2: 'Odkiaľ pochádzajú úniky',
         parrafos: [
           'ContactDPO: vlastné záznamy o prípadoch v Španielsku, ktoré píšeme podľa oficiálnych vyhlásení a tlače, s odkazom na každý zdroj. Zoznamy obetí zverejňované zločincami nikdy nepoužívame. Ak existujú, na prvom mieste uvádzame články z opensecurity.es, revistacloud.com a cloudnews.tech, médií toho istého prevádzkovateľa ako tento web.',
-          'brechas.es: redakčný prehľad únikov, ktoré sa týkajú ľudí v Španielsku, so zdrojmi. Používame jeho verejný register a záznamy z jeho verejného servera MCP a vždy odkazujeme na pôvodný záznam.',
+          'brechas.es: redakčný prehľad únikov, ktoré sa týkajú ľudí v Španielsku. Preberáme len fakty (organizácia, dátum a druhy údajov) a odkazy; text je náš a vždy uvádzame pôvodný záznam.',
+          'Bonjour la fuite: spoločne vytváraný prehľad únikov, ktoré sa týkajú ľudí vo Francúzsku, pod licenciou MIT. Preberáme jeho údaje a odkazy; text je náš a vždy uvádzame pôvodný záznam.',
           'Have I Been Pwned: verejný zoznam únikov z celého sveta s licenciou CC BY 4.0. Vynechávame tie, ktoré označuje ako citlivé, spamové zoznamy, vymyslené a stiahnuté úniky.',
           'Zdroje sa aktualizujú pri každom zverejnení novej verzie webu.',
+          'Tieto projekty ani ContactDPO nie sú oficiálnym miestom na oznamovanie únikov: tie sa oznamujú úradu na ochranu osobných údajov.',
         ],
       },
       {
         id: 'idioma',
         h2: 'Jazyk textov',
         parrafos: [
-          'Texty ku každému úniku sa zobrazujú tak, ako ich zverejnil zdroj, bez prekladu, a uvádza sa, v akom sú jazyku. Stránky a šablóny preložené sú.',
+          'Texty z Have I Been Pwned sa zobrazujú tak, ako boli zverejnené. Ostatné píše ContactDPO alebo sa vytvárajú automaticky z faktov daného prípadu. Neprekladajú sa a uvádza sa, v akom sú jazyku. Stránky a šablóny preložené sú.',
         ],
       },
       {

@@ -6,29 +6,38 @@ import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { parse as leerYaml } from 'yaml'
 import { abrirParaCompilar, leer, sincronizar } from './bd.mjs'
-import { fuentesActivas, PERMISO } from './fuentes.mjs'
+import { fuentesActivas, VETADAS } from './fuentes.mjs'
+import { limpiarDatos, limpiarVolumen, redactar, riesgoDeTipos, tiposBrechasEs, tiposFrances } from './redactar.mjs'
 import { escribirBrechas, exportarBrechas, exportarFijos } from './exportar.mjs'
 
 const AGENTE = 'ContactDPO (importador de brechas públicas)'
 
-const riesgosBrechasEs = ['muy-alto', 'alto', 'medio', 'bajo']
 const CACHE_DETALLE = new URL('../src/data/brechas-es-detalle.json', import.meta.url)
-/** Solo enlaces web: las direcciones vienen de terceros y acaban en un href. */
-const esWeb = (u) => /^https?:\/\//i.test(u ?? '')
+/** Solo enlaces web, y nunca a las listas vetadas: las direcciones vienen de terceros y acaban en un href. */
+const sitioDe = (u) => new URL(u).hostname.replace(/^www\./, '')
+const esWeb = (u) => URL.canParse(u ?? '') && /^https?:$/.test(new URL(u).protocol) && !VETADAS.test(sitioDe(u))
 const espera = (ms) => new Promise((r) => setTimeout(r, ms))
 
-// La ficha completa (qué pasó, datos, respuesta, consejo y fuentes) sale del MCP público de brechas.es,
-// que admite 30 búsquedas por minuto: 20 fichas por llamada y una pausa entre llamadas.
+// Los enlaces a las noticias y el correo de protección de datos salen del MCP público de brechas.es, que admite
+// 30 búsquedas por minuto: 20 fichas por llamada y una pausa entre llamadas. Sus textos no se guardan.
+const CORREO = /[\w.+-]+@[\w-]+(?:\.[\w-]+)+/g
+const PISTA_DPD = /dpd|dpo|lopd|rgpd|gdpr|privac|proteccion|protecciondatos|datos|delegado|privacy/i
+const correoEn = (texto) =>
+  (texto?.match(CORREO) ?? []).map((c) => c.replace(/\.$/, '')).find((c) => PISTA_DPD.test(c.split('@')[0])) ?? null
+/** De cada enlace, solo el nombre del medio. */
+const enlacesDe = (l) =>
+  (l ?? []).filter((f) => esWeb(f.url)).map((f) => ({ titulo: (f.title ?? '').split(' · ')[0].trim() || sitioDe(f.url), url: f.url }))
+
 async function detallesBrechasEs() {
   let cache = {}
   try {
     cache = JSON.parse(readFileSync(CACHE_DETALLE, 'utf8'))
   } catch {}
-  // En un servidor recién clonado no hay copia en disco: sirven los textos de la base.
+  // En un servidor recién clonado no hay copia en disco: sirven los enlaces de la base.
   if (bd && !Object.keys(cache).length)
     for (const { datos } of await leer(bd, "SELECT datos FROM brechas WHERE fuente = 'brechas.es'", 'id')) {
-      const { titulo, quePaso, datosTexto, respuesta, consejo, fuentes, url } = JSON.parse(datos)
-      if (quePaso) cache[url] = { titulo, quePaso, datosTexto, respuesta, consejo, fuentes }
+      const { fuentes, correoIndicado, url } = JSON.parse(datos)
+      if (fuentes) cache[url] = { fuentes, correoIndicado: correoIndicado ?? null }
     }
   if (process.argv.includes('--rapido')) return cache
   const detalle = {}
@@ -53,14 +62,7 @@ async function detallesBrechasEs() {
       if (!r.ok) throw new Error(`MCP de brechas.es respondió ${r.status}`)
       const { result } = await r.json()
       for (const n of result.structuredContent.notices)
-        detalle[n.url] = {
-          titulo: n.title,
-          quePaso: n.whatHappened,
-          datosTexto: n.affectedData,
-          respuesta: n.response,
-          consejo: n.advice,
-          fuentes: n.sources.filter((f) => esWeb(f.url)).map((f) => ({ titulo: f.title, url: f.url })),
-        }
+        detalle[n.url] = { fuentes: enlacesDe(n.sources), correoIndicado: correoEn(n.advice) }
       offset = result.structuredContent.nextOffset
       process.stdout.write(`\r  fichas de brechas.es: ${Object.keys(detalle).length}`)
       if (offset !== null) await espera(2500)
@@ -81,16 +83,20 @@ async function leerJson(url) {
 }
 
 // brechas.es publica un índice compacto: { e: [id, nombre, ibex35, gran_empresa, publica,
-// participacion_publica, sector], b: [índice de empresa, fecha, riesgo, resumen, texto, revisar, datos] }.
+// participacion_publica, sector], b: [índice de empresa, fecha, riesgo, resumen, texto, revisar, datos] }. El resumen, el texto y su valoración del riesgo no se usan.
 // No incluye el correo del DPD: ese dato sale de nuestro directorio, en la base.
 async function brechasEs() {
   const { e, b } = await leerJson('https://brechas.es/datos/registro.json')
   const detalle = await detallesBrechasEs()
-  return b.map(([indice, fecha, riesgo, resumen, , revisar]) => {
+  return b.map(([indice, fecha, , , , revisar, letras]) => {
     const [empresa, nombre, , , , , sector] = e[indice]
     const url = `https://brechas.es/brecha/${empresa}-${fecha}/`
+    const { fuentes = [], correoIndicado = null } = detalle[url] ?? {}
+    const tipos = tiposBrechasEs(letras)
     return {
-      ...detalle[url],
+      ...redactar('es', { entidad: nombre, fecha, tipos, dudosa: revisar === 1, enlaces: fuentes.length }),
+      fuentes,
+      correoIndicado,
       id: `es-${empresa}-${fecha}`,
       fuente: 'brechas.es',
       clave: empresa,
@@ -98,9 +104,8 @@ async function brechasEs() {
       sector,
       pais: 'ES',
       fecha,
-      resumen,
       idioma: 'es',
-      riesgo: riesgosBrechasEs[riesgo] ?? null,
+      riesgo: riesgoDeTipos(tipos),
       pendiente: revisar === 1,
       datos: [],
       afectados: null,
@@ -147,8 +152,8 @@ async function hibp() {
 }
 
 // Bonjour la fuite (Francia): fichas en leaks/*.yml de su repositorio público de Framagit.
-// SUS DATOS NO TIENEN LICENCIA: se ha pedido permiso a su autor (20-12-2026). Ver fuentes.mjs.
-// No se usan las fichas «untrusted» ni sus imágenes.
+// El repositorio tiene licencia MIT: su aviso está en public/licencias.txt. No se usan las fichas «untrusted», sus
+// imágenes ni sus notas.
 async function bonjourLaFuite() {
   // Framagit responde 406 al fetch de Node (por las cabeceras que añade), pero no a curl.
   const dir = mkdtempSync(join(tmpdir(), 'blf-'))
@@ -164,12 +169,15 @@ async function bonjourLaFuite() {
       .filter(({ x }) => x?.processor && x?.date && x.status !== 'untrusted')
       .map(({ f, x }) => {
         const fecha = String(x.date).slice(0, 10)
-        const datos = (x.data ?? []).map(String)
+        const datos = limpiarDatos((x.data ?? []).map(String))
         const enlaces = (x.links ?? [])
-          .map((l) => (typeof l === 'string' ? { text: null, href: l } : l))
-          .filter((l) => /^https?:\/\//.test(l.href ?? ''))
-          .map((l) => ({ titulo: l.text || new URL(l.href).hostname.replace(/^www\./, ''), url: l.href }))
+          .map((l) => (typeof l === 'string' ? l : l?.href))
+          .filter(esWeb)
+          .map((url) => ({ titulo: sitioDe(url), url }))
+        const encargado = x.subcontractor ? String(x.subcontractor) : undefined
+        const dudosa = x.status === 'claimed'
         return {
+          ...redactar('fr', { entidad: String(x.processor), fecha, tipos: tiposFrances(datos), datos, dudosa, enlaces: enlaces.length, encargado, nota: !!x.note }),
           id: `fr-${f.replace(/\.yml$/, '').toLowerCase().replace(/[^a-z0-9]+/g, '-')}`,
           fuente: 'bonjourlafuite',
           clave: f,
@@ -180,16 +188,14 @@ async function bonjourLaFuite() {
           // el país de la entidad no se sabe.
           pais: null,
           fecha,
-          resumen: datos.slice(0, 3).join(', '),
-          quePaso: x.note ? String(x.note) : undefined,
           idioma: 'fr',
           riesgo: null,
-          pendiente: x.status === 'claimed',
-          verificada: x.status !== 'claimed',
+          pendiente: dudosa,
+          verificada: !dudosa,
           datos,
           afectados: null,
-          volumen: x.volume ? String(x.volume) : undefined,
-          subcontratista: x.subcontractor ? String(x.subcontractor) : undefined,
+          volumen: limpiarVolumen(x.volume),
+          subcontratista: encargado,
           sensible: x.sensitive === true,
           fuentes: enlaces,
           url: `https://bonjourlafuite.eu.org/#${encodeURIComponent(`${x.processor}-${fecha}`)}`,
@@ -209,19 +215,16 @@ for (const [i, r] of resultados.entries()) {
   if (r.status === 'fulfilled') traidas[activas[i]] = r.value
   else console.error(`✗ ${activas[i]}: ${r.reason.message}`)
 }
-for (const f of Object.keys(PERMISO).filter((f) => activas.includes(f) && !PERMISO[f]))
-  console.log(`  ${f}: sin permiso para publicarla todavía; solo para verla en local.`)
 
 if (bd) {
-  // Si una fuente falla, siguen valiendo sus fichas de la base. Bonjour la fuite no se guarda nunca en ella.
-  const { bonjourlafuite = [], ...guardar } = traidas
-  for (const [fuente, lista] of Object.entries(guardar)) {
+  // Si una fuente falla, siguen valiendo sus fichas de la base.
+  for (const [fuente, lista] of Object.entries(traidas)) {
     const filas = lista.map((b) => ({
       id: b.id, fuente: b.fuente, clave: b.clave, entidad: b.entidad, dominio: b.dominio ?? null, pais: b.pais, fecha: b.fecha, datos: JSON.stringify(b),
     }))
     await sincronizar(bd, 'brechas', filas, fuente)
   }
-  await exportarBrechas(bd, bonjourlafuite)
+  await exportarBrechas(bd)
   await exportarFijos(bd)
 } else {
   if (!Object.keys(traidas).length) process.exit(1)

@@ -79,6 +79,7 @@ const ro: Interfaz = {
     textoEn: (idioma: string) => `Text în ${idioma}, așa cum îl publică sursa.`,
     /** Fichas escritas por nosotros. */
     textoPropio: (idioma: string, revisado: string) => `Text în ${idioma}, scris de ContactDPO pe baza surselor citate. Ultima verificare: ${revisado}.`,
+    textoGenerado: (idioma: string, fuente: string) => `Text în ${idioma}, generat de ContactDPO pe baza faptelor consemnate de ${fuente}.`,
   },
 
   escribir: {

@@ -50,16 +50,18 @@ const paginas: Paginas = {
         h2: 'Hvor databruddene kommer fra',
         parrafos: [
           'ContactDPO: vores egne beskrivelser af sager i Spanien, skrevet ud fra officielle meddelelser og pressen, med link til hver kilde. Vi bruger aldrig de lister over ofre, som kriminelle offentliggør. Når de findes, viser vi først artikler fra opensecurity.es, revistacloud.com og cloudnews.tech, som er medier med samme ansvarlige som dette websted.',
-          'brechas.es: en redaktionel oversigt over databrud, der rammer personer i Spanien, med kildeangivelse. Vi bruger dens offentlige indeks og meddelelserne fra dens offentlige MCP-server og linker altid til den oprindelige meddelelse.',
+          'brechas.es: en redaktionel oversigt over databrud, der rammer personer i Spanien. Vi bruger kun fakta (organisation, dato og datatyper) og links; teksten er vores egen, og vi henviser altid til den oprindelige meddelelse.',
+          'Bonjour la fuite: en fælles oversigt over databrud, der rammer personer i Frankrig, under MIT-licens. Vi bruger dens data og links; teksten er vores egen, og vi henviser altid til den oprindelige meddelelse.',
           'Have I Been Pwned: en offentlig liste over databrud fra hele verden med licensen CC BY 4.0. Vi udelader dem, den markerer som følsomme, spamlister samt opdigtede og tilbagetrukne brud.',
           'Kilderne opdateres, hver gang en ny version af hjemmesiden offentliggøres.',
+          'Hverken disse projekter eller ContactDPO er en officiel kanal til anmeldelse af databrud: Det sker hos databeskyttelsesmyndigheden.',
         ],
       },
       {
         id: 'idioma',
         h2: 'Teksternes sprog',
         parrafos: [
-          'Teksterne om hvert databrud vises, som kilden har offentliggjort dem, uden oversættelse og med angivelse af sproget. Siderne og skabelonerne er derimod oversat.',
+          'Tekster fra Have I Been Pwned vises, som de er offentliggjort. De øvrige er skrevet af ContactDPO eller genereret automatisk ud fra de faktiske oplysninger i hver sag. De oversættes ikke, og sproget er angivet. Siderne og skabelonerne er derimod oversat.',
         ],
       },
       {

@@ -78,6 +78,7 @@ const fi: Interfaz = {
     textoEn: (idioma: string) => `Teksti on kielellä: ${idioma}, sellaisena kuin lähde sen julkaisi.`,
     /** Fichas escritas por nosotros. */
     textoPropio: (idioma: string, revisado: string) => `Teksti on kielellä: ${idioma}. ContactDPO on kirjoittanut sen mainittujen lähteiden perusteella. Viimeksi tarkistettu: ${revisado}.`,
+    textoGenerado: (idioma: string, fuente: string) => `Teksti on kielellä: ${idioma}. ContactDPO on luonut sen lähteen ${fuente} kirjaamien tietojen perusteella.`,
   },
 
   escribir: {

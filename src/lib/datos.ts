@@ -24,6 +24,8 @@ export interface Brecha {
   afectados: number | null
   url: string
   verificada?: boolean
+  /** Texto generado por nosotros con hechos de la fuente (scripts/redactar.mjs). */
+  generado?: boolean
   titulo?: string
   quePaso?: string
   datosTexto?: string
@@ -51,13 +53,13 @@ const todas = (fuente.brechas as Brecha[]).map((b) => {
 const sustituidas = new Set(todas.flatMap((b) => b.repite ?? []))
 export const brechas = todas.filter((b) => !sustituidas.has(b.id))
 export const generado = fuente.generado
-/** brechas.es se importa solo con permiso (scripts/fuentes.mjs): si no está, los textos no la nombran. */
+/** Fuentes que pueden faltar (scripts/fuentes.mjs): si no están, los textos no las nombran. */
 export const conBrechasEs = brechas.some((b) => b.fuente === 'brechas.es')
 export const conBonjour = brechas.some((b) => b.fuente === 'bonjourlafuite')
 
 export const conPropias = brechas.some((b) => b.fuente === 'contactdpo')
 
-export const nombresFuente: Record<Brecha['fuente'], { nombre: string; web: string; licencia?: string }> = {
+export const nombresFuente: Record<Brecha['fuente'], { nombre: string; web: string; licencia?: string; avisoLicencia?: string }> = {
   // Fichas escritas por nosotros (pnpm bd fichas).
   contactdpo: { nombre: 'ContactDPO', web: 'https://contactdpo.com/' },
   'brechas.es': { nombre: 'brechas.es', web: 'https://brechas.es/' },
@@ -66,8 +68,7 @@ export const nombresFuente: Record<Brecha['fuente'], { nombre: string; web: stri
     web: 'https://haveibeenpwned.com/',
     licencia: 'CC BY 4.0',
   },
-  // Sin licencia publicada: pendiente del permiso de su autor. Solo en local.
-  bonjourlafuite: { nombre: 'Bonjour la fuite', web: 'https://bonjourlafuite.eu.org/' },
+  bonjourlafuite: { nombre: 'Bonjour la fuite', web: 'https://bonjourlafuite.eu.org/', licencia: 'MIT', avisoLicencia: '/licencias.txt' },
 }
 
 /** Brechas por página en la portada y en las páginas de recientes. */

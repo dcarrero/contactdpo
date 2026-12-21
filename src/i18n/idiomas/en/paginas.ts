@@ -50,16 +50,18 @@ const paginas: Paginas = {
         h2: 'Where the breaches come from',
         parrafos: [
           'ContactDPO: our own notices on cases in Spain, written by us from official statements and the press, with a link to each source. We never use the lists of victims published by criminals. Where available, articles from opensecurity.es, revistacloud.com and cloudnews.tech come first; these outlets are run by the same person as this website.',
-          'brechas.es: an editorial register of breaches affecting people in Spain, with their sources. We use its public index and the notices from its public MCP server, and always link to the original notice.',
+          'brechas.es: an editorial register of breaches affecting people in Spain. We take only facts (organisation, date and types of data) and links; the text is ours and we always cite the original notice.',
+          'Bonjour la fuite: a collaborative register of breaches affecting people in France, under the MIT licence. We take its data and links; the text is ours and we always cite the original entry.',
           'Have I Been Pwned: a public list of breaches worldwide, licensed CC BY 4.0. We exclude those it flags as sensitive, spam lists, fabricated and retired breaches.',
           'Sources are updated every time a new version of the website is published.',
+          'Neither these projects nor ContactDPO are an official channel for notifying breaches: that is done with the data protection authority.',
         ],
       },
       {
         id: 'idioma',
         h2: 'Language of the texts',
         parrafos: [
-          'The text of each breach is shown as published by its source, untranslated, with its language indicated. The pages and the templates are translated.',
+          'Have I Been Pwned texts are shown as published. The others are written by ContactDPO or generated automatically from the facts of each case. They are not translated, and their language is indicated. The pages and the templates are translated.',
         ],
       },
       {

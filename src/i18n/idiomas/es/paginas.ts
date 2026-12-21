@@ -49,16 +49,18 @@ const paginas = {
         h2: 'De dónde salen las brechas',
         parrafos: [
           'ContactDPO: fichas propias de casos en España, escritas por nosotros a partir de comunicados oficiales y de la prensa, con enlace a cada fuente. No usamos nunca las listas de víctimas que publican los delincuentes. Cuando los hay, van primero los artículos de opensecurity.es, revistacloud.com y cloudnews.tech, medios del mismo responsable que esta web.',
-          'brechas.es: registro editorial de brechas que afectan a personas en España, con sus fuentes. Usamos su índice público y las fichas de su servidor MCP público, y enlazamos siempre a la ficha original.',
+          'brechas.es: registro editorial de brechas que afectan a personas en España. Tomamos solo hechos (entidad, fecha y tipos de datos) y enlaces; el texto es nuestro y citamos siempre la ficha original.',
+          'Bonjour la fuite: registro colaborativo de filtraciones que afectan a personas en Francia, con licencia MIT. Tomamos sus datos y enlaces; el texto es nuestro y citamos siempre la ficha original.',
           'Have I Been Pwned: lista pública de filtraciones de todo el mundo, con licencia CC BY 4.0. Excluimos las que marca como sensibles, las listas de spam, las inventadas y las retiradas.',
           'Las fuentes se actualizan cada vez que se publica una nueva versión de la web.',
+          'Ni estos proyectos ni ContactDPO son un canal oficial para notificar brechas: eso se hace ante la autoridad de protección de datos.',
         ],
       },
       {
         id: 'idioma',
         h2: 'Idioma de los textos',
         parrafos: [
-          'Los textos de cada brecha se muestran tal como los publica su fuente, sin traducir, y se indica en qué idioma están. Las páginas y las plantillas sí están traducidas.',
+          'Los textos de Have I Been Pwned se muestran tal como los publica. Los demás los escribe ContactDPO o se generan de forma automática a partir de los hechos de cada caso. No se traducen, y se indica en qué idioma están. Las páginas y las plantillas sí están traducidas.',
         ],
       },
       {

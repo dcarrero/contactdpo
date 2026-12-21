@@ -50,16 +50,18 @@ const paginas: Paginas = {
         h2: 'Kust rikkumised pärinevad',
         parrafos: [
           'ContactDPO: meie enda kirjeldused Hispaania juhtumitest, mis on kirjutatud ametlike teadete ja ajakirjanduse põhjal, lingiga igale allikale. Me ei kasuta kunagi kurjategijate avaldatud ohvrite loendeid. Kui need on olemas, on esikohal artiklid väljaannetest opensecurity.es, revistacloud.com ja cloudnews.tech, mille eest vastutab sama isik kui selle veebisaidi eest.',
-          'brechas.es: toimetatud register rikkumistest, mis puudutavad Hispaanias elavaid inimesi, koos allikatega. Kasutame selle avalikku indeksit ja selle avaliku MCP-serveri teateid ning viitame alati algsele teatele.',
+          'brechas.es: toimetatud register rikkumistest, mis puudutavad Hispaanias elavaid inimesi. Kasutame sellest ainult fakte (asutus, kuupäev ja andmeliigid) ja linke; tekst on meie oma ja viitame alati algsele teatele.',
+          'Bonjour la fuite: ühiselt täiendatav register rikkumistest, mis puudutavad Prantsusmaal elavaid inimesi, MIT-litsentsiga. Kasutame selle andmeid ja linke; tekst on meie oma ja viitame alati algsele teatele.',
           'Have I Been Pwned: avalik loetelu andmeleketest kogu maailmas, litsentsiga CC BY 4.0. Jätame välja need, mille see märgib tundlikuks, rämpspostiloendid ning väljamõeldud ja tagasivõetud lekked.',
           'Allikaid uuendatakse iga kord, kui veebisaidist avaldatakse uus versioon.',
+          'Need projektid ega ContactDPO ei ole ametlik kanal rikkumistest teatamiseks: seda tehakse andmekaitseasutuse juures.',
         ],
       },
       {
         id: 'idioma',
         h2: 'Tekstide keel',
         parrafos: [
-          'Iga rikkumise tekst kuvatakse nii, nagu allikas selle avaldas, tõlkimata ja keelt märkides. Lehed ja mallid on tõlgitud.',
+          'Have I Been Pwnedi tekstid kuvatakse nii, nagu need on avaldatud. Ülejäänud on kirjutanud ContactDPO või need on koostatud automaatselt iga juhtumi faktide põhjal. Neid ei tõlgita ja nende keel on märgitud. Lehed ja mallid on tõlgitud.',
         ],
       },
       {

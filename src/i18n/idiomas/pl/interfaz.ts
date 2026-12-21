@@ -85,6 +85,7 @@ const pl: Interfaz = {
     textoEn: (idioma: string) => `Tekst w języku: ${idioma}, w brzmieniu opublikowanym przez źródło.`,
     /** Fichas escritas por nosotros. */
     textoPropio: (idioma: string, revisado: string) => `Tekst w języku: ${idioma}, napisany przez ContactDPO na podstawie podanych źródeł. Ostatnia weryfikacja: ${revisado}.`,
+    textoGenerado: (idioma: string, fuente: string) => `Tekst w języku: ${idioma}, wygenerowany przez ContactDPO na podstawie faktów zebranych przez ${fuente}.`,
   },
 
   escribir: {

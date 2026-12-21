@@ -87,6 +87,7 @@ const sl: Interfaz = {
     textoEn: (idioma: string) => `Besedilo v izvirnem jeziku (${idioma}), kot ga je objavil vir.`,
     /** Fichas escritas por nosotros. */
     textoPropio: (idioma: string, revisado: string) => `Besedilo v jeziku: ${idioma}, ki ga je ContactDPO napisal na podlagi navedenih virov. Zadnji pregled: ${revisado}.`,
+    textoGenerado: (idioma: string, fuente: string) => `Besedilo v jeziku: ${idioma}, ki ga je ContactDPO ustvaril iz dejstev, ki jih navaja ${fuente}.`,
   },
 
   escribir: {

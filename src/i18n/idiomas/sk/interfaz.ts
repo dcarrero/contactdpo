@@ -78,6 +78,7 @@ const sk: Interfaz = {
     textoEn: (idioma: string) => `Text v jazyku: ${idioma}, tak ako ho zverejnil zdroj.`,
     /** Fichas escritas por nosotros. */
     textoPropio: (idioma: string, revisado: string) => `Text v jazyku: ${idioma}, napísaný ContactDPO podľa uvedených zdrojov. Posledná kontrola: ${revisado}.`,
+    textoGenerado: (idioma: string, fuente: string) => `Text v jazyku: ${idioma}, vytvorený ContactDPO z faktov, ktoré eviduje ${fuente}.`,
   },
 
   escribir: {

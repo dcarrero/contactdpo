@@ -50,16 +50,18 @@ const paginas: Paginas = {
         h2: 'Odakle dolaze povrede',
         parrafos: [
           'ContactDPO: vlastiti zapisi o slučajevima u Španjolskoj, koje pišemo na temelju službenih priopćenja i medija, s poveznicom na svaki izvor. Nikad ne koristimo popise žrtava koje objavljuju kriminalci. Kad postoje, na prvom su mjestu članci s portala opensecurity.es, revistacloud.com i cloudnews.tech, medija istog vlasnika kao i ova stranica.',
-          'brechas.es: urednički registar povreda koje pogađaju osobe u Španjolskoj, s navedenim izvorima. Koristimo njegov javni indeks i zapise s njegova javnog MCP poslužitelja te uvijek upućujemo na izvorni zapis.',
+          'brechas.es: urednički registar povreda koje pogađaju osobe u Španjolskoj. Preuzimamo samo činjenice (organizacija, datum i vrste podataka) i poveznice; tekst je naš i uvijek navodimo izvorni zapis.',
+          'Bonjour la fuite: zajednički registar povreda koje pogađaju osobe u Francuskoj, s licencijom MIT. Preuzimamo njegove podatke i poveznice; tekst je naš i uvijek navodimo izvorni zapis.',
           'Have I Been Pwned: javni popis curenja podataka iz cijelog svijeta, s licencijom CC BY 4.0. Isključujemo one koje označava kao osjetljive, popise za neželjenu poštu, izmišljene i povučene.',
           'Izvori se ažuriraju pri svakoj objavi nove verzije stranice.',
+          'Ni ovi projekti ni ContactDPO nisu službeni kanal za prijavu povreda: one se prijavljuju tijelu za zaštitu podataka.',
         ],
       },
       {
         id: 'idioma',
         h2: 'Jezik tekstova',
         parrafos: [
-          'Tekstovi o svakoj povredi prikazuju se onako kako ih objavljuje izvor, bez prijevoda, uz naznaku jezika. Stranice i predlošci jesu prevedeni.',
+          'Tekstovi s Have I Been Pwned prikazuju se onako kako su objavljeni. Ostale piše ContactDPO ili se automatski izrađuju iz činjenica svakog slučaja. Ne prevode se, a njihov je jezik naveden. Stranice i predlošci jesu prevedeni.',
         ],
       },
       {

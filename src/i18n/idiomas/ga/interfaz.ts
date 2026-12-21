@@ -79,6 +79,7 @@ const ga: Interfaz = {
     textoEn: (idioma: string) => `Téacs i dteanga eile (${idioma}), mar a d’fhoilsigh an fhoinse é.`,
     /** Fichas escritas por nosotros. */
     textoPropio: (idioma: string, revisado: string) => `Téacs i dteanga eile (${idioma}), scríofa ag ContactDPO bunaithe ar na foinsí a luaitear. Athbhreithnithe an uair dheireanach: ${revisado}.`,
+    textoGenerado: (idioma: string, fuente: string) => `Téacs i dteanga eile (${idioma}), ginte ag ContactDPO ó na fíricí atá taifeadta ag ${fuente}.`,
   },
 
   escribir: {

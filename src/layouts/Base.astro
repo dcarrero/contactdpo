@@ -38,7 +38,7 @@ const columnasPie: { titulo: string; enlaces: { texto: string; href: string; ext
     enlaces: [
       // INCIBE: sus avisos y su bitácora son la fuente oficial de muchas fichas propias.
       ...(brechas.some(conIncibe) ? [{ texto: 'INCIBE', href: 'https://www.incibe.es/' }] : []),
-      // Solo las fuentes que hay en los datos importados (Bonjour la fuite solo en local, con permiso pendiente).
+      // Solo las fuentes que hay en los datos importados.
       ...Object.entries(nombresFuente)
         .filter(([clave]) => clave !== 'contactdpo' && brechas.some((b) => b.fuente === clave))
         .map(([, f]) => ({ texto: f.nombre, href: f.web, extra: f.licencia })),
