@@ -1,7 +1,7 @@
 /** Listado de brechas recientes y su filtro por país. Son páginas estáticas: funciona sin JavaScript. */
 import { definiciones, IDIOMA_RAIZ, ruta, type Idioma } from '../i18n'
 import { brechas, nombresFuente, POR_PAGINA, type Brecha } from './datos'
-import { PAISES_EEE, PAISES_UE } from './marcos'
+import { FUERA, PAISES_EEE, PAISES_UE } from './marcos'
 
 /** Con menos brechas que estas, la portada de un idioma enseña las de todos los países. */
 const MINIMO_PORTADA = 5
@@ -10,6 +10,8 @@ DOMINIOS.uk = 'GB'
 
 /** Solo sirve para filtrar: el país que decide la ley aplicable es siempre `pais`, que no se deduce. */
 export function paisDe(b: Brecha) {
+  // Una entidad de fuera de Europa sale en el listado general, pero no como país del filtro.
+  if (b.pais === FUERA) return ''
   if (b.pais) return b.pais
   // Bonjour la fuite recoge brechas que afectan a personas en Francia.
   if (b.fuente === 'bonjourlafuite') return 'FR'
