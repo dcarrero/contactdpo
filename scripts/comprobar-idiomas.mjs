@@ -2,6 +2,7 @@
 // Uso: pnpm idiomas            (todos)
 //      pnpm idiomas pt it      (solo esos)
 // No sustituye a la revisión de una persona nativa: solo detecta errores mecánicos.
+import { existsSync } from 'node:fs'
 import { createServer } from 'vite'
 
 const servidor = await createServer({ server: { middlewareMode: true, hmr: false, ws: false }, appType: 'custom', logLevel: 'error' })
@@ -33,6 +34,7 @@ try {
     const errores = []
     const mal = (m) => errores.push(m)
 
+    if (!existsSync(`public/redes/${codigo}.png`)) mal(`falta public/redes/${codigo}.png: genérala con pnpm imagenes ${codigo}`)
     if (def.codigo !== codigo) mal(`codigo «${def.codigo}» no coincide con la carpeta «${codigo}»`)
     if (!['original', 'revisado', 'ia'].includes(def.estado)) mal(`estado desconocido: ${def.estado}`)
     const slugs = Object.values(def.rutas)

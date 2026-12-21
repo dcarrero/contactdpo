@@ -9,5 +9,7 @@ export const sitio = {
   /** URL del repositorio público. Mientras sea null, el pie dice que el código se publicará pronto y «Colaborar» invita a pedir acceso. */
   repositorio: null as string | null,
   licencia: 'MIT',
+  /** Política de privacidad de la red que distribuye la web. */
+  privacidadCdn: 'https://www.cloudflare.com/privacypolicy/',
   autoridadesUe: 'https://www.edpb.europa.eu/about-edpb/about-edpb/members_en',
 }

@@ -82,3 +82,8 @@ pnpm dev                # y abre http://localhost:4321/<código>/
 ## Estado
 
 `pnpm idiomas` muestra el estado de cada idioma (`original`, `revisado` o `ia`) y si pasa las comprobaciones.
+
+## Imagen para redes sociales
+
+Cada idioma tiene la suya en `public/redes/<código>.png`, con el lema de la portada. Al añadir un idioma o cambiar
+`portada.lema` o `descriptor`, hay que regenerarla con `pnpm imagenes <código>` (necesita Chrome).

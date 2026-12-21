@@ -36,8 +36,8 @@ Si la importación o la compilación fallan, RunCloud no activa la versión nuev
 
 5. **Composer:** desactívalo; no hay dependencias PHP.
 6. **Página 404:** en la configuración de OpenLiteSpeed de la web (*Customized Error Pages*), 404 → `/404.html`.
-7. **Registro de accesos:** desactívalo o anonimiza las IP. La web promete no guardar datos de nadie, y
-   ese registro guarda la IP de cada visita. El registro de errores puede quedarse.
+7. **Registro de accesos: desactívalo antes de publicar.** La página de privacidad afirma que en nuestro servidor
+   no guardamos un registro de visitas, y ese registro guarda la IP de cada una. El registro de errores puede quedarse.
 8. Copia la URL del webhook y añádela en GitHub (*Settings → Webhooks*).
 
 `pnpm build` hace todo el trabajo: importa brechas.es y Have I Been Pwned (`scripts/importar.mjs`), el ICO
