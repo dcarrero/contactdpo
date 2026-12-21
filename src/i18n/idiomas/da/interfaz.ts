@@ -75,6 +75,8 @@ const da: Interfaz = {
     fuentes: 'Kilder',
     fichaDe: 'Meddelelse fra',
     textoEn: (idioma: string) => `Tekst på ${idioma}, som offentliggjort af kilden.`,
+    /** Fichas escritas por nosotros. */
+    textoPropio: (idioma: string, revisado: string) => `Tekst på ${idioma}, skrevet af ContactDPO ud fra de angivne kilder. Senest gennemgået: ${revisado}.`,
   },
 
   escribir: {

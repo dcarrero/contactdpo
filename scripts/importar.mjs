@@ -201,7 +201,7 @@ async function bonjourLaFuite() {
 }
 
 const bd = await abrirParaCompilar()
-const activas = fuentesActivas()
+const activas = fuentesActivas().filter((f) => f !== 'contactdpo') // las propias ya están en la base
 const importadores = { 'brechas.es': brechasEs, hibp, bonjourlafuite: bonjourLaFuite }
 const resultados = await Promise.allSettled(activas.map((f) => importadores[f]()))
 const traidas = {}

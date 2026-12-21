@@ -48,6 +48,7 @@ const paginas: Paginas = {
         id: 'fuentes',
         h2: 'Iš kur gaunami pažeidimai',
         parrafos: [
+          'ContactDPO: mūsų pačių aprašymai apie atvejus Ispanijoje, parengti pagal oficialius pranešimus ir spaudą, su nuoroda į kiekvieną šaltinį. Niekada nenaudojame nusikaltėlių skelbiamų aukų sąrašų.',
           'brechas.es: redakcinis pažeidimų, paveikusių žmones Ispanijoje, registras su šaltiniais. Naudojame jo viešą rodyklę ir viešojo MCP serverio įrašus ir visada pateikiame nuorodą į pirminį įrašą.',
           'Have I Been Pwned: viešas viso pasaulio duomenų nutekėjimų sąrašas, licencijuotas pagal CC BY 4.0. Neįtraukiame tų, kuriuos jis pažymi kaip jautrius, šlamšto sąrašų, išgalvotų ir pašalintų pažeidimų.',
           'Šaltiniai atnaujinami kaskart, kai paskelbiama nauja svetainės versija.',

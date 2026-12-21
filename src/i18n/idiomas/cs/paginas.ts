@@ -48,6 +48,7 @@ const paginas: Paginas = {
         id: 'fuentes',
         h2: 'Odkud pocházejí úniky',
         parrafos: [
+          'ContactDPO: vlastní záznamy o případech ve Španělsku, které píšeme podle oficiálních prohlášení a tisku, s odkazem na každý zdroj. Seznamy obětí zveřejňované zločinci nikdy nepoužíváme.',
           'brechas.es: redakční přehled úniků, které se týkají lidí ve Španělsku, se zdroji. Používáme jeho veřejný rejstřík a záznamy z jeho veřejného serveru MCP a vždy odkazujeme na původní záznam.',
           'Have I Been Pwned: veřejný seznam úniků z celého světa s licencí CC BY 4.0. Vynecháváme ty, které označuje jako citlivé, spamové seznamy, vymyšlené a stažené úniky.',
           'Zdroje se aktualizují při každém zveřejnění nové verze webu.',

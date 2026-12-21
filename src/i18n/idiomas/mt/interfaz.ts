@@ -75,6 +75,8 @@ const mt: Interfaz = {
     fuentes: 'Sorsi',
     fichaDe: 'Skeda minn',
     textoEn: (idioma: string) => `Test bil-lingwa: ${idioma}, kif ippubblikat mis-sors.`,
+    /** Fichas escritas por nosotros. */
+    textoPropio: (idioma: string, revisado: string) => `Test bil-lingwa: ${idioma}, miktub minn ContactDPO abbażi tas-sorsi ċċitati. L-aħħar reviżjoni: ${revisado}.`,
   },
 
   escribir: {

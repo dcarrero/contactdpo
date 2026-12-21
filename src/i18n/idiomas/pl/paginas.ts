@@ -48,6 +48,7 @@ const paginas: Paginas = {
         id: 'fuentes',
         h2: 'Skąd pochodzą naruszenia',
         parrafos: [
+          'ContactDPO: własne opisy przypadków w Hiszpanii, przygotowane przez nas na podstawie oficjalnych komunikatów i prasy, z linkiem do każdego źródła. Nigdy nie korzystamy z list ofiar publikowanych przez przestępców.',
           'brechas.es: redakcyjny rejestr naruszeń dotyczących osób w Hiszpanii, z podanymi źródłami. Korzystamy z jego publicznego indeksu i kart z jego publicznego serwera MCP i zawsze podajemy odnośnik do oryginalnej karty.',
           'Have I Been Pwned: publiczna lista wycieków z całego świata, na licencji CC BY 4.0. Pomijamy te, które oznacza jako wrażliwe, listy spamowe, wycieki zmyślone i wycofane.',
           'Źródła są aktualizowane przy każdej publikacji nowej wersji strony.',

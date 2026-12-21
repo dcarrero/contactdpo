@@ -48,6 +48,7 @@ const paginas: Paginas = {
         id: 'fuentes',
         h2: 'D’où viennent les fuites',
         parrafos: [
+          'ContactDPO : nos propres fiches sur des cas en Espagne, rédigées à partir de communiqués officiels et de la presse, avec un lien vers chaque source. Nous n’utilisons jamais les listes de victimes publiées par les criminels.',
           'brechas.es : registre éditorial des fuites touchant des personnes en Espagne, avec leurs sources. Nous utilisons son index public et les fiches de son serveur MCP public, avec toujours un lien vers la fiche d’origine.',
           'Have I Been Pwned : liste publique de fuites dans le monde entier, sous licence CC BY 4.0. Nous excluons celles qu’il signale comme sensibles, les listes de spam, les fuites inventées et retirées.',
           'Les sources sont mises à jour à chaque publication d’une nouvelle version du site.',

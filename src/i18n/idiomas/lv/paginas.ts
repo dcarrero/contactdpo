@@ -51,6 +51,7 @@ const paginas: Paginas = {
         id: 'fuentes',
         h2: 'No kurienes nāk pārkāpumi',
         parrafos: [
+          'ContactDPO: mūsu pašu apraksti par gadījumiem Spānijā, kas rakstīti, izmantojot oficiālus paziņojumus un presi, ar saiti uz katru avotu. Mēs nekad neizmantojam noziedznieku publicētos upuru sarakstus.',
           'brechas.es: redakcionāls reģistrs ar pārkāpumiem, kas skar cilvēkus Spānijā, ar to avotiem. Mēs izmantojam tā publisko rādītāju un tā publiskā MCP servera paziņojumus un vienmēr norādām saiti uz sākotnējo paziņojumu.',
           'Have I Been Pwned: publisks datu noplūžu saraksts no visas pasaules ar licenci CC BY 4.0. Mēs izslēdzam tās noplūdes, ko tas atzīmē kā sensitīvas, surogātpasta sarakstus, kā arī izdomātas un atsauktas noplūdes.',
           'Avoti tiek atjaunināti ikreiz, kad tiek publicēta jauna vietnes versija.',

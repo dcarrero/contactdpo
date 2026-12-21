@@ -3,6 +3,7 @@
 import { existsSync, readFileSync, writeFileSync } from 'node:fs'
 import { abrir, cargar, TABLAS, volcar } from './bd.mjs'
 import { fuentesActivas } from './fuentes.mjs'
+import { guardarFichas } from './fichas.mjs'
 import { exportarBrechas, exportarFijos, exportarIco } from './exportar.mjs'
 
 const [orden = 'estado', ...args] = process.argv.slice(2).filter((a) => a !== '--')
@@ -19,6 +20,10 @@ const ordenes = {
     if (fuentesActivas().includes('bonjourlafuite')) console.log('  Bonjour la fuite no está en la base: para verla, pnpm importar --rapido')
     await exportarIco(bd)
     await exportarFijos(bd)
+  },
+  async fichas(bd) {
+    if (!args[0]) throw new Error('Falta el archivo: pnpm bd fichas <fichas.json>')
+    await guardarFichas(bd, JSON.parse(readFileSync(args[0], 'utf8')))
   },
   async volcar(bd) {
     const f = args[0] ?? `.datos/volcado-${bd.tipo.toLowerCase()}-${new Date().toISOString().slice(0, 10)}.json`

@@ -37,7 +37,7 @@ const columnasPie: { titulo: string; enlaces: { texto: string; href: string; ext
     enlaces: [
       // Solo las fuentes que hay en los datos importados (Bonjour la fuite solo en local, con permiso pendiente).
       ...Object.entries(nombresFuente)
-        .filter(([clave]) => brechas.some((b) => b.fuente === clave))
+        .filter(([clave]) => clave !== 'contactdpo' && brechas.some((b) => b.fuente === clave))
         .map(([, f]) => ({ texto: f.nombre, href: f.web, extra: f.licencia })),
       { texto: d.ico.nombre, href: webIco, extra: 'OGL v3.0' },
       { texto: pp.autoridades, href: sitio.autoridadesUe },

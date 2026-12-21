@@ -48,6 +48,7 @@ const paginas: Paginas = {
         id: 'fuentes',
         h2: 'Minn fejn ġej il-ksur',
         parrafos: [
+          'ContactDPO: deskrizzjonijiet tagħna ta’ każijiet fi Spanja, miktuba abbażi ta’ stqarrijiet uffiċjali u l-istampa, b’link għal kull sors. Qatt ma nużaw il-listi ta’ vittmi ppubblikati mill-kriminali.',
           'brechas.es: reġistru editorjali ta’ ksur li jolqot persuni fi Spanja, bis-sorsi tiegħu. Nużaw l-indiċi pubbliku tiegħu u l-iskedi tas-server MCP pubbliku tiegħu, u dejjem nagħmlu link mal-iskeda oriġinali.',
           'Have I Been Pwned: lista pubblika ta’ żvelar ta’ data mid-dinja kollha, b’liċenzja CC BY 4.0. Neskludu dawk li jimmarka bħala sensittivi, il-listi tal-ispam, dawk ivvintati u dawk irtirati.',
           'Is-sorsi jiġu aġġornati kull darba li tiġi ppubblikata verżjoni ġdida tal-websajt.',

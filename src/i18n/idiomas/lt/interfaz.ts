@@ -75,6 +75,8 @@ const lt: Interfaz = {
     fuentes: 'Šaltiniai',
     fichaDe: 'Šaltinio įrašas:',
     textoEn: (idioma: string) => `Tekstas pateiktas taip, kaip jį paskelbė šaltinis (kalba: ${idioma}).`,
+    /** Fichas escritas por nosotros. */
+    textoPropio: (idioma: string, revisado: string) => `Teksto kalba: ${idioma}. Jį parašė „ContactDPO“, remdamasi nurodytais šaltiniais. Paskutinį kartą tikrinta: ${revisado}.`,
   },
 
   escribir: {

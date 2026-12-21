@@ -48,6 +48,7 @@ const paginas: Paginas = {
         id: 'fuentes',
         h2: 'Honnan származnak az incidensek',
         parrafos: [
+          'ContactDPO: saját leírások spanyolországi esetekről, amelyeket hivatalos közlemények és sajtóhírek alapján írunk, minden forrásra mutató hivatkozással. A bűnözők által közzétett áldozatlistákat soha nem használjuk.',
           'brechas.es: a Spanyolországban élőket érintő incidensek szerkesztett nyilvántartása, forrásokkal. A nyilvános jegyzékét és a nyilvános MCP-szerverének adatlapjait használjuk, és mindig az eredeti adatlapra hivatkozunk.',
           'Have I Been Pwned: a világ adatszivárgásainak nyilvános listája, CC BY 4.0 licenccel. Kihagyjuk azokat, amelyeket érzékenynek jelöl, valamint a spamlistákat, a kitalált és a visszavont eseteket.',
           'A források a weboldal minden új verziójának közzétételekor frissülnek.',

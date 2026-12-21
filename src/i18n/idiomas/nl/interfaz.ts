@@ -75,6 +75,8 @@ const nl: Interfaz = {
     fuentes: 'Bronnen',
     fichaDe: 'Melding van',
     textoEn: (idioma: string) => `Tekst in het ${idioma}, zoals gepubliceerd door de bron.`,
+    /** Fichas escritas por nosotros. */
+    textoPropio: (idioma: string, revisado: string) => `Tekst in het ${idioma}, door ContactDPO geschreven op basis van de vermelde bronnen. Laatst gecontroleerd: ${revisado}.`,
   },
 
   escribir: {

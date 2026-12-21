@@ -75,6 +75,8 @@ const pt: Interfaz = {
     fuentes: 'Fontes',
     fichaDe: 'Ficha de',
     textoEn: (idioma: string) => `Texto em ${idioma}, tal como é publicado pela fonte.`,
+    /** Fichas escritas por nosotros. */
+    textoPropio: (idioma: string, revisado: string) => `Texto em ${idioma}, escrito pela ContactDPO a partir das fontes citadas. Última revisão: ${revisado}.`,
   },
 
   escribir: {

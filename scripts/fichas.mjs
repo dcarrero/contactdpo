@@ -1,0 +1,44 @@
+// Fichas propias: comprueba el archivo y lo guarda en la base. Archivo: { fichas: [...], dpd: [...] }.
+// Cada ficha se apoya en una fuente oficial (oficial: true) o en dos medios distintos, y se escribe con palabras nuestras.
+import { guardar } from './bd.mjs'
+import { VETADAS } from './fuentes.mjs'
+
+const FECHA = /^\d{4}-\d{2}-\d{2}$/
+const TEXTOS = ['titulo', 'resumen', 'quePaso', 'datosTexto', 'respuesta', 'consejo']
+
+function errores(f) {
+  const e = []
+  const hoy = new Date().toISOString().slice(0, 10)
+  if (!/^[a-z0-9-]+$/.test(f.id ?? '')) e.push('id no válido')
+  for (const c of ['entidad', 'dominio', 'pais', ...TEXTOS]) if (!f[c]?.trim()) e.push(`falta «${c}»`)
+  for (const c of ['fecha', 'revisado']) if (!FECHA.test(f[c] ?? '') || f[c] > hoy) e.push(`«${c}» no es una fecha pasada`)
+  if (f.fechaIncidente && (!FECHA.test(f.fechaIncidente) || f.fechaIncidente > f.fecha)) e.push('«fechaIncidente» es posterior al aviso')
+  const sitios = (f.fuentes ?? []).map((x) => (URL.canParse(x.url) && x.url.startsWith('https://') ? new URL(x.url).hostname.replace(/^www\./, '') : null))
+  if (sitios.includes(null) || (f.fuentes ?? []).some((x) => !x.titulo)) e.push('hay una fuente sin título o sin dirección https')
+  if (sitios.some((s) => s && VETADAS.test(s))) e.push('usa una lista de víctimas de delincuentes: vetada')
+  if (!(f.fuentes ?? []).some((x) => x.oficial) && new Set(sitios).size < 2) e.push('necesita una fuente oficial o dos medios')
+  return e
+}
+
+export async function guardarFichas(bd, { fichas = [], dpd = [] }) {
+  const mal = fichas.flatMap((f) => errores(f).map((e) => `${f.id ?? f.entidad}: ${e}`))
+  if (mal.length) throw new Error(`No se guarda nada:\n  ${mal.join('\n  ')}`)
+  const ahora = new Date().toISOString()
+  const altas = new Map((await bd.consultar('SELECT id, fuente, alta FROM brechas WHERE id IN (SELECT value FROM json_each(?))', JSON.stringify(fichas.map((f) => f.id)))).map((x) => [x.id, x]))
+  const ajena = fichas.find((f) => altas.has(f.id) && altas.get(f.id).fuente !== 'contactdpo')
+  if (ajena) throw new Error(`El id «${ajena.id}» ya es de otra fuente`)
+  await guardar(bd, 'brechas', fichas.map((f) => {
+    const datos = {
+      sector: null, idioma: 'es', riesgo: null, pendiente: false, datos: [], afectados: null, ...f,
+      fuente: 'contactdpo', clave: f.id, url: f.fuentes[0].url, fuentes: f.fuentes.map(({ titulo, url }) => ({ titulo, url })),
+    }
+    return { id: f.id, fuente: 'contactdpo', clave: f.id, entidad: f.entidad, dominio: f.dominio, pais: f.pais, fecha: f.fecha, datos: JSON.stringify(datos), alta: altas.get(f.id)?.alta ?? ahora, actualizada: ahora, retirada: null }
+  }))
+  for (const d of dpd)
+    await bd.consultar(
+      `INSERT INTO dpd (entidad, pais, correo, fuente, revisado, estado, dominio, notas) VALUES (?, ?, ?, ?, ?, 'comprobado', ?, ?)
+       ON CONFLICT (entidad, correo) DO UPDATE SET fuente = excluded.fuente, revisado = excluded.revisado, estado = excluded.estado, dominio = excluded.dominio, notas = excluded.notas`,
+      d.entidad, d.pais, d.correo, d.fuente, d.revisado, d.dominio, d.notas ?? null,
+    )
+  console.log(`✓ ${fichas.length} fichas propias y ${dpd.length} correos de DPD (${bd.tipo}). Ahora: pnpm bd exportar o pnpm importar --rapido`)
+}

@@ -74,6 +74,8 @@ const hu: Interfaz = {
     fuentes: 'Források',
     fichaDe: 'Adatlap forrása:',
     textoEn: (idioma: string) => `Eredeti szöveg (nyelve: ${idioma}), ahogyan a forrás közzétette.`,
+    /** Fichas escritas por nosotros. */
+    textoPropio: (idioma: string, revisado: string) => `A szöveg nyelve: ${idioma}; a ContactDPO írta a megadott források alapján. Utolsó ellenőrzés: ${revisado}.`,
   },
 
   escribir: {

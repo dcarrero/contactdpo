@@ -2,7 +2,7 @@ import fuente from '../data/brechas.json'
 
 export interface Brecha {
   id: string
-  fuente: 'brechas.es' | 'hibp' | 'bonjourlafuite'
+  fuente: 'contactdpo' | 'brechas.es' | 'hibp' | 'bonjourlafuite'
   clave: string
   entidad: string
   dominio?: string | null
@@ -12,6 +12,8 @@ export interface Brecha {
   fechaIncidente?: string
   resumen: string
   idioma: string
+  /** Fichas propias: fecha en que comprobamos el texto con sus fuentes. */
+  revisado?: string
   riesgo: string | null
   pendiente: boolean
   datos: string[]
@@ -36,7 +38,11 @@ export const generado = fuente.generado
 /** brechas.es se importa solo con permiso (scripts/fuentes.mjs): si no está, los textos no la nombran. */
 export const conBrechasEs = brechas.some((b) => b.fuente === 'brechas.es')
 
+export const conPropias = brechas.some((b) => b.fuente === 'contactdpo')
+
 export const nombresFuente: Record<Brecha['fuente'], { nombre: string; web: string; licencia?: string }> = {
+  // Fichas escritas por nosotros (pnpm bd fichas).
+  contactdpo: { nombre: 'ContactDPO', web: 'https://contactdpo.com/' },
   'brechas.es': { nombre: 'brechas.es', web: 'https://brechas.es/' },
   hibp: {
     nombre: 'Have I Been Pwned',

@@ -75,6 +75,8 @@ const ga: Interfaz = {
     fuentes: 'Foinsí',
     fichaDe: 'Fógra ó',
     textoEn: (idioma: string) => `Téacs i dteanga eile (${idioma}), mar a d’fhoilsigh an fhoinse é.`,
+    /** Fichas escritas por nosotros. */
+    textoPropio: (idioma: string, revisado: string) => `Téacs i dteanga eile (${idioma}), scríofa ag ContactDPO bunaithe ar na foinsí a luaitear. Athbhreithnithe an uair dheireanach: ${revisado}.`,
   },
 
   escribir: {

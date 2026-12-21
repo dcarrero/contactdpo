@@ -48,6 +48,7 @@ const paginas: Paginas = {
         id: 'fuentes',
         h2: 'De unde provin încălcările de date',
         parrafos: [
+          'ContactDPO: fișe proprii despre cazuri din Spania, scrise de noi pe baza comunicatelor oficiale și a presei, cu link către fiecare sursă. Nu folosim niciodată listele de victime publicate de infractori.',
           'brechas.es: registru editorial al încălcărilor de date care afectează persoane din Spania, cu sursele lor. Folosim indexul său public și fișele de pe serverul său MCP public și includem întotdeauna linkul către fișa originală.',
           'Have I Been Pwned: listă publică a scurgerilor de date din întreaga lume, sub licența CC BY 4.0. Excludem pe cele marcate drept sensibile, listele de spam, pe cele fabricate și pe cele retrase.',
           'Sursele se actualizează de fiecare dată când se publică o nouă versiune a site-ului.',

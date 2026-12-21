@@ -6,7 +6,7 @@ import { autoridadDe, enlacesAutonomicas } from '../../data/autoridades'
 import { idiomas, ruta, rutas, t, idiomaDeParam, paramIdioma } from '../../i18n'
 import { sitio } from '../../data/sitio'
 import { reclamarIco, webIco } from '../../lib/ico'
-import { conBrechasEs } from '../../lib/datos'
+import { conBrechasEs, conPropias } from '../../lib/datos'
 
 type Tipo = 'escribir' | 'como' | 'privacidad' | 'manifiesto' | 'criterios' | 'colaborar'
 
@@ -130,7 +130,7 @@ const aepd = autoridadDe('ES')!
         {c.secciones.map((x) => (
           <section id={x.id}>
             <h2>{x.h2}</h2>
-            {x.parrafos.filter((p) => conBrechasEs || !p.includes('brechas.es')).map((p) => <p>{p}</p>)}
+            {x.parrafos.filter((p) => (conBrechasEs || !p.includes('brechas.es')) && (conPropias || !/^ContactDPO ?:/.test(p))).map((p) => <p>{p}</p>)}
             {tipo === 'colaborar' && x.id === 'codigo' && !sitio.repositorio && <p class="aviso-pendiente">{d.colaborar.acceso}</p>}
             {tipo === 'criterios' && x.id === 'fuentes' && <p>{d.ico.criterio}</p>}
             {tipo === 'criterios' && x.id === 'responsable' && (

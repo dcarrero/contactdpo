@@ -76,6 +76,8 @@ const es = {
     fichaDe: 'Ficha de',
     /** Los datos de la brecha se muestran tal cual, en su idioma: solo se dice cuál es. */
     textoEn: (idioma: string): string => `Texto en ${idioma}, tal como lo publica la fuente.`,
+    /** Fichas escritas por nosotros. */
+    textoPropio: (idioma: string, revisado: string) => `Texto en ${idioma}, escrito por ContactDPO a partir de las fuentes citadas. Última revisión: ${revisado}.`,
   },
 
   escribir: {

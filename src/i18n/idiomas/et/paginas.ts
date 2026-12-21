@@ -48,6 +48,7 @@ const paginas: Paginas = {
         id: 'fuentes',
         h2: 'Kust rikkumised pärinevad',
         parrafos: [
+          'ContactDPO: meie enda kirjeldused Hispaania juhtumitest, mis on kirjutatud ametlike teadete ja ajakirjanduse põhjal, lingiga igale allikale. Me ei kasuta kunagi kurjategijate avaldatud ohvrite loendeid.',
           'brechas.es: toimetatud register rikkumistest, mis puudutavad Hispaanias elavaid inimesi, koos allikatega. Kasutame selle avalikku indeksit ja selle avaliku MCP-serveri teateid ning viitame alati algsele teatele.',
           'Have I Been Pwned: avalik loetelu andmeleketest kogu maailmas, litsentsiga CC BY 4.0. Jätame välja need, mille see märgib tundlikuks, rämpspostiloendid ning väljamõeldud ja tagasivõetud lekked.',
           'Allikaid uuendatakse iga kord, kui veebisaidist avaldatakse uus versioon.',

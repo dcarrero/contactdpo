@@ -48,6 +48,7 @@ const paginas: Paginas = {
         id: 'fuentes',
         h2: 'Varifrån dataläckorna kommer',
         parrafos: [
+          'ContactDPO: våra egna beskrivningar av fall i Spanien, skrivna utifrån officiella meddelanden och pressen, med länk till varje källa. Vi använder aldrig de listor över offer som brottslingar publicerar.',
           'brechas.es: ett redaktionellt register över dataläckor som drabbar personer i Spanien, med källhänvisningar. Vi använder dess öppna index och meddelandena från dess öppna MCP-server, och länkar alltid till det ursprungliga meddelandet.',
           'Have I Been Pwned: en öppen lista över dataläckor i hela världen, med licensen CC BY 4.0. Vi utesluter de läckor den markerar som känsliga, spamlistor samt påhittade och tillbakadragna läckor.',
           'Källorna uppdateras varje gång en ny version av webbplatsen publiceras.',

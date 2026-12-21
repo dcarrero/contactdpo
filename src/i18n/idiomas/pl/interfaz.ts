@@ -81,6 +81,8 @@ const pl: Interfaz = {
     fuentes: 'Źródła',
     fichaDe: 'Karta w serwisie',
     textoEn: (idioma: string) => `Tekst w języku: ${idioma}, w brzmieniu opublikowanym przez źródło.`,
+    /** Fichas escritas por nosotros. */
+    textoPropio: (idioma: string, revisado: string) => `Tekst w języku: ${idioma}, napisany przez ContactDPO na podstawie podanych źródeł. Ostatnia weryfikacja: ${revisado}.`,
   },
 
   escribir: {
