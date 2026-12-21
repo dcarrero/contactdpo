@@ -63,6 +63,8 @@ pnpm bd cargar <file>          # load it into another database
 ```
 
 - **`dpd`**: each email cites the page of the organisation itself where it was checked (`fuente`) and the date (`revisado`). Only those with status `comprobado` are published; `notas` is internal. It is linked to breaches through `brechas_es`, `hibp` or `dominio`.
+  `tipo` is `dpd`, or `derechos` when the organisation gives that mailbox for rights requests without saying it is its DPO's.
+- **`dpd_postal`**: organisations that only give a postal address for their DPO. The site shows it and offers to print the letter.
 - **`correcciones`**: our changes to an entry (`campo`, `valor` as JSON and `motivo`), which imports do not overwrite. `oculta` set to `true` removes it from the site.
 - **`autoridades`** and **`tipos_mensaje`**: exported to `autoridades.json` and `tipos.json`, which are versioned. An authority is only added once its complaints page has been checked.
 

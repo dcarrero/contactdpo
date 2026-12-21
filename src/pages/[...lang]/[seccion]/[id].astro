@@ -78,7 +78,9 @@ const riesgo = b.riesgo ? f.riesgos[b.riesgo] : null
           <dt>{f.dpd}</dt>
           <dd>
             {b.dpd ? (
-              <span class="ok">{b.dpd.origen === 'directorio' ? f.dpdOk : f.dpdFuente}</span>
+              <span class="ok">{b.dpd.tipo === 'derechos' ? f.dpdDerechos : b.dpd.origen === 'directorio' ? f.dpdOk : f.dpdFuente}</span>
+            ) : b.postal ? (
+              <span>{f.dpdPostal}</span>
             ) : (
               <span class="apagado">{f.dpdNo}</span>
             )}
@@ -151,5 +153,5 @@ const riesgo = b.riesgo ? f.riesgos[b.riesgo] : null
     </div>
   </div>
 
-  <Generador {lang} entidad={b.entidad} dpd={b.dpd?.correo} dpdFuente={b.dpd?.comprobado} dpdOrigen={b.dpd?.origen} fechaAviso={conAviso ? b.fecha : undefined} pais={b.pais} />
+  <Generador {lang} entidad={b.entidad} dpd={b.dpd?.correo} dpdFuente={b.dpd?.comprobado} dpdTipo={b.dpd?.tipo} dpdOrigen={b.dpd?.origen} postal={b.postal} fechaAviso={conAviso ? b.fecha : undefined} pais={b.pais} />
 </Base>

@@ -60,7 +60,8 @@ pnpm bd volcar [archivo]       # copia completa en JSON
 pnpm bd cargar <archivo>       # cargarla en otra base
 ```
 
-- **`dpd`**: cada correo cita la página de la propia entidad donde se ha comprobado (`fuente`) y la fecha (`revisado`). Solo se publican los de estado `comprobado`; `notas` es interno. Se enlaza con las brechas por `brechas_es`, `hibp` o `dominio`.
+- **`dpd`**: cada correo cita la página de la propia entidad donde se ha comprobado (`fuente`) y la fecha (`revisado`). Solo se publican los de estado `comprobado`; `notas` es interno. Se enlaza con las brechas por `brechas_es`, `hibp` o `dominio`. `tipo` es `dpd`, o `derechos` si la entidad da ese buzón para ejercer derechos sin decir que sea el de su DPD.
+- **`dpd_postal`**: entidades que solo dan la dirección postal de su DPD. La web la muestra y propone imprimir la carta.
 - **`correcciones`**: cambios nuestros sobre una ficha (`campo`, `valor` en JSON y `motivo`), que la importación no pisa. `oculta` con valor `true` la quita de la web.
 - **`autoridades`** y **`tipos_mensaje`**: se exportan a `autoridades.json` y `tipos.json`, que sí se versionan. Solo se añade una autoridad cuando se ha comprobado su web de reclamaciones.
 

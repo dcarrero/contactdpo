@@ -11,7 +11,7 @@ export const LOCAL = raiz('.datos/contactdpo.sqlite')
 const MIGRACIONES = raiz('bd/migraciones')
 /** Última copia de la base central, fuera de la versión desplegada: si no responde, se compila con ella. */
 const COPIA = process.env.BD_COPIA ?? join(homedir(), '.contactdpo', 'ultima-copia.json')
-export const TABLAS = { brechas: ['id'], correcciones: ['brecha_id', 'campo'], ico: ['id'], dpd: ['id'], autoridades: ['id'], tipos_mensaje: ['tipo'] }
+export const TABLAS = { brechas: ['id'], correcciones: ['brecha_id', 'campo'], ico: ['id'], dpd: ['id'], dpd_postal: ['id'], autoridades: ['id'], tipos_mensaje: ['tipo'] }
 
 // Las credenciales nunca van en la carpeta del proyecto, ni siquiera en un .env ignorado por git.
 const CREDENCIALES = join(homedir(), '.contactdpo', 'env')

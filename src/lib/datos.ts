@@ -34,7 +34,10 @@ export interface Brecha {
   volumen?: string
   subcontratista?: string
   sensible?: boolean
-  dpd: { correo: string; comprobado: string; revisado: string | null; origen: 'directorio' | 'brechas.es' } | null
+  /** `tipo`: «derechos» si la entidad da ese correo para ejercer derechos, sin decir que sea el de su DPD. */
+  dpd: { correo: string; tipo: 'dpd' | 'derechos'; comprobado: string; revisado: string | null; origen: 'directorio' | 'brechas.es' } | null
+  /** Solo si no hay correo: dirección postal del DPD y página donde se vio. */
+  postal: { direccion: string; comprobado: string } | null
 }
 
 /** Artículos de nuestros medios sobre cada brecha, por id de ficha. Van delante y sobreviven a cada importación. */

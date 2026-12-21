@@ -280,6 +280,8 @@ input[aria-invalid='true'] { border-color: var(--rojo); }
 .tarjeta-campos { padding: 1.1rem; border: 1px solid var(--linea); border-radius: 14px; background: var(--fondo-suave); display: grid; gap: 1.1rem; grid-template-columns: minmax(0, 1fr); }
 .paso-ayuda { margin: -0.5rem 0 0.75rem; }
 .campo .ayuda { margin: 0 0 0.4rem; }
+.campo-titulo { margin: 0 0 0.3rem; font-weight: 600; }
+.direccion-postal { margin: 0; padding: 0.7rem 0.85rem; border: 1px solid var(--linea); border-radius: 8px; background: var(--fondo-suave); }
 .campo .error { margin: 0.4rem 0 0; display: flex; gap: 0.35rem; align-items: center; }
 .campo label { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.25rem 0.5rem; }
 .obligatorio { font-size: 0.75rem; font-weight: 500; color: var(--apagado); }

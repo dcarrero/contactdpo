@@ -14,7 +14,7 @@ const PISTA_DPD = /dpd|dpo|lopd|rgpd|gdpr|privac|proteccion|protecciondatos|dato
 function dpdDeBrechasEs(brecha) {
   if (brecha.fuente !== 'brechas.es' || !brecha.consejo) return null
   const correo = (brecha.consejo.match(CORREO) ?? []).map((c) => c.replace(/\.$/, '')).find((c) => PISTA_DPD.test(c.split('@')[0]))
-  return correo ? { correo, comprobado: brecha.url, revisado: null, origen: 'brechas.es' } : null
+  return correo ? { correo, tipo: 'dpd', comprobado: brecha.url, revisado: null, origen: 'brechas.es' } : null
 }
 function correoDpd(brecha, directorio) {
   const d = directorio.find(
@@ -23,13 +23,17 @@ function correoDpd(brecha, directorio) {
       (brecha.fuente === 'hibp' && d.hibp === brecha.clave) ||
       (brecha.dominio && d.dominio === brecha.dominio),
   )
-  if (d) return { correo: d.correo, comprobado: d.fuente, revisado: d.revisado, origen: 'directorio' }
+  if (d) return { correo: d.correo, tipo: d.tipo, comprobado: d.fuente, revisado: d.revisado, origen: 'directorio' }
   return dpdDeBrechasEs(brecha)
 }
 
-export function escribirBrechas(lista, directorio = []) {
+export function escribirBrechas(lista, directorio = [], postales = []) {
   const brechas = lista
-    .map((b) => ({ ...b, dpd: correoDpd(b, directorio) }))
+    .map((b) => {
+      const dpd = correoDpd(b, directorio)
+      const p = !dpd && b.dominio && postales.find((p) => p.dominio === b.dominio)
+      return { ...b, dpd, postal: p ? { direccion: p.direccion, comprobado: p.fuente } : null }
+    })
     .sort((a, b) => b.fecha.localeCompare(a.fecha) || a.id.localeCompare(b.id))
   // El identificador es la ruta de la ficha: ni caracteres raros ni repetidos.
   const ids = new Set()
@@ -68,7 +72,11 @@ export async function exportarBrechas(bd, sueltas = []) {
       return b
     })
     .filter((b) => b.oculta !== true)
-  escribirBrechas([...lista, ...sueltas], await bd.consultar("SELECT * FROM dpd WHERE estado = 'comprobado' ORDER BY id"))
+  escribirBrechas(
+    [...lista, ...sueltas],
+    await bd.consultar("SELECT * FROM dpd WHERE estado = 'comprobado' ORDER BY id"),
+    await bd.consultar('SELECT * FROM dpd_postal ORDER BY id'),
+  )
 }
 
 export async function exportarIco(bd) {

@@ -9,7 +9,7 @@ export const getStaticPaths = () => [{ params: { lang: undefined } }]
 export const GET = () =>
   new Response(
     JSON.stringify([
-      ...brechas.map((b) => [b.id, b.entidad, b.dominio ?? '', b.fecha, b.fuente, b.dpd ? 1 : 0]),
+      ...brechas.map((b) => [b.id, b.entidad, b.dominio ?? '', b.fecha, b.fuente, b.dpd?.tipo === 'dpd' ? 1 : 0]),
       ...entidadesIco.map((e) => [e.id, e.entidad, '', e.fecha, 'ico', 0]),
     ]),
     { headers: { 'Content-Type': 'application/json; charset=utf-8' } },

@@ -19,7 +19,7 @@ const resumen = resumenDe(b)
     <span class="fila-resumen" lang={b.idioma}>{resumen}</span>
     <span class="fila-etiquetas">
       {b.riesgo && <span class={`nivel riesgo-${b.riesgo}`}><span class="visualmente-oculto">{d.ficha.riesgo}: </span>{d.ficha.riesgos[b.riesgo]}</span>}
-      {b.dpd && <span class="etiqueta etiqueta-dpd">{d.portada.conDpd}</span>}
+      {b.dpd?.tipo === 'dpd' && <span class="etiqueta etiqueta-dpd">{d.portada.conDpd}</span>}
     </span>
     <span class="ic ic-flecha" aria-hidden="true"></span>
   </a>

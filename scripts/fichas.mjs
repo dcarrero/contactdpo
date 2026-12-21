@@ -26,7 +26,7 @@ function errores(f) {
   return e
 }
 
-export async function guardarFichas(bd, { fichas = [], dpd = [] }) {
+export async function guardarFichas(bd, { fichas = [], dpd = [], postal = [] }) {
   const mal = fichas.flatMap((f) => errores(f).map((e) => `${f.id ?? f.entidad}: ${e}`))
   if (mal.length) throw new Error(`No se guarda nada:\n  ${mal.join('\n  ')}`)
   const ahora = new Date().toISOString()
@@ -43,9 +43,15 @@ export async function guardarFichas(bd, { fichas = [], dpd = [] }) {
   }))
   for (const d of dpd)
     await bd.consultar(
-      `INSERT INTO dpd (entidad, pais, correo, fuente, revisado, estado, dominio, notas) VALUES (?, ?, ?, ?, ?, 'comprobado', ?, ?)
-       ON CONFLICT (entidad, correo) DO UPDATE SET fuente = excluded.fuente, revisado = excluded.revisado, estado = excluded.estado, dominio = excluded.dominio, notas = excluded.notas`,
-      d.entidad, d.pais, d.correo, d.fuente, d.revisado, d.dominio, d.notas ?? null,
+      `INSERT INTO dpd (entidad, pais, correo, fuente, revisado, estado, dominio, notas, tipo) VALUES (?, ?, ?, ?, ?, 'comprobado', ?, ?, ?)
+       ON CONFLICT (entidad, correo) DO UPDATE SET fuente = excluded.fuente, revisado = excluded.revisado, estado = excluded.estado, dominio = excluded.dominio, notas = excluded.notas, tipo = excluded.tipo`,
+      d.entidad, d.pais, d.correo, d.fuente, d.revisado, d.dominio, d.notas ?? null, d.tipo ?? 'dpd',
     )
-  console.log(`✓ ${fichas.length} fichas propias y ${dpd.length} correos de DPD (${bd.tipo}). Ahora: pnpm bd exportar o pnpm importar --rapido`)
+  for (const p of postal)
+    await bd.consultar(
+      `INSERT INTO dpd_postal (entidad, pais, direccion, dominio, fuente, revisado) VALUES (?, ?, ?, ?, ?, ?)
+       ON CONFLICT (entidad) DO UPDATE SET pais = excluded.pais, direccion = excluded.direccion, dominio = excluded.dominio, fuente = excluded.fuente, revisado = excluded.revisado`,
+      p.entidad, p.pais, p.direccion, p.dominio, p.fuente, p.revisado,
+    )
+  console.log(`✓ ${fichas.length} fichas propias y ${dpd.length} correos y ${postal.length} direcciones postales de DPD (${bd.tipo}). Ahora: pnpm bd exportar o pnpm importar --rapido`)
 }

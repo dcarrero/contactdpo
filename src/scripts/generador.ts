@@ -36,6 +36,8 @@ async function iniciar(raiz: HTMLElement) {
   const pendientes = $('[data-pendientes]')
   const anuncio = $('[data-anuncio]')
   const entidad = $<HTMLInputElement>('input[name="entidad"]')
+  // Entidades que solo dan la dirección postal de su DPD: la carta se imprime.
+  const postal = raiz.dataset.postal
 
   // Desde el buscador se llega con #entidad=…: tras la almohadilla, el navegador no lo envía al servidor.
   const params = new URLSearchParams(location.hash.slice(1))
@@ -142,14 +144,14 @@ async function iniciar(raiz: HTMLElement) {
     $('[data-autoridad]').hidden = plantilla.porCorreo
     mostrarAutoridad(ctx)
     pintar($('[data-asunto]'), asunto)
-    pintar($('[data-para]'), esCorreo(dpd) ? dpd : g.sinDpd)
+    pintar($('[data-para]'), postal ?? (esCorreo(dpd) ? dpd : g.sinDpd))
     pintar(vista, cuerpo)
-    $<HTMLButtonElement>('[data-copiar="dpd"]').disabled = !esCorreo(dpd)
+    $<HTMLButtonElement>('[data-copiar="dpd"]').disabled = !postal && !esCorreo(dpd)
 
     // Lo que falta, en el orden del formulario.
     const faltan: string[] = []
     if (!datos.entidad) faltan.push(g.faltas.entidad)
-    if (plantilla.porCorreo && !esCorreo(dpd)) faltan.push(g.faltas.dpd)
+    if (plantilla.porCorreo && !postal && !esCorreo(dpd)) faltan.push(g.faltas.dpd)
     if (plantilla.campos.includes('nombre') && !datos.nombre) faltan.push(g.faltas.nombre)
     if (plantilla.campos.includes('correo') && !esCorreo(datos.correo)) faltan.push(g.faltas.correo)
     if (plantilla.campos.includes('fechaSolicitud') && !datos.fechaSolicitud) faltan.push(g.faltas.fechaSolicitud)
@@ -157,7 +159,7 @@ async function iniciar(raiz: HTMLElement) {
     const pronto = plantilla.campos.includes('fechaSolicitud') && datos.plazoVigente
     const estado = [
       pronto && g.plazoVigente(d.fecha(finDePlazo(datos.fechaSolicitud))),
-      faltan.length ? g.falta(faltan) : !pronto && (plantilla.porCorreo ? g.listoEnviar : g.listoCopiar),
+      faltan.length ? g.falta(faltan) : !pronto && (!plantilla.porCorreo ? g.listoCopiar : postal ? g.listoImprimir : g.listoEnviar),
     ].filter(Boolean).join(' ')
     if (pendientes.textContent !== estado) pendientes.textContent = estado
     pendientes.classList.toggle('listo', !faltan.length && !pronto)
@@ -166,14 +168,14 @@ async function iniciar(raiz: HTMLElement) {
     const corto = `mailto:${encodeURIComponent(dpd).replace('%40', '@')}?subject=${encodeURIComponent(asunto)}`
     const enlace = `${corto}&body=${encodeURIComponent(cuerpo.replaceAll('\n', '\r\n'))}`
     // El recordatorio dice que el plazo ha pasado: tampoco se abre si aún no es cierto.
-    const valido = plantilla.porCorreo && !faltan.length && !pronto
+    const valido = plantilla.porCorreo && !postal && !faltan.length && !pronto
     const largo = enlace.length > LIMITE_MAILTO
     enviar.hidden = !valido
     if (valido) enviar.href = largo ? corto : enlace
     else enviar.removeAttribute('href')
     enviar.toggleAttribute('data-pegar', largo)
     $('[data-largo]').hidden = !valido || !largo
-    $('[data-copiar="mensaje"]').classList.toggle('secundario', valido)
+    $('[data-copiar="mensaje"]').classList.toggle('secundario', valido || Boolean(postal))
 
     const buscar = raiz.querySelector<HTMLAnchorElement>('[data-buscar-dpd]')
     if (buscar) buscar.href = `https://duckduckgo.com/?q=${encodeURIComponent(g.buscarDpdConsulta(datos.entidad))}`
@@ -206,7 +208,7 @@ async function iniciar(raiz: HTMLElement) {
     boton.addEventListener('click', async () => {
       const { dpd, asunto, cuerpo } = leer()
       const que = boton.dataset.copiar
-      const texto = que === 'dpd' ? dpd : que === 'asunto' ? asunto : cuerpo
+      const texto = que === 'dpd' ? (postal ?? dpd) : que === 'asunto' ? asunto : cuerpo
       try {
         await navigator.clipboard.writeText(texto)
       } catch {
@@ -218,7 +220,7 @@ async function iniciar(raiz: HTMLElement) {
       const antes = etiqueta.textContent
       etiqueta.textContent = g.copiado
       boton.classList.add('copiado')
-      anuncio.textContent = `${g.copiado}: ${que === 'dpd' ? g.correoDpd : que === 'asunto' ? g.asunto : g.mensaje}`
+      anuncio.textContent = `${g.copiado}: ${que === 'dpd' ? raiz.dataset.etiquetaDpd : que === 'asunto' ? g.asunto : g.mensaje}`
       setTimeout(() => {
         etiqueta.textContent = antes
         boton.classList.remove('copiado')

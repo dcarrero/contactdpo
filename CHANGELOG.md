@@ -23,6 +23,8 @@ First version of the site, not published yet.
 - Indicative risk level for each breach, based on the most delicate data involved, with the criterion on the page.
 - Letter generator that runs entirely in the browser: request about a breach, right of access, right to erasure,
   reminder and complaint to the supervisory authority. It opens the person's own email, or copies or prints the text.
+- Mailboxes for data rights requests are labelled as such, not as the DPO's email. When a DPO can only be reached by post,
+  the page shows the address and the letter is printed instead of emailed.
 - The breach letter also asks when it happened, its likely consequences and how to protect yourself. A checklist shows
   whether the notice received is complete: what the GDPR requires and what the Spanish authority also asks for.
 - The law cited depends on where the organisation is (GDPR, Spanish LOPDGDD, UK GDPR), and the authority on where the
