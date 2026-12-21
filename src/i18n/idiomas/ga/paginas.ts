@@ -13,7 +13,8 @@ const paginas: Paginas = {
     codigoPronto: 'Cód foinseach (go luath)',
     proponerDpd: 'Mol ríomhphost OCS',
     creado: 'Cruthaithe ag',
-    sinPatrocinio: 'gan urraitheoirí.',
+    y: 'agus',
+    alojamiento: 'Óstáil: néal príobháideach ag Stackscale.',
     cookies: 'Ní úsáideann an suíomh seo fianáin, seachas na fianáin theicniúla atá fíor-riachtanach',
     cookiesEnlace: 'a d’fhéadfadh an soláthraí óstála a shocrú',
     cookiesTitulo: 'Fianáin',
@@ -138,6 +139,12 @@ const paginas: Paginas = {
     acceso: 'Tá an stór príobháideach faoi láthair. Tugaimid rochtain do dhaoine cáilithe ar mian leo cuidiú le haistriúcháin, téacsanna dlí nó cód, tar éis dúinn a dheimhniú gur teagmháil dhílis í. Scríobh chugainn agus inis dúinn cé tú féin, cad leis ar mhaith leat cuidiú agus d’ainm úsáideora GitHub.',
     contacto: 'Scríobh chuig an údar',
     repositorio: 'Féach ar an stór',
+  },
+
+  filtro: {
+    nav: 'Scag de réir tíre',
+    todos: 'Gach tír',
+    nota: 'Tagann an tír ón taifead nó ó sheoladh gréasáin na heagraíochta. Tá sáruithe gan tír shoiléir faoi “Gach tír”.',
   },
 
   paginacion: {

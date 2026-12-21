@@ -13,7 +13,8 @@ const paginas: Paginas = {
     codigoPronto: 'Källkod (kommer snart)',
     proponerDpd: 'Föreslå ett dataskyddsombuds e-post',
     creado: 'Skapad av',
-    sinPatrocinio: 'utan sponsorer.',
+    y: 'och',
+    alojamiento: 'Drift: privat moln hos Stackscale.',
     cookies: 'Den här webbplatsen använder inga kakor, förutom de tekniska kakor som är absolut nödvändiga',
     cookiesEnlace: 'och som webbhotellet kan sätta',
     cookiesTitulo: 'Kakor',
@@ -138,6 +139,12 @@ const paginas: Paginas = {
     acceso: 'Kodförrådet är privat tills vidare. Vi ger åtkomst till kvalificerade personer som vill bidra med översättningar, juridiska texter eller kod, efter att vi har kontrollerat att kontakten är äkta. Skriv till oss och berätta vem du är, vad du vill hjälpa till med och ditt GitHub-användarnamn.',
     contacto: 'Skriv till upphovspersonen',
     repositorio: 'Visa kodförrådet',
+  },
+
+  filtro: {
+    nav: 'Filtrera efter land',
+    todos: 'Alla länder',
+    nota: 'Landet kommer från posten eller från organisationens webbadress. Incidenter utan tydligt land finns under ”Alla länder”.',
   },
 
   paginacion: {

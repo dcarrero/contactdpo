@@ -1,0 +1,40 @@
+/** Listado de brechas recientes y su filtro por país. Son páginas estáticas: funciona sin JavaScript. */
+import { definiciones, IDIOMA_RAIZ, ruta, type Idioma } from '../i18n'
+import { brechas, POR_PAGINA, type Brecha } from './datos'
+import { PAISES_EEE, PAISES_UE } from './marcos'
+
+/** Con menos brechas que estas, la portada de un idioma enseña las de todos los países. */
+const MINIMO_PORTADA = 5
+const DOMINIOS: Record<string, string> = Object.fromEntries([...PAISES_UE, ...PAISES_EEE].map((p) => [p.toLowerCase(), p]))
+DOMINIOS.uk = 'GB'
+
+/** Solo sirve para filtrar: el país que decide la ley aplicable es siempre `pais`, que no se deduce. */
+function paisDe(b: Brecha) {
+  if (b.pais) return b.pais
+  // Bonjour la fuite recoge brechas que afectan a personas en Francia.
+  if (b.fuente === 'bonjourlafuite') return 'FR'
+  return DOMINIOS[b.dominio?.split('.').pop()?.toLowerCase() ?? ''] ?? ''
+}
+
+const porPais = new Map<string, Brecha[]>()
+for (const b of brechas) {
+  const p = paisDe(b)
+  if (p) porPais.set(p, [...(porPais.get(p) ?? []), b])
+}
+
+/** Países con alguna brecha, de más a menos. */
+export const paises = [...porPais].map(([codigo, l]) => ({ codigo, n: l.length })).sort((a, b) => b.n - a.n || a.codigo.localeCompare(b.codigo))
+
+const lista = (pais: string) => (pais ? (porPais.get(pais) ?? []) : brechas)
+export const paginasDe = (pais: string) => Math.max(1, Math.ceil(lista(pais).length / POR_PAGINA))
+export const paginaDe = (pais: string, n: number) => lista(pais).slice((n - 1) * POR_PAGINA, n * POR_PAGINA)
+
+/** País con el que se abre la portada: el del idioma, salvo en inglés, que enseña todos. */
+export function paisInicial(lang: Idioma) {
+  const p = definiciones[lang].residencia
+  return lang !== IDIOMA_RAIZ && lista(p).length >= MINIMO_PORTADA ? p : ''
+}
+
+export const vista = (pais: string, n: number) => (pais ? `${pais.toLowerCase()}-${n}` : String(n))
+export const rutaListado = (lang: Idioma, pais: string, n: number) =>
+  n === 1 && pais === paisInicial(lang) ? `${ruta(lang, 'inicio')}#recientes` : ruta(lang, 'recientes', vista(pais, n))

@@ -1,0 +1,37 @@
+---
+import Base from '../../../layouts/Base.astro'
+import FilaBrecha from '../../../components/FilaBrecha.astro'
+import FiltroPais from '../../../components/FiltroPais.astro'
+import Paginacion from '../../../components/Paginacion.astro'
+import { idiomas, ruta, rutas, t, idiomaDeParam, paramIdioma } from '../../../i18n'
+import { paginaDe, paginasDe, paises, vista } from '../../../lib/listado'
+
+// /recientes/2/ (todos los países) y /recientes/fr-1/ (uno). Se generan todas en cada idioma, también la primera,
+// para que el selector de idioma encuentre siempre la misma página.
+// Un solo segmento: con más, las rutas del inglés (sin prefijo) serían ambiguas.
+export const getStaticPaths = () =>
+  idiomas.flatMap((lang) =>
+    ['', ...paises.map((p) => p.codigo)].flatMap((pais) =>
+      Array.from({ length: paginasDe(pais) }, (_, i) => ({
+        params: { lang: paramIdioma(lang), listado: rutas[lang].recientes, vista: vista(pais, i + 1) },
+        props: { pais, n: i + 1 },
+      })),
+    ),
+  )
+const { pais, n } = Astro.props
+const lang = idiomaDeParam(Astro.params.lang)
+const d = t(lang)
+const total = paginasDe(pais)
+const nombre = pais ? new Intl.DisplayNames([lang], { type: 'region' }).of(pais) : ''
+---
+
+<Base titulo={d.paginacion.titulo(n) + (nombre && ` · ${nombre}`)} descripcion={d.portada.lema} {lang} pagina="recientes" id={vista(pais, n)} indexar={false}>
+  <header class="ficha-cabecera">
+    <a class="volver" href={ruta(lang, 'inicio')}><span class="ic ic-atras" aria-hidden="true"></span>{d.ficha.volver}</a>
+    <h1 id="recientes">{d.portada.recientes}{nombre && `: ${nombre}`}</h1>
+    <p class="apagado">{d.paginacion.pagina(n, total)}</p>
+  </header>
+  <FiltroPais {lang} {pais} />
+  <ul class="filas">{paginaDe(pais, n).map((b) => <FilaBrecha {b} {lang} />)}</ul>
+  <Paginacion {lang} {n} {total} {pais} />
+</Base>

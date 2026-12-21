@@ -13,7 +13,8 @@ const paginas: Paginas = {
     codigoPronto: 'Kildekode (kommer snart)',
     proponerDpd: 'Foreslå en DPO-e-mail',
     creado: 'Lavet af',
-    sinPatrocinio: 'uden sponsorer.',
+    y: 'og',
+    alojamiento: 'Hosting: privat cloud hos Stackscale.',
     cookies: 'Denne hjemmeside bruger ingen cookies, bortset fra de strengt nødvendige tekniske cookies',
     cookiesEnlace: 'som hostingudbyderen kan sætte',
     cookiesTitulo: 'Cookies',
@@ -138,6 +139,12 @@ const paginas: Paginas = {
     acceso: 'Repositoriet er indtil videre privat. Vi giver adgang til kvalificerede personer, der vil bidrage med oversættelser, juridiske tekster eller kode, når vi har bekræftet, at kontakten er ægte. Skriv til os, hvem du er, hvad du vil hjælpe med, og dit GitHub-brugernavn.',
     contacto: 'Skriv til forfatteren',
     repositorio: 'Se repositoriet',
+  },
+
+  filtro: {
+    nav: 'Filtrér efter land',
+    todos: 'Alle lande',
+    nota: 'Landet kommer fra opslaget eller fra organisationens webadresse. Brud uden et tydeligt land findes under »Alle lande«.',
   },
 
   paginacion: {

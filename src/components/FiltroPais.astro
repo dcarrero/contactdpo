@@ -1,0 +1,29 @@
+---
+import { t, type Idioma } from '../i18n'
+import { brechas } from '../lib/datos'
+import { paises, paisInicial, rutaListado } from '../lib/listado'
+
+interface Props {
+  lang: Idioma
+  /** País elegido; vacío, todos. */
+  pais: string
+}
+const { lang, pais } = Astro.props
+const d = t(lang)
+const nombres = new Intl.DisplayNames([lang], { type: 'region' })
+const inicial = paisInicial(lang)
+// El país del idioma va el primero; después, todos y el resto de más a menos brechas.
+const opciones = [
+  { codigo: '', n: brechas.length, nombre: d.filtro.todos },
+  ...paises.map((p) => ({ ...p, nombre: nombres.of(p.codigo) ?? p.codigo })),
+].sort((a, b) => Number(b.codigo === inicial) - Number(a.codigo === inicial))
+---
+
+<nav class="filtro" aria-label={d.filtro.nav}>
+  <ul>
+    {opciones.map((o) => (
+      <li><a href={rutaListado(lang, o.codigo, 1)} aria-current={o.codigo === pais ? 'true' : undefined}>{o.nombre} <span>{d.numero(o.n)}</span></a></li>
+    ))}
+  </ul>
+  <p>{d.filtro.nota}</p>
+</nav>

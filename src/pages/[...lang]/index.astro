@@ -2,16 +2,17 @@
 import Base from '../../layouts/Base.astro'
 import Pasos from '../../components/Pasos.astro'
 import FilaBrecha from '../../components/FilaBrecha.astro'
+import FiltroPais from '../../components/FiltroPais.astro'
 import Paginacion from '../../components/Paginacion.astro'
 import { entidadesIco } from '../../lib/ico'
 import { idiomas, ruta, t, idiomaDeParam, paramIdioma } from '../../i18n'
-import { brechas, conBrechasEs, POR_PAGINA } from '../../lib/datos'
+import { brechas, conBrechasEs } from '../../lib/datos'
+import { paginaDe, paginasDe, paisInicial } from '../../lib/listado'
 
 export const getStaticPaths = () => idiomas.map((lang) => ({ params: { lang: paramIdioma(lang) } }))
 const lang = idiomaDeParam(Astro.params.lang)
 const d = t(lang)
-const recientes = brechas.slice(0, POR_PAGINA)
-const total = Math.ceil(brechas.length / POR_PAGINA)
+const pais = paisInicial(lang)
 ---
 
 <Base titulo={d.portada.titulo} descripcion={d.portada.lema} {lang} pagina="inicio">
@@ -44,8 +45,9 @@ const total = Math.ceil(brechas.length / POR_PAGINA)
       <h2 id="recientes">{d.portada.recientes}</h2>
       <a href={ruta(lang, 'escribir')}>{d.portada.noEsta}</a>
     </div>
-    <ul class="filas">{recientes.map((b) => <FilaBrecha {b} {lang} />)}</ul>
-    <Paginacion {lang} n={1} {total} />
+    <FiltroPais {lang} {pais} />
+    <ul class="filas">{paginaDe(pais, 1).map((b) => <FilaBrecha {b} {lang} />)}</ul>
+    <Paginacion {lang} n={1} total={paginasDe(pais)} {pais} />
   </section>
 </Base>
 

@@ -1,8 +1,11 @@
 // Fichas propias: comprueba el archivo y lo guarda en la base. Archivo: { fichas: [...], dpd: [...] }.
 // Cada ficha se apoya en una fuente oficial (oficial: true) o en dos medios distintos, y se escribe con palabras nuestras.
+// Los medios de casa van siempre delante, pero entre todos cuentan como un solo medio: hace falta contrastarlos con otro.
 import { guardar } from './bd.mjs'
 import { VETADAS } from './fuentes.mjs'
 
+const NUESTROS = /(^|\.)(opensecurity\.es|revistacloud\.com)$/
+const sitio = (url) => new URL(url).hostname.replace(/^www\./, '')
 const FECHA = /^\d{4}-\d{2}-\d{2}$/
 const TEXTOS = ['titulo', 'resumen', 'quePaso', 'datosTexto', 'respuesta', 'consejo']
 
@@ -13,10 +16,10 @@ function errores(f) {
   for (const c of ['entidad', 'dominio', 'pais', ...TEXTOS]) if (!f[c]?.trim()) e.push(`falta «${c}»`)
   for (const c of ['fecha', 'revisado']) if (!FECHA.test(f[c] ?? '') || f[c] > hoy) e.push(`«${c}» no es una fecha pasada`)
   if (f.fechaIncidente && (!FECHA.test(f.fechaIncidente) || f.fechaIncidente > f.fecha)) e.push('«fechaIncidente» es posterior al aviso')
-  const sitios = (f.fuentes ?? []).map((x) => (URL.canParse(x.url) && x.url.startsWith('https://') ? new URL(x.url).hostname.replace(/^www\./, '') : null))
+  const sitios = (f.fuentes ?? []).map((x) => (URL.canParse(x.url) && x.url.startsWith('https://') ? sitio(x.url) : null))
   if (sitios.includes(null) || (f.fuentes ?? []).some((x) => !x.titulo)) e.push('hay una fuente sin título o sin dirección https')
   if (sitios.some((s) => s && VETADAS.test(s))) e.push('usa una lista de víctimas de delincuentes: vetada')
-  if (!(f.fuentes ?? []).some((x) => x.oficial) && new Set(sitios).size < 2) e.push('necesita una fuente oficial o dos medios')
+  if (!(f.fuentes ?? []).some((x) => x.oficial) && new Set(sitios.map((s) => (s && NUESTROS.test(s) ? 'nuestro' : s))).size < 2) e.push('necesita una fuente oficial o dos medios')
   return e
 }
 
@@ -28,9 +31,10 @@ export async function guardarFichas(bd, { fichas = [], dpd = [] }) {
   const ajena = fichas.find((f) => altas.has(f.id) && altas.get(f.id).fuente !== 'contactdpo')
   if (ajena) throw new Error(`El id «${ajena.id}» ya es de otra fuente`)
   await guardar(bd, 'brechas', fichas.map((f) => {
+    const fuentes = f.fuentes.map(({ titulo, url }) => ({ titulo, url })).sort((a, b) => NUESTROS.test(sitio(b.url)) - NUESTROS.test(sitio(a.url)))
     const datos = {
       sector: null, idioma: 'es', riesgo: null, pendiente: false, datos: [], afectados: null, ...f,
-      fuente: 'contactdpo', clave: f.id, url: f.fuentes[0].url, fuentes: f.fuentes.map(({ titulo, url }) => ({ titulo, url })),
+      fuente: 'contactdpo', clave: f.id, url: fuentes[0].url, fuentes,
     }
     return { id: f.id, fuente: 'contactdpo', clave: f.id, entidad: f.entidad, dominio: f.dominio, pais: f.pais, fecha: f.fecha, datos: JSON.stringify(datos), alta: altas.get(f.id)?.alta ?? ahora, actualizada: ahora, retirada: null }
   }))

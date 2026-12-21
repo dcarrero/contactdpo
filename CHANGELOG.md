@@ -13,7 +13,10 @@ First version of the site, not published yet.
 
 - Search of breaches from brechas.es, Have I Been Pwned and the ICO (United Kingdom), with a page for each breach from
   the first two and a panel with the cases reported to the ICO.
-- Our own notices on cases in Spain, written from official statements and the press.
+- Our own notices on cases in Spain, written from official statements and the press. They replace those of other sources
+  about the same case.
+- Filter of recent breaches by country. Each language opens with its own country when there are enough breaches; English
+  shows them all.
 - Letter generator that runs entirely in the browser: request about a breach, right of access, right to erasure,
   reminder and complaint to the supervisory authority. It opens the person's own email, or copies or prints the text.
 - The law cited depends on where the organisation is (GDPR, Spanish LOPDGDD, UK GDPR), and the authority on where the

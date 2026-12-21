@@ -12,8 +12,9 @@ const paginas: Paginas = {
     codigo: 'Izvorni kod',
     codigoPronto: 'Izvorni kod (uskoro)',
     proponerDpd: 'Predložite adresu DPO-a',
-    creado: 'Autor:',
-    sinPatrocinio: 'bez sponzora.',
+    creado: 'Autori:',
+    y: 'i',
+    alojamiento: 'Hosting: privatni oblak kod Stackscalea.',
     cookies: 'Ova stranica ne koristi kolačiće, osim nužnih tehničkih kolačića',
     cookiesEnlace: 'koje može postaviti pružatelj usluge smještaja',
     cookiesTitulo: 'Kolačići',
@@ -138,6 +139,12 @@ const paginas: Paginas = {
     acceso: 'Repozitorij je zasad privatan. Pristup dajemo kvalificiranim osobama koje žele pomoći s prijevodima, pravnim tekstovima ili kodom, nakon što provjerimo da je kontakt stvaran. Pišite nam tko ste, u čemu želite pomoći i koje je vaše korisničko ime na GitHubu.',
     contacto: 'Pišite autoru',
     repositorio: 'Pogledajte repozitorij',
+  },
+
+  filtro: {
+    nav: 'Filtriraj po državi',
+    todos: 'Sve države',
+    nota: 'Država je preuzeta iz zapisa ili iz web-adrese organizacije. Povrede bez jasne države nalaze se pod „Sve države”.',
   },
 
   paginacion: {

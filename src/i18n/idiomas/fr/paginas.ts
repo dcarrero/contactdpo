@@ -13,7 +13,8 @@ const paginas: Paginas = {
     codigoPronto: 'Code source (bientôt)',
     proponerDpd: 'Proposer l’e-mail d’un DPD',
     creado: 'Créé par',
-    sinPatrocinio: 'sans sponsor.',
+    y: 'et',
+    alojamiento: 'Hébergement : cloud privé chez Stackscale.',
     cookies: 'Ce site n’utilise aucun cookie, sauf les cookies techniques indispensables',
     cookiesEnlace: 'que l’hébergeur peut déposer',
     cookiesTitulo: 'Cookies',
@@ -126,6 +127,12 @@ const paginas: Paginas = {
     acceso: 'Le dépôt est privé pour le moment. Nous donnons accès aux personnes qualifiées qui souhaitent contribuer aux traductions, aux textes juridiques ou au code, après avoir vérifié que le contact est réel. Écrivez-nous en indiquant qui vous êtes, à quoi vous souhaitez contribuer et votre identifiant GitHub.',
     contacto: 'Écrire à l’auteur',
     repositorio: 'Voir le dépôt',
+  },
+
+  filtro: {
+    nav: 'Filtrer par pays',
+    todos: 'Tous les pays',
+    nota: 'Le pays vient de la fiche ou de l’adresse web de l’organisme. Les fuites sans pays clair figurent dans « Tous les pays ».',
   },
 
   paginacion: {

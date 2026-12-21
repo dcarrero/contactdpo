@@ -13,7 +13,8 @@ const paginas: Paginas = {
     codigoPronto: 'Código-fonte (brevemente)',
     proponerDpd: 'Propor um e-mail de EPD',
     creado: 'Criado por',
-    sinPatrocinio: 'sem patrocinadores.',
+    y: 'e',
+    alojamiento: 'Alojamento: cloud privada na Stackscale.',
     cookies: 'Este site não usa cookies, exceto os cookies técnicos estritamente necessários',
     cookiesEnlace: 'que o alojamento possa colocar',
     cookiesTitulo: 'Cookies',
@@ -138,6 +139,12 @@ const paginas: Paginas = {
     acceso: 'Por agora, o repositório é privado. Damos acesso a pessoas qualificadas que queiram colaborar em traduções, textos jurídicos ou código, depois de verificarmos que o contacto é real. Escreva-nos e diga-nos quem é, em que quer ajudar e o seu nome de utilizador do GitHub.',
     contacto: 'Escrever ao autor',
     repositorio: 'Ver o repositório',
+  },
+
+  filtro: {
+    nav: 'Filtrar por país',
+    todos: 'Todos os países',
+    nota: 'O país vem da ficha ou do endereço web da entidade. As violações sem um país claro estão em «Todos os países».',
   },
 
   paginacion: {

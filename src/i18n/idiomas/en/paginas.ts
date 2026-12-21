@@ -13,7 +13,8 @@ const paginas: Paginas = {
     codigoPronto: 'Source code (coming soon)',
     proponerDpd: 'Suggest a DPO email',
     creado: 'Created by',
-    sinPatrocinio: 'with no sponsors.',
+    y: 'and',
+    alojamiento: 'Hosted on a private cloud at Stackscale.',
     cookies: 'This website uses no cookies, except the strictly necessary technical ones',
     cookiesEnlace: 'that the hosting provider may set',
     cookiesTitulo: 'Cookies',
@@ -132,6 +133,12 @@ const paginas: Paginas = {
     acceso: 'The repository is private for now. We give access to qualified people who want to help with translations, legal texts or code, once we have checked that the contact is genuine. Write to us and tell us who you are, what you would like to help with and your GitHub username.',
     contacto: 'Contact the author',
     repositorio: 'View the repository',
+  },
+
+  filtro: {
+    nav: 'Filter by country',
+    todos: 'All countries',
+    nota: 'The country comes from the notice or from the organisation’s web address. Breaches with no clear country are under “All countries”.',
   },
 
   paginacion: {

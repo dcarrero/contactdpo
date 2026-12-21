@@ -13,7 +13,8 @@ const paginas: Paginas = {
     codigoPronto: 'Cod sursă (în curând)',
     proponerDpd: 'Propune un e-mail de DPO',
     creado: 'Creat de',
-    sinPatrocinio: 'fără sponsori.',
+    y: 'și',
+    alojamiento: 'Găzduire: cloud privat la Stackscale.',
     cookies: 'Acest site nu folosește cookie-uri, cu excepția celor tehnice strict necesare',
     cookiesEnlace: 'pe care le poate seta furnizorul de găzduire',
     cookiesTitulo: 'Cookie-uri',
@@ -138,6 +139,12 @@ const paginas: Paginas = {
     acceso: 'Deocamdată, depozitul este privat. Oferim acces persoanelor calificate care vor să contribuie la traduceri, texte juridice sau cod, după ce verificăm că persoana de contact este reală. Scrie-ne cine ești, cu ce vrei să ajuți și numele tău de utilizator GitHub.',
     contacto: 'Scrie-i autorului',
     repositorio: 'Vezi depozitul',
+  },
+
+  filtro: {
+    nav: 'Filtrează după țară',
+    todos: 'Toate țările',
+    nota: 'Țara provine din fișă sau din adresa web a entității. Încălcările fără o țară clară sunt la „Toate țările”.',
   },
 
   paginacion: {

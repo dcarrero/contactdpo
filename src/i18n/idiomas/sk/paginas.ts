@@ -12,8 +12,9 @@ const paginas: Paginas = {
     codigo: 'Zdrojový kód',
     codigoPronto: 'Zdrojový kód (už čoskoro)',
     proponerDpd: 'Navrhnúť e-mail zodpovednej osoby',
-    creado: 'Vytvoril',
-    sinPatrocinio: 'bez sponzorov.',
+    creado: 'Vytvorili',
+    y: 'a',
+    alojamiento: 'Hosting: privátny cloud u Stackscale.',
     cookies: 'Tento web nepoužíva súbory cookie, okrem nevyhnutných technických súborov cookie,',
     cookiesEnlace: 'ktoré môže nastaviť poskytovateľ hostingu',
     cookiesTitulo: 'Súbory cookie',
@@ -138,6 +139,12 @@ const paginas: Paginas = {
     acceso: 'Repozitár je zatiaľ súkromný. Prístup dávame kvalifikovaným ľuďom, ktorí chcú pomôcť s prekladmi, právnymi textami alebo kódom, po overení, že je kontakt skutočný. Napíšte nám, kto ste, s čím chcete pomôcť a svoje používateľské meno na GitHube.',
     contacto: 'Napísať autorovi',
     repositorio: 'Zobraziť repozitár',
+  },
+
+  filtro: {
+    nav: 'Filtrovať podľa krajiny',
+    todos: 'Všetky krajiny',
+    nota: 'Krajina vychádza zo záznamu alebo z webovej adresy subjektu. Úniky bez jasnej krajiny nájdete v časti „Všetky krajiny“.',
   },
 
   paginacion: {

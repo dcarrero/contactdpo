@@ -13,7 +13,8 @@ const paginas: Paginas = {
     codigoPronto: 'Pirminis kodas (netrukus)',
     proponerDpd: 'Pasiūlyti DAP el. paštą',
     creado: 'Sukūrė',
-    sinPatrocinio: 'be rėmėjų.',
+    y: 'ir',
+    alojamiento: 'Priegloba: privatusis debesis „Stackscale“.',
     cookies: 'Ši svetainė nenaudoja slapukų, išskyrus būtinuosius techninius slapukus,',
     cookiesEnlace: 'kuriuos gali įrašyti prieglobos paslaugų teikėjas',
     cookiesTitulo: 'Slapukai',
@@ -138,6 +139,12 @@ const paginas: Paginas = {
     acceso: 'Kol kas saugykla privati. Prieigą suteikiame kvalifikuotiems žmonėms, norintiems padėti su vertimais, teisiniais tekstais ar kodu, kai patikriname, kad kontaktas tikras. Parašykite mums, kas esate, kuo norite padėti ir koks jūsų „GitHub“ naudotojo vardas.',
     contacto: 'Parašyti autoriui',
     repositorio: 'Peržiūrėti saugyklą',
+  },
+
+  filtro: {
+    nav: 'Filtruoti pagal šalį',
+    todos: 'Visos šalys',
+    nota: 'Šalis nustatoma pagal įrašą arba organizacijos svetainės adresą. Pažeidimai be aiškios šalies yra skiltyje „Visos šalys“.',
   },
 
   paginacion: {

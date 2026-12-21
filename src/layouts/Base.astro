@@ -176,8 +176,8 @@ const enlaces = (['escribir', 'como', 'privacidad'] as const).map((p) => ({
         </div>
         <div class="pie-final">
           <p class="credito">
-            {pp.creado} <a href={sitio.webAutor} rel="author noopener">{sitio.autor}</a>, {pp.sinPatrocinio}
-            {' '}{pp.cookies} <a href={ruta(lang, 'privacidad') + '#cookies'}>{pp.cookiesEnlace}</a>.
+            {pp.creado} <a href={sitio.webAutor} rel="author noopener">{sitio.autor}</a> {pp.y} <a href={sitio.webEmpresa} rel="noopener">{sitio.empresa}</a>.
+            {' '}{pp.alojamiento} {pp.cookies} <a href={ruta(lang, 'privacidad') + '#cookies'}>{pp.cookiesEnlace}</a>.
           </p>
           <p class="pie-aviso">{d.pie.aviso}</p>
         </div>

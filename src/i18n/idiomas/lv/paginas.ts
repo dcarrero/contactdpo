@@ -15,8 +15,9 @@ const paginas: Paginas = {
     codigo: 'Pirmkods',
     codigoPronto: 'Pirmkods (drīzumā)',
     proponerDpd: 'Ieteikt DAS e-pastu',
-    creado: 'Autors:',
-    sinPatrocinio: 'bez sponsoriem.',
+    creado: 'Autori:',
+    y: 'un',
+    alojamiento: 'Mitināšana: privātais mākonis pie Stackscale.',
     cookies: 'Šī vietne neizmanto sīkdatnes, izņemot obligāti nepieciešamās tehniskās sīkdatnes,',
     cookiesEnlace: 'ko var iestatīt mitināšanas pakalpojuma sniedzējs',
     cookiesTitulo: 'Sīkdatnes',
@@ -135,6 +136,12 @@ const paginas: Paginas = {
     acceso: 'Pagaidām repozitorijs ir privāts. Piekļuvi dodam kvalificētiem cilvēkiem, kuri vēlas palīdzēt ar tulkojumiem, juridiskiem tekstiem vai kodu, kad esam pārbaudījuši, ka saziņa ir īsta. Uzraksti mums, kas tu esi, ar ko vēlies palīdzēt un kāds ir tavs GitHub lietotājvārds.',
     contacto: 'Sazināties ar autoru',
     repositorio: 'Skatīt repozitoriju',
+  },
+
+  filtro: {
+    nav: 'Filtrēt pēc valsts',
+    todos: 'Visas valstis',
+    nota: 'Valsts noteikta pēc ieraksta vai organizācijas tīmekļa adreses. Pārkāpumi bez skaidras valsts ir sadaļā “Visas valstis”.',
   },
 
   paginacion: {

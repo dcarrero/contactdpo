@@ -1,14 +1,17 @@
 ---
-import { ruta, t, type Idioma } from '../i18n'
+import { t, type Idioma } from '../i18n'
+import { rutaListado } from '../lib/listado'
 
 interface Props {
   lang: Idioma
   n: number
   total: number
+  /** País elegido en el filtro; vacío, todos. */
+  pais: string
 }
-const { lang, n, total } = Astro.props
+const { lang, n, total, pais } = Astro.props
 const d = t(lang).paginacion
-const enlace = (p: number) => (p === 1 ? ruta(lang, 'inicio') + '#recientes' : ruta(lang, 'recientes', String(p)))
+const enlace = (p: number) => rutaListado(lang, pais, p)
 // Primera, última y las dos vecinas; el resto se resume con «…».
 const numeros = [...new Set([1, n - 2, n - 1, n, n + 1, n + 2, total])].filter((p) => p >= 1 && p <= total).sort((a, b) => a - b)
 ---

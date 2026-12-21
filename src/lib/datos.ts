@@ -14,6 +14,8 @@ export interface Brecha {
   idioma: string
   /** Fichas propias: fecha en que comprobamos el texto con sus fuentes. */
   revisado?: string
+  /** Fichas propias: ids de las fichas de otras fuentes sobre el mismo caso, que dejan de mostrarse. */
+  repite?: string[]
   riesgo: string | null
   pendiente: boolean
   datos: string[]
@@ -33,7 +35,10 @@ export interface Brecha {
   dpd: { correo: string; comprobado: string; revisado: string | null; origen: 'directorio' | 'brechas.es' } | null
 }
 
-export const brechas = fuente.brechas as Brecha[]
+const todas = fuente.brechas as Brecha[]
+/** Un caso con ficha nuestra no se repite con la de otra fuente: cada ficha propia dice a cuáles sustituye. */
+const sustituidas = new Set(todas.flatMap((b) => b.repite ?? []))
+export const brechas = todas.filter((b) => !sustituidas.has(b.id))
 export const generado = fuente.generado
 /** brechas.es se importa solo con permiso (scripts/fuentes.mjs): si no está, los textos no la nombran. */
 export const conBrechasEs = brechas.some((b) => b.fuente === 'brechas.es')

@@ -6,6 +6,8 @@ export const sitio = {
   url: 'https://contactdpo.com',
   autor: 'David Carrero Fernández-Baillo',
   webAutor: 'https://carrero.es',
+  empresa: 'Color Vivo Internet',
+  webEmpresa: 'https://colorvivo.com',
   /** Contacto general y colaboración. */
   correo: 'hello@contactdpo.com',
   /** Derechos sobre datos personales. */

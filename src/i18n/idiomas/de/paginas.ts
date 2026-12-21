@@ -13,7 +13,8 @@ const paginas: Paginas = {
     codigoPronto: 'Quellcode (bald verfügbar)',
     proponerDpd: 'DSB-E-Mail vorschlagen',
     creado: 'Erstellt von',
-    sinPatrocinio: 'ohne Sponsoren.',
+    y: 'und',
+    alojamiento: 'Hosting: Private Cloud bei Stackscale.',
     cookies: 'Diese Website verwendet keine Cookies, außer den technisch notwendigen',
     cookiesEnlace: 'die der Hosting-Anbieter setzen kann',
     cookiesTitulo: 'Cookies',
@@ -126,6 +127,12 @@ const paginas: Paginas = {
     acceso: 'Das Repository ist vorerst privat. Zugriff erhalten qualifizierte Personen, die bei Übersetzungen, Rechtstexten oder Code mitarbeiten möchten, nachdem wir geprüft haben, dass der Kontakt echt ist. Schreiben Sie uns, wer Sie sind, wobei Sie helfen möchten und wie Ihr GitHub-Benutzername lautet.',
     contacto: 'Autor kontaktieren',
     repositorio: 'Repository ansehen',
+  },
+
+  filtro: {
+    nav: 'Nach Land filtern',
+    todos: 'Alle Länder',
+    nota: 'Das Land ergibt sich aus dem Eintrag oder der Webadresse der Organisation. Datenpannen ohne eindeutiges Land stehen unter „Alle Länder“.',
   },
 
   paginacion: {

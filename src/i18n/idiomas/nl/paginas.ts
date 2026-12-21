@@ -13,7 +13,8 @@ const paginas: Paginas = {
     codigoPronto: 'Broncode (binnenkort)',
     proponerDpd: 'Een e-mailadres van een FG voorstellen',
     creado: 'Gemaakt door',
-    sinPatrocinio: 'zonder sponsors.',
+    y: 'en',
+    alojamiento: 'Hosting: private cloud bij Stackscale.',
     cookies: 'Deze website gebruikt geen cookies, behalve de strikt noodzakelijke technische cookies',
     cookiesEnlace: 'die de hostingprovider kan plaatsen',
     cookiesTitulo: 'Cookies',
@@ -138,6 +139,12 @@ const paginas: Paginas = {
     acceso: 'De repository is voorlopig privé. We geven toegang aan gekwalificeerde mensen die willen meewerken aan vertalingen, juridische teksten of code, nadat we hebben gecontroleerd dat het contact echt is. Schrijf ons wie je bent, waarmee je wilt helpen en wat je GitHub-gebruikersnaam is.',
     contacto: 'Schrijf de auteur',
     repositorio: 'Bekijk de repository',
+  },
+
+  filtro: {
+    nav: 'Filteren op land',
+    todos: 'Alle landen',
+    nota: 'Het land komt uit de vermelding of uit het webadres van de organisatie. Datalekken zonder duidelijk land staan onder ‘Alle landen’.',
   },
 
   paginacion: {

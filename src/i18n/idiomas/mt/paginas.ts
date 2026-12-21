@@ -13,7 +13,8 @@ const paginas: Paginas = {
     codigoPronto: 'Kodiċi sors (dalwaqt)',
     proponerDpd: 'Ipproponi email ta’ DPO',
     creado: 'Maħluq minn',
-    sinPatrocinio: 'mingħajr sponsors.',
+    y: 'u',
+    alojamiento: 'Hosting: cloud privat għand Stackscale.',
     cookies: 'Din il-websajt ma tużax cookies, ħlief dawk tekniċi strettament meħtieġa',
     cookiesEnlace: 'li jista’ jpoġġi l-fornitur tal-hosting',
     cookiesTitulo: 'Cookies',
@@ -138,6 +139,12 @@ const paginas: Paginas = {
     acceso: 'Għalissa r-repożitorju huwa privat. Nagħtu aċċess lil persuni kkwalifikati li jridu jgħinu fit-traduzzjonijiet, fit-testi legali jew fil-kodiċi, wara li nivverifikaw li l-kuntatt huwa ġenwin. Iktbilna min int, f’xiex trid tgħin u l-isem tal-utent tiegħek fuq GitHub.',
     contacto: 'Ikteb lill-awtur',
     repositorio: 'Ara r-repożitorju',
+  },
+
+  filtro: {
+    nav: 'Iffiltra skont il-pajjiż',
+    todos: 'Il-pajjiżi kollha',
+    nota: 'Il-pajjiż jittieħed mir-rekord jew mill-indirizz web tal-entità. Il-ksur mingħajr pajjiż ċar jinsab taħt “Il-pajjiżi kollha”.',
   },
 
   paginacion: {

@@ -12,8 +12,9 @@ const paginas: Paginas = {
     codigo: 'Kod źródłowy',
     codigoPronto: 'Kod źródłowy (wkrótce)',
     proponerDpd: 'Zaproponuj adres e-mail IOD',
-    creado: 'Autor:',
-    sinPatrocinio: 'bez sponsorów.',
+    creado: 'Autorzy:',
+    y: 'i',
+    alojamiento: 'Hosting: chmura prywatna w Stackscale.',
     cookies: 'Ta strona nie używa plików cookie, z wyjątkiem niezbędnych plików technicznych,',
     cookiesEnlace: 'które może ustawić dostawca hostingu',
     cookiesTitulo: 'Pliki cookie',
@@ -138,6 +139,12 @@ const paginas: Paginas = {
     acceso: 'Na razie repozytorium jest prywatne. Dajemy dostęp osobom z odpowiednimi kwalifikacjami, które chcą pomóc w tłumaczeniach, tekstach prawnych lub kodzie, po sprawdzeniu, że kontakt jest prawdziwy. Napisz do nas, kim jesteś, w czym chcesz pomóc i jaka jest Twoja nazwa użytkownika GitHub.',
     contacto: 'Napisz do autora',
     repositorio: 'Zobacz repozytorium',
+  },
+
+  filtro: {
+    nav: 'Filtruj według kraju',
+    todos: 'Wszystkie kraje',
+    nota: 'Kraj pochodzi z wpisu lub z adresu strony podmiotu. Naruszenia bez jasno określonego kraju są w sekcji „Wszystkie kraje”.',
   },
 
   paginacion: {

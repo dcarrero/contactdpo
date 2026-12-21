@@ -13,7 +13,8 @@ const paginas: Paginas = {
     codigoPronto: 'Forráskód (hamarosan)',
     proponerDpd: 'DPO e-mail-cím javaslata',
     creado: 'Készítette:',
-    sinPatrocinio: 'szponzorok nélkül.',
+    y: 'és',
+    alojamiento: 'Tárhely: privát felhő a Stackscale-nél.',
     cookies: 'Ez a weboldal nem használ sütiket, kivéve azokat a feltétlenül szükséges technikai sütiket,',
     cookiesEnlace: 'amelyeket a tárhelyszolgáltató elhelyezhet',
     cookiesTitulo: 'Sütik',
@@ -138,6 +139,12 @@ const paginas: Paginas = {
     acceso: 'A tároló egyelőre privát. Olyan hozzáértő személyeknek adunk hozzáférést, akik fordításokban, jogi szövegekben vagy a kódban szeretnének segíteni, miután ellenőriztük, hogy valódi kapcsolatfelvételről van szó. Írja meg nekünk, ki Ön, miben szeretne segíteni, és mi a GitHub-felhasználóneve.',
     contacto: 'Írjon a szerzőnek',
     repositorio: 'A tároló megtekintése',
+  },
+
+  filtro: {
+    nav: 'Szűrés ország szerint',
+    todos: 'Minden ország',
+    nota: 'Az ország a bejegyzésből vagy a szervezet webcíméből származik. Az egyértelmű ország nélküli incidensek a „Minden ország” alatt találhatók.',
   },
 
   paginacion: {

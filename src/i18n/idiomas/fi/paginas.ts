@@ -12,8 +12,9 @@ const paginas: Paginas = {
     codigo: 'Lähdekoodi',
     codigoPronto: 'Lähdekoodi (tulossa pian)',
     proponerDpd: 'Ehdota tietosuojavastaavan sähköpostia',
-    creado: 'Tekijä:',
-    sinPatrocinio: 'ilman sponsoreita.',
+    creado: 'Tekijät:',
+    y: 'ja',
+    alojamiento: 'Palvelintila: yksityinen pilvi, Stackscale.',
     cookies: 'Tämä sivusto ei käytä evästeitä lukuun ottamatta välttämättömiä teknisiä evästeitä,',
     cookiesEnlace: 'joita palveluntarjoaja voi asettaa',
     cookiesTitulo: 'Evästeet',
@@ -132,6 +133,12 @@ const paginas: Paginas = {
     acceso: 'Tietovarasto on toistaiseksi yksityinen. Annamme pääsyn päteville henkilöille, jotka haluavat auttaa käännöksissä, oikeudellisissa teksteissä tai koodissa, kun olemme varmistaneet, että yhteydenotto on aito. Kirjoita meille, kuka olet, missä haluat auttaa ja mikä on GitHub-käyttäjänimesi.',
     contacto: 'Ota yhteyttä tekijään',
     repositorio: 'Näytä tietovarasto',
+  },
+
+  filtro: {
+    nav: 'Suodata maan mukaan',
+    todos: 'Kaikki maat',
+    nota: 'Maa perustuu ilmoitukseen tai organisaation verkko-osoitteeseen. Tietoturvaloukkaukset, joiden maa ei ole selvä, ovat kohdassa ”Kaikki maat”.',
   },
 
   paginacion: {

@@ -12,8 +12,9 @@ const paginas: Paginas = {
     codigo: 'Lähtekood',
     codigoPronto: 'Lähtekood (peagi)',
     proponerDpd: 'Soovita andmekaitseametniku e-posti',
-    creado: 'Autor:',
-    sinPatrocinio: 'ilma sponsoriteta.',
+    creado: 'Autorid:',
+    y: 'ja',
+    alojamiento: 'Majutus: privaatpilv Stackscale’is.',
     cookies: 'See veebisait ei kasuta küpsiseid, välja arvatud hädavajalikud tehnilised küpsised,',
     cookiesEnlace: 'mida majutusteenuse pakkuja võib seada',
     cookiesTitulo: 'Küpsised',
@@ -132,6 +133,12 @@ const paginas: Paginas = {
     acceso: 'Hoidla on esialgu privaatne. Anname ligipääsu pädevatele inimestele, kes soovivad aidata tõlgete, õigustekstide või koodiga, kui oleme kontrollinud, et kontakt on ehtne. Kirjuta meile, kes sa oled, milles soovid aidata ja mis on sinu GitHubi kasutajanimi.',
     contacto: 'Võta autoriga ühendust',
     repositorio: 'Vaata hoidlat',
+  },
+
+  filtro: {
+    nav: 'Filtreeri riigi järgi',
+    todos: 'Kõik riigid',
+    nota: 'Riik pärineb kirjest või organisatsiooni veebiaadressist. Selge riigita lekked on jaotises „Kõik riigid“.',
   },
 
   paginacion: {
