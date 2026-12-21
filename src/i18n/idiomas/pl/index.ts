@@ -21,6 +21,7 @@ const idioma: DefinicionIdioma = {
     colaborar: 'wspolpraca',
     recientes: 'najnowsze',
     proveedores: 'dostawcy',
+    queHacer: 'co-robic',
   },
   textos: { ...interfaz, ...paginas, ...casos },
   legal,

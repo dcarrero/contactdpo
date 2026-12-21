@@ -21,6 +21,7 @@ const idioma: DefinicionIdioma = {
     colaborar: 'mitmachen',
     recientes: 'neueste',
     proveedores: 'dienstleister',
+    queHacer: 'was-tun',
   },
   textos: { ...interfaz, ...paginas, ...casos },
   legal,

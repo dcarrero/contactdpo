@@ -23,17 +23,23 @@ const carta = (tipo: string) => d.plantillas.find((p) => p.tipo === tipo)!.titul
     <fieldset class="consulta-pregunta">
       <legend>{texto}</legend>
       <div class="consulta-opciones">
-        <label><input type="radio" name={`consulta-${id}`} value="si" data-pregunta={id} autocomplete="off" /> {c.si}</label>
-        <label><input type="radio" name={`consulta-${id}`} value="no" data-pregunta={id} autocomplete="off" /> {c.no}</label>
+        <label><input type="radio" name={`consulta-${id}`} value="si" data-pregunta={id} autocomplete="off" /><span>{c.si}</span></label>
+        <label><input type="radio" name={`consulta-${id}`} value="no" data-pregunta={id} autocomplete="off" /><span>{c.no}</span></label>
       </div>
     </fieldset>
   ))}
   <div class="consulta-resultado" role="status">
-    <p data-resultado="inicio">{c.inicio}</p>
-    <p data-resultado="ajeno" hidden>{c.ajeno}</p>
-    <p data-resultado="espera" hidden>{d.ficha.esperar}</p>
-    <p data-resultado="puedes" hidden>{c.puedes} <a href="#generador-titulo" data-carta="brecha">{carta('brecha')}</a></p>
-    <p data-resultado="escrito" hidden>{c.escrito} <a href="#generador-titulo" data-carta="recordatorio">{carta('recordatorio')}</a></p>
+    <div data-resultado="inicio"><span class="ic ic-ayuda" aria-hidden="true"></span><p>{c.inicio}</p></div>
+    <div data-resultado="ajeno" hidden><span class="ic ic-alerta" aria-hidden="true"></span><p>{c.ajeno}</p></div>
+    <div data-resultado="espera" class="es-espera" hidden><span class="ic ic-calendario" aria-hidden="true"></span><p>{d.ficha.esperar}</p></div>
+    <div data-resultado="puedes" class="es-adelante" hidden>
+      <span class="ic ic-sobre" aria-hidden="true"></span><p>{c.puedes}</p>
+      <a class="boton" href="#generador-titulo" data-carta="brecha">{carta('brecha')} <span class="ic ic-flecha" aria-hidden="true"></span></a>
+    </div>
+    <div data-resultado="escrito" class="es-adelante" hidden>
+      <span class="ic ic-calendario" aria-hidden="true"></span><p>{c.escrito}</p>
+      <a class="boton" href="#generador-titulo" data-carta="recordatorio">{carta('recordatorio')} <span class="ic ic-flecha" aria-hidden="true"></span></a>
+    </div>
   </div>
 </section>
 

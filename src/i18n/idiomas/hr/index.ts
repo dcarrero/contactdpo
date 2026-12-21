@@ -21,6 +21,7 @@ const idioma: DefinicionIdioma = {
     colaborar: 'sudjelujte',
     recientes: 'najnovije',
     proveedores: 'dobavljaci',
+    queHacer: 'sto-uciniti',
   },
   textos: { ...interfaz, ...paginas, ...casos },
   legal,

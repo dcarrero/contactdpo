@@ -21,6 +21,7 @@ const idioma: DefinicionIdioma = {
     colaborar: 'symmetochi',
     recientes: 'prosfata',
     proveedores: 'promitheftes',
+    queHacer: 'ti-na-kanete',
   },
   textos: { ...interfaz, ...paginas, ...casos },
   legal,

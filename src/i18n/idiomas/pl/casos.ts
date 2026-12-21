@@ -31,6 +31,20 @@ const casos: Casos = {
     puedes: 'Możesz zapytać, czy Cię to dotyczy i o jakie dane chodzi. Przed wysłaniem dokładnie przeczytaj pismo.',
     escrito: 'Jeśli minął miesiąc bez odpowiedzi, możesz wysłać przypomnienie lub zwrócić się do organu ochrony danych.',
   },
+  queHacer: {
+    titulo: 'Co zrobić przy każdym rodzaju danych',
+    lema: 'Zaznacz dane wymienione w zawiadomieniu i zobacz, co zrobić najpierw. Nie zapisujemy Twoich wyborów.',
+    pregunta: 'Jakie Twoje dane wyciekły?',
+    despues: 'Chcesz zapytać podmiot? Znajdź go i sprawdź, czy warto już teraz napisać.',
+    datos: {
+      clave: { nombre: 'Hasło', primero: 'Zmień je w tym serwisie i wszędzie, gdzie go używasz.', luego: 'Potem włącz weryfikację dwuetapową.' },
+      tarjeta: { nombre: 'Karta bankowa', primero: 'Sprawdź obciążenia i zapytaj bank, czy warto ją wymienić.', luego: 'Jak najszybciej zareklamuj w banku płatności, których nie rozpoznajesz.' },
+      banco: { nombre: 'Konto bankowe', primero: 'Sprawdź polecenia zapłaty i operacje na koncie.', luego: 'Zareklamuj w banku te, na które nie wyraziłeś zgody.' },
+      documento: { nombre: 'Dokument tożsamości lub numer PESEL', primero: 'Uważaj na umowy i kredyty na Twoje nazwisko, o które nie wnioskowałeś.', luego: 'Jeśli coś takiego się pojawi, zgłoś to policji i powiadom firmę, która to obsłużyła.' },
+      salud: { nombre: 'Dane o zdrowiu', primero: 'Nie ufaj osobom, które się na nie powołują, prosząc o pieniądze lub kolejne dane.', luego: 'Nawet jeśli znają prawdziwe szczegóły, może to być oszustwo.' },
+      contacto: { nombre: 'Telefon, e-mail lub adres', primero: 'Nie ufaj telefonom i wiadomościom, które powołują się na wyciek, by uzyskać hasła lub płatności.', luego: 'Wejdź samodzielnie na oficjalną stronę, nie przez przysłany link.' },
+    },
+  },
 }
 
 export default casos

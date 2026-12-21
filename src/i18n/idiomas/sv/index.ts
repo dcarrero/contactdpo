@@ -21,6 +21,7 @@ const idioma: DefinicionIdioma = {
     colaborar: 'bidra',
     recientes: 'senaste',
     proveedores: 'leverantorer',
+    queHacer: 'vad-gora',
   },
   textos: { ...interfaz, ...paginas, ...casos },
   legal,

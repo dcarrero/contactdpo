@@ -21,6 +21,7 @@ const idioma: DefinicionIdioma = {
     colaborar: 'kozremukodes',
     recientes: 'legujabb',
     proveedores: 'beszallitok',
+    queHacer: 'mi-a-teendo',
   },
   textos: { ...interfaz, ...paginas, ...casos },
   legal,

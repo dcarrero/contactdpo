@@ -5,7 +5,7 @@ import { proveedores } from '../lib/proveedores'
 // Un mapa por idioma. Las alternativas de idioma ya van en el <head> de cada página (hreflang).
 export const getStaticPaths = () => idiomas.map((idioma) => ({ params: { idioma } }))
 
-const paginas = ['inicio', 'escribir', 'como', 'privacidad', 'manifiesto', 'criterios', 'colaborar', 'proveedores'] as const
+const paginas = ['inicio', 'escribir', 'como', 'privacidad', 'manifiesto', 'criterios', 'colaborar', 'proveedores', 'queHacer'] as const
 
 export const GET = ({ params, site }: { params: { idioma: string }; site: URL }) => {
   const rutas = [...paginas.map((p) => ruta(params.idioma, p)), ...brechas.map((b) => ruta(params.idioma, 'brecha', b.id)), ...proveedores.map((p) => ruta(params.idioma, 'proveedores', p.id))]

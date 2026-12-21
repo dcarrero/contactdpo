@@ -21,6 +21,7 @@ const idioma: DefinicionIdioma = {
     colaborar: 'piedalies',
     recientes: 'jaunakie',
     proveedores: 'piegadataji',
+    queHacer: 'ko-darit',
   },
   textos: { ...interfaz, ...paginas, ...casos },
   legal,

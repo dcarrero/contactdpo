@@ -21,6 +21,7 @@ const idioma: DefinicionIdioma = {
     colaborar: 'ikkontribwixxi',
     recientes: 'ricenti',
     proveedores: 'fornituri',
+    queHacer: 'x-taghmel',
   },
   textos: { ...interfaz, ...paginas, ...casos },
   legal,

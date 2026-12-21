@@ -530,17 +530,51 @@ body { overflow-wrap: break-word; }
 .estado-anunciada { background: var(--rojo-fondo); color: var(--rojo); }
 
 /* ¿Tiene sentido escribir ya? */
-.consulta { margin-top: 3rem; padding: clamp(1.1rem, 3vw, 1.75rem); border-radius: var(--radio); background: var(--fondo-suave); }
-.consulta h2 { margin: 0 0 0.35rem; }
-.consulta-pregunta { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.5rem 1.5rem; margin: 0; padding: 0.6rem 0; border: 0; min-width: 0; }
-.consulta-pregunta legend { float: left; flex: 1 1 20rem; margin-block: auto; padding: 0; font-family: var(--sans); font-size: 1rem; font-weight: 600; }
-.consulta-opciones { display: flex; gap: 0.5rem; }
-.consulta-opciones label { display: inline-flex; align-items: center; gap: 0.5rem; min-height: 2.75rem; padding: 0.4rem 1rem; border: 1px solid var(--borde-campo); border-radius: var(--radio); background: var(--fondo); cursor: pointer; }
-.consulta-opciones label:has(:checked) { border-color: var(--acento); box-shadow: inset 0 0 0 1px var(--acento); background: var(--acento-fondo); }
-.consulta-resultado { margin-top: 0.75rem; padding: 1rem 1.2rem; border: 1px solid var(--linea-fuerte); border-radius: var(--radio); background: var(--fondo); }
-.consulta-resultado p { margin: 0; }
+.consulta { margin-top: 3rem; border: 1px solid var(--linea-fuerte); border-radius: 14px; background: var(--fondo); box-shadow: var(--sombra); overflow: hidden; }
+.consulta > * { margin-inline: clamp(1.1rem, 3vw, 1.75rem); }
+.consulta h2 { margin-block: clamp(1.1rem, 3vw, 1.6rem) 0.25rem; }
+.consulta > p { margin-block: 0 0.75rem; font-size: 0.95rem; }
+.consulta-pregunta { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.6rem 1.5rem; padding: 0.85rem 0; border: 0; border-top: 1px solid var(--linea); min-width: 0; }
+.consulta-pregunta legend { float: left; flex: 1 1 20rem; margin-block: auto; padding: 0; font-family: var(--sans); font-size: 1rem; font-weight: 500; line-height: 1.45; }
+/* Un solo control con dos mitades. El botón nativo sigue ahí para el teclado y los lectores de pantalla. */
+.consulta-opciones { display: inline-flex; border: 1px solid var(--borde-campo); border-radius: var(--radio); }
+.consulta-opciones label { position: relative; display: grid; place-items: center; min-width: 4.25rem; min-height: 2.75rem; padding: 0.3rem 1rem; font-weight: 600; cursor: pointer; border-radius: calc(var(--radio) - 1px) 0 0 calc(var(--radio) - 1px); }
+.consulta-opciones label + label { border-left: 1px solid var(--borde-campo); border-radius: 0 calc(var(--radio) - 1px) calc(var(--radio) - 1px) 0; }
+.consulta-opciones input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+.consulta-opciones label:hover { background: var(--acento-fondo); }
+.consulta-opciones label:has(:checked) { background: var(--acento); color: #fff; }
+.consulta-opciones label:has(:focus-visible) { outline: 3px solid var(--foco); outline-offset: 3px; z-index: 1; }
+@media (forced-colors: active) { .consulta-opciones label:has(:checked) { forced-color-adjust: none; background: Highlight; color: HighlightText; } }
+.consulta .consulta-resultado { margin-inline: 0; border-top: 1px solid var(--linea); }
+.consulta-resultado > div { display: flex; flex-wrap: wrap; align-items: center; gap: 0.9rem; padding: 1.1rem clamp(1.1rem, 3vw, 1.75rem); background: var(--fondo-suave); }
+.consulta-resultado p { flex: 1 1 14rem; margin: 0; max-width: 44rem; }
+.consulta-resultado .ic { color: var(--acento); }
+.consulta-resultado > div > .ic { width: 22px; height: 22px; align-self: flex-start; margin-top: 0.15rem; }
+.consulta-resultado .boton .ic { color: inherit; }
+.consulta-resultado .es-espera { background: var(--ambar-fondo); }
+.consulta-resultado .es-espera > .ic { color: #7a4b00; }
+.consulta-resultado .es-adelante { background: var(--acento-fondo); }
+@media (min-width: 40.01rem) { .consulta-resultado .es-adelante > .ic { align-self: center; margin-top: 0; } }
+@media (max-width: 40rem) {
+  .consulta-opciones { display: flex; width: 100%; }
+  .consulta-opciones label { flex: 1; }
+  .consulta-resultado .boton { width: 100%; justify-content: center; }
+}
 
 .proveedores { list-style: none; margin: 1.5rem 0 0; padding: 0; border-top: 1px solid var(--linea); }
 .proveedores li { display: grid; grid-template-columns: minmax(0, 14rem) 9rem minmax(0, 1fr); gap: 0.15rem 1.5rem; align-items: baseline; padding: 0.9rem 0; border-bottom: 1px solid var(--linea); }
 .proveedores-ejemplos { color: #3b3d44; }
 @media (max-width: 40rem) { .proveedores li { grid-template-columns: 1fr; } }
+
+/* Qué hacer con cada dato */
+.que-hacer-datos { margin: 0; padding: 0; border: 0; min-width: 0; }
+.que-hacer-datos legend { padding: 0; margin-bottom: 0.75rem; font-weight: 600; }
+.que-hacer-opciones { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+.que-hacer-opciones label { display: inline-flex; align-items: center; gap: 0.5rem; min-height: 2.75rem; padding: 0.4rem 1rem; border: 1px solid var(--borde-campo); border-radius: var(--radio); background: var(--fondo); cursor: pointer; }
+.que-hacer-opciones label:has(:checked) { border-color: var(--acento); box-shadow: inset 0 0 0 1px var(--acento); background: var(--acento-fondo); }
+.que-hacer-opciones input { flex: none; width: 1.1rem; height: 1.1rem; min-height: 0; margin: 0; padding: 0; accent-color: var(--acento); }
+.que-hacer { margin: 1.75rem 0; border-top: 1px solid var(--linea); }
+.que-hacer section { display: grid; grid-template-columns: minmax(0, 17rem) minmax(0, 1fr); gap: 0.4rem 2rem; padding: 1.2rem 0; border-bottom: 1px solid var(--linea); }
+.que-hacer h2 { margin: 0; font-size: 1.2rem; }
+.que-hacer p { margin: 0 0 0.3rem; }
+@media (max-width: 40rem) { .que-hacer section { grid-template-columns: 1fr; } }

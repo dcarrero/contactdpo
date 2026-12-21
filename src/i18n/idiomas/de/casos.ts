@@ -31,6 +31,20 @@ const casos: Casos = {
     puedes: 'Sie können fragen, ob und mit welchen Daten Sie betroffen sind. Lesen Sie das Schreiben vor dem Absenden genau durch.',
     escrito: 'Wenn ein Monat ohne Antwort vergangen ist, können Sie eine Erinnerung senden oder sich an die Datenschutzbehörde wenden.',
   },
+  queHacer: {
+    titulo: 'Was Sie je nach Datenart tun können',
+    lema: 'Markieren Sie die Daten aus der Benachrichtigung und sehen Sie, was zuerst zu tun ist. Ihre Auswahl wird nicht gespeichert.',
+    pregunta: 'Welche Ihrer Daten sind betroffen?',
+    despues: 'Möchten Sie die Organisation fragen? Suchen Sie sie und prüfen Sie, ob es sinnvoll ist, jetzt schon zu schreiben.',
+    datos: {
+      clave: { nombre: 'Passwort', primero: 'Ändern Sie es bei diesem Dienst und überall, wo Sie es sonst verwenden.', luego: 'Aktivieren Sie danach die Zwei-Faktor-Authentifizierung.' },
+      tarjeta: { nombre: 'Bankkarte', primero: 'Prüfen Sie die Abbuchungen und fragen Sie Ihre Bank, ob die Karte ersetzt werden sollte.', luego: 'Reklamieren Sie unbekannte Zahlungen so schnell wie möglich bei der Bank.' },
+      banco: { nombre: 'Bankkonto', primero: 'Prüfen Sie Lastschriften und Kontobewegungen.', luego: 'Reklamieren Sie bei Ihrer Bank, was Sie nicht genehmigt haben.' },
+      documento: { nombre: 'Ausweis oder Sozialversicherungsnummer', primero: 'Achten Sie auf Verträge oder Kredite in Ihrem Namen, die Sie nicht beantragt haben.', luego: 'Taucht so etwas auf, erstatten Sie Anzeige und informieren Sie das beteiligte Unternehmen.' },
+      salud: { nombre: 'Gesundheitsdaten', primero: 'Misstrauen Sie allen, die sie erwähnen, um Geld oder weitere Daten zu verlangen.', luego: 'Auch wenn echte Details genannt werden, kann es Betrug sein.' },
+      contacto: { nombre: 'Telefon, E-Mail oder Adresse', primero: 'Misstrauen Sie Anrufen und Nachrichten, die den Vorfall erwähnen und Passwörter oder Zahlungen verlangen.', luego: 'Rufen Sie die offizielle Website selbst auf, nicht über einen zugesandten Link.' },
+    },
+  },
 }
 
 export default casos

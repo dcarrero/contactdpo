@@ -31,6 +31,20 @@ const casos: Casos = {
     puedes: 'Du kan spørge, om du er berørt, og hvilke oplysninger det gælder. Læs brevet grundigt, før du sender det.',
     escrito: 'Hvis der er gået en måned uden svar, kan du sende en påmindelse eller gå til datatilsynet.',
   },
+  queHacer: {
+    titulo: 'Hvad du kan gøre for hver type oplysning',
+    lema: 'Markér de oplysninger, der nævnes i beskeden, og se, hvad du skal gøre først. Vi gemmer ikke dine valg.',
+    pregunta: 'Hvilke af dine oplysninger er lækket?',
+    despues: 'Vil du spørge organisationen? Find den, og se, om det giver mening at skrive nu.',
+    datos: {
+      clave: { nombre: 'Adgangskode', primero: 'Skift den på den pågældende tjeneste og alle andre steder, hvor du bruger den.', luego: 'Slå derefter totrinsbekræftelse til.' },
+      tarjeta: { nombre: 'Betalingskort', primero: 'Tjek dine betalinger, og spørg banken, om kortet bør udskiftes.', luego: 'Gør hurtigst muligt indsigelse hos banken mod betalinger, du ikke kender.' },
+      banco: { nombre: 'Bankkonto', primero: 'Tjek betalinger og bevægelser på kontoen.', luego: 'Gør indsigelse hos banken mod dem, du ikke har godkendt.' },
+      documento: { nombre: 'Id-dokument eller cpr-nummer', primero: 'Hold øje med aftaler eller lån i dit navn, som du ikke har bedt om.', luego: 'Dukker der noget op, så anmeld det til politiet, og kontakt den virksomhed, der behandlede det.' },
+      salud: { nombre: 'Helbredsoplysninger', primero: 'Vær på vagt over for personer, der nævner dem for at bede om penge eller flere oplysninger.', luego: 'Selv om de kender rigtige detaljer, kan det være svindel.' },
+      contacto: { nombre: 'Telefon, e-mail eller adresse', primero: 'Vær på vagt over for opkald og beskeder, der nævner sagen for at få adgangskoder eller betalinger.', luego: 'Gå selv ind på det officielle websted, ikke via et link, du får tilsendt.' },
+    },
+  },
 }
 
 export default casos

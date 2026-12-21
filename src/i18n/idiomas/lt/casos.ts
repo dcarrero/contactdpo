@@ -31,6 +31,20 @@ const casos: Casos = {
     puedes: 'Galite paklausti, ar tai jus paveikė ir kurie duomenys susiję. Prieš siųsdami atidžiai perskaitykite raštą.',
     escrito: 'Jei per mėnesį negavote atsakymo, galite išsiųsti priminimą arba kreiptis į duomenų apsaugos instituciją.',
   },
+  queHacer: {
+    titulo: 'Ką daryti dėl kiekvienos rūšies duomenų',
+    lema: 'Pažymėkite pranešime nurodytus duomenis ir sužinosite, ką daryti pirmiausia. Jūsų pasirinkimų nesaugome.',
+    pregunta: 'Kokie jūsų duomenys nutekėjo?',
+    despues: 'Norite paklausti organizacijos? Suraskite ją ir pažiūrėkite, ar verta rašyti jau dabar.',
+    datos: {
+      clave: { nombre: 'Slaptažodis', primero: 'Pakeiskite jį toje paslaugoje ir visur kitur, kur jį naudojate.', luego: 'Tada įjunkite dviejų veiksmų autentifikavimą.' },
+      tarjeta: { nombre: 'Banko kortelė', primero: 'Patikrinkite nurašymus ir paklauskite banko, ar ją reikėtų pakeisti.', luego: 'Neatpažįstamus mokėjimus kuo greičiau užginčykite banke.' },
+      banco: { nombre: 'Banko sąskaita', primero: 'Patikrinkite tiesioginį debetą ir sąskaitos operacijas.', luego: 'Užginčykite banke tas, kurių neleidote.' },
+      documento: { nombre: 'Asmens dokumentas arba asmens kodas', primero: 'Stebėkite, ar jūsų vardu nėra sutarčių ar paskolų, kurių neprašėte.', luego: 'Jei tokia atsirastų, praneškite policijai ir ją tvarkiusiai įmonei.' },
+      salud: { nombre: 'Sveikatos duomenys', primero: 'Nepasitikėkite niekuo, kas juos mini prašydamas pinigų ar daugiau duomenų.', luego: 'Net jei žino tikras detales, tai gali būti sukčiavimas.' },
+      contacto: { nombre: 'Telefonas, el. paštas arba adresas', primero: 'Nepasitikėkite skambučiais ir žinutėmis, kuriuose minimas šis atvejis ir prašoma slaptažodžių ar mokėjimų.', luego: 'Į oficialią svetainę eikite patys, o ne per atsiųstą nuorodą.' },
+    },
+  },
 }
 
 export default casos

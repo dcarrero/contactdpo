@@ -31,6 +31,20 @@ const casos: Casos = {
     puedes: 'Vprašate jo lahko, ali ste prizadeti in za katere podatke gre. Pred pošiljanjem dopis natančno preberite.',
     escrito: 'Če je minil mesec brez odgovora, lahko pošljete opomnik ali se obrnete na organ za varstvo podatkov.',
   },
+  queHacer: {
+    titulo: 'Kaj storiti pri posamezni vrsti podatkov',
+    lema: 'Označite podatke, navedene v obvestilu, in videli boste, kaj storiti najprej. Vaše izbire ne shranjujemo.',
+    pregunta: 'Kateri vaši podatki so ušli?',
+    despues: 'Želite vprašati organizacijo? Poiščite jo in preverite, ali je smiselno pisati že zdaj.',
+    datos: {
+      clave: { nombre: 'Geslo', primero: 'Spremenite ga v tej storitvi in povsod drugje, kjer ga uporabljate.', luego: 'Nato vklopite preverjanje v dveh korakih.' },
+      tarjeta: { nombre: 'Bančna kartica', primero: 'Preverite bremenitve in vprašajte banko, ali jo je treba zamenjati.', luego: 'Plačila, ki jih ne prepoznate, čim prej reklamirajte pri banki.' },
+      banco: { nombre: 'Bančni račun', primero: 'Preverite direktne obremenitve in promet na računu.', luego: 'Tiste, ki jih niste odobrili, reklamirajte pri banki.' },
+      documento: { nombre: 'Osebni dokument ali EMŠO', primero: 'Bodite pozorni na pogodbe ali posojila na vaše ime, za katera niste zaprosili.', luego: 'Če se kaj takega pojavi, to prijavite policiji in obvestite podjetje, ki je to obravnavalo.' },
+      salud: { nombre: 'Zdravstveni podatki', primero: 'Ne zaupajte nikomur, ki jih omenja, da bi dobil denar ali dodatne podatke.', luego: 'Tudi če pozna resnične podrobnosti, gre lahko za prevaro.' },
+      contacto: { nombre: 'Telefon, e-pošta ali naslov', primero: 'Ne zaupajte klicem in sporočilom, ki omenjajo primer in zahtevajo gesla ali plačila.', luego: 'Uradno spletno mesto odprite sami, ne prek poslane povezave.' },
+    },
+  },
 }
 
 export default casos

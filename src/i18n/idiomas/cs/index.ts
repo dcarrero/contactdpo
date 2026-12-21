@@ -21,6 +21,7 @@ const idioma: DefinicionIdioma = {
     colaborar: 'zapojte-se',
     recientes: 'nejnovejsi',
     proveedores: 'dodavatele',
+    queHacer: 'co-delat',
   },
   textos: { ...interfaz, ...paginas, ...casos },
   legal,

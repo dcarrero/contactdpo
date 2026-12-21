@@ -103,7 +103,7 @@ const riesgo = b.riesgo ? f.riesgos[b.riesgo] : null
       {estado && <p class="nota-riesgo">{d.estados.nota}</p>}
 
       {atacado && <p><a href={ruta(lang, 'proveedores', atacado.id)}>{d.proveedores.de.replace('{x}', atacado.nombre)}</a></p>}
-      <p><a href={ruta(lang, 'como') + '#aviso'}>{d.avisoCompleto.enlace}</a></p>
+      <p><a href={ruta(lang, 'como') + '#aviso'}>{d.avisoCompleto.enlace}</a> · <a href={ruta(lang, 'queHacer')}>{d.queHacer.titulo}</a></p>
 
       {b.pendiente && (
         <p class="aviso-pendiente">{b.fuente === 'hibp' ? f.noVerificada : b.fuente === 'bonjourlafuite' ? d.blf.reivindicada : f.pendiente}{sinConfirmar && ` ${f.esperar}`}</p>

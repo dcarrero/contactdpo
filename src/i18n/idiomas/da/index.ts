@@ -21,6 +21,7 @@ const idioma: DefinicionIdioma = {
     colaborar: 'bidrag',
     recientes: 'seneste',
     proveedores: 'leverandoerer',
+    queHacer: 'hvad-goer-du',
   },
   textos: { ...interfaz, ...paginas, ...casos },
   legal,

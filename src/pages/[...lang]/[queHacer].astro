@@ -1,0 +1,42 @@
+---
+import Base from '../../layouts/Base.astro'
+import { idiomas, ruta, rutas, t, idiomaDeParam, paramIdioma } from '../../i18n'
+
+export const getStaticPaths = () => idiomas.map((lang) => ({ params: { lang: paramIdioma(lang), queHacer: rutas[lang].queHacer } }))
+const lang = idiomaDeParam(Astro.params.lang)
+const d = t(lang)
+const q = d.queHacer
+const datos = Object.entries(q.datos)
+---
+
+<Base titulo={q.titulo} descripcion={q.lema} {lang} pagina="queHacer">
+  <header class="ficha-cabecera">
+    <a class="volver" href={ruta(lang, 'inicio')}><span class="ic ic-atras" aria-hidden="true"></span> {d.ficha.volver}</a>
+    <h1>{q.titulo}</h1>
+    <p class="entradilla" data-solo-js hidden>{q.lema}</p>
+  </header>
+
+  {/* Sin JavaScript se leen todos los consejos; con él, solo los de los datos marcados. */}
+  <fieldset class="que-hacer-datos" data-que-hacer data-solo-js hidden>
+    <legend>{q.pregunta}</legend>
+    <div class="que-hacer-opciones">
+      {datos.map(([id, x]) => <label><input type="checkbox" value={id} autocomplete="off" /> {x.nombre}</label>)}
+    </div>
+  </fieldset>
+  <div class="que-hacer" aria-live="polite">
+    {datos.map(([id, x]) => (
+      <section data-consejo={id}>
+        <h2>{x.nombre}</h2>
+        <div>
+          <p>{x.primero}</p>
+          <p class="apagado">{x.luego}</p>
+        </div>
+      </section>
+    ))}
+  </div>
+  <p><a href={ruta(lang, 'inicio')}>{q.despues}</a></p>
+</Base>
+
+<script>
+  import '../../scripts/que-hacer'
+</script>

@@ -31,6 +31,20 @@ const casos: Casos = {
     puedes: 'Vous pouvez lui demander si vous êtes concerné et pour quelles données. Relisez bien la lettre avant de l’envoyer.',
     escrito: 'Si un mois s’est écoulé sans réponse, vous pouvez envoyer une relance ou saisir l’autorité de protection des données.',
   },
+  queHacer: {
+    titulo: 'Que faire pour chaque type de données',
+    lema: 'Cochez les données citées dans l’avis et voyez par quoi commencer. Vos choix ne sont pas conservés.',
+    pregunta: 'Quelles données vous concernant ont fuité ?',
+    despues: 'Vous voulez interroger l’organisme ? Cherchez-le et voyez s’il est utile d’écrire dès maintenant.',
+    datos: {
+      clave: { nombre: 'Mot de passe', primero: 'Changez-le sur ce service et partout où vous l’utilisez.', luego: 'Activez ensuite la double authentification.' },
+      tarjeta: { nombre: 'Carte bancaire', primero: 'Vérifiez les débits et demandez à votre banque s’il faut la remplacer.', luego: 'Contestez au plus vite auprès de la banque les paiements que vous ne reconnaissez pas.' },
+      banco: { nombre: 'Compte bancaire', primero: 'Vérifiez les prélèvements et les mouvements de votre compte.', luego: 'Contestez auprès de votre banque ceux que vous n’avez pas autorisés.' },
+      documento: { nombre: 'Pièce d’identité ou sécurité sociale', primero: 'Surveillez les contrats ou crédits à votre nom que vous n’avez pas demandés.', luego: 'Si vous en découvrez un, portez plainte et prévenez l’entreprise qui l’a traité.' },
+      salud: { nombre: 'Données de santé', primero: 'Méfiez-vous de toute personne qui les évoque pour demander de l’argent ou d’autres données.', luego: 'Même si elle connaît des détails réels, il peut s’agir d’une arnaque.' },
+      contacto: { nombre: 'Téléphone, e-mail ou adresse', primero: 'Méfiez-vous des appels et messages qui citent cette fuite pour obtenir des codes ou un paiement.', luego: 'Allez vous-même sur le site officiel, sans passer par le lien reçu.' },
+    },
+  },
 }
 
 export default casos

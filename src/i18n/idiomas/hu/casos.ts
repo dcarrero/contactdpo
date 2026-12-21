@@ -31,6 +31,20 @@ const casos: Casos = {
     puedes: 'Megkérdezheti, hogy Ön érintett-e, és mely adatokkal. Küldés előtt olvassa át figyelmesen a levelet.',
     escrito: 'Ha egy hónap telt el válasz nélkül, küldhet emlékeztetőt, vagy fordulhat az adatvédelmi hatósághoz.',
   },
+  queHacer: {
+    titulo: 'Mi a teendő az egyes adatoknál',
+    lema: 'Jelölje be az értesítésben szereplő adatokat, és megmutatjuk, mit tegyen először. Választását nem tároljuk.',
+    pregunta: 'Mely adatai szivárogtak ki?',
+    despues: 'Szeretné megkérdezni a szervezetet? Keresse meg, és nézze meg, érdemes-e már most írni.',
+    datos: {
+      clave: { nombre: 'Jelszó', primero: 'Változtassa meg az adott szolgáltatásnál és mindenhol, ahol még használja.', luego: 'Ezután kapcsolja be a kétlépcsős azonosítást.' },
+      tarjeta: { nombre: 'Bankkártya', primero: 'Ellenőrizze a terheléseket, és kérdezze meg bankját, érdemes-e lecserélni.', luego: 'Az ismeretlen fizetéseket mielőbb reklamálja meg a banknál.' },
+      banco: { nombre: 'Bankszámla', primero: 'Ellenőrizze a beszedéseket és a számlamozgásokat.', luego: 'Amit nem Ön hagyott jóvá, azt reklamálja meg a banknál.' },
+      documento: { nombre: 'Személyi okmány vagy TAJ-szám', primero: 'Figyeljen a nevére szóló olyan szerződésekre vagy hitelekre, amelyeket nem Ön kért.', luego: 'Ha ilyet talál, tegyen feljelentést, és értesítse az ügyet intéző céget.' },
+      salud: { nombre: 'Egészségügyi adatok', primero: 'Ne bízzon abban, aki ezekre hivatkozva pénzt vagy további adatokat kér.', luego: 'Akkor is lehet csalás, ha valós részleteket ismer.' },
+      contacto: { nombre: 'Telefon, e-mail vagy cím', primero: 'Ne bízzon az esetre hivatkozó hívásokban és üzenetekben, amelyek jelszót vagy fizetést kérnek.', luego: 'A hivatalos webhelyet maga nyissa meg, ne a kapott linken keresztül.' },
+    },
+  },
 }
 
 export default casos

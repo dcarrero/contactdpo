@@ -21,6 +21,7 @@ const idioma: DefinicionIdioma = {
     colaborar: 'prisideti',
     recientes: 'naujausi',
     proveedores: 'tiekejai',
+    queHacer: 'ka-daryti',
   },
   textos: { ...interfaz, ...paginas, ...casos },
   legal,

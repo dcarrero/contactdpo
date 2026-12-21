@@ -24,12 +24,26 @@ const casos: Casos = {
     p1: 'An custaiméir, úsáideoir nó fostaí de chuid na heagraíochta seo thú, nó arbh ea riamh?',
     p2: 'Ar chuir sí ar an eolas thú nó ar dheimhnigh sí cé na sonraí atá i gceist?',
     p3: 'Ar scríobh tú chuici cheana?',
-    si: 'Tá/Rinne',
-    no: 'Níl/Ní dhearna',
+    si: 'Tá',
+    no: 'Níl',
     inicio: 'Freagair agus molfaimid an chéad chéim eile. Fútsa atá an cinneadh.',
     ajeno: 'Mura raibh baint agat riamh leis an eagraíocht, b’fhéidir nach mbaineann sé leat. Má fuair tú fógra, seiceáil ar dtús go bhfuil sé fíor.',
     puedes: 'Is féidir leat fiafraí an ndearnadh difear duit agus cé na sonraí atá i gceist. Léigh an litir go cúramach sula seolann tú í.',
     escrito: 'Má tá mí caite gan freagra, is féidir leat meabhrúchán a sheoladh nó dul chuig an údarás cosanta sonraí.',
+  },
+  queHacer: {
+    titulo: 'Cad is ceart a dhéanamh le gach cineál sonraí',
+    lema: 'Roghnaigh na sonraí a luaitear san fhógra agus feicfidh tú cad ba cheart a dhéanamh ar dtús. Ní stórálaimid do roghanna.',
+    pregunta: 'Cé na sonraí de do chuid a sceitheadh?',
+    despues: 'Ar mhaith leat ceist a chur ar an eagraíocht? Cuardaigh í agus féach an fiú scríobh cheana féin.',
+    datos: {
+      clave: { nombre: 'Pasfhocal', primero: 'Athraigh é sa tseirbhís sin agus gach áit eile a n-úsáideann tú é.', luego: 'Ansin cuir fíorú dhá chéim ar siúl.' },
+      tarjeta: { nombre: 'Cárta bainc', primero: 'Seiceáil na híocaíochtaí agus fiafraigh de do bhanc ar cheart é a athrú.', luego: 'Déan agóid leis an mbanc a luaithe is féidir faoi íocaíochtaí nach n-aithníonn tú.' },
+      banco: { nombre: 'Cuntas bainc', primero: 'Seiceáil na dochair dhíreacha agus na hidirbhearta ar do chuntas.', luego: 'Déan agóid le do bhanc fúthu siúd nár údaraigh tú.' },
+      documento: { nombre: 'Doiciméad aitheantais nó UPSP', primero: 'Bí ar an airdeall faoi chonarthaí nó iasachtaí i d’ainm nár iarr tú.', luego: 'Má thagann ceann chun solais, tuairiscigh do na gardaí é agus cuir an chuideachta a láimhseáil é ar an eolas.' },
+      salud: { nombre: 'Sonraí sláinte', primero: 'Bí amhrasach faoi dhuine ar bith a luann iad chun airgead nó tuilleadh sonraí a iarraidh.', luego: 'Fiú má tá mionsonraí fíora ar eolas aige, d’fhéadfadh gur camscéim atá ann.' },
+      contacto: { nombre: 'Fón, ríomhphost nó seoladh', primero: 'Bí amhrasach faoi ghlaonna agus teachtaireachtaí a luann an cás chun pasfhocail nó íocaíochtaí a iarraidh.', luego: 'Téigh chuig an suíomh oifigiúil tú féin, ní trí nasc a sheoltar chugat.' },
+    },
   },
 }
 

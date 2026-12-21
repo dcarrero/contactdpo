@@ -21,6 +21,7 @@ const idioma: DefinicionIdioma = {
     colaborar: 'osallistu',
     recientes: 'uusimmat',
     proveedores: 'toimittajat',
+    queHacer: 'mita-tehda',
   },
   textos: { ...interfaz, ...paginas, ...casos },
   legal,

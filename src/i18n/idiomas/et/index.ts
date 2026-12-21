@@ -21,6 +21,7 @@ const idioma: DefinicionIdioma = {
     colaborar: 'osale',
     recientes: 'uusimad',
     proveedores: 'teenusepakkujad',
+    queHacer: 'mida-teha',
   },
   textos: { ...interfaz, ...paginas, ...casos },
   legal,

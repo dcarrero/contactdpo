@@ -31,6 +31,20 @@ const casos: Casos = {
     puedes: 'Pode perguntar-lhe se é afetado e com que dados. Reveja bem a carta antes de a enviar.',
     escrito: 'Se passou um mês sem resposta, pode enviar um lembrete ou recorrer à autoridade de proteção de dados.',
   },
+  queHacer: {
+    titulo: 'O que fazer com cada tipo de dados',
+    lema: 'Assinale os dados indicados no aviso e veja o que fazer primeiro. Não guardamos o que assinala.',
+    pregunta: 'Que dados seus foram expostos?',
+    despues: 'Quer perguntar à entidade? Procure-a e veja se faz sentido escrever já.',
+    datos: {
+      clave: { nombre: 'Palavra-passe', primero: 'Altere-a nesse serviço e em todos os outros onde a usa.', luego: 'Depois, ative a verificação em dois passos.' },
+      tarjeta: { nombre: 'Cartão bancário', primero: 'Verifique os movimentos e pergunte ao seu banco se convém substituí-lo.', luego: 'Conteste junto do banco, logo que possível, os pagamentos que não reconhece.' },
+      banco: { nombre: 'Conta bancária', primero: 'Verifique os débitos diretos e os movimentos da conta.', luego: 'Conteste junto do seu banco os que não autorizou.' },
+      documento: { nombre: 'Documento de identificação ou Segurança Social', primero: 'Esteja atento a contratos ou créditos em seu nome que não pediu.', luego: 'Se surgir algum, apresente queixa e avise a empresa que o tratou.' },
+      salud: { nombre: 'Dados de saúde', primero: 'Desconfie de quem os mencione para lhe pedir dinheiro ou mais dados.', luego: 'Mesmo que conheça pormenores reais, pode ser uma burla.' },
+      contacto: { nombre: 'Telefone, e-mail ou morada', primero: 'Desconfie de chamadas e mensagens que citem o caso para lhe pedir palavras-passe ou pagamentos.', luego: 'Aceda diretamente ao site oficial, não pela ligação que lhe enviarem.' },
+    },
+  },
 }
 
 export default casos

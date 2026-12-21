@@ -31,6 +31,20 @@ const casos: Casos = {
     puedes: 'Vari jautāt, vai tas skar tevi un kurus datus. Pirms nosūtīšanas rūpīgi izlasi vēstuli.',
     escrito: 'Ja pagājis mēnesis bez atbildes, vari nosūtīt atgādinājumu vai vērsties datu aizsardzības iestādē.',
   },
+  queHacer: {
+    titulo: 'Ko darīt ar katru datu veidu',
+    lema: 'Atzīmē paziņojumā minētos datus un uzzini, ko darīt vispirms. Tavu izvēli nesaglabājam.',
+    pregunta: 'Kādi tavi dati ir nopludināti?',
+    despues: 'Vēlies jautāt organizācijai? Atrodi to un uzzini, vai ir jēga rakstīt jau tagad.',
+    datos: {
+      clave: { nombre: 'Parole', primero: 'Nomaini to šajā pakalpojumā un visur citur, kur to izmanto.', luego: 'Pēc tam ieslēdz divpakāpju verifikāciju.' },
+      tarjeta: { nombre: 'Bankas karte', primero: 'Pārbaudi maksājumus un jautā bankai, vai karti vajadzētu nomainīt.', luego: 'Maksājumus, kurus neatpazīsti, pēc iespējas ātrāk apstrīdi bankā.' },
+      banco: { nombre: 'Bankas konts', primero: 'Pārbaudi tiešā debeta maksājumus un darījumus kontā.', luego: 'Apstrīdi bankā tos, kurus neesi atļāvis.' },
+      documento: { nombre: 'Personu apliecinošs dokuments vai personas kods', primero: 'Uzmanies no līgumiem vai aizdevumiem uz tava vārda, kurus neesi pieprasījis.', luego: 'Ja tāds parādās, ziņo policijai un informē uzņēmumu, kas to apstrādāja.' },
+      salud: { nombre: 'Veselības dati', primero: 'Neuzticies nevienam, kas tos piemin, lai prasītu naudu vai vēl citus datus.', luego: 'Pat ja šis cilvēks zina patiesas detaļas, tā var būt krāpšana.' },
+      contacto: { nombre: 'Tālrunis, e-pasts vai adrese', primero: 'Neuzticies zvaniem un ziņām, kas piemin šo gadījumu, lai prasītu paroles vai maksājumus.', luego: 'Atver oficiālo vietni pats, nevis no atsūtītas saites.' },
+    },
+  },
 }
 
 export default casos

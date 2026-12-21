@@ -31,6 +31,20 @@ const casos: Casos = {
     puedes: 'Môžete sa opýtať, či sa vás únik týka a ktorých údajov. Pred odoslaním si list pozorne prečítajte.',
     escrito: 'Ak uplynul mesiac bez odpovede, môžete poslať pripomienku alebo sa obrátiť na úrad na ochranu údajov.',
   },
+  queHacer: {
+    titulo: 'Čo robiť pri jednotlivých údajoch',
+    lema: 'Označte údaje uvedené v oznámení a uvidíte, čo urobiť najskôr. Vašu voľbu neukladáme.',
+    pregunta: 'Ktoré vaše údaje unikli?',
+    despues: 'Chcete sa opýtať subjektu? Vyhľadajte ho a zistite, či má zmysel písať už teraz.',
+    datos: {
+      clave: { nombre: 'Heslo', primero: 'Zmeňte ho v danej službe aj všade inde, kde ho používate.', luego: 'Potom zapnite dvojstupňové overenie.' },
+      tarjeta: { nombre: 'Platobná karta', primero: 'Skontrolujte platby a opýtajte sa banky, či kartu vymeniť.', luego: 'Platby, ktoré nespoznávate, čo najskôr reklamujte v banke.' },
+      banco: { nombre: 'Bankový účet', primero: 'Skontrolujte inkasá a pohyby na účte.', luego: 'Tie, ktoré ste neschválili, reklamujte v banke.' },
+      documento: { nombre: 'Doklad totožnosti alebo rodné číslo', primero: 'Dávajte pozor na zmluvy a úvery na vaše meno, o ktoré ste nežiadali.', luego: 'Ak sa nejaká objaví, oznámte to polícii a informujte firmu, ktorá ju vybavila.' },
+      salud: { nombre: 'Zdravotné údaje', primero: 'Nedôverujte nikomu, kto ich spomenie a chce peniaze alebo ďalšie údaje.', luego: 'Aj keď pozná skutočné podrobnosti, môže ísť o podvod.' },
+      contacto: { nombre: 'Telefón, e-mail alebo adresa', primero: 'Nedôverujte hovorom a správam, ktoré spomínajú únik a chcú heslá alebo platby.', luego: 'Na oficiálny web prejdite sami, nie cez zaslaný odkaz.' },
+    },
+  },
 }
 
 export default casos

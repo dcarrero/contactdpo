@@ -21,6 +21,7 @@ const idioma: DefinicionIdioma = {
     colaborar: 'glac-pairt',
     recientes: 'is-deanai',
     proveedores: 'solathraithe',
+    queHacer: 'cad-is-ceart-a-dheanamh',
   },
   textos: { ...interfaz, ...paginas, ...casos },
   legal,

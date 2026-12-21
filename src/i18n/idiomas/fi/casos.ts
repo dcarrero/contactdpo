@@ -31,6 +31,20 @@ const casos: Casos = {
     puedes: 'Voit kysyä, koskeeko asia sinua ja mitä tietojasi. Lue kirje huolellisesti ennen lähettämistä.',
     escrito: 'Jos kuukausi on kulunut ilman vastausta, voit lähettää muistutuksen tai kääntyä tietosuojaviranomaisen puoleen.',
   },
+  queHacer: {
+    titulo: 'Mitä tehdä kunkin tiedon kohdalla',
+    lema: 'Merkitse ilmoituksessa mainitut tiedot, niin näet, mitä tehdä ensin. Emme tallenna valintojasi.',
+    pregunta: 'Mitä tietojasi on vuotanut?',
+    despues: 'Haluatko kysyä organisaatiolta? Etsi se ja katso, kannattaako sille jo kirjoittaa.',
+    datos: {
+      clave: { nombre: 'Salasana', primero: 'Vaihda se kyseisessä palvelussa ja kaikkialla muualla, missä käytät sitä.', luego: 'Ota sitten käyttöön kaksivaiheinen tunnistus.' },
+      tarjeta: { nombre: 'Pankkikortti', primero: 'Tarkista veloitukset ja kysy pankistasi, kannattaako kortti vaihtaa.', luego: 'Reklamoi tuntemattomista maksuista pankille mahdollisimman pian.' },
+      banco: { nombre: 'Pankkitili', primero: 'Tarkista tilisi veloitukset ja tapahtumat.', luego: 'Reklamoi pankille niistä, joita et ole hyväksynyt.' },
+      documento: { nombre: 'Henkilöllisyystodistus tai henkilötunnus', primero: 'Tarkkaile nimissäsi tehtyjä sopimuksia tai lainoja, joita et ole hakenut.', luego: 'Jos sellainen ilmenee, tee rikosilmoitus ja kerro asiasta sen käsitelleelle yritykselle.' },
+      salud: { nombre: 'Terveystiedot', primero: 'Suhtaudu epäillen jokaiseen, joka mainitsee ne pyytääkseen rahaa tai lisätietoja.', luego: 'Vaikka hän tietäisi todellisia yksityiskohtia, kyse voi olla huijauksesta.' },
+      contacto: { nombre: 'Puhelin, sähköposti tai osoite', primero: 'Suhtaudu epäillen puheluihin ja viesteihin, joissa tapaukseen vedoten pyydetään salasanoja tai maksuja.', luego: 'Siirry viralliselle sivustolle itse, älä sinulle lähetetyn linkin kautta.' },
+    },
+  },
 }
 
 export default casos
