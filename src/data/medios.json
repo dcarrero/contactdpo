@@ -3380,6 +3380,11 @@
       "titulo": "Cyberattaque.org (Opper)",
       "url": "https://www.cyberattaque.org/opper-au-coeur-dune-cyberattaque-touchant-plus-de-100-journaux/",
       "idioma": "fr"
+    },
+    {
+      "titulo": "FrenchBreaches : OPPER piraté, plus de 100 journaux touchés",
+      "url": "https://frenchbreaches.com/blog/opper-cyberattaque-fuite-donnees-abonnes-presse-francaise",
+      "idioma": "fr"
     }
   ],
   "fr-20261201-l-encephale": [
@@ -3434,6 +3439,13 @@
       "titulo": "BandaAncha: Brico Dépôt también avisa de una brecha de seguridad",
       "url": "https://bandaancha.eu/foros/brico-depot-tambien-avisa-brecha-1761720",
       "idioma": "es"
+    }
+  ],
+  "fr-20261221-alternatives-economiques": [
+    {
+      "titulo": "FrenchBreaches : OPPER piraté, plus de 100 journaux touchés",
+      "url": "https://frenchbreaches.com/blog/opper-cyberattaque-fuite-donnees-abonnes-presse-francaise",
+      "idioma": "fr"
     }
   ]
 }
