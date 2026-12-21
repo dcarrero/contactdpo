@@ -46,12 +46,14 @@ Otan teihin yhteyttä rekisteröitynä, jota ${contexto(d)} saattaa koskea.
 
 Pyydän asetuksen (EU) 2016/679 (yleinen tietosuoja-asetus) 15, 33 ja 34 artiklan nojalla, että ilmoitatte minulle kirjallisesti kuukauden kuluessa:
 
-1. Onko tietoturvaloukkaus koskenut henkilötietojani ja, jos on, mitkä tiedot tarkalleen ovat vaarantuneet.
-2. Onko niiden joukossa kirjautumistietoja ja, jos on, miten salasanat oli suojattu.
-3. Päivämäärän, jona ilmoititte tietoturvaloukkauksesta valvontaviranomaiselle, sekä ilmoituksen viitetunnuksen, jos sellainen on.
-4. Toimenpiteet, jotka olette toteuttaneet tietoturvaloukkauksen rajoittamiseksi sekä identiteettivarkauden, petosten ja tietojenkalastelun riskin vähentämiseksi.
-5. Onko vaarantuneet tunnukset tai tunnisteet estetty tai uusittu.
-6. Jäljennöksen minua koskevista henkilötiedoista, joita käsittelette, tietosuoja-asetuksen 15 artiklan 3 kohdan mukaisesti.
+1. Milloin tietoturvaloukkaus tapahtui, mitä siinä tapahtui ja milloin se tuli tietoonne.
+2. Onko tietoturvaloukkaus koskenut henkilötietojani ja, jos on, mitkä tiedot tarkalleen ovat vaarantuneet.
+3. Onko niiden joukossa kirjautumistietoja ja, jos on, miten salasanat oli suojattu.
+4. Päivämäärän, jona ilmoititte tietoturvaloukkauksesta valvontaviranomaiselle, sekä ilmoituksen viitetunnuksen, jos sellainen on.
+5. Todennäköiset seuraukset minulle ja mitä suosittelette minun tekevän suojautuakseni.
+6. Toimenpiteet, jotka olette toteuttaneet tietoturvaloukkauksen rajoittamiseksi sekä identiteettivarkauden, petosten ja tietojenkalastelun riskin vähentämiseksi.
+7. Onko vaarantuneet tunnukset tai tunnisteet estetty tai uusittu.
+8. Jäljennöksen minua koskevista henkilötiedoista, joita käsittelette, tietosuoja-asetuksen 15 artiklan 3 kohdan mukaisesti.
 
 Pidätän oikeuden tehdä valituksen valvontaviranomaiselle ja vaatia korvausta, johon minulla voi olla oikeus tietosuoja-asetuksen 82 artiklan nojalla.
 

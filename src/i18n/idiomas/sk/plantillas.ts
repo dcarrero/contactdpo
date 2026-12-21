@@ -56,12 +56,14 @@ obraciam sa na vás ako dotknutá osoba, ktorej sa môže týkať porušenie och
 
 Na základe článkov 15, 33 a 34 nariadenia (EÚ) 2016/679 (GDPR) žiadam, aby ste mi do jedného mesiaca písomne oznámili:
 
-1. Či sa porušenie týka mojich osobných údajov, a ak áno, ktorých konkrétnych údajov.
-2. Či sú medzi nimi prihlasovacie údaje, a ak áno, ako boli chránené heslá.
-3. Dátum, kedy ste porušenie oznámili dozornému orgánu, a číslo konania, ak existuje.
-4. Opatrenia prijaté na zvládnutie porušenia a na zníženie rizika krádeže identity, podvodu alebo phishingu.
-5. Či boli dotknuté prihlasovacie údaje alebo identifikátory zablokované alebo obnovené.
-6. Kópiu osobných údajov, ktoré o mne spracúvate, v súlade s čl. 15 ods. 3 GDPR.
+1. Kedy k porušeniu došlo, v čom spočívalo a kedy ste sa o ňom dozvedeli.
+2. Či sa porušenie týka mojich osobných údajov, a ak áno, ktorých konkrétnych údajov.
+3. Či sú medzi nimi prihlasovacie údaje, a ak áno, ako boli chránené heslá.
+4. Dátum, kedy ste porušenie oznámili dozornému orgánu, a číslo konania, ak existuje.
+5. Pravdepodobné následky pre mňa a čo mi odporúčate urobiť na svoju ochranu.
+6. Opatrenia prijaté na zvládnutie porušenia a na zníženie rizika krádeže identity, podvodu alebo phishingu.
+7. Či boli dotknuté prihlasovacie údaje alebo identifikátory zablokované alebo obnovené.
+8. Kópiu osobných údajov, ktoré o mne spracúvate, v súlade s čl. 15 ods. 3 GDPR.
 
 Vyhradzujem si právo podať sťažnosť dozornému orgánu a uplatniť nárok na náhradu škody, ktorá mi môže patriť podľa článku 82 GDPR.
 

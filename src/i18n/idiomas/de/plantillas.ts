@@ -44,12 +44,14 @@ ich wende mich an Sie als möglicherweise betroffene Person ${contexto(d)}.
 
 Gemäß Art. 15, 33 und 34 der Verordnung (EU) 2016/679 (DSGVO) bitte ich Sie, mir innerhalb eines Monats schriftlich mitzuteilen:
 
-1. Ob meine personenbezogenen Daten von der Datenpanne betroffen sind und, falls ja, welche Daten genau.
-2. Ob darunter Zugangsdaten sind und, falls ja, wie die Passwörter geschützt waren.
-3. Wann Sie die Datenpanne der Aufsichtsbehörde gemeldet haben und unter welchem Aktenzeichen, falls vorhanden.
-4. Welche Maßnahmen Sie ergriffen haben, um die Datenpanne einzudämmen und das Risiko von Identitätsdiebstahl, Betrug oder Phishing zu verringern.
-5. Ob die betroffenen Zugangsdaten oder Kennungen gesperrt oder erneuert wurden.
-6. Eine Kopie der personenbezogenen Daten, die Sie über mich verarbeiten, gemäß Art. 15 Abs. 3 DSGVO.
+1. Wann sich die Datenpanne ereignet hat, worin sie bestand und wann sie Ihnen bekannt wurde.
+2. Ob meine personenbezogenen Daten von der Datenpanne betroffen sind und, falls ja, welche Daten genau.
+3. Ob darunter Zugangsdaten sind und, falls ja, wie die Passwörter geschützt waren.
+4. Wann Sie die Datenpanne der Aufsichtsbehörde gemeldet haben und unter welchem Aktenzeichen, falls vorhanden.
+5. Welche Folgen sie voraussichtlich für mich haben kann und was Sie mir zu meinem Schutz empfehlen.
+6. Welche Maßnahmen Sie ergriffen haben, um die Datenpanne einzudämmen und das Risiko von Identitätsdiebstahl, Betrug oder Phishing zu verringern.
+7. Ob die betroffenen Zugangsdaten oder Kennungen gesperrt oder erneuert wurden.
+8. Eine Kopie der personenbezogenen Daten, die Sie über mich verarbeiten, gemäß Art. 15 Abs. 3 DSGVO.
 
 Ich behalte mir vor, Beschwerde bei der Aufsichtsbehörde einzulegen und einen etwaigen Schadensersatzanspruch nach Art. 82 DSGVO geltend zu machen.
 

@@ -138,6 +138,26 @@ const paginas: Paginas = {
     repositorio: 'Skatīt repozitoriju',
   },
 
+  avisoCompleto: {
+    h2: 'Vai saņemtais paziņojums ir pilnīgs?',
+    intro: 'Ja pārkāpums jums varētu radīt augstu risku, organizācijai par to jāpaziņo bez nepamatotas kavēšanās un skaidrā valodā (VDAR 34. pants). Salīdziniet ziņojumu ar šo sarakstu.',
+    debe: 'VDAR prasa norādīt',
+    obligatorio: [
+      'Kas noticis: pārkāpuma raksturu.',
+      'Kam jautāt: DAS vai cita kontaktpunkta kontaktinformāciju.',
+      'Kādas ir iespējamās sekas.',
+      'Kādi pasākumi veikti vai plānoti, lai novērstu pārkāpumu un mazinātu kaitējumu.',
+    ],
+    ademas: 'Spānijas iestāde prasa arī',
+    recomendado: [
+      'Kad tas notika.',
+      'Kuri personas dati ir skarti.',
+      'Ko varat darīt, lai sevi pasargātu.',
+    ],
+    cierre: 'Ja kaut kā trūkst, pieprasiet to: šīs vietnes vēstulē par pārkāpumu ir jautājumi par gandrīz visiem šiem punktiem. Pēc Spānijas iestādes domām, nepilnīgu paziņojumu var uzskatīt par nesniegtu, tāpēc saglabājiet to gadījumam, ja būs jāiesniedz sūdzība. Ja augsta riska nav, viņiem var nebūt pienākuma jūs informēt, taču jautāt varat tik un tā.',
+    enlace: 'Vai jums paziņoja? Pārbaudiet, vai ziņojums ir pilnīgs',
+  },
+
   filtro: {
     nav: 'Filtrēt pēc valsts',
     todos: 'Visas valstis',

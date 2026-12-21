@@ -43,12 +43,14 @@ Dirijo-me a V. Ex.as na qualidade de possível pessoa afetada, ${contexto(d)}.
 
 Ao abrigo dos artigos 15.º, 33.º e 34.º do Regulamento (UE) 2016/679 (RGPD), solicito que, no prazo de um mês, me informem por escrito sobre:
 
-1. Se a violação afetou os meus dados pessoais e, em caso afirmativo, que dados concretos foram comprometidos.
-2. Se entre eles se encontram credenciais de acesso e, em caso afirmativo, de que forma estavam protegidas as palavras-passe.
-3. A data em que notificaram a violação à autoridade de controlo e a respetiva referência, se existir.
-4. As medidas adotadas para conter a violação e reduzir os riscos de usurpação de identidade, fraude ou phishing.
-5. Se as credenciais ou os identificadores afetados foram bloqueados ou renovados.
-6. Uma cópia dos dados pessoais que tratam a meu respeito, nos termos do artigo 15.º, n.º 3, do RGPD.
+1. Quando ocorreu a violação, em que consistiu e quando tiveram conhecimento dela.
+2. Se a violação afetou os meus dados pessoais e, em caso afirmativo, que dados concretos foram comprometidos.
+3. Se entre eles se encontram credenciais de acesso e, em caso afirmativo, de que forma estavam protegidas as palavras-passe.
+4. A data em que notificaram a violação à autoridade de controlo e a respetiva referência, se existir.
+5. As consequências prováveis para mim e o que me recomendam fazer para me proteger.
+6. As medidas adotadas para conter a violação e reduzir os riscos de usurpação de identidade, fraude ou phishing.
+7. Se as credenciais ou os identificadores afetados foram bloqueados ou renovados.
+8. Uma cópia dos dados pessoais que tratam a meu respeito, nos termos do artigo 15.º, n.º 3, do RGPD.
 
 Reservo-me o direito de apresentar reclamação junto da autoridade de controlo e de exigir a indemnização que possa ser devida nos termos do artigo 82.º do RGPD.
 

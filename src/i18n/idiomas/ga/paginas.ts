@@ -141,6 +141,26 @@ const paginas: Paginas = {
     repositorio: 'Féach ar an stór',
   },
 
+  avisoCompleto: {
+    h2: 'An bhfuil an fógra a fuair tú iomlán?',
+    intro: 'Más dócha go gcruthóidh an sárú ardriosca duit, ní mór don eagraíocht é sin a chur in iúl duit gan mhoill mhíchuí agus i dteanga shoiléir (Airteagal 34 den RGCS). Cuir a teachtaireacht i gcomparáid leis an liosta seo.',
+    debe: 'Ceanglaíonn an RGCS go luafaí',
+    obligatorio: [
+      'Cad a tharla: cineál an tsáraithe.',
+      'Cé air ar cheart ceist a chur: sonraí teagmhála an OCS nó pointe teagmhála eile.',
+      'Cad iad na hiarmhairtí is dóichí.',
+      'Cad iad na bearta a rinneadh nó a dhéanfar chun déileáil leis agus an dochar a laghdú.',
+    ],
+    ademas: 'Iarrann údarás na Spáinne freisin',
+    recomendado: [
+      'Cathain a tharla sé.',
+      'Cé na sonraí pearsanta atá i gceist.',
+      'Cad is féidir leat a dhéanamh chun tú féin a chosaint.',
+    ],
+    cierre: 'Má tá aon rud ar iarraidh, iarr é: cuireann an litir faoi shárú ar an suíomh seo ceist faoi bheagnach gach ceann de na pointí seo. Dar le húdarás na Spáinne, féadfar caitheamh le fógra neamhiomlán amhail is nár tugadh é, mar sin coinnigh é ar eagla go mbeadh ort gearán a dhéanamh. Mura bhfuil ardriosca ann, b’fhéidir nach bhfuil dualgas orthu tú a chur ar an eolas, ach is féidir leat ceist a chur mar sin féin.',
+    enlace: 'Ar cuireadh ar an eolas thú? Seiceáil an bhfuil an teachtaireacht iomlán',
+  },
+
   filtro: {
     nav: 'Scag de réir tíre',
     todos: 'Gach tír',

@@ -129,6 +129,26 @@ const paginas: Paginas = {
     repositorio: 'Voir le dépôt',
   },
 
+  avisoCompleto: {
+    h2: 'L’avis que vous avez reçu est-il complet ?',
+    intro: 'Si la violation présente un risque élevé pour vous, l’organisme doit vous prévenir dans les meilleurs délais et en termes clairs (article 34 du RGPD). Comparez son message avec cette liste.',
+    debe: 'Le RGPD oblige à indiquer',
+    obligatorio: [
+      'Ce qui s’est passé : la nature de la violation.',
+      'À qui s’adresser : les coordonnées du DPD ou d’un autre point de contact.',
+      'Les conséquences probables.',
+      'Les mesures prises ou prévues pour y remédier et limiter les dommages.',
+    ],
+    ademas: 'L’autorité espagnole demande aussi',
+    recomendado: [
+      'Quand cela s’est produit.',
+      'Quelles données personnelles sont concernées.',
+      'Ce que vous pouvez faire pour vous protéger.',
+    ],
+    cierre: 'S’il manque quelque chose, demandez-le : la lettre relative à une violation proposée sur ce site pose presque toutes ces questions. Selon l’autorité espagnole, un avis incomplet peut être considéré comme non effectué ; conservez-le donc au cas où vous devriez déposer une réclamation. En l’absence de risque élevé, l’organisme n’est peut-être pas tenu de vous prévenir, mais vous pouvez quand même l’interroger.',
+    enlace: 'Vous a-t-on prévenu ? Vérifiez si le message est complet',
+  },
+
   filtro: {
     nav: 'Filtrer par pays',
     todos: 'Tous les pays',

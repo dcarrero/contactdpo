@@ -141,6 +141,26 @@ const paginas: Paginas = {
     repositorio: 'Visa kodförrådet',
   },
 
+  avisoCompleto: {
+    h2: 'Är meddelandet du har fått fullständigt?',
+    intro: 'Om incidenten sannolikt innebär en hög risk för dig måste organisationen informera dig utan onödigt dröjsmål och på ett tydligt språk (artikel 34 i dataskyddsförordningen). Jämför meddelandet med den här listan.',
+    debe: 'Enligt förordningen måste det framgå',
+    obligatorio: [
+      'Vad som har hänt: incidentens art.',
+      'Vem du kan fråga: kontaktuppgifter till dataskyddsombudet eller en annan kontaktpunkt.',
+      'Vilka de sannolika konsekvenserna är.',
+      'Vilka åtgärder som har vidtagits eller planeras för att hantera incidenten och begränsa skadan.',
+    ],
+    ademas: 'Den spanska myndigheten begär också',
+    recomendado: [
+      'När det hände.',
+      'Vilka personuppgifter som berörs.',
+      'Vad du själv kan göra för att skydda dig.',
+    ],
+    cierre: 'Om något saknas, be om det: brevet om en dataläcka på den här webbplatsen frågar om nästan alla dessa punkter. Enligt den spanska myndigheten kan ett ofullständigt meddelande anses som inte lämnat, så spara det ifall du behöver klaga. Om det inte finns någon hög risk är de kanske inte skyldiga att informera dig, men du kan ändå fråga.',
+    enlace: 'Har du informerats? Kontrollera om meddelandet är fullständigt',
+  },
+
   filtro: {
     nav: 'Filtrera efter land',
     todos: 'Alla länder',

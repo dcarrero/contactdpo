@@ -42,12 +42,14 @@ Jeg henvender mig som en muligvis berørt registreret ${contexto(d)}.
 
 I henhold til artikel 15, 33 og 34 i forordning (EU) 2016/679 (databeskyttelsesforordningen) anmoder jeg om, at I inden for en måned skriftligt oplyser mig om:
 
-1. Hvorvidt bruddet har omfattet mine personoplysninger, og i givet fald præcis hvilke oplysninger der er kompromitteret.
-2. Hvorvidt oplysningerne omfatter loginoplysninger, og i givet fald hvordan adgangskoderne var beskyttet.
-3. Den dato, hvor I anmeldte bruddet til tilsynsmyndigheden, og sagens referencenummer, hvis der er et.
-4. De foranstaltninger, der er truffet for at inddæmme bruddet og mindske risikoen for identitetstyveri, svindel eller phishing.
-5. Hvorvidt de berørte loginoplysninger eller identifikatorer er blevet spærret eller fornyet.
-6. En kopi af de personoplysninger, I behandler om mig, jf. artikel 15, stk. 3, i databeskyttelsesforordningen.
+1. Hvornår bruddet skete, hvad det bestod i, og hvornår I blev bekendt med det.
+2. Hvorvidt bruddet har omfattet mine personoplysninger, og i givet fald præcis hvilke oplysninger der er kompromitteret.
+3. Hvorvidt oplysningerne omfatter loginoplysninger, og i givet fald hvordan adgangskoderne var beskyttet.
+4. Den dato, hvor I anmeldte bruddet til tilsynsmyndigheden, og sagens referencenummer, hvis der er et.
+5. De sandsynlige konsekvenser for mig, og hvad I anbefaler, at jeg gør for at beskytte mig.
+6. De foranstaltninger, der er truffet for at inddæmme bruddet og mindske risikoen for identitetstyveri, svindel eller phishing.
+7. Hvorvidt de berørte loginoplysninger eller identifikatorer er blevet spærret eller fornyet.
+8. En kopi af de personoplysninger, I behandler om mig, jf. artikel 15, stk. 3, i databeskyttelsesforordningen.
 
 Jeg forbeholder mig ret til at indgive klage til tilsynsmyndigheden og til at kræve den erstatning, jeg måtte have krav på i henhold til artikel 82 i databeskyttelsesforordningen.
 

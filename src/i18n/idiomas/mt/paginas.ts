@@ -141,6 +141,26 @@ const paginas: Paginas = {
     repositorio: 'Ara r-repożitorju',
   },
 
+  avisoCompleto: {
+    h2: 'L-avviż li bagħtulek huwa komplut?',
+    intro: 'Jekk il-ksur x’aktarx iġib riskju għoli għalik, l-organizzazzjoni trid tgħarrfek mingħajr dewmien żejjed u b’lingwaġġ ċar (l-Artikolu 34 tal-GDPR). Qabbel il-messaġġ ma’ din il-lista.',
+    debe: 'Il-GDPR jobbliga li jingħad',
+    obligatorio: [
+      'X’ġara: in-natura tal-ksur.',
+      'Lil min tistaqsi: id-dettalji ta’ kuntatt tad-DPO jew ta’ punt ta’ kuntatt ieħor.',
+      'X’inhuma l-konsegwenzi probabbli.',
+      'X’miżuri ħadu jew se jieħdu biex jindirizzawh u jnaqqsu l-ħsara.',
+    ],
+    ademas: 'L-awtorità Spanjola titlob ukoll',
+    recomendado: [
+      'Meta ġara.',
+      'Liema data personali hija affettwata.',
+      'X’tista’ tagħmel biex tipproteġi lilek innifsek.',
+    ],
+    cierre: 'Jekk jonqos xi ħaġa, itlobha: l-ittra dwar ksur f’dan is-sit tistaqsi dwar kważi dawn il-punti kollha. Skont l-awtorità Spanjola, avviż mhux komplut jista’ jitqies bħallikieku ma ngħatax, għalhekk żommu f’każ li jkollok tressaq ilment. Jekk ma jkunx hemm riskju għoli, jistgħu ma jkunux obbligati jgħarrfuk, iżda xorta tista’ tistaqsi.',
+    enlace: 'Għarrfuk? Iċċekkja jekk il-messaġġ huwiex komplut',
+  },
+
   filtro: {
     nav: 'Iffiltra skont il-pajjiż',
     todos: 'Il-pajjiżi kollha',

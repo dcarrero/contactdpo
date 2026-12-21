@@ -51,12 +51,14 @@ na vas se obračam ${contexto(d)}, kot posameznik, čigar osebni podatki so mord
 
 Na podlagi členov 15, 33 in 34 Uredbe (EU) 2016/679 (Splošna uredba o varstvu podatkov – GDPR) vas prosim, da me v roku enega meseca pisno obvestite o naslednjem:
 
-1. Ali je kršitev zadevala moje osebne podatke in, če je, kateri podatki natančno so bili ogroženi.
-2. Ali so med njimi tudi podatki za prijavo in, če so, kako so bila zaščitena gesla.
-3. Datum, ko ste o kršitvi uradno obvestili nadzorni organ, in referenčno številko obvestila, če obstaja.
-4. Ukrepe, sprejete za obvladovanje kršitve in zmanjšanje tveganja kraje identitete, goljufije ali lažnega predstavljanja (phishinga).
-5. Ali so bili prizadeti podatki za prijavo ali identifikatorji blokirani ali zamenjani.
-6. Kopijo osebnih podatkov, ki jih obdelujete o meni, v skladu s členom 15(3) GDPR.
+1. Kdaj je prišlo do kršitve, kaj se je zgodilo in kdaj ste zanjo izvedeli.
+2. Ali je kršitev zadevala moje osebne podatke in, če je, kateri podatki natančno so bili ogroženi.
+3. Ali so med njimi tudi podatki za prijavo in, če so, kako so bila zaščitena gesla.
+4. Datum, ko ste o kršitvi uradno obvestili nadzorni organ, in referenčno številko obvestila, če obstaja.
+5. Verjetne posledice zame in kaj mi priporočate, da se zaščitim.
+6. Ukrepe, sprejete za obvladovanje kršitve in zmanjšanje tveganja kraje identitete, goljufije ali lažnega predstavljanja (phishinga).
+7. Ali so bili prizadeti podatki za prijavo ali identifikatorji blokirani ali zamenjani.
+8. Kopijo osebnih podatkov, ki jih obdelujete o meni, v skladu s členom 15(3) GDPR.
 
 Pridržujem si pravico, da vložim pritožbo pri nadzornem organu in uveljavljam odškodnino, ki bi mi lahko pripadala v skladu s členom 82 GDPR.
 

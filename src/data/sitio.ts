@@ -17,5 +17,7 @@ export const sitio = {
   licencia: 'MIT',
   /** Política de privacidad de la red que distribuye la web. */
   privacidadCdn: 'https://www.cloudflare.com/privacypolicy/',
+  /** Qué debe decir el aviso a los afectados, según la AEPD. */
+  avisoAepd: 'https://www.aepd.es/derechos-y-deberes/cumple-tus-deberes/medidas-de-cumplimiento/comunicacion-de-brechas-de-datos',
   autoridadesUe: 'https://www.edpb.europa.eu/about-edpb/about-edpb/members_en',
 }

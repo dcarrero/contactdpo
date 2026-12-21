@@ -41,12 +41,14 @@ Je m'adresse à vous en tant que personne potentiellement concernée ${contexto(
 
 En application des articles 15, 33 et 34 du règlement (UE) 2016/679 (RGPD), je vous demande de m'indiquer par écrit, dans un délai d'un mois :
 
-1. Si la violation a touché mes données personnelles et, le cas échéant, quelles données précises ont été compromises.
-2. Si ces données comprennent des identifiants de connexion et, le cas échéant, comment les mots de passe étaient protégés.
-3. La date à laquelle vous avez notifié la violation à l'autorité de contrôle et sa référence, le cas échéant.
-4. Les mesures prises pour contenir la violation et réduire les risques d'usurpation d'identité, de fraude ou d'hameçonnage.
-5. Si les identifiants concernés ont été bloqués ou renouvelés.
-6. Une copie des données personnelles que vous détenez à mon sujet, conformément à l'article 15, paragraphe 3, du RGPD.
+1. Quand la violation s’est produite, en quoi elle a consisté et quand vous en avez eu connaissance.
+2. Si la violation a touché mes données personnelles et, le cas échéant, quelles données précises ont été compromises.
+3. Si ces données comprennent des identifiants de connexion et, le cas échéant, comment les mots de passe étaient protégés.
+4. La date à laquelle vous avez notifié la violation à l'autorité de contrôle et sa référence, le cas échéant.
+5. Les conséquences probables pour moi et ce que vous me recommandez de faire pour me protéger.
+6. Les mesures prises pour contenir la violation et réduire les risques d'usurpation d'identité, de fraude ou d'hameçonnage.
+7. Si les identifiants concernés ont été bloqués ou renouvelés.
+8. Une copie des données personnelles que vous détenez à mon sujet, conformément à l'article 15, paragraphe 3, du RGPD.
 
 Je me réserve le droit d'introduire une réclamation auprès de l'autorité de contrôle et de demander la réparation qui pourrait m'être due en vertu de l'article 82 du RGPD.
 

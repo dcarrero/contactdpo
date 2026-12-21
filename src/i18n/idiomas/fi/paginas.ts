@@ -135,6 +135,26 @@ const paginas: Paginas = {
     repositorio: 'Näytä tietovarasto',
   },
 
+  avisoCompleto: {
+    h2: 'Onko saamasi ilmoitus täydellinen?',
+    intro: 'Jos loukkaus todennäköisesti aiheuttaa sinulle suuren riskin, organisaation on ilmoitettava siitä sinulle ilman aiheetonta viivytystä ja selkeällä kielellä (tietosuoja-asetuksen 34 artikla). Vertaa viestiä tähän luetteloon.',
+    debe: 'Tietosuoja-asetuksen mukaan on kerrottava',
+    obligatorio: [
+      'Mitä on tapahtunut: loukkauksen luonne.',
+      'Keneltä voi kysyä: tietosuojavastaavan tai muun yhteyspisteen yhteystiedot.',
+      'Mitkä ovat todennäköiset seuraukset.',
+      'Mihin toimenpiteisiin on ryhdytty tai aiotaan ryhtyä loukkauksen korjaamiseksi ja haittojen vähentämiseksi.',
+    ],
+    ademas: 'Espanjan viranomainen edellyttää lisäksi',
+    recomendado: [
+      'Milloin se tapahtui.',
+      'Mitä henkilötietoja asia koskee.',
+      'Mitä voit itse tehdä suojautuaksesi.',
+    ],
+    cierre: 'Jos jotain puuttuu, pyydä sitä: tämän sivuston tietoturvaloukkausta koskevassa kirjeessä kysytään lähes kaikkia näitä kohtia. Espanjan viranomaisen mukaan puutteellinen ilmoitus voidaan katsoa tekemättä jätetyksi, joten säilytä se mahdollista valitusta varten. Jos suurta riskiä ei ole, ilmoitusvelvollisuutta ei ehkä ole, mutta voit silti kysyä.',
+    enlace: 'Saitko ilmoituksen? Tarkista, onko viesti täydellinen',
+  },
+
   filtro: {
     nav: 'Suodata maan mukaan',
     todos: 'Kaikki maat',

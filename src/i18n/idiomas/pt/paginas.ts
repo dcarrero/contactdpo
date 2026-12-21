@@ -141,6 +141,26 @@ const paginas: Paginas = {
     repositorio: 'Ver o repositório',
   },
 
+  avisoCompleto: {
+    h2: 'O aviso que lhe enviaram está completo?',
+    intro: 'Se a violação implicar um risco elevado para si, a entidade deve avisá-lo sem demora injustificada e em linguagem clara (artigo 34.º do RGPD). Compare a mensagem com esta lista.',
+    debe: 'O RGPD obriga a dizer',
+    obligatorio: [
+      'O que aconteceu: a natureza da violação.',
+      'A quem perguntar: o contacto do EPD ou de outro ponto de contacto.',
+      'Quais são as consequências prováveis.',
+      'Que medidas tomaram ou vão tomar para a resolver e reduzir os danos.',
+    ],
+    ademas: 'A autoridade espanhola pede ainda',
+    recomendado: [
+      'Quando aconteceu.',
+      'Que dados pessoais foram afetados.',
+      'O que pode fazer para se proteger.',
+    ],
+    cierre: 'Se faltar alguma coisa, peça-a: a carta sobre uma violação deste site pergunta por quase todos estes pontos. Segundo a autoridade espanhola, um aviso incompleto pode ser considerado como não realizado, por isso guarde-o caso precise de reclamar. Se não houver um risco elevado, podem não ser obrigados a avisá-lo, mas pode perguntar na mesma.',
+    enlace: 'Foi avisado? Verifique se a mensagem está completa',
+  },
+
   filtro: {
     nav: 'Filtrar por país',
     todos: 'Todos os países',

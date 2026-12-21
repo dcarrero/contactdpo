@@ -141,6 +141,26 @@ const paginas: Paginas = {
     repositorio: 'Pogledajte repozitorij',
   },
 
+  avisoCompleto: {
+    h2: 'Je li obavijest koju ste primili potpuna?',
+    intro: 'Ako povreda vjerojatno predstavlja visok rizik za vas, organizacija vas mora obavijestiti bez nepotrebnog odgađanja i jasnim jezikom (članak 34. GDPR-a). Usporedite poruku s ovim popisom.',
+    debe: 'GDPR zahtijeva da se navede',
+    obligatorio: [
+      'Što se dogodilo: priroda povrede.',
+      'Kome se obratiti: kontakt DPO-a ili druge kontaktne točke.',
+      'Koje su vjerojatne posljedice.',
+      'Koje su mjere poduzete ili planirane za rješavanje povrede i smanjenje štete.',
+    ],
+    ademas: 'Španjolsko tijelo traži i',
+    recomendado: [
+      'Kada se dogodilo.',
+      'Koji su osobni podaci zahvaćeni.',
+      'Što sami možete učiniti da se zaštitite.',
+    ],
+    cierre: 'Ako nešto nedostaje, zatražite to: pismo o povredi na ovoj stranici pita za gotovo sve te točke. Prema španjolskom tijelu nepotpuna obavijest može se smatrati kao da nije dana, pa je sačuvajte za slučaj pritužbe. Ako nema visokog rizika, možda vas nisu dužni obavijestiti, ali svejedno možete pitati.',
+    enlace: 'Jesu li vas obavijestili? Provjerite je li poruka potpuna',
+  },
+
   filtro: {
     nav: 'Filtriraj po državi',
     todos: 'Sve države',

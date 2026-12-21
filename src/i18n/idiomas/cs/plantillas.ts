@@ -59,12 +59,14 @@ obracím se na vás jako subjekt údajů, kterého se může týkat porušení z
 
 Na základě článků 15, 33 a 34 nařízení (EU) 2016/679 (GDPR) žádám, abyste mi do jednoho měsíce písemně sdělili:
 
-1. Zda se porušení týká mých osobních údajů, a pokud ano, kterých konkrétních údajů.
-2. Zda jsou mezi nimi přihlašovací údaje, a pokud ano, jak byla chráněna hesla.
-3. Datum, kdy jste porušení ohlásili dozorovému úřadu, a číslo jednací ohlášení, pokud existuje.
-4. Opatření přijatá ke zvládnutí porušení a ke snížení rizika krádeže identity, podvodu nebo phishingu.
-5. Zda byly dotčené přihlašovací údaje nebo identifikátory zablokovány či obnoveny.
-6. Kopii osobních údajů, které o mně zpracováváte, v souladu s čl. 15 odst. 3 GDPR.
+1. Kdy k porušení došlo, v čem spočívalo a kdy jste se o něm dozvěděli.
+2. Zda se porušení týká mých osobních údajů, a pokud ano, kterých konkrétních údajů.
+3. Zda jsou mezi nimi přihlašovací údaje, a pokud ano, jak byla chráněna hesla.
+4. Datum, kdy jste porušení ohlásili dozorovému úřadu, a číslo jednací ohlášení, pokud existuje.
+5. Pravděpodobné důsledky pro mě a co mi doporučujete udělat pro svou ochranu.
+6. Opatření přijatá ke zvládnutí porušení a ke snížení rizika krádeže identity, podvodu nebo phishingu.
+7. Zda byly dotčené přihlašovací údaje nebo identifikátory zablokovány či obnoveny.
+8. Kopii osobních údajů, které o mně zpracováváte, v souladu s čl. 15 odst. 3 GDPR.
 
 Vyhrazuji si právo podat stížnost u dozorového úřadu a uplatnit nárok na náhradu újmy, která mi může náležet podle článku 82 GDPR.
 

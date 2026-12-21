@@ -140,6 +140,26 @@ const paginas = {
     repositorio: 'Ver el repositorio',
   },
 
+  avisoCompleto: {
+    h2: '¿Está completo el aviso que te han enviado?',
+    intro: 'Si la brecha supone un alto riesgo para ti, la entidad debe avisarte sin dilación indebida y con un lenguaje claro (artículo 34 del RGPD). Compara su mensaje con esta lista.',
+    debe: 'El RGPD obliga a decir',
+    obligatorio: [
+      'Qué ha pasado: en qué consiste la brecha.',
+      'A quién preguntar: el contacto del DPD o de otra persona que pueda informarte.',
+      'Qué consecuencias puede tener para ti.',
+      'Qué medidas han tomado o van a tomar para resolverla y reducir los daños.',
+    ],
+    ademas: 'La autoridad española pide además',
+    recomendado: [
+      'Cuándo ocurrió.',
+      'Qué datos personales están afectados.',
+      'Qué puedes hacer tú para protegerte.',
+    ],
+    cierre: 'Si falta algo, pídelo: la carta por una brecha de esta web pregunta por casi todos estos puntos. Según la autoridad española, un aviso incompleto puede llegar a considerarse no realizado, así que guárdalo por si tienes que reclamar. Si no hay un alto riesgo, puede que no estén obligados a avisarte, pero puedes preguntar igualmente.',
+    enlace: '¿Te han avisado? Comprueba si el mensaje está completo',
+  },
+
   filtro: {
     nav: 'Filtrar por país',
     todos: 'Todos los países',

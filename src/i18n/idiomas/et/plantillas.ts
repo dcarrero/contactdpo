@@ -46,12 +46,14 @@ Pöördun teie poole kui võimalik mõjutatud andmesubjekt ${contexto(d)}.
 
 Palun teil määruse (EL) 2016/679 (isikuandmete kaitse üldmäärus, IKÜM) artiklite 15, 33 ja 34 alusel teatada mulle kirjalikult ühe kuu jooksul:
 
-1. Kas rikkumine on puudutanud minu isikuandmeid ja kui jah, siis milliseid andmeid täpselt.
-2. Kas nende hulgas on sisselogimisandmeid ja kui jah, siis kuidas olid paroolid kaitstud.
-3. Kuupäev, mil teatasite rikkumisest järelevalveasutusele, ja teate viitenumber, kui see on olemas.
-4. Meetmed, mida olete võtnud rikkumise ohjeldamiseks ning identiteedivarguse, pettuse ja andmepüügi riski vähendamiseks.
-5. Kas mõjutatud kasutajatunnused või identifikaatorid on blokeeritud või uuendatud.
-6. Koopia minu kohta töödeldavatest isikuandmetest vastavalt IKÜM artikli 15 lõikele 3.
+1. Millal rikkumine toimus, milles see seisnes ja millal te sellest teada saite.
+2. Kas rikkumine on puudutanud minu isikuandmeid ja kui jah, siis milliseid andmeid täpselt.
+3. Kas nende hulgas on sisselogimisandmeid ja kui jah, siis kuidas olid paroolid kaitstud.
+4. Kuupäev, mil teatasite rikkumisest järelevalveasutusele, ja teate viitenumber, kui see on olemas.
+5. Tõenäolised tagajärjed minu jaoks ja mida soovitate mul enda kaitsmiseks teha.
+6. Meetmed, mida olete võtnud rikkumise ohjeldamiseks ning identiteedivarguse, pettuse ja andmepüügi riski vähendamiseks.
+7. Kas mõjutatud kasutajatunnused või identifikaatorid on blokeeritud või uuendatud.
+8. Koopia minu kohta töödeldavatest isikuandmetest vastavalt IKÜM artikli 15 lõikele 3.
 
 Jätan endale õiguse esitada kaebus järelevalveasutusele ja nõuda hüvitist, mis mulle võib IKÜM artikli 82 kohaselt kuuluda.
 

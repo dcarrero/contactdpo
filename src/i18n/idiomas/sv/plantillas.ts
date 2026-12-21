@@ -42,12 +42,14 @@ Jag vänder mig till er som en möjligen berörd registrerad ${contexto(d)}.
 
 Med stöd av artiklarna 15, 33 och 34 i förordning (EU) 2016/679 (dataskyddsförordningen) begär jag att ni inom en månad skriftligen informerar mig om:
 
-1. Huruvida incidenten har påverkat mina personuppgifter och i så fall exakt vilka uppgifter som har röjts.
-2. Huruvida uppgifterna omfattar inloggningsuppgifter och i så fall hur lösenorden var skyddade.
-3. Det datum då ni anmälde incidenten till tillsynsmyndigheten och dess diarienummer, om ett sådant finns.
-4. De åtgärder som har vidtagits för att begränsa incidenten och minska risken för identitetsstöld, bedrägeri eller nätfiske.
-5. Huruvida de berörda inloggningsuppgifterna eller identifierarna har spärrats eller förnyats.
-6. En kopia av de personuppgifter som ni behandlar om mig, i enlighet med artikel 15.3 i dataskyddsförordningen.
+1. När incidenten inträffade, vad den bestod i och när ni fick kännedom om den.
+2. Huruvida incidenten har påverkat mina personuppgifter och i så fall exakt vilka uppgifter som har röjts.
+3. Huruvida uppgifterna omfattar inloggningsuppgifter och i så fall hur lösenorden var skyddade.
+4. Det datum då ni anmälde incidenten till tillsynsmyndigheten och dess diarienummer, om ett sådant finns.
+5. De sannolika konsekvenserna för mig och vad ni rekommenderar att jag gör för att skydda mig.
+6. De åtgärder som har vidtagits för att begränsa incidenten och minska risken för identitetsstöld, bedrägeri eller nätfiske.
+7. Huruvida de berörda inloggningsuppgifterna eller identifierarna har spärrats eller förnyats.
+8. En kopia av de personuppgifter som ni behandlar om mig, i enlighet med artikel 15.3 i dataskyddsförordningen.
 
 Jag förbehåller mig rätten att lämna in ett klagomål till tillsynsmyndigheten och att kräva den ersättning som jag kan ha rätt till enligt artikel 82 i dataskyddsförordningen.
 

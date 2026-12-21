@@ -48,12 +48,14 @@ Táim ag scríobh chugaibh mar ábhar sonraí a bhféadfadh tionchar a bheith ai
 
 Faoi Airteagail 15, 33 agus 34 de Rialachán (AE) 2016/679 (RGCS), iarraim oraibh an méid seo a leanas a chur in iúl dom i scríbhinn laistigh de mhí amháin:
 
-1. Ar imir an sárú tionchar ar mo shonraí pearsanta agus, más amhlaidh, cé na sonraí go beacht a cuireadh i mbaol.
-2. An bhfuil dintiúir logála isteach ina measc agus, más amhlaidh, conas a cosnaíodh na pasfhocail.
-3. An dáta ar thug sibh fógra faoin sárú chuig an údarás maoirseachta agus uimhir thagartha an fhógra, más ann di.
-4. Na bearta a glacadh chun an sárú a shrianadh agus chun an baol goid aitheantais, calaoise nó fioscaireachta (phishing) a laghdú.
-5. Ar cuireadh bac ar na dintiúir nó na sainaitheantóirí lena mbaineann, nó ar athnuadh iad.
-6. Cóip de na sonraí pearsanta atá agaibh fúm, de réir Airteagal 15(3) den RGCS.
+1. Cathain a tharla an sárú, cad a bhí i gceist leis agus cathain a fuair sibh amach faoi.
+2. Ar imir an sárú tionchar ar mo shonraí pearsanta agus, más amhlaidh, cé na sonraí go beacht a cuireadh i mbaol.
+3. An bhfuil dintiúir logála isteach ina measc agus, más amhlaidh, conas a cosnaíodh na pasfhocail.
+4. An dáta ar thug sibh fógra faoin sárú chuig an údarás maoirseachta agus uimhir thagartha an fhógra, más ann di.
+5. Na hiarmhairtí is dóichí domsa agus cad a mholann sibh dom a dhéanamh chun mé féin a chosaint.
+6. Na bearta a glacadh chun an sárú a shrianadh agus chun an baol goid aitheantais, calaoise nó fioscaireachta (phishing) a laghdú.
+7. Ar cuireadh bac ar na dintiúir nó na sainaitheantóirí lena mbaineann, nó ar athnuadh iad.
+8. Cóip de na sonraí pearsanta atá agaibh fúm, de réir Airteagal 15(3) den RGCS.
 
 Forchoimeádaim an ceart gearán a thaisceadh leis an údarás maoirseachta agus aon chúiteamh is dlite dom faoi Airteagal 82 den RGCS a éileamh.
 

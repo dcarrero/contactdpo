@@ -141,6 +141,26 @@ const paginas: Paginas = {
     repositorio: 'Zobacz repozytorium',
   },
 
+  avisoCompleto: {
+    h2: 'Czy otrzymane zawiadomienie jest kompletne?',
+    intro: 'Jeśli naruszenie może powodować wysokie ryzyko dla osoby, której dane dotyczą, organizacja musi ją zawiadomić bez zbędnej zwłoki i jasnym językiem (art. 34 RODO). Porównaj wiadomość z tą listą.',
+    debe: 'RODO wymaga podania',
+    obligatorio: [
+      'Co się stało: na czym polega naruszenie.',
+      'Kogo pytać: danych kontaktowych IOD lub innego punktu kontaktowego.',
+      'Jakie są możliwe konsekwencje.',
+      'Jakie środki podjęto lub zaplanowano, aby zaradzić naruszeniu i ograniczyć szkody.',
+    ],
+    ademas: 'Hiszpański organ wymaga ponadto podania',
+    recomendado: [
+      'Kiedy to się stało.',
+      'Których danych osobowych dotyczy naruszenie.',
+      'Co można zrobić, aby się chronić.',
+    ],
+    cierre: 'Jeśli czegoś brakuje, zapytaj: pismo w sprawie naruszenia na tej stronie obejmuje prawie wszystkie te punkty. Według hiszpańskiego organu niekompletne zawiadomienie może zostać uznane za niedokonane, dlatego zachowaj je na wypadek skargi. Jeśli nie ma wysokiego ryzyka, organizacja może nie mieć obowiązku zawiadomienia, ale i tak możesz zapytać.',
+    enlace: 'Masz zawiadomienie? Sprawdź, czy jest kompletne',
+  },
+
   filtro: {
     nav: 'Filtruj według kraju',
     todos: 'Wszystkie kraje',

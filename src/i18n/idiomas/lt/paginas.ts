@@ -141,6 +141,26 @@ const paginas: Paginas = {
     repositorio: 'Peržiūrėti saugyklą',
   },
 
+  avisoCompleto: {
+    h2: 'Ar gautas pranešimas yra išsamus?',
+    intro: 'Jei pažeidimas gali kelti jums didelį pavojų, organizacija turi jums apie tai pranešti nepagrįstai nedelsdama ir aiškia kalba (BDAR 34 straipsnis). Palyginkite pranešimą su šiuo sąrašu.',
+    debe: 'BDAR reikalauja nurodyti',
+    obligatorio: [
+      'Kas nutiko: pažeidimo pobūdį.',
+      'Ko klausti: DAP arba kito kontaktinio punkto duomenis.',
+      'Kokios galimos pasekmės.',
+      'Kokių priemonių imtasi ar bus imtasi pažeidimui pašalinti ir žalai sumažinti.',
+    ],
+    ademas: 'Ispanijos institucija taip pat prašo nurodyti',
+    recomendado: [
+      'Kada tai įvyko.',
+      'Kurie asmens duomenys paveikti.',
+      'Ką galite padaryti, kad apsisaugotumėte.',
+    ],
+    cierre: 'Jei ko nors trūksta, paprašykite: šios svetainės laiške dėl pažeidimo klausiama apie beveik visus šiuos dalykus. Ispanijos institucijos teigimu, neišsamus pranešimas gali būti laikomas nepateiktu, todėl išsaugokite jį, jei prireiktų teikti skundą. Jei didelio pavojaus nėra, jie gali neprivalėti jums pranešti, bet paklausti vis tiek galite.',
+    enlace: 'Ar jums pranešė? Patikrinkite, ar pranešimas išsamus',
+  },
+
   filtro: {
     nav: 'Filtruoti pagal šalį',
     todos: 'Visos šalys',

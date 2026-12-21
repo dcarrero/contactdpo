@@ -141,6 +141,26 @@ const paginas: Paginas = {
     repositorio: 'Oglejte si repozitorij',
   },
 
+  avisoCompleto: {
+    h2: 'Je obvestilo, ki ste ga prejeli, popolno?',
+    intro: 'Če kršitev verjetno pomeni veliko tveganje za vas, vas mora organizacija obvestiti brez nepotrebnega odlašanja in v jasnem jeziku (člen 34 GDPR). Primerjajte sporočilo s tem seznamom.',
+    debe: 'GDPR zahteva navedbo',
+    obligatorio: [
+      'Kaj se je zgodilo: vrsta kršitve.',
+      'Na koga se obrniti: kontakt DPO ali druge kontaktne točke.',
+      'Kakšne so verjetne posledice.',
+      'Katere ukrepe so sprejeli ali jih bodo sprejeli za odpravo kršitve in zmanjšanje škode.',
+    ],
+    ademas: 'Španski organ zahteva še',
+    recomendado: [
+      'Kdaj se je zgodilo.',
+      'Kateri osebni podatki so prizadeti.',
+      'Kaj lahko storite sami, da se zaščitite.',
+    ],
+    cierre: 'Če kaj manjka, zahtevajte: pismo o kršitvi na tem spletnem mestu vsebuje skoraj vsa ta vprašanja. Po mnenju španskega organa se lahko nepopolno obvestilo šteje, kot da ni bilo poslano, zato ga shranite za primer pritožbe. Če ni velikega tveganja, vas morda niso dolžni obvestiti, vendar lahko vseeno vprašate.',
+    enlace: 'So vas obvestili? Preverite, ali je sporočilo popolno',
+  },
+
   filtro: {
     nav: 'Filtriraj po državi',
     todos: 'Vse države',

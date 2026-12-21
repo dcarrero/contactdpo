@@ -61,12 +61,14 @@ Esetlegesen érintettként fordulok Önökhöz ${contexto(d)}.
 
 Az (EU) 2016/679 rendelet (GDPR) 15., 33. és 34. cikke alapján kérem, hogy egy hónapon belül írásban tájékoztassanak a következőkről:
 
-1. Érintette-e az incidens a személyes adataimat, és ha igen, pontosan mely adataim sérültek.
-2. Vannak-e ezek között belépési azonosítók, és ha igen, milyen védelemmel voltak ellátva a jelszavak.
-3. Mikor jelentették be az incidenst a felügyeleti hatóságnak, és mi a bejelentés hivatkozási száma, ha van ilyen.
-4. Milyen intézkedéseket tettek az incidens megfékezésére, valamint a személyazonosság-lopás, a csalás és az adathalászat kockázatának csökkentésére.
-5. Letiltották vagy megújították-e az érintett belépési azonosítókat, illetve egyéb azonosítókat.
-6. Kérem továbbá a rólam kezelt személyes adatok másolatát a GDPR 15. cikkének (3) bekezdése alapján.
+1. Mikor történt az incidens, miben állt, és mikor szereztek róla tudomást.
+2. Érintette-e az incidens a személyes adataimat, és ha igen, pontosan mely adataim sérültek.
+3. Vannak-e ezek között belépési azonosítók, és ha igen, milyen védelemmel voltak ellátva a jelszavak.
+4. Mikor jelentették be az incidenst a felügyeleti hatóságnak, és mi a bejelentés hivatkozási száma, ha van ilyen.
+5. Milyen valószínű következményei lehetnek rám nézve, és mit javasolnak a védelmem érdekében.
+6. Milyen intézkedéseket tettek az incidens megfékezésére, valamint a személyazonosság-lopás, a csalás és az adathalászat kockázatának csökkentésére.
+7. Letiltották vagy megújították-e az érintett belépési azonosítókat, illetve egyéb azonosítókat.
+8. Kérem továbbá a rólam kezelt személyes adatok másolatát a GDPR 15. cikkének (3) bekezdése alapján.
 
 Fenntartom a jogomat arra, hogy panaszt tegyek a felügyeleti hatóságnál, és hogy a GDPR 82. cikke alapján az esetlegesen engem megillető kártérítést követeljem.
 

@@ -141,6 +141,26 @@ const paginas: Paginas = {
     repositorio: 'Vedi il repository',
   },
 
+  avisoCompleto: {
+    h2: 'L’avviso che ti hanno inviato è completo?',
+    intro: 'Se la violazione comporta un rischio elevato per te, l’organizzazione deve avvisarti senza ingiustificato ritardo e con un linguaggio chiaro (articolo 34 del RGPD). Confronta il messaggio con questo elenco.',
+    debe: 'Il RGPD obbliga a dire',
+    obligatorio: [
+      'Che cosa è successo: la natura della violazione.',
+      'A chi chiedere: i contatti dell’RPD o di un altro punto di contatto.',
+      'Quali sono le probabili conseguenze.',
+      'Quali misure hanno adottato o adotteranno per rimediare e ridurre i danni.',
+    ],
+    ademas: 'L’autorità spagnola chiede inoltre',
+    recomendado: [
+      'Quando è successo.',
+      'Quali dati personali sono coinvolti.',
+      'Che cosa puoi fare tu per proteggerti.',
+    ],
+    cierre: 'Se manca qualcosa, chiedilo: la lettera per una violazione di questo sito riguarda quasi tutti questi punti. Secondo l’autorità spagnola, un avviso incompleto può essere considerato come non effettuato, quindi conservalo nel caso tu debba presentare un reclamo. Se non c’è un rischio elevato, potrebbero non essere obbligati ad avvisarti, ma puoi chiedere comunque.',
+    enlace: 'Ti hanno avvisato? Controlla se il messaggio è completo',
+  },
+
   filtro: {
     nav: 'Filtra per paese',
     todos: 'Tutti i paesi',

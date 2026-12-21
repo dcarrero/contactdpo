@@ -39,12 +39,14 @@ Me dirijo a ustedes como posible persona afectada ${contexto(d)}.
 
 Al amparo de los artículos 15, 33 y 34 del Reglamento (UE) 2016/679 (RGPD) y de la Ley Orgánica 3/2018 (LOPDGDD), solicito que en el plazo de un mes me informen por escrito de:
 
-1. Si la brecha ha afectado a mis datos personales y, en ese caso, qué datos concretos se han visto comprometidos.
-2. Si entre ellos hay credenciales de acceso y, en ese caso, cómo estaban protegidas las contraseñas.
-3. La fecha en que notificaron la brecha a la autoridad de control y su referencia, si existe.
-4. Las medidas adoptadas para contener la brecha y reducir los riesgos de suplantación de identidad, fraude o phishing.
-5. Si se han bloqueado o renovado las credenciales o identificadores afectados.
-6. Una copia de los datos personales que tratan sobre mí, conforme al artículo 15.3 del RGPD.
+1. Cuándo se produjo la brecha, en qué consistió y cuándo tuvieron constancia de ella.
+2. Si la brecha ha afectado a mis datos personales y, en ese caso, qué datos concretos se han visto comprometidos.
+3. Si entre ellos hay credenciales de acceso y, en ese caso, cómo estaban protegidas las contraseñas.
+4. La fecha en que notificaron la brecha a la autoridad de control y su referencia, si existe.
+5. Las posibles consecuencias que puede tener para mí y qué me recomiendan hacer para protegerme.
+6. Las medidas adoptadas para contener la brecha y reducir los riesgos de suplantación de identidad, fraude o phishing.
+7. Si se han bloqueado o renovado las credenciales o identificadores afectados.
+8. Una copia de los datos personales que tratan sobre mí, conforme al artículo 15.3 del RGPD.
 
 Me reservo el derecho a presentar una reclamación ante la autoridad de control y a reclamar la indemnización que pudiera corresponder conforme al artículo 82 del RGPD.
 

@@ -23,6 +23,8 @@ First version of the site, not published yet.
 - Indicative risk level for each breach, based on the most delicate data involved, with the criterion on the page.
 - Letter generator that runs entirely in the browser: request about a breach, right of access, right to erasure,
   reminder and complaint to the supervisory authority. It opens the person's own email, or copies or prints the text.
+- The breach letter also asks when it happened, its likely consequences and how to protect yourself. A checklist shows
+  whether the notice received is complete: what the GDPR requires and what the Spanish authority also asks for.
 - The law cited depends on where the organisation is (GDPR, Spanish LOPDGDD, UK GDPR), and the authority on where the
   person lives. The language of the letter can differ from that of the site.
 - 30 supervisory authorities from the EU, the EEA and the United Kingdom, plus the regional ones of Andalusia,

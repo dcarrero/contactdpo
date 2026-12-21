@@ -41,12 +41,14 @@ I am writing to you as a potentially affected data subject ${contexto(d)}.
 
 Under Articles 15, 33 and 34 of Regulation (EU) 2016/679 (GDPR), I request that you inform me in writing, within one month, of:
 
-1. Whether the breach has affected my personal data and, if so, exactly which data have been compromised.
-2. Whether those data include login credentials and, if so, how the passwords were protected.
-3. The date on which you notified the breach to the supervisory authority and its reference, if any.
-4. The measures taken to contain the breach and to reduce the risk of identity theft, fraud or phishing.
-5. Whether the affected credentials or identifiers have been blocked or renewed.
-6. A copy of the personal data you hold about me, in accordance with Article 15(3) GDPR.
+1. When the breach happened, what it consisted of and when you became aware of it.
+2. Whether the breach has affected my personal data and, if so, exactly which data have been compromised.
+3. Whether those data include login credentials and, if so, how the passwords were protected.
+4. The date on which you notified the breach to the supervisory authority and its reference, if any.
+5. The likely consequences for me and what you recommend I do to protect myself.
+6. The measures taken to contain the breach and to reduce the risk of identity theft, fraud or phishing.
+7. Whether the affected credentials or identifiers have been blocked or renewed.
+8. A copy of the personal data you hold about me, in accordance with Article 15(3) GDPR.
 
 I reserve the right to lodge a complaint with the supervisory authority and to claim any compensation that may be due under Article 82 GDPR.
 

@@ -141,6 +141,26 @@ const paginas: Paginas = {
     repositorio: 'Bekijk de repository',
   },
 
+  avisoCompleto: {
+    h2: 'Is de melding die u hebt gekregen volledig?',
+    intro: 'Als het datalek waarschijnlijk een hoog risico voor u inhoudt, moet de organisatie u onverwijld en in duidelijke taal informeren (artikel 34 AVG). Vergelijk het bericht met deze lijst.',
+    debe: 'Volgens de AVG moet erin staan',
+    obligatorio: [
+      'Wat er is gebeurd: de aard van het datalek.',
+      'Bij wie u terechtkunt: de contactgegevens van de FG of een ander contactpunt.',
+      'Wat de waarschijnlijke gevolgen zijn.',
+      'Welke maatregelen zijn of worden genomen om het lek aan te pakken en de schade te beperken.',
+    ],
+    ademas: 'De Spaanse toezichthouder vraagt daarnaast',
+    recomendado: [
+      'Wanneer het is gebeurd.',
+      'Welke persoonsgegevens zijn getroffen.',
+      'Wat u zelf kunt doen om u te beschermen.',
+    ],
+    cierre: 'Ontbreekt er iets, vraag er dan naar: de brief over een datalek op deze site vraagt naar bijna al deze punten. Volgens de Spaanse toezichthouder kan een onvolledige melding gelden als niet gedaan; bewaar het bericht dus voor een eventuele klacht. Is er geen hoog risico, dan hoeft men u misschien niet te informeren, maar u kunt het altijd vragen.',
+    enlace: 'Bent u geïnformeerd? Controleer of het bericht volledig is',
+  },
+
   filtro: {
     nav: 'Filteren op land',
     todos: 'Alle landen',

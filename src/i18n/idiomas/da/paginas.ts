@@ -141,6 +141,26 @@ const paginas: Paginas = {
     repositorio: 'Se repositoriet',
   },
 
+  avisoCompleto: {
+    h2: 'Er den underretning, du har fået, fuldstændig?',
+    intro: 'Hvis bruddet sandsynligvis indebærer en høj risiko for dig, skal organisationen underrette dig uden unødig forsinkelse og i et klart sprog (databeskyttelsesforordningens artikel 34). Sammenlign beskeden med denne liste.',
+    debe: 'Forordningen kræver, at der står',
+    obligatorio: [
+      'Hvad der er sket: bruddets karakter.',
+      'Hvem du kan spørge: kontaktoplysninger på DPO’en eller et andet kontaktpunkt.',
+      'Hvad de sandsynlige konsekvenser er.',
+      'Hvilke foranstaltninger der er truffet eller planlagt for at håndtere bruddet og begrænse skaden.',
+    ],
+    ademas: 'Den spanske myndighed beder også om',
+    recomendado: [
+      'Hvornår det skete.',
+      'Hvilke personoplysninger der er berørt.',
+      'Hvad du selv kan gøre for at beskytte dig.',
+    ],
+    cierre: 'Mangler der noget, så bed om det: Brevet om et databrud på dette websted spørger om næsten alle disse punkter. Ifølge den spanske myndighed kan en ufuldstændig underretning anses for ikke at være givet, så gem den, hvis du får brug for at klage. Er der ingen høj risiko, har de måske ikke pligt til at underrette dig, men du kan stadig spørge.',
+    enlace: 'Er du blevet underrettet? Tjek, om beskeden er fuldstændig',
+  },
+
   filtro: {
     nav: 'Filtrér efter land',
     todos: 'Alle lande',

@@ -43,12 +43,14 @@ Mi rivolgo a voi in qualità di persona potenzialmente interessata ${contexto(d)
 
 Ai sensi degli articoli 15, 33 e 34 del regolamento (UE) 2016/679 (RGPD), chiedo che entro un mese mi comunichiate per iscritto:
 
-1. Se la violazione ha riguardato i miei dati personali e, in tal caso, quali dati specifici sono stati compromessi.
-2. Se tra questi figurano credenziali di accesso e, in tal caso, in che modo erano protette le password.
-3. La data in cui avete notificato la violazione all’autorità di controllo e il relativo numero di riferimento, se esistente.
-4. Le misure adottate per porre rimedio alla violazione e ridurre i rischi di furto d’identità, frode o phishing.
-5. Se le credenziali o gli identificativi coinvolti sono stati bloccati o rinnovati.
-6. Una copia dei dati personali che mi riguardano e che trattate, ai sensi dell’articolo 15, paragrafo 3, del RGPD.
+1. Quando si è verificata la violazione, in che cosa è consistita e quando ne siete venuti a conoscenza.
+2. Se la violazione ha riguardato i miei dati personali e, in tal caso, quali dati specifici sono stati compromessi.
+3. Se tra questi figurano credenziali di accesso e, in tal caso, in che modo erano protette le password.
+4. La data in cui avete notificato la violazione all’autorità di controllo e il relativo numero di riferimento, se esistente.
+5. Le probabili conseguenze per me e che cosa mi consigliate di fare per proteggermi.
+6. Le misure adottate per porre rimedio alla violazione e ridurre i rischi di furto d’identità, frode o phishing.
+7. Se le credenziali o gli identificativi coinvolti sono stati bloccati o rinnovati.
+8. Una copia dei dati personali che mi riguardano e che trattate, ai sensi dell’articolo 15, paragrafo 3, del RGPD.
 
 Mi riservo il diritto di proporre reclamo all’autorità di controllo e di chiedere il risarcimento eventualmente spettante ai sensi dell’articolo 82 del RGPD.
 

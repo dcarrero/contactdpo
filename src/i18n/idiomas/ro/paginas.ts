@@ -141,6 +141,26 @@ const paginas: Paginas = {
     repositorio: 'Vezi depozitul',
   },
 
+  avisoCompleto: {
+    h2: 'Este completă notificarea pe care ați primit-o?',
+    intro: 'Dacă încălcarea poate genera un risc ridicat pentru dumneavoastră, organizația trebuie să vă informeze fără întârzieri nejustificate și într-un limbaj clar (articolul 34 din RGPD). Comparați mesajul cu această listă.',
+    debe: 'RGPD obligă să se precizeze',
+    obligatorio: [
+      'Ce s-a întâmplat: natura încălcării.',
+      'Pe cine puteți întreba: datele de contact ale DPO sau ale altui punct de contact.',
+      'Care sunt consecințele probabile.',
+      'Ce măsuri s-au luat sau se vor lua pentru remediere și pentru reducerea daunelor.',
+    ],
+    ademas: 'Autoritatea spaniolă mai cere',
+    recomendado: [
+      'Când s-a întâmplat.',
+      'Ce date cu caracter personal sunt afectate.',
+      'Ce puteți face pentru a vă proteja.',
+    ],
+    cierre: 'Dacă lipsește ceva, cereți: scrisoarea privind o încălcare de pe acest site întreabă despre aproape toate aceste puncte. Potrivit autorității spaniole, o notificare incompletă poate fi considerată neefectuată, așa că păstrați-o în cazul în care trebuie să depuneți o plângere. Dacă nu există un risc ridicat, este posibil să nu fie obligați să vă informeze, dar puteți întreba oricum.',
+    enlace: 'V-au informat? Verificați dacă mesajul este complet',
+  },
+
   filtro: {
     nav: 'Filtrează după țară',
     todos: 'Toate țările',

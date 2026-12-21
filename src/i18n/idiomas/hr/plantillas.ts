@@ -52,12 +52,14 @@ obraćam vam se ${contexto(d)}, kao ispitanik čiji su osobni podaci možda zahv
 
 Na temelju članaka 15., 33. i 34. Uredbe (EU) 2016/679 (Opća uredba o zaštiti podataka – GDPR) molim da me u roku od mjesec dana pisanim putem obavijestite o sljedećem:
 
-1. Je li povreda zahvatila moje osobne podatke i, ako jest, koji su točno podaci ugroženi.
-2. Nalaze li se među njima podaci za prijavu i, ako se nalaze, kako su lozinke bile zaštićene.
-3. Datum kada ste nadzorno tijelo izvijestili o povredi i referentni broj te obavijesti, ako postoji.
-4. Mjere poduzete za ograničavanje povrede i smanjenje rizika od krađe identiteta, prijevare ili phishinga.
-5. Jesu li zahvaćeni podaci za prijavu ili identifikatori blokirani ili zamijenjeni.
-6. Kopiju osobnih podataka koje obrađujete o meni, u skladu s člankom 15. stavkom 3. GDPR-a.
+1. Kada se povreda dogodila, u čemu se sastojala i kada ste za nju saznali.
+2. Je li povreda zahvatila moje osobne podatke i, ako jest, koji su točno podaci ugroženi.
+3. Nalaze li se među njima podaci za prijavu i, ako se nalaze, kako su lozinke bile zaštićene.
+4. Datum kada ste nadzorno tijelo izvijestili o povredi i referentni broj te obavijesti, ako postoji.
+5. Vjerojatne posljedice za mene i što mi preporučujete da učinim kako bih se zaštitio odnosno zaštitila.
+6. Mjere poduzete za ograničavanje povrede i smanjenje rizika od krađe identiteta, prijevare ili phishinga.
+7. Jesu li zahvaćeni podaci za prijavu ili identifikatori blokirani ili zamijenjeni.
+8. Kopiju osobnih podataka koje obrađujete o meni, u skladu s člankom 15. stavkom 3. GDPR-a.
 
 Zadržavam pravo podnijeti pritužbu nadzornom tijelu i zahtijevati naknadu štete koja bi mi mogla pripadati na temelju članka 82. GDPR-a.
 

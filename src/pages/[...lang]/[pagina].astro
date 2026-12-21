@@ -82,6 +82,15 @@ const aepd = autoridadDe('ES')!
       <p>{d.como.quienTexto}</p>
       <h2>{d.como.que}</h2>
       <ul class="lista-check">{d.como.queLista.map(([fuerte, resto]) => <li><strong>{fuerte}</strong>{resto}</li>)}</ul>
+      <section id="aviso">
+        <h2>{d.avisoCompleto.h2}</h2>
+        <p>{d.avisoCompleto.intro}</p>
+        <h3>{d.avisoCompleto.debe}</h3>
+        <ul class="lista-check">{d.avisoCompleto.obligatorio.map((x) => <li>{x}</li>)}</ul>
+        <h3>{d.avisoCompleto.ademas} (<a href={sitio.avisoAepd} hreflang="es" rel="noopener">AEPD</a>)</h3>
+        <ul class="lista-check">{d.avisoCompleto.recomendado.map((x) => <li>{x}</li>)}</ul>
+        <p>{d.avisoCompleto.cierre}</p>
+      </section>
       <h2>{d.como.plazos}</h2>
       <p>{d.como.plazosTexto}</p>
       <h2>{d.como.noContesta}</h2>

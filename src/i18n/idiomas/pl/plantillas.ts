@@ -47,12 +47,14 @@ zwracam się do Państwa jako osoba, której dane mogły zostać objęte narusze
 
 Na podstawie art. 15, 33 i 34 rozporządzenia (UE) 2016/679 (RODO) wnoszę o udzielenie mi na piśmie, w terminie miesiąca, informacji:
 
-1. Czy naruszenie dotyczy moich danych osobowych, a jeśli tak – których konkretnie danych.
-2. Czy wśród nich znajdują się dane logowania, a jeśli tak – w jaki sposób zabezpieczone były hasła.
-3. W jakim dniu zgłosili Państwo naruszenie organowi nadzorczemu i pod jaką sygnaturą, jeśli została nadana.
-4. Jakie środki podjęto w celu zaradzenia naruszeniu i zmniejszenia ryzyka kradzieży tożsamości, oszustwa lub phishingu.
-5. Czy dane logowania lub identyfikatory, których dotyczy naruszenie, zostały zablokowane lub zmienione.
-6. Ponadto wnoszę o przekazanie kopii moich danych osobowych, które Państwo przetwarzają, zgodnie z art. 15 ust. 3 RODO.
+1. Kiedy doszło do naruszenia, na czym polegało i kiedy Państwo je stwierdzili.
+2. Czy naruszenie dotyczy moich danych osobowych, a jeśli tak – których konkretnie danych.
+3. Czy wśród nich znajdują się dane logowania, a jeśli tak – w jaki sposób zabezpieczone były hasła.
+4. W jakim dniu zgłosili Państwo naruszenie organowi nadzorczemu i pod jaką sygnaturą, jeśli została nadana.
+5. Jakie są możliwe konsekwencje naruszenia dla mnie i co zalecają mi Państwo zrobić, aby się chronić.
+6. Jakie środki podjęto w celu zaradzenia naruszeniu i zmniejszenia ryzyka kradzieży tożsamości, oszustwa lub phishingu.
+7. Czy dane logowania lub identyfikatory, których dotyczy naruszenie, zostały zablokowane lub zmienione.
+8. Ponadto wnoszę o przekazanie kopii moich danych osobowych, które Państwo przetwarzają, zgodnie z art. 15 ust. 3 RODO.
 
 Zastrzegam sobie prawo do wniesienia skargi do organu nadzorczego oraz do dochodzenia odszkodowania, które może mi przysługiwać na podstawie art. 82 RODO.
 

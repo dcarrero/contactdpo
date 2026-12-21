@@ -44,12 +44,14 @@ Kreipiuosi į jus ${contexto(d)}, kaip asmuo, kurio duomenys galėjo būti pavei
 
 Remiantis Reglamento (ES) 2016/679 (BDAR) 15, 33 ir 34 straipsniais, prašau per vieną mėnesį raštu pateikti man šią informaciją:
 
-1. Ar pažeidimas palietė mano asmens duomenis ir, jei taip, kurie konkretūs duomenys buvo pažeisti.
-2. Ar tarp jų yra prisijungimo duomenų ir, jei taip, kaip buvo apsaugoti slaptažodžiai.
-3. Kada apie pažeidimą pranešėte priežiūros institucijai ir koks to pranešimo numeris, jei jis suteiktas.
-4. Kokių priemonių ėmėtės pažeidimui suvaldyti ir tapatybės vagystės, sukčiavimo ar duomenų išviliojimo (angl. phishing) rizikai sumažinti.
-5. Ar paveikti prisijungimo duomenys ar identifikatoriai buvo užblokuoti arba pakeisti.
-6. Mano asmens duomenų, kuriuos tvarkote, kopiją, kaip numatyta BDAR 15 straipsnio 3 dalyje.
+1. Kada įvyko pažeidimas, kas nutiko ir kada apie jį sužinojote.
+2. Ar pažeidimas palietė mano asmens duomenis ir, jei taip, kurie konkretūs duomenys buvo pažeisti.
+3. Ar tarp jų yra prisijungimo duomenų ir, jei taip, kaip buvo apsaugoti slaptažodžiai.
+4. Kada apie pažeidimą pranešėte priežiūros institucijai ir koks to pranešimo numeris, jei jis suteiktas.
+5. Kokios galimos pasekmės man ir ką rekomenduojate daryti, kad apsisaugočiau.
+6. Kokių priemonių ėmėtės pažeidimui suvaldyti ir tapatybės vagystės, sukčiavimo ar duomenų išviliojimo (angl. phishing) rizikai sumažinti.
+7. Ar paveikti prisijungimo duomenys ar identifikatoriai buvo užblokuoti arba pakeisti.
+8. Mano asmens duomenų, kuriuos tvarkote, kopiją, kaip numatyta BDAR 15 straipsnio 3 dalyje.
 
 Pasilieku teisę pateikti skundą priežiūros institucijai ir reikalauti žalos atlyginimo, kuris man gali priklausyti pagal BDAR 82 straipsnį.
 

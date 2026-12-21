@@ -43,12 +43,14 @@ Vă contactez în calitate de persoană vizată posibil afectată, ${contexto(d)
 
 În temeiul articolelor 15, 33 și 34 din Regulamentul (UE) 2016/679 (RGPD), vă solicit să mă informați în scris, în termen de o lună, cu privire la:
 
-1. Dacă încălcarea mi-a afectat datele cu caracter personal și, în caz afirmativ, ce date anume au fost compromise.
-2. Dacă printre acestea se află date de autentificare și, în caz afirmativ, cum erau protejate parolele.
-3. Data la care ați notificat încălcarea către autoritatea de supraveghere și numărul de referință, dacă există.
-4. Măsurile adoptate pentru a limita încălcarea și a reduce riscurile de furt de identitate, fraudă sau phishing.
-5. Dacă datele de autentificare sau identificatorii afectați au fost blocați sau reînnoiți.
-6. O copie a datelor cu caracter personal pe care le prelucrați despre mine, în conformitate cu articolul 15 alineatul (3) din RGPD.
+1. Când s-a produs încălcarea, în ce a constat și când ați luat cunoștință de ea.
+2. Dacă încălcarea mi-a afectat datele cu caracter personal și, în caz afirmativ, ce date anume au fost compromise.
+3. Dacă printre acestea se află date de autentificare și, în caz afirmativ, cum erau protejate parolele.
+4. Data la care ați notificat încălcarea către autoritatea de supraveghere și numărul de referință, dacă există.
+5. Consecințele probabile pentru mine și ce îmi recomandați să fac pentru a mă proteja.
+6. Măsurile adoptate pentru a limita încălcarea și a reduce riscurile de furt de identitate, fraudă sau phishing.
+7. Dacă datele de autentificare sau identificatorii afectați au fost blocați sau reînnoiți.
+8. O copie a datelor cu caracter personal pe care le prelucrați despre mine, în conformitate cu articolul 15 alineatul (3) din RGPD.
 
 Îmi rezerv dreptul de a depune o plângere la autoritatea de supraveghere și de a solicita despăgubirile care mi s-ar putea cuveni în temeiul articolului 82 din RGPD.
 

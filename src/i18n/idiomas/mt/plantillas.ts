@@ -44,12 +44,14 @@ Qed nikteb lilkom bħala suġġett tad-data li jista’ jkun milqut ${contexto(d
 
 Skont l-Artikoli 15, 33 u 34 tar-Regolament (UE) 2016/679 (GDPR), nitlob li fi żmien xahar tinfurmawni bil-miktub dwar:
 
-1. Jekk il-ksur affettwax id-data personali tiegħi u, jekk iva, liema data speċifika ġiet kompromessa.
-2. Jekk fosthom hemmx kredenzjali tal-aċċess u, jekk iva, kif kienu protetti l-passwords.
-3. Il-jum li fih innotifikajtu l-ksur lill-awtorità superviżorja u n-numru ta’ referenza, jekk jeżisti.
-4. Il-miżuri meħuda biex jitrażżan il-ksur u jitnaqqsu r-riskji ta’ serq tal-identità, frodi jew phishing.
-5. Jekk il-kredenzjali jew l-identifikaturi milquta ġewx imblukkati jew imġedda.
-6. Kopja tad-data personali li tipproċessaw dwari, skont l-Artikolu 15(3) tal-GDPR.
+1. Meta seħħ il-ksur, x’kien jikkonsisti fih u meta sirtu tafu bih.
+2. Jekk il-ksur affettwax id-data personali tiegħi u, jekk iva, liema data speċifika ġiet kompromessa.
+3. Jekk fosthom hemmx kredenzjali tal-aċċess u, jekk iva, kif kienu protetti l-passwords.
+4. Il-jum li fih innotifikajtu l-ksur lill-awtorità superviżorja u n-numru ta’ referenza, jekk jeżisti.
+5. Il-konsegwenzi probabbli għalija u x’tirrakkomandawli nagħmel biex nipproteġi lili nnifsi.
+6. Il-miżuri meħuda biex jitrażżan il-ksur u jitnaqqsu r-riskji ta’ serq tal-identità, frodi jew phishing.
+7. Jekk il-kredenzjali jew l-identifikaturi milquta ġewx imblukkati jew imġedda.
+8. Kopja tad-data personali li tipproċessaw dwari, skont l-Artikolu 15(3) tal-GDPR.
 
 Inżomm id-dritt li nressaq ilment quddiem l-awtorità superviżorja u li nitlob il-kumpens li jista’ jkun dovut lili skont l-Artikolu 82 tal-GDPR.
 

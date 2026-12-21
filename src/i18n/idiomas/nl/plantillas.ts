@@ -43,12 +43,14 @@ Ik wend mij tot u als mogelijk betrokkene ${contexto(d)}.
 
 Op grond van de artikelen 15, 33 en 34 van Verordening (EU) 2016/679 (AVG) verzoek ik u mij binnen een maand schriftelijk te informeren over:
 
-1. Of de inbreuk betrekking heeft op mijn persoonsgegevens en, zo ja, welke gegevens precies zijn getroffen.
-2. Of daaronder inloggegevens vallen en, zo ja, hoe de wachtwoorden waren beveiligd.
-3. De datum waarop u de inbreuk bij de toezichthoudende autoriteit heeft gemeld en het kenmerk van die melding, indien beschikbaar.
-4. De maatregelen die zijn genomen om de inbreuk in te dammen en het risico op identiteitsfraude, fraude of phishing te beperken.
-5. Of de getroffen inloggegevens of identificatiegegevens zijn geblokkeerd of vernieuwd.
-6. Een kopie van de persoonsgegevens die u over mij verwerkt, overeenkomstig artikel 15, lid 3, AVG.
+1. Wanneer de inbreuk plaatsvond, wat deze inhield en wanneer u er kennis van kreeg.
+2. Of de inbreuk betrekking heeft op mijn persoonsgegevens en, zo ja, welke gegevens precies zijn getroffen.
+3. Of daaronder inloggegevens vallen en, zo ja, hoe de wachtwoorden waren beveiligd.
+4. De datum waarop u de inbreuk bij de toezichthoudende autoriteit heeft gemeld en het kenmerk van die melding, indien beschikbaar.
+5. De waarschijnlijke gevolgen voor mij en wat u mij aanraadt om mezelf te beschermen.
+6. De maatregelen die zijn genomen om de inbreuk in te dammen en het risico op identiteitsfraude, fraude of phishing te beperken.
+7. Of de getroffen inloggegevens of identificatiegegevens zijn geblokkeerd of vernieuwd.
+8. Een kopie van de persoonsgegevens die u over mij verwerkt, overeenkomstig artikel 15, lid 3, AVG.
 
 Ik behoud mij het recht voor een klacht in te dienen bij de toezichthoudende autoriteit en aanspraak te maken op de schadevergoeding waarop ik op grond van artikel 82 AVG recht kan hebben.
 

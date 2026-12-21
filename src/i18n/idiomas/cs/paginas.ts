@@ -141,6 +141,26 @@ const paginas: Paginas = {
     repositorio: 'Zobrazit repozitář',
   },
 
+  avisoCompleto: {
+    h2: 'Je oznámení, které jste dostali, úplné?',
+    intro: 'Pokud pro vás únik pravděpodobně představuje vysoké riziko, musí vás organizace informovat bez zbytečného odkladu a srozumitelně (čl. 34 GDPR). Porovnejte její zprávu s tímto seznamem.',
+    debe: 'GDPR vyžaduje uvést',
+    obligatorio: [
+      'Co se stalo: povahu porušení.',
+      'Na koho se obrátit: kontakt na pověřence nebo jiné kontaktní místo.',
+      'Jaké jsou pravděpodobné důsledky.',
+      'Jaká opatření byla přijata nebo se chystají k nápravě a zmírnění škod.',
+    ],
+    ademas: 'Španělský úřad navíc požaduje',
+    recomendado: [
+      'Kdy k tomu došlo.',
+      'Kterých osobních údajů se to týká.',
+      'Co můžete udělat pro svou ochranu.',
+    ],
+    cierre: 'Pokud něco chybí, vyžádejte si to: dopis o porušení zabezpečení na tomto webu se ptá na téměř všechny tyto body. Podle španělského úřadu může být neúplné oznámení považováno za neučiněné, proto si je uschovejte pro případ stížnosti. Pokud nehrozí vysoké riziko, nemusí mít organizace povinnost vás informovat, ale zeptat se můžete i tak.',
+    enlace: 'Dostali jste oznámení? Zkontrolujte, zda je úplné',
+  },
+
   filtro: {
     nav: 'Filtrovat podle země',
     todos: 'Všechny země',

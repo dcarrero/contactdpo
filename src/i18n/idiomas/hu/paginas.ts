@@ -141,6 +141,26 @@ const paginas: Paginas = {
     repositorio: 'A tároló megtekintése',
   },
 
+  avisoCompleto: {
+    h2: 'Teljes az értesítés, amelyet kapott?',
+    intro: 'Ha az incidens valószínűleg magas kockázattal jár Önre nézve, a szervezetnek indokolatlan késedelem nélkül, világosan tájékoztatnia kell (a GDPR 34. cikke). Hasonlítsa össze az üzenetet ezzel a listával.',
+    debe: 'A GDPR szerint közölni kell',
+    obligatorio: [
+      'Mi történt: az incidens jellegét.',
+      'Kihez lehet fordulni: a DPO vagy más kapcsolattartó elérhetőségét.',
+      'Milyen következmények valószínűek.',
+      'Milyen intézkedéseket tettek vagy terveznek az orvoslására és a károk enyhítésére.',
+    ],
+    ademas: 'A spanyol hatóság ezeken felül kéri',
+    recomendado: [
+      'Mikor történt.',
+      'Mely személyes adatokat érinti.',
+      'Mit tehet Ön a saját védelmében.',
+    ],
+    cierre: 'Ha valami hiányzik, kérdezzen rá: az oldal incidensről szóló levele szinte mindegyik pontra kitér. A spanyol hatóság szerint a hiányos értesítés úgy tekinthető, mintha meg sem történt volna, ezért őrizze meg egy esetleges panaszhoz. Ha nincs magas kockázat, lehet, hogy nem kötelesek értesíteni, de ettől még megkérdezheti őket.',
+    enlace: 'Értesítették? Ellenőrizze, hogy teljes-e az üzenet',
+  },
+
   filtro: {
     nav: 'Szűrés ország szerint',
     todos: 'Minden ország',

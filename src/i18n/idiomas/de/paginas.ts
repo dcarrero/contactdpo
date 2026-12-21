@@ -129,6 +129,26 @@ const paginas: Paginas = {
     repositorio: 'Repository ansehen',
   },
 
+  avisoCompleto: {
+    h2: 'Ist die Benachrichtigung, die Sie erhalten haben, vollständig?',
+    intro: 'Birgt die Datenpanne voraussichtlich ein hohes Risiko für Sie, muss die Organisation Sie unverzüglich und in klarer Sprache informieren (Art. 34 DSGVO). Vergleichen Sie die Nachricht mit dieser Liste.',
+    debe: 'Nach der DSGVO muss darin stehen',
+    obligatorio: [
+      'Was passiert ist: die Art der Datenpanne.',
+      'An wen Sie sich wenden können: Kontaktdaten des DSB oder einer anderen Anlaufstelle.',
+      'Welche Folgen wahrscheinlich sind.',
+      'Welche Maßnahmen ergriffen wurden oder geplant sind, um die Datenpanne zu beheben und Schäden zu mindern.',
+    ],
+    ademas: 'Die spanische Behörde verlangt außerdem',
+    recomendado: [
+      'Wann es passiert ist.',
+      'Welche personenbezogenen Daten betroffen sind.',
+      'Was Sie selbst zu Ihrem Schutz tun können.',
+    ],
+    cierre: 'Fehlt etwas, fragen Sie nach: Das Schreiben zu einer Datenpanne auf dieser Website fragt fast alle diese Punkte ab. Nach Ansicht der spanischen Behörde kann eine unvollständige Benachrichtigung als nicht erfolgt gelten. Bewahren Sie sie daher für eine mögliche Beschwerde auf. Besteht kein hohes Risiko, muss man Sie möglicherweise nicht informieren, aber Sie können trotzdem nachfragen.',
+    enlace: 'Wurden Sie benachrichtigt? Prüfen Sie, ob die Nachricht vollständig ist',
+  },
+
   filtro: {
     nav: 'Nach Land filtern',
     todos: 'Alle Länder',

@@ -135,6 +135,26 @@ const paginas: Paginas = {
     repositorio: 'View the repository',
   },
 
+  avisoCompleto: {
+    h2: 'Is the notice they sent you complete?',
+    intro: 'If the breach is likely to put you at high risk, the organisation must tell you without undue delay and in clear language (Article 34 GDPR). Compare its message with this list.',
+    debe: 'The GDPR requires it to say',
+    obligatorio: [
+      'What happened: the nature of the breach.',
+      'Who to ask: the contact details of the DPO or another person who can inform you.',
+      'What the likely consequences are.',
+      'What measures they have taken or will take to deal with it and reduce the harm.',
+    ],
+    ademas: 'The Spanish authority also asks for',
+    recomendado: [
+      'When it happened.',
+      'Which personal data are affected.',
+      'What you can do to protect yourself.',
+    ],
+    cierre: 'If something is missing, ask for it: the breach letter on this site asks about almost all these points. According to the Spanish authority, an incomplete notice may be treated as if it had not been given, so keep it in case you need to complain. If there is no high risk, they may not be obliged to tell you, but you can still ask.',
+    enlace: 'Have they told you? Check whether the message is complete',
+  },
+
   filtro: {
     nav: 'Filter by country',
     todos: 'All countries',

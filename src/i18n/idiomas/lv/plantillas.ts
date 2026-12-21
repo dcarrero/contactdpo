@@ -46,12 +46,14 @@ Vēršos pie jums kā iespējami skarts datu subjekts ${contexto(d)}.
 
 Pamatojoties uz Regulas (ES) 2016/679 (Vispārīgā datu aizsardzības regula, VDAR) 15., 33. un 34. pantu, lūdzu viena mēneša laikā rakstiski informēt mani par turpmāk minēto:
 
-1. Vai pārkāpums ir skāris manus personas datus un, ja jā, kuri tieši dati ir apdraudēti.
-2. Vai to vidū ir piekļuves dati un, ja jā, kā bija aizsargātas paroles.
-3. Datums, kurā paziņojāt par pārkāpumu uzraudzības iestādei, un paziņojuma atsauces numurs, ja tāds ir.
-4. Pasākumi, kas veikti, lai ierobežotu pārkāpumu un mazinātu identitātes zādzības, krāpšanas vai pikšķerēšanas risku.
-5. Vai skartie piekļuves dati vai identifikatori ir bloķēti vai atjaunoti.
-6. To personas datu kopija, ko par mani apstrādājat, saskaņā ar VDAR 15. panta 3. punktu.
+1. Kad notika pārkāpums, kā tas izpaudās un kad par to uzzinājāt.
+2. Vai pārkāpums ir skāris manus personas datus un, ja jā, kuri tieši dati ir apdraudēti.
+3. Vai to vidū ir piekļuves dati un, ja jā, kā bija aizsargātas paroles.
+4. Datums, kurā paziņojāt par pārkāpumu uzraudzības iestādei, un paziņojuma atsauces numurs, ja tāds ir.
+5. Iespējamās sekas man un tas, ko iesakāt darīt, lai sevi pasargātu.
+6. Pasākumi, kas veikti, lai ierobežotu pārkāpumu un mazinātu identitātes zādzības, krāpšanas vai pikšķerēšanas risku.
+7. Vai skartie piekļuves dati vai identifikatori ir bloķēti vai atjaunoti.
+8. To personas datu kopija, ko par mani apstrādājat, saskaņā ar VDAR 15. panta 3. punktu.
 
 Paturu tiesības iesniegt sūdzību uzraudzības iestādei un pieprasīt kompensāciju, kas man varētu pienākties saskaņā ar VDAR 82. pantu.
 

@@ -135,6 +135,26 @@ const paginas: Paginas = {
     repositorio: 'Vaata hoidlat',
   },
 
+  avisoCompleto: {
+    h2: 'Kas teile saadetud teade on täielik?',
+    intro: 'Kui rikkumine kujutab teile tõenäoliselt suurt ohtu, peab organisatsioon teid põhjendamatu viivituseta ja selges keeles teavitama (IKÜM artikkel 34). Võrrelge sõnumit selle loendiga.',
+    debe: 'IKÜM nõuab, et öeldaks',
+    obligatorio: [
+      'Mis juhtus: rikkumise laad.',
+      'Kelle poole pöörduda: andmekaitseametniku või muu kontaktpunkti kontaktandmed.',
+      'Millised on tõenäolised tagajärjed.',
+      'Milliseid meetmeid on võetud või kavatsetakse võtta rikkumise lahendamiseks ja kahju vähendamiseks.',
+    ],
+    ademas: 'Hispaania asutus nõuab lisaks',
+    recomendado: [
+      'Millal see juhtus.',
+      'Milliseid isikuandmeid see puudutab.',
+      'Mida saate ise enda kaitsmiseks teha.',
+    ],
+    cierre: 'Kui midagi on puudu, küsige: selle veebilehe rikkumiskiri küsib peaaegu kõigi nende punktide kohta. Hispaania asutuse sõnul võib puudulikku teadet pidada esitamata jäetuks, seega hoidke see alles juhuks, kui peate kaebuse esitama. Kui suurt ohtu ei ole, ei pruugi neil olla kohustust teid teavitada, kuid küsida võite ikkagi.',
+    enlace: 'Kas teid teavitati? Kontrollige, kas sõnum on täielik',
+  },
+
   filtro: {
     nav: 'Filtreeri riigi järgi',
     todos: 'Kõik riigid',
