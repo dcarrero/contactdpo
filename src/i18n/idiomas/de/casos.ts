@@ -45,6 +45,23 @@ const casos: Casos = {
       contacto: { nombre: 'Telefon, E-Mail oder Adresse', primero: 'Misstrauen Sie Anrufen und Nachrichten, die den Vorfall erwähnen und Passwörter oder Zahlungen verlangen.', luego: 'Rufen Sie die offizielle Website selbst auf, nicht über einen zugesandten Link.' },
     },
   },
+  baja: {
+    titulo: 'Sie sind kein Kunde mehr?',
+    texto: 'Sie können verlangen, dass die Organisation die Daten über Sie löscht, die sie nicht mehr braucht. So gibt es weniger zu verlieren, falls es wieder passiert.',
+    retener: 'Was sie gesetzlich aufbewahren muss, etwa Rechnungen, darf sie behalten, muss Ihnen aber sagen, was und warum.',
+    bloqueo: 'In Spanien muss gesetzlich Aufzubewahrendes, etwa Rechnungen, gesperrt werden, damit es nicht für andere Zwecke genutzt wird.',
+    cliente: 'Wenn Sie noch Kunde sind, müssen Sie zuerst kündigen.',
+    consejo: 'Schreiben Sie von der E-Mail-Adresse, unter der man Sie kennt, und schicken Sie keinen Ausweis mit, wenn er nicht mit Begründung verlangt wird.',
+    modelo: '{x}: offizielle Vorlage',
+    web: '{x}: offizielle Website',
+  },
+  correccion: {
+    titulo: 'Stimmt etwas auf dieser Seite nicht?',
+    texto: 'Sie können uns schreiben. Wir aktualisieren die Seiten jedoch mit dem, was die betroffene Organisation veröffentlicht, mit Websites, die Datenlecks verfolgen, und mit Medienberichten. Sollte sich das künftig ändern, sagen wir es hier.',
+    entidad: 'Wenn Sie die Organisation vertreten, veröffentlichen Sie am besten eine Stellungnahme: Wir verlinken sie neben den anderen Quellen.',
+    escribir: 'An ContactDPO schreiben',
+    asunto: 'Seite zu {x}',
+  },
 }
 
 export default casos

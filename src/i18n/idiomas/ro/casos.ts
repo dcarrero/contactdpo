@@ -45,6 +45,23 @@ const casos: Casos = {
       contacto: { nombre: 'Telefon, e-mail sau adresă', primero: 'Nu avea încredere în apeluri și mesaje care invocă incidentul ca să îți ceară parole sau plăți.', luego: 'Intră tu pe site-ul oficial, nu prin linkul primit.' },
     },
   },
+  baja: {
+    titulo: 'Nu mai ești client?',
+    texto: 'Poți cere ștergerea datelor despre tine de care nu mai au nevoie. Astfel va fi mai puțin de pierdut dacă se întâmplă din nou.',
+    retener: 'Pot păstra ce le impune legea, de exemplu facturile, dar trebuie să îți spună ce și de ce.',
+    bloqueo: 'În Spania, ce trebuie păstrat prin lege, de exemplu facturile, trebuie blocat ca să nu fie folosit în alte scopuri.',
+    cliente: 'Dacă ești încă client, va trebui mai întâi să îți închizi contul sau contractul.',
+    consejo: 'Scrie de pe adresa de e-mail cu care te cunosc și nu atașa actul de identitate dacă nu ți-l cer cu un motiv.',
+    modelo: '{x}: model oficial',
+    web: '{x}: site oficial',
+  },
+  correccion: {
+    titulo: 'Este ceva greșit pe această pagină?',
+    texto: 'Ne poți scrie, dar actualizăm fișele cu ce publică entitatea afectată, site-urile care urmăresc scurgerile de date și presa. Dacă pe viitor vom proceda altfel, vom anunța aici.',
+    entidad: 'Dacă reprezinți entitatea, cel mai util este să publici un comunicat: îl vom include alături de celelalte surse.',
+    escribir: 'Scrie-i ContactDPO',
+    asunto: 'Pagina despre {x}',
+  },
 }
 
 export default casos

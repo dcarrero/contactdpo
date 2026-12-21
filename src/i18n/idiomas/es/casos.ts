@@ -44,6 +44,23 @@ const casos = {
       contacto: { nombre: 'Teléfono, correo o dirección', primero: 'Desconfía de llamadas y mensajes que citen el caso para pedirte claves o pagos.', luego: 'Entra tú en la web oficial, no desde el enlace que te envíen.' },
     },
   },
+  baja: {
+    titulo: '¿Ya no eres cliente?',
+    texto: 'Puedes pedir que borren los datos tuyos que ya no necesiten. Así habrá menos que perder si vuelve a pasar.',
+    retener: 'Pueden guardar lo que la ley les obligue a conservar, como las facturas, pero deben decirte qué guardan y por qué.',
+    bloqueo: 'En España, lo que deban guardar por ley, como las facturas, tienen que bloquearlo para que no se use con otros fines.',
+    cliente: 'Si sigues siendo cliente, tendrás que darte de baja antes.',
+    consejo: 'Escribe desde el correo con el que te conocen y no adjuntes tu documento de identidad si no te lo piden con un motivo.',
+    modelo: '{x}: modelo oficial',
+    web: '{x}: web oficial',
+  },
+  correccion: {
+    titulo: '¿Hay algo mal en esta ficha?',
+    texto: 'Puedes escribirnos, aunque actualizamos las fichas con lo que publica la entidad afectada, los sitios que siguen las filtraciones y los medios de comunicación. Si más adelante lo gestionamos de otra forma, lo avisaremos aquí.',
+    entidad: 'Si representas a la entidad, lo más útil es publicar un comunicado: lo enlazaremos con las demás fuentes.',
+    escribir: 'Escribir a ContactDPO',
+    asunto: 'Ficha de {x}',
+  },
 }
 
 export type Casos = typeof casos

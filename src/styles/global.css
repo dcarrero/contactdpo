@@ -587,3 +587,9 @@ body { overflow-wrap: break-word; }
 .que-hacer h2 { margin: 0; font-size: 1.2rem; }
 .que-hacer p { margin: 0 0 0.3rem; }
 @media (max-width: 40rem) { .que-hacer section { grid-template-columns: 1fr; } }
+
+/* Ficha: pedir el borrado y avisar de un error. */
+.baja, .correccion { margin-top: 3rem; max-width: 46rem; }
+.baja h2, .correccion h2 { margin-bottom: 0.5rem; }
+.baja-acciones { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem 1.5rem; margin-top: 1.25rem; }
+.correccion { padding-top: 2rem; border-top: 1px solid var(--linea); }

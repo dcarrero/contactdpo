@@ -49,7 +49,7 @@ const paginas: Paginas = {
         id: 'fuentes',
         h2: 'Mistä tietoturvaloukkaukset ovat peräisin',
         parrafos: [
-          'ContactDPO: omat kuvauksemme Espanjassa sattuneista tapauksista, kirjoitettu virallisten tiedotteiden ja lehdistön perusteella ja linkitetty jokaiseen lähteeseen. Emme koskaan käytä rikollisten julkaisemia uhrilistoja. Jos saatavilla on artikkeleita julkaisuista opensecurity.es, revistacloud.com ja cloudnews.tech, ne näytetään ensin; niistä vastaa sama henkilö kuin tästä sivustosta.',
+          'ContactDPO: omat kuvauksemme tapauksista, lähinnä Espanjasta ja Ranskasta, kirjoitettu virallisten tiedotteiden ja lehdistön perusteella ja linkitetty jokaiseen lähteeseen. Emme koskaan käytä rikollisten julkaisemia uhrilistoja. Jos saatavilla on artikkeleita julkaisuista opensecurity.es, revistacloud.com ja cloudnews.tech, ne näytetään ensin; niistä vastaa sama henkilö kuin tästä sivustosta.',
           'brechas.es: toimitettu rekisteri Espanjassa asuviin ihmisiin vaikuttavista tietoturvaloukkauksista. Käytämme siitä vain tosiasioita (organisaatio, päivämäärä ja tietotyypit) ja linkkejä; teksti on omaamme, ja viittaamme aina alkuperäiseen ilmoitukseen.',
           'Bonjour la fuite: yhteisöllinen rekisteri Ranskassa asuviin ihmisiin vaikuttavista tietoturvaloukkauksista, MIT-lisenssillä. Käytämme sen tietoja ja linkkejä; teksti on omaamme, ja viittaamme aina alkuperäiseen ilmoitukseen.',
           'Have I Been Pwned: julkinen luettelo tietovuodoista eri puolilta maailmaa, lisenssillä CC BY 4.0. Jätämme pois ne, jotka se merkitsee arkaluonteisiksi, roskapostilistat sekä keksityt ja poistetut tietovuodot.',

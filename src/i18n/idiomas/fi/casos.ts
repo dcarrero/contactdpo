@@ -45,6 +45,23 @@ const casos: Casos = {
       contacto: { nombre: 'Puhelin, sähköposti tai osoite', primero: 'Suhtaudu epäillen puheluihin ja viesteihin, joissa tapaukseen vedoten pyydetään salasanoja tai maksuja.', luego: 'Siirry viralliselle sivustolle itse, älä sinulle lähetetyn linkin kautta.' },
     },
   },
+  baja: {
+    titulo: 'Etkö ole enää asiakas?',
+    texto: 'Voit pyytää poistamaan sinua koskevat tiedot, joita ei enää tarvita. Silloin menetettävää on vähemmän, jos sama toistuu.',
+    retener: 'Lain vaatimat tiedot, kuten laskut, saa säilyttää, mutta sinulle on kerrottava, mitä ja miksi.',
+    bloqueo: 'Espanjassa lain nojalla säilytettävät tiedot, kuten laskut, on lukittava, jottei niitä käytetä muihin tarkoituksiin.',
+    cliente: 'Jos olet yhä asiakas, sinun on ensin lopetettava tili tai sopimus.',
+    consejo: 'Kirjoita siitä sähköpostiosoitteesta, jolla sinut tunnetaan, äläkä liitä henkilöllisyystodistusta, ellei sitä pyydetä perustellusti.',
+    modelo: '{x}: virallinen malli',
+    web: '{x}: virallinen sivusto',
+  },
+  correccion: {
+    titulo: 'Onko tällä sivulla virhe?',
+    texto: 'Voit kirjoittaa meille, mutta päivitämme sivut sen perusteella, mitä asianomainen organisaatio julkaisee, tietovuotoja seuraavista sivustoista ja tiedotusvälineistä. Jos toimintatapamme muuttuu, kerromme siitä täällä.',
+    entidad: 'Jos edustat organisaatiota, hyödyllisintä on julkaista tiedote: linkitämme sen muiden lähteiden rinnalle.',
+    escribir: 'Kirjoita ContactDPO:lle',
+    asunto: 'Sivu: {x}',
+  },
 }
 
 export default casos

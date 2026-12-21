@@ -45,6 +45,23 @@ const casos: Casos = {
       contacto: { nombre: 'Telefon, e-mail nebo adresa', primero: 'Nedůvěřujte hovorům a zprávám, které zmiňují únik a chtějí hesla nebo platby.', luego: 'Na oficiální web přejděte sami, ne přes zaslaný odkaz.' },
     },
   },
+  baja: {
+    titulo: 'Už nejste zákazníkem?',
+    texto: 'Můžete požádat o výmaz údajů o vás, které už nepotřebují. Pokud se to stane znovu, bude méně co ztratit.',
+    retener: 'Smějí si ponechat, co jim ukládá zákon, například faktury, ale musí vám říct co a proč.',
+    bloqueo: 'Ve Španělsku musí být to, co se ze zákona uchovává, například faktury, blokováno, aby se nepoužilo k jiným účelům.',
+    cliente: 'Pokud jste stále zákazníkem, musíte nejdřív zrušit účet nebo smlouvu.',
+    consejo: 'Pište z e-mailu, pod kterým vás znají, a nepřikládejte doklad totožnosti, pokud o něj nepožádají s udáním důvodu.',
+    modelo: '{x}: oficiální vzor',
+    web: '{x}: oficiální web',
+  },
+  correccion: {
+    titulo: 'Je na této stránce chyba?',
+    texto: 'Můžete nám napsat, ale stránky aktualizujeme podle toho, co zveřejní dotčený subjekt, weby sledující úniky dat a sdělovací prostředky. Pokud to v budoucnu změníme, oznámíme to zde.',
+    entidad: 'Pokud subjekt zastupujete, nejužitečnější je zveřejnit prohlášení: odkážeme na něj spolu s ostatními zdroji.',
+    escribir: 'Napsat ContactDPO',
+    asunto: 'Stránka: {x}',
+  },
 }
 
 export default casos

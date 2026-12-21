@@ -45,6 +45,23 @@ const casos: Casos = {
       contacto: { nombre: 'Telefon, e-post või aadress', primero: 'Ära usalda kõnesid ega sõnumeid, mis juhtumile viidates paroole või makseid küsivad.', luego: 'Mine ametlikule veebisaidile ise, mitte saadetud lingi kaudu.' },
     },
   },
+  baja: {
+    titulo: 'Sa ei ole enam klient?',
+    texto: 'Võid paluda kustutada sinu andmed, mida neil enam vaja ei ole. Siis on vähem kaotada, kui see kordub.',
+    retener: 'Seadusega nõutud andmed, näiteks arved, võivad nad alles jätta, kuid peavad ütlema, mida ja miks.',
+    bloqueo: 'Hispaanias tuleb seaduse järgi säilitatavad andmed, näiteks arved, lukustada, et neid muuks ei kasutataks.',
+    cliente: 'Kui oled endiselt klient, pead kõigepealt konto või lepingu lõpetama.',
+    consejo: 'Kirjuta e-posti aadressilt, mille kaudu sind tuntakse, ja ära lisa isikut tõendavat dokumenti, kui seda põhjendatult ei küsita.',
+    modelo: '{x}: ametlik näidis',
+    web: '{x}: ametlik veebileht',
+  },
+  correccion: {
+    titulo: 'Kas sellel lehel on viga?',
+    texto: 'Võid meile kirjutada, kuid uuendame lehti selle põhjal, mida avaldab asjaomane organisatsioon, lekkeid jälgivad saidid ja meedia. Kui me tulevikus teisiti toimime, anname sellest siin teada.',
+    entidad: 'Kui esindad organisatsiooni, on kõige kasulikum avaldada teade: lisame sellele lingi teiste allikate kõrvale.',
+    escribir: 'Kirjuta ContactDPO-le',
+    asunto: 'Leht: {x}',
+  },
 }
 
 export default casos

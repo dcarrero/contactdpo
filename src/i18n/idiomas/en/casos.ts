@@ -45,6 +45,23 @@ const casos: Casos = {
       contacto: { nombre: 'Phone, email or address', primero: 'Be wary of calls and messages that mention the case to ask for passwords or payments.', luego: 'Go to the official website yourself, not through a link you are sent.' },
     },
   },
+  baja: {
+    titulo: 'No longer a customer?',
+    texto: 'You can ask them to delete the data about you that they no longer need. That way there is less to lose if it happens again.',
+    retener: 'They may keep what the law requires them to retain, such as invoices, but they must tell you what they keep and why.',
+    bloqueo: 'In Spain, whatever they must keep by law, such as invoices, has to be blocked so that it is not used for other purposes.',
+    cliente: 'If you are still a customer, you will need to close your account first.',
+    consejo: 'Write from the email address they know you by, and do not attach your identity document unless they ask for it with a reason.',
+    modelo: '{x}: official template',
+    web: '{x}: official website',
+  },
+  correccion: {
+    titulo: 'Is something wrong on this page?',
+    texto: 'You can write to us, although we update these pages with what the affected organisation publishes, sites that track data leaks and the news media. If we handle this differently in the future, we will say so here.',
+    entidad: 'If you represent the organisation, the most useful step is to publish a statement: we will link to it alongside the other sources.',
+    escribir: 'Write to ContactDPO',
+    asunto: 'Page on {x}',
+  },
 }
 
 export default casos

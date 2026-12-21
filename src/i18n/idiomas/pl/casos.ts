@@ -45,6 +45,23 @@ const casos: Casos = {
       contacto: { nombre: 'Telefon, e-mail lub adres', primero: 'Nie ufaj telefonom i wiadomościom, które powołują się na wyciek, by uzyskać hasła lub płatności.', luego: 'Wejdź samodzielnie na oficjalną stronę, nie przez przysłany link.' },
     },
   },
+  baja: {
+    titulo: 'Nie jesteś już klientem?',
+    texto: 'Możesz poprosić o usunięcie danych o Tobie, które nie są już potrzebne. Wtedy będzie mniej do stracenia, jeśli to się powtórzy.',
+    retener: 'Mogą zachować to, co nakazuje prawo, np. faktury, ale muszą Ci powiedzieć, co i dlaczego.',
+    bloqueo: 'W Hiszpanii to, co trzeba przechowywać z mocy prawa, np. faktury, należy zablokować, aby nie było używane do innych celów.',
+    cliente: 'Jeśli nadal jesteś klientem, najpierw musisz zrezygnować z usługi.',
+    consejo: 'Napisz z adresu e-mail, pod którym Cię znają, i nie dołączaj dokumentu tożsamości, jeśli nie poproszą o niego z podaniem powodu.',
+    modelo: '{x}: oficjalny wzór',
+    web: '{x}: oficjalna strona',
+  },
+  correccion: {
+    titulo: 'Coś jest nie tak na tej stronie?',
+    texto: 'Możesz do nas napisać, ale strony aktualizujemy na podstawie tego, co publikuje podmiot, którego to dotyczy, serwisy śledzące wycieki i media. Jeśli w przyszłości zmienimy sposób działania, napiszemy o tym tutaj.',
+    entidad: 'Jeśli reprezentujesz ten podmiot, najlepiej opublikuj komunikat: podamy do niego link obok innych źródeł.',
+    escribir: 'Napisz do ContactDPO',
+    asunto: 'Strona o {x}',
+  },
 }
 
 export default casos

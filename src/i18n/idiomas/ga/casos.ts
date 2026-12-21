@@ -45,6 +45,23 @@ const casos: Casos = {
       contacto: { nombre: 'Fón, ríomhphost nó seoladh', primero: 'Bí amhrasach faoi ghlaonna agus teachtaireachtaí a luann an cás chun pasfhocail nó íocaíochtaí a iarraidh.', luego: 'Téigh chuig an suíomh oifigiúil tú féin, ní trí nasc a sheoltar chugat.' },
     },
   },
+  baja: {
+    titulo: 'Nach custaiméir thú a thuilleadh?',
+    texto: 'Is féidir leat iarraidh orthu na sonraí fút nach bhfuil gá acu leo a thuilleadh a scriosadh. Beidh níos lú le cailleadh má tharlaíonn sé arís.',
+    retener: 'Féadfaidh siad an méid a éilíonn an dlí a choinneáil, mar shampla sonraisc, ach caithfidh siad a rá leat cad é agus cén fáth.',
+    bloqueo: 'Sa Spáinn, an méid is gá a choinneáil de réir dlí, mar shampla sonraisc, caithfear é a bhlocáil ionas nach n-úsáidfear chun críocha eile é.',
+    cliente: 'Má tá tú fós i do chustaiméir, beidh ort do chuntas nó do chonradh a dhúnadh ar dtús.',
+    consejo: 'Scríobh ón seoladh ríomhphoist lena n-aithníonn siad thú, agus ná cuir do dhoiciméad aitheantais leis mura n-iarrann siad é le cúis.',
+    modelo: '{x}: teimpléad oifigiúil',
+    web: '{x}: suíomh oifigiúil',
+  },
+  correccion: {
+    titulo: 'An bhfuil rud éigin mícheart ar an leathanach seo?',
+    texto: 'Is féidir leat scríobh chugainn, ach nuashonraímid na leathanaigh leis an méid a fhoilsíonn an eagraíocht lena mbaineann, suíomhanna a leanann sceitheanna sonraí agus na meáin. Má dhéanaimid é ar bhealach eile amach anseo, inseoimid anseo é.',
+    entidad: 'Má dhéanann tú ionadaíocht ar an eagraíocht, is fearr ráiteas a fhoilsiú: cuirfimid nasc leis in éineacht leis na foinsí eile.',
+    escribir: 'Scríobh chuig ContactDPO',
+    asunto: 'Leathanach: {x}',
+  },
 }
 
 export default casos

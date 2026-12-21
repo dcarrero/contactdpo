@@ -45,6 +45,23 @@ const casos: Casos = {
       contacto: { nombre: 'Telefone, e-mail ou morada', primero: 'Desconfie de chamadas e mensagens que citem o caso para lhe pedir palavras-passe ou pagamentos.', luego: 'Aceda diretamente ao site oficial, não pela ligação que lhe enviarem.' },
     },
   },
+  baja: {
+    titulo: 'Já não é cliente?',
+    texto: 'Pode pedir que apaguem os dados sobre si de que já não precisam. Assim haverá menos a perder se voltar a acontecer.',
+    retener: 'Podem guardar o que a lei os obriga a conservar, como as faturas, mas têm de lhe dizer o quê e porquê.',
+    bloqueo: 'Em Espanha, o que tenham de guardar por lei, como as faturas, tem de ficar bloqueado para não ser usado para outros fins.',
+    cliente: 'Se ainda for cliente, terá primeiro de cancelar a conta ou o contrato.',
+    consejo: 'Escreva a partir do e-mail com que o conhecem e não anexe o documento de identificação se não lho pedirem com um motivo.',
+    modelo: '{x}: modelo oficial',
+    web: '{x}: site oficial',
+  },
+  correccion: {
+    titulo: 'Há algo errado nesta ficha?',
+    texto: 'Pode escrever-nos, embora atualizemos as fichas com o que publica a entidade afetada, os sites que acompanham as fugas de dados e a comunicação social. Se no futuro fizermos de outra forma, avisaremos aqui.',
+    entidad: 'Se representa a entidade, o mais útil é publicar um comunicado: incluiremos a ligação junto das outras fontes.',
+    escribir: 'Escrever à ContactDPO',
+    asunto: 'Ficha de {x}',
+  },
 }
 
 export default casos

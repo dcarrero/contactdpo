@@ -49,7 +49,7 @@ const paginas: Paginas = {
         id: 'fuentes',
         h2: 'Minn fejn ġej il-ksur',
         parrafos: [
-          'ContactDPO: deskrizzjonijiet tagħna ta’ każijiet fi Spanja, miktuba abbażi ta’ stqarrijiet uffiċjali u l-istampa, b’link għal kull sors. Qatt ma nużaw il-listi ta’ vittmi ppubblikati mill-kriminali. Meta jkun hemm, l-ewwel jidhru l-artikli ta’ opensecurity.es, revistacloud.com u cloudnews.tech, mezzi tal-midja tal-istess responsabbli bħal dan is-sit.',
+          'ContactDPO: deskrizzjonijiet tagħna ta’ każijiet, l-aktar minn Spanja u Franza, miktuba abbażi ta’ stqarrijiet uffiċjali u l-istampa, b’link għal kull sors. Qatt ma nużaw il-listi ta’ vittmi ppubblikati mill-kriminali. Meta jkun hemm, l-ewwel jidhru l-artikli ta’ opensecurity.es, revistacloud.com u cloudnews.tech, mezzi tal-midja tal-istess responsabbli bħal dan is-sit.',
           'brechas.es: reġistru editorjali ta’ ksur li jolqot persuni fi Spanja. Nieħdu biss fatti (entità, data u tipi ta’ data) u links; it-test huwa tagħna u dejjem niċċitaw l-iskeda oriġinali.',
           'Bonjour la fuite: reġistru kollaborattiv ta’ ksur li jolqot persuni fi Franza, b’liċenzja MIT. Nieħdu d-data u l-links tiegħu; it-test huwa tagħna u dejjem niċċitaw l-iskeda oriġinali.',
           'Have I Been Pwned: lista pubblika ta’ żvelar ta’ data mid-dinja kollha, b’liċenzja CC BY 4.0. Neskludu dawk li jimmarka bħala sensittivi, il-listi tal-ispam, dawk ivvintati u dawk irtirati.',

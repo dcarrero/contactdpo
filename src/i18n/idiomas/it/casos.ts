@@ -45,6 +45,23 @@ const casos: Casos = {
       contacto: { nombre: 'Telefono, e-mail o indirizzo', primero: 'Diffida di chiamate e messaggi che citano il caso per chiederti password o pagamenti.', luego: 'Vai tu sul sito ufficiale, non dal link che ti inviano.' },
     },
   },
+  baja: {
+    titulo: 'Non sei più cliente?',
+    texto: 'Puoi chiedere di cancellare i dati che ti riguardano e che non servono più. Così ci sarà meno da perdere se dovesse succedere di nuovo.',
+    retener: 'Possono conservare ciò che la legge impone, come le fatture, ma devono dirti che cosa conservano e perché.',
+    bloqueo: 'In Spagna, ciò che va conservato per legge, come le fatture, deve essere bloccato perché non venga usato per altri scopi.',
+    cliente: 'Se sei ancora cliente, dovrai prima chiudere il tuo account o il contratto.',
+    consejo: 'Scrivi dall’indirizzo e-mail con cui ti conoscono e non allegare il documento d’identità se non te lo chiedono con un motivo.',
+    modelo: '{x}: modello ufficiale',
+    web: '{x}: sito ufficiale',
+  },
+  correccion: {
+    titulo: 'C’è qualcosa di sbagliato in questa scheda?',
+    texto: 'Puoi scriverci, ma aggiorniamo le schede con quanto pubblicano l’organizzazione coinvolta, i siti che seguono le fughe di dati e i mezzi di informazione. Se in futuro cambieremo modo di procedere, lo diremo qui.',
+    entidad: 'Se rappresenti l’organizzazione, la cosa più utile è pubblicare un comunicato: lo collegheremo insieme alle altre fonti.',
+    escribir: 'Scrivi a ContactDPO',
+    asunto: 'Scheda di {x}',
+  },
 }
 
 export default casos

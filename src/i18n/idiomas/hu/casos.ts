@@ -45,6 +45,23 @@ const casos: Casos = {
       contacto: { nombre: 'Telefon, e-mail vagy cím', primero: 'Ne bízzon az esetre hivatkozó hívásokban és üzenetekben, amelyek jelszót vagy fizetést kérnek.', luego: 'A hivatalos webhelyet maga nyissa meg, ne a kapott linken keresztül.' },
     },
   },
+  baja: {
+    titulo: 'Már nem ügyfél?',
+    texto: 'Kérheti, hogy töröljék az Önre vonatkozó adatokat, amelyekre már nincs szükségük. Így kevesebb veszhet oda, ha újra megtörténik.',
+    retener: 'Megtarthatják, amit jogszabály ír elő, például a számlákat, de meg kell mondaniuk, mit és miért.',
+    bloqueo: 'Spanyolországban a törvény szerint megőrzendő adatokat, például a számlákat, zárolni kell, hogy más célra ne használják őket.',
+    cliente: 'Ha még ügyfél, előbb meg kell szüntetnie a fiókját vagy a szerződését.',
+    consejo: 'Arról az e-mail-címről írjon, amelyről ismerik, és ne csatoljon személyi okmányt, ha nem kérik indoklással.',
+    modelo: '{x}: hivatalos minta',
+    web: '{x}: hivatalos oldal',
+  },
+  correccion: {
+    titulo: 'Hibás valami ezen az oldalon?',
+    texto: 'Írhat nekünk, de az oldalakat az érintett szervezet közleményei, az adatszivárgásokat követő oldalak és a sajtó alapján frissítjük. Ha ezen a jövőben változtatunk, itt jelezzük.',
+    entidad: 'Ha a szervezetet képviseli, a leghasznosabb egy közlemény kiadása: a többi forrás mellett hivatkozunk rá.',
+    escribir: 'Írjon a ContactDPO-nak',
+    asunto: 'Oldal: {x}',
+  },
 }
 
 export default casos

@@ -45,6 +45,23 @@ const casos: Casos = {
       contacto: { nombre: 'Telefonas, el. paštas arba adresas', primero: 'Nepasitikėkite skambučiais ir žinutėmis, kuriuose minimas šis atvejis ir prašoma slaptažodžių ar mokėjimų.', luego: 'Į oficialią svetainę eikite patys, o ne per atsiųstą nuorodą.' },
     },
   },
+  baja: {
+    titulo: 'Jau nebesate klientas?',
+    texto: 'Galite paprašyti ištrinti jūsų duomenis, kurių jiems nebereikia. Tada bus mažiau ką prarasti, jei tai pasikartotų.',
+    retener: 'Jie gali pasilikti tai, ką privalo saugoti pagal įstatymą, pavyzdžiui, sąskaitas, bet turi pasakyti, ką ir kodėl.',
+    bloqueo: 'Ispanijoje tai, ką privaloma saugoti pagal įstatymą, pavyzdžiui, sąskaitos, turi būti užblokuota, kad nebūtų naudojama kitiems tikslams.',
+    cliente: 'Jei vis dar esate klientas, pirmiausia turėsite uždaryti paskyrą ar nutraukti sutartį.',
+    consejo: 'Rašykite iš el. pašto, kuriuo jus pažįsta, ir nepridėkite asmens dokumento, jei jo neprašoma nurodant priežastį.',
+    modelo: '{x}: oficiali forma',
+    web: '{x}: oficiali svetainė',
+  },
+  correccion: {
+    titulo: 'Ar šiame puslapyje yra klaida?',
+    texto: 'Galite mums parašyti, tačiau puslapius atnaujiname pagal tai, ką skelbia susijusi organizacija, nutekėjimus stebinčios svetainės ir žiniasklaida. Jei ateityje darysime kitaip, apie tai pranešime čia.',
+    entidad: 'Jei atstovaujate organizacijai, naudingiausia paskelbti pranešimą: pateiksime nuorodą į jį šalia kitų šaltinių.',
+    escribir: 'Rašyti ContactDPO',
+    asunto: 'Puslapis: {x}',
+  },
 }
 
 export default casos

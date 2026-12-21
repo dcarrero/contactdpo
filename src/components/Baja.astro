@@ -1,0 +1,49 @@
+---
+import { definiciones, t, type Idioma } from '../i18n'
+import { autoridades } from '../data/autoridades'
+import { modelosSupresion } from '../data/modelos-supresion'
+import { sitio } from '../data/sitio'
+
+interface Props {
+  lang: Idioma
+  entidad: string
+}
+const { lang, entidad } = Astro.props
+const d = t(lang)
+const b = d.baja
+const c = d.correccion
+const carta = d.plantillas.find((p) => p.tipo === 'supresion')!.titulo
+// Lo que se enseña de cada país; el script cambia el enlace al elegir otra residencia en el formulario.
+const enlaces = Object.fromEntries(
+  autoridades.map((a) => {
+    const nombre = a.siglas || a.nombre
+    const modelo = modelosSupresion[a.pais]
+    return [a.pais, modelo ? [modelo, b.modelo.replace('{x}', nombre)] : [a.web, b.web.replace('{x}', nombre)]]
+  }),
+)
+const inicial = enlaces[definiciones[lang].residencia]
+const asunto = encodeURIComponent(c.asunto.replace('{x}', entidad))
+---
+
+<section class="baja" aria-labelledby="baja-titulo" data-baja data-enlaces={JSON.stringify(enlaces)}>
+  <h2 id="baja-titulo">{b.titulo}</h2>
+  <p>{b.texto}</p>
+  <p data-baja-retener hidden={definiciones[lang].residencia === 'ES'}>{b.retener}</p>
+  <p data-baja-bloqueo hidden={definiciones[lang].residencia !== 'ES'}>{b.bloqueo}</p>
+  <p class="apagado">{b.cliente} {b.consejo}</p>
+  <p class="baja-acciones">
+    <a class="boton" href="#generador-titulo" data-carta="supresion">{carta} <span class="ic ic-flecha" aria-hidden="true"></span></a>
+    <a data-baja-enlace href={inicial?.[0] ?? sitio.autoridadesUe} rel="noopener noreferrer" hidden={!inicial}>{inicial?.[1]}</a>
+  </p>
+</section>
+
+<section class="correccion" aria-labelledby="correccion-titulo">
+  <h2 id="correccion-titulo">{c.titulo}</h2>
+  <p>{c.texto}</p>
+  <p>{c.entidad}</p>
+  <p><a href={`mailto:${sitio.correo}?subject=${asunto}`}>{c.escribir}</a></p>
+</section>
+
+<script>
+  import '../scripts/baja'
+</script>

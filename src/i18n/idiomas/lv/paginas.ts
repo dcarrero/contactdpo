@@ -52,7 +52,7 @@ const paginas: Paginas = {
         id: 'fuentes',
         h2: 'No kurienes nāk pārkāpumi',
         parrafos: [
-          'ContactDPO: mūsu pašu apraksti par gadījumiem Spānijā, kas rakstīti, izmantojot oficiālus paziņojumus un presi, ar saiti uz katru avotu. Mēs nekad neizmantojam noziedznieku publicētos upuru sarakstus. Ja tādi ir, vispirms norādām rakstus no opensecurity.es, revistacloud.com un cloudnews.tech; par šiem medijiem atbild tā pati persona, kas par šo vietni.',
+          'ContactDPO: mūsu pašu apraksti par gadījumiem, galvenokārt no Spānijas un Francijas, kas rakstīti, izmantojot oficiālus paziņojumus un presi, ar saiti uz katru avotu. Mēs nekad neizmantojam noziedznieku publicētos upuru sarakstus. Ja tādi ir, vispirms norādām rakstus no opensecurity.es, revistacloud.com un cloudnews.tech; par šiem medijiem atbild tā pati persona, kas par šo vietni.',
           'brechas.es: redakcionāls reģistrs ar pārkāpumiem, kas skar cilvēkus Spānijā. Mēs izmantojam tikai faktus (organizācija, datums un datu veidi) un saites; teksts ir mūsu, un mēs vienmēr norādām sākotnējo paziņojumu.',
           'Bonjour la fuite: kopīgi veidots reģistrs ar pārkāpumiem, kas skar cilvēkus Francijā, ar MIT licenci. Mēs izmantojam tā datus un saites; teksts ir mūsu, un mēs vienmēr norādām sākotnējo paziņojumu.',
           'Have I Been Pwned: publisks datu noplūžu saraksts no visas pasaules ar licenci CC BY 4.0. Mēs izslēdzam tās noplūdes, ko tas atzīmē kā sensitīvas, surogātpasta sarakstus, kā arī izdomātas un atsauktas noplūdes.',

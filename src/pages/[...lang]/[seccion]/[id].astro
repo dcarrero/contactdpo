@@ -1,6 +1,7 @@
 ---
 import Base from '../../../layouts/Base.astro'
 import Consulta from '../../../components/Consulta.astro'
+import Baja from '../../../components/Baja.astro'
 import Generador from '../../../components/Generador.astro'
 import { idiomas, nombreIdioma, ruta, rutas, t, idiomaDeParam, paramIdioma } from '../../../i18n'
 import { brechas, estadoDe, nombresFuente, type Brecha } from '../../../lib/datos'
@@ -187,4 +188,5 @@ const riesgo = b.riesgo ? f.riesgos[b.riesgo] : null
 
   <Consulta {lang} />
   <Generador {lang} entidad={b.entidad} dpd={b.dpd?.correo} dpdFuente={b.dpd?.comprobado} dpdTipo={b.dpd?.tipo} dpdOrigen={b.dpd?.origen} postal={b.postal} fechaAviso={conAviso && !sinConfirmar ? b.fecha : undefined} pais={b.pais} {sinConfirmar} />
+  <Baja {lang} entidad={b.entidad} />
 </Base>

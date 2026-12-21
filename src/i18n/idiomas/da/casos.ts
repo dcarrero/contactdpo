@@ -45,6 +45,23 @@ const casos: Casos = {
       contacto: { nombre: 'Telefon, e-mail eller adresse', primero: 'Vær på vagt over for opkald og beskeder, der nævner sagen for at få adgangskoder eller betalinger.', luego: 'Gå selv ind på det officielle websted, ikke via et link, du får tilsendt.' },
     },
   },
+  baja: {
+    titulo: 'Er du ikke længere kunde?',
+    texto: 'Du kan bede dem om at slette de oplysninger om dig, som de ikke længere har brug for. Så er der mindre at miste, hvis det sker igen.',
+    retener: 'De må beholde det, loven kræver, for eksempel fakturaer, men de skal fortælle dig hvad og hvorfor.',
+    bloqueo: 'I Spanien skal det, der skal gemmes efter loven, for eksempel fakturaer, spærres, så det ikke bruges til andre formål.',
+    cliente: 'Er du stadig kunde, skal du først opsige kontoen eller aftalen.',
+    consejo: 'Skriv fra den e-mailadresse, de kender dig under, og vedlæg ikke dit id-dokument, medmindre de beder om det med en begrundelse.',
+    modelo: '{x}: officiel skabelon',
+    web: '{x}: officielt websted',
+  },
+  correccion: {
+    titulo: 'Er der noget forkert på denne side?',
+    texto: 'Du kan skrive til os, men vi opdaterer siderne med det, den berørte organisation offentliggør, sider, der følger datalæk, og nyhedsmedierne. Hvis vi gør det anderledes fremover, skriver vi det her.',
+    entidad: 'Repræsenterer du organisationen, er det mest nyttigt at offentliggøre en meddelelse: vi linker til den sammen med de andre kilder.',
+    escribir: 'Skriv til ContactDPO',
+    asunto: 'Side om {x}',
+  },
 }
 
 export default casos

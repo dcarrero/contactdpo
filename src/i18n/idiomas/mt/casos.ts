@@ -45,6 +45,23 @@ const casos: Casos = {
       contacto: { nombre: 'Telefon, email jew indirizz', primero: 'Tafdax telefonati u messaġġi li jsemmu l-każ biex jitolbuk passwords jew ħlasijiet.', luego: 'Idħol int fis-sit uffiċjali, mhux minn link li jibagħtulek.' },
     },
   },
+  baja: {
+    titulo: 'M’intix aktar klijent?',
+    texto: 'Tista’ titlob li jħassru d-data dwarek li m’għadhomx jeħtieġu. Hekk ikun hemm inqas x’titlef jekk jerġa’ jiġri.',
+    retener: 'Jistgħu jżommu dak li titlob il-liġi, bħall-fatturi, iżda għandhom jgħidulek x’inhu u għaliex.',
+    bloqueo: 'Fi Spanja, dak li għandu jinżamm bil-liġi, bħall-fatturi, irid jiġi mblokkat biex ma jintużax għal skopijiet oħra.',
+    cliente: 'Jekk għadek klijent, l-ewwel trid tagħlaq il-kont jew il-kuntratt.',
+    consejo: 'Ikteb mill-email li jafuk biha u tehmiżx dokument tal-identità jekk ma jitolbuhx b’raġuni.',
+    modelo: '{x}: mudell uffiċjali',
+    web: '{x}: sit uffiċjali',
+  },
+  correccion: {
+    titulo: 'Hemm xi żball f’din il-paġna?',
+    texto: 'Tista’ tiktbilna, iżda naġġornaw il-paġni b’dak li tippubblika l-entità kkonċernata, is-siti li jsegwu t-tnixxijiet tad-data u l-midja. Jekk fil-futur nagħmluha b’mod ieħor, ngħidu hawn.',
+    entidad: 'Jekk tirrappreżenta l-entità, l-aktar utli hu li tippubblika stqarrija: nżidu link għaliha mal-fonti l-oħra.',
+    escribir: 'Ikteb lil ContactDPO',
+    asunto: 'Paġna dwar {x}',
+  },
 }
 
 export default casos

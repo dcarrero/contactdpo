@@ -45,6 +45,23 @@ const casos: Casos = {
       contacto: { nombre: 'Telefoon, e-mail of adres', primero: 'Wantrouw telefoontjes en berichten die het lek noemen om wachtwoorden of betalingen te vragen.', luego: 'Ga zelf naar de officiële website, niet via een toegestuurde link.' },
     },
   },
+  baja: {
+    titulo: 'Ben je geen klant meer?',
+    texto: 'Je kunt vragen om de gegevens over jou te wissen die de organisatie niet meer nodig heeft. Dan is er minder te verliezen als het opnieuw gebeurt.',
+    retener: 'Wat ze wettelijk moeten bewaren, zoals facturen, mogen ze houden, maar ze moeten je vertellen wat en waarom.',
+    bloqueo: 'In Spanje moet wat wettelijk bewaard moet blijven, zoals facturen, worden geblokkeerd zodat het niet voor andere doelen wordt gebruikt.',
+    cliente: 'Ben je nog klant, dan moet je eerst opzeggen.',
+    consejo: 'Schrijf vanaf het e-mailadres waarmee ze je kennen en stuur geen identiteitsbewijs mee als ze daar niet met een reden om vragen.',
+    modelo: '{x}: officieel model',
+    web: '{x}: officiële website',
+  },
+  correccion: {
+    titulo: 'Klopt er iets niet op deze pagina?',
+    texto: 'Je kunt ons schrijven, maar we werken de pagina’s bij met wat de betrokken organisatie publiceert, sites die datalekken volgen en de media. Als we dat in de toekomst anders aanpakken, melden we het hier.',
+    entidad: 'Vertegenwoordig je de organisatie, publiceer dan het liefst een verklaring: we linken die naast de andere bronnen.',
+    escribir: 'Schrijf naar ContactDPO',
+    asunto: 'Pagina over {x}',
+  },
 }
 
 export default casos

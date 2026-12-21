@@ -49,7 +49,7 @@ const paginas: Paginas = {
         id: 'fuentes',
         h2: 'Od kod prihajajo kršitve',
         parrafos: [
-          'ContactDPO: lastni zapisi o primerih v Španiji, ki jih pišemo na podlagi uradnih izjav in medijev, s povezavo do vsakega vira. Seznamov žrtev, ki jih objavljajo kriminalci, nikoli ne uporabljamo. Če obstajajo, so na prvem mestu članki z opensecurity.es, revistacloud.com in cloudnews.tech, medijev istega upravljavca kot to spletno mesto.',
+          'ContactDPO: lastni zapisi o primerih, predvsem iz Španije in Francije, ki jih pišemo na podlagi uradnih izjav in medijev, s povezavo do vsakega vira. Seznamov žrtev, ki jih objavljajo kriminalci, nikoli ne uporabljamo. Če obstajajo, so na prvem mestu članki z opensecurity.es, revistacloud.com in cloudnews.tech, medijev istega upravljavca kot to spletno mesto.',
           'brechas.es: uredniški register kršitev, ki zadevajo ljudi v Španiji. Uporabljamo le dejstva (organizacija, datum in vrste podatkov) in povezave; besedilo je naše in vedno navedemo izvirni zapis.',
           'Bonjour la fuite: skupnostni register kršitev, ki zadevajo ljudi v Franciji, z licenco MIT. Uporabljamo njegove podatke in povezave; besedilo je naše in vedno navedemo izvirni zapis.',
           'Have I Been Pwned: javni seznam uhajanj podatkov z vsega sveta z licenco CC BY 4.0. Izključimo tiste, ki jih označuje kot občutljive, sezname za neželeno pošto, izmišljene in umaknjene.',

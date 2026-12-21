@@ -45,6 +45,23 @@ const casos: Casos = {
       contacto: { nombre: 'Tālrunis, e-pasts vai adrese', primero: 'Neuzticies zvaniem un ziņām, kas piemin šo gadījumu, lai prasītu paroles vai maksājumus.', luego: 'Atver oficiālo vietni pats, nevis no atsūtītas saites.' },
     },
   },
+  baja: {
+    titulo: 'Vairs neesi klients?',
+    texto: 'Vari lūgt dzēst datus par tevi, kas viņiem vairs nav vajadzīgi. Tad būs mazāk ko zaudēt, ja tas atkārtosies.',
+    retener: 'Viņi drīkst paturēt to, ko prasa likums, piemēram, rēķinus, bet viņiem jāpasaka, ko un kāpēc.',
+    bloqueo: 'Spānijā tas, kas jāglabā saskaņā ar likumu, piemēram, rēķini, jābloķē, lai to neizmantotu citiem mērķiem.',
+    cliente: 'Ja joprojām esi klients, vispirms jāslēdz konts vai līgums.',
+    consejo: 'Raksti no e-pasta, ar kuru tevi pazīst, un nepievieno personu apliecinošu dokumentu, ja to nepieprasa, norādot iemeslu.',
+    modelo: '{x}: oficiālais paraugs',
+    web: '{x}: oficiālā vietne',
+  },
+  correccion: {
+    titulo: 'Vai šajā lapā ir kļūda?',
+    texto: 'Vari mums rakstīt, taču lapas atjaunojam pēc tā, ko publicē skartā organizācija, vietnes, kas seko datu noplūdēm, un plašsaziņas līdzekļi. Ja nākotnē rīkosimies citādi, to paziņosim šeit.',
+    entidad: 'Ja pārstāvi organizāciju, visnoderīgāk ir publicēt paziņojumu: pievienosim saiti uz to līdzās citiem avotiem.',
+    escribir: 'Rakstīt ContactDPO',
+    asunto: 'Lapa: {x}',
+  },
 }
 
 export default casos

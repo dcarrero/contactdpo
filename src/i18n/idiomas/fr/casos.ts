@@ -45,6 +45,23 @@ const casos: Casos = {
       contacto: { nombre: 'Téléphone, e-mail ou adresse', primero: 'Méfiez-vous des appels et messages qui citent cette fuite pour obtenir des codes ou un paiement.', luego: 'Allez vous-même sur le site officiel, sans passer par le lien reçu.' },
     },
   },
+  baja: {
+    titulo: 'Vous n’êtes plus client ?',
+    texto: 'Vous pouvez demander l’effacement des données vous concernant dont l’organisme n’a plus besoin. Il y aura moins à perdre si cela se reproduit.',
+    retener: 'Il peut garder ce que la loi l’oblige à conserver, comme les factures, mais il doit vous dire quoi et pourquoi.',
+    bloqueo: 'En Espagne, ce qui doit être conservé par la loi, comme les factures, doit être bloqué pour ne pas servir à d’autres fins.',
+    cliente: 'Si vous êtes encore client, vous devrez d’abord résilier votre compte ou votre contrat.',
+    consejo: 'Écrivez depuis l’adresse e-mail qu’il connaît et ne joignez pas votre pièce d’identité s’il ne la demande pas avec un motif.',
+    modelo: '{x} : modèle officiel',
+    web: '{x} : site officiel',
+  },
+  correccion: {
+    titulo: 'Une erreur sur cette fiche ?',
+    texto: 'Vous pouvez nous écrire, mais nous mettons à jour les fiches avec ce que publie l’organisme concerné, les sites qui suivent les fuites et les médias. Si nous procédons autrement à l’avenir, nous l’indiquerons ici.',
+    entidad: 'Si vous représentez l’organisme, le plus utile est de publier un communiqué : nous le citerons avec les autres sources.',
+    escribir: 'Écrire à ContactDPO',
+    asunto: 'Fiche de {x}',
+  },
 }
 
 export default casos
