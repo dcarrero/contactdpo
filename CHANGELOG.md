@@ -24,6 +24,10 @@ First version of the site, not published yet.
 - Indicative risk level for each breach, based on the most delicate data involved, with the criterion on the page.
   Incidents where the organisation has not said whether personal data is affected carry a notice and no risk level.
   They also advise waiting before sending the breach letter, which is no longer the one selected by default.
+- Status of each case (confirmed, to be confirmed or claimed by the attacker), with a filter and its definition on the page.
+- “Does it make sense to write now?”: three questions on each breach page that suggest waiting, asking or sending a
+  reminder. They run in the browser and nothing is stored.
+- Pages for attacked suppliers, listing the organisations affected through each one and explaining who to write to.
 - A reminder next to the letter and in the footer: check that you are entitled to complain; the site gives no legal
   advice and does not recommend sending anything.
 - Letter generator that runs entirely in the browser: request about a breach, right of access, right to erasure,

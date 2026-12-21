@@ -1,0 +1,27 @@
+---
+import Base from '../../layouts/Base.astro'
+import { idiomas, ruta, rutas, t, idiomaDeParam, paramIdioma } from '../../i18n'
+import { proveedores } from '../../lib/proveedores'
+
+export const getStaticPaths = () => idiomas.map((lang) => ({ params: { lang: paramIdioma(lang), proveedores: rutas[lang].proveedores } }))
+const lang = idiomaDeParam(Astro.params.lang)
+const d = t(lang)
+const p = d.proveedores
+---
+
+<Base titulo={p.titulo} descripcion={p.lema} {lang} pagina="proveedores">
+  <header class="ficha-cabecera">
+    <a class="volver" href={ruta(lang, 'inicio')}><span class="ic ic-atras" aria-hidden="true"></span> {d.ficha.volver}</a>
+    <h1>{p.titulo}</h1>
+    <p class="entradilla">{p.lema}</p>
+  </header>
+  <ul class="proveedores">
+    {proveedores.map((x) => (
+      <li>
+        <a href={ruta(lang, 'proveedores', x.id)}><strong>{x.nombre}</strong></a>
+        <span class="apagado">{d.filtro.empresas}: {d.numero(x.casos.length)}</span>
+        <span class="proveedores-ejemplos">{x.casos.slice(0, 4).map((b) => b.entidad).join(', ')}{x.casos.length > 4 && '…'}</span>
+      </li>
+    ))}
+  </ul>
+</Base>

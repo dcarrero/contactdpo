@@ -1,6 +1,7 @@
 ---
 import { ruta, t, type Idioma } from '../i18n'
 import { anios, cuenta, cuentaEntidades, paginaDe, paginasDe } from '../lib/listado'
+import { ESTADOS } from '../lib/datos'
 import { RIESGOS } from '../lib/riesgo'
 import FilaBrecha from './FilaBrecha.astro'
 import FiltroPais from './FiltroPais.astro'
@@ -38,6 +39,10 @@ const d = t(lang)
       <option value="">{d.filtro.riesgos}</option>
       {RIESGOS.map((r) => <option value={r}>{d.ficha.riesgos[r]}</option>)}
     </select>
+    <select data-situacion aria-label={d.estados.todos} autocomplete="off">
+      <option value="">{d.estados.todos}</option>
+      {ESTADOS.map((e) => <option value={e}>{d.estados[e]}</option>)}
+    </select>
     <label class="listado-dpd"><input type="checkbox" data-dpd autocomplete="off" /> {d.portada.conDpd}</label>
     <button type="button" class="boton-mini" data-limpiar hidden>{d.filtro.limpiar}</button>
   </div>
@@ -52,6 +57,7 @@ const d = t(lang)
     <button type="button" class="boton secundario listado-mas" data-mas hidden>{d.filtro.mas}</button>
   </div>
   <p class="listado-nota">{d.filtro.notaRiesgo} {d.filtro.nota}</p>
+  <p class="listado-nota">{d.estados.nota}</p>
 </div>
 
 <script>

@@ -73,6 +73,17 @@ export const conBonjour = brechas.some((b) => b.fuente === 'bonjourlafuite')
 
 export const conPropias = brechas.some((b) => b.fuente === 'contactdpo')
 
+/**
+ * Situación del caso. Bonjour la fuite distingue lo que anuncia el atacante de lo confirmado por la entidad, la prensa o
+ * una notificación. Si solo lo recoge brechas.es, sin otra fuente que enlazar, no se afirma nada.
+ */
+export type Estado = 'confirmada' | 'pendiente' | 'anunciada'
+export const ESTADOS: Estado[] = ['confirmada', 'pendiente', 'anunciada']
+export const estadoDe = (b: Brecha): Estado | null => {
+  if (b.pendiente) return b.fuente === 'bonjourlafuite' ? 'anunciada' : 'pendiente'
+  return b.fuente === 'brechas.es' && !b.fuentes?.length ? null : 'confirmada'
+}
+
 export const nombresFuente: Record<Brecha['fuente'], { nombre: string; web: string; licencia?: string; avisoLicencia?: string }> = {
   // Fichas escritas por nosotros (pnpm bd fichas).
   contactdpo: { nombre: 'ContactDPO', web: 'https://contactdpo.com/' },

@@ -1,4 +1,5 @@
 import type { DefinicionIdioma } from '../../tipos'
+import casos from './casos'
 import interfaz from './interfaz'
 import legal from './legal'
 import paginas from './paginas'
@@ -19,8 +20,9 @@ const idioma: DefinicionIdioma = {
     criterios: 'kriteriji',
     colaborar: 'piedalies',
     recientes: 'jaunakie',
+    proveedores: 'piegadataji',
   },
-  textos: { ...interfaz, ...paginas },
+  textos: { ...interfaz, ...paginas, ...casos },
   legal,
 }
 

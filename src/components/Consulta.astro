@@ -1,0 +1,42 @@
+---
+import { t, type Idioma } from '../i18n'
+
+interface Props {
+  lang: Idioma
+}
+const { lang } = Astro.props
+const d = t(lang)
+const c = d.consulta
+const preguntas = [
+  ['relacion', c.p1],
+  ['confirmado', c.p2],
+  ['escrito', c.p3],
+] as const
+const carta = (tipo: string) => d.plantillas.find((p) => p.tipo === tipo)!.titulo
+---
+
+{/* Orienta sobre si conviene escribir ya. Todo ocurre en el navegador y no se guarda nada; sin JavaScript no aparece. */}
+<section class="consulta" data-consulta hidden aria-labelledby="consulta-titulo">
+  <h2 id="consulta-titulo">{c.titulo}</h2>
+  <p class="apagado">{c.ayuda}</p>
+  {preguntas.map(([id, texto]) => (
+    <fieldset class="consulta-pregunta">
+      <legend>{texto}</legend>
+      <div class="consulta-opciones">
+        <label><input type="radio" name={`consulta-${id}`} value="si" data-pregunta={id} autocomplete="off" /> {c.si}</label>
+        <label><input type="radio" name={`consulta-${id}`} value="no" data-pregunta={id} autocomplete="off" /> {c.no}</label>
+      </div>
+    </fieldset>
+  ))}
+  <div class="consulta-resultado" role="status">
+    <p data-resultado="inicio">{c.inicio}</p>
+    <p data-resultado="ajeno" hidden>{c.ajeno}</p>
+    <p data-resultado="espera" hidden>{d.ficha.esperar}</p>
+    <p data-resultado="puedes" hidden>{c.puedes} <a href="#generador-titulo" data-carta="brecha">{carta('brecha')}</a></p>
+    <p data-resultado="escrito" hidden>{c.escrito} <a href="#generador-titulo" data-carta="recordatorio">{carta('recordatorio')}</a></p>
+  </div>
+</section>
+
+<script>
+  import '../scripts/consulta'
+</script>

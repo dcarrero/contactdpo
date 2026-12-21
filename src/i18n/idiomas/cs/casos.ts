@@ -1,0 +1,36 @@
+import type { Casos } from '../es/casos'
+
+const casos: Casos = {
+  proveedores: {
+    titulo: 'Napadení dodavatelé',
+    lema: 'Někdy útok nemíří na firmu, kterou znáte, ale na jinou, která pro ni pracuje.',
+    de: 'Zasažené subjekty: {x}',
+    texto: 'Pokud jste měli co do činění s některým z těchto subjektů, vaše údaje mohly uniknout ze systémů dodavatele {x}, i když vám jeho název nic neříká. Může jít o více než jeden útok.',
+    quien: 'Komu napsat? Obvykle subjektu, se kterým jste jednali: službu si objednal on a on by vám měl odpovědět.',
+    ficha: 'Stránka: {x}',
+    otros: 'Další dodavatelé',
+  },
+  estados: {
+    estado: 'Stav',
+    confirmada: 'Potvrzeno',
+    pendiente: 'Nepotvrzeno',
+    anunciada: 'Oznámeno útočníkem',
+    todos: 'Všechny stavy',
+    nota: '„Potvrzeno“ znamená, že o tom informuje subjekt, úřad, tisk nebo původní registr. „Oznámeno útočníkem“ znamená, že to subjekt nepotvrdil.',
+  },
+  consulta: {
+    titulo: 'Má smysl psát už teď?',
+    ayuda: 'Tři otázky pro lepší orientaci. Vaše odpovědi neukládáme.',
+    p1: 'Jste nebo jste byli zákazníkem, uživatelem či zaměstnancem tohoto subjektu?',
+    p2: 'Informoval vás nebo potvrdil, kterých údajů se únik týká?',
+    p3: 'Už jste mu napsali?',
+    si: 'Ano',
+    no: 'Ne',
+    inicio: 'Odpovězte a navrhneme další krok. Rozhodnutí je na vás.',
+    ajeno: 'Pokud jste se subjektem nikdy neměli nic společného, možná se vás to netýká. Pokud jste dostali oznámení, nejprve ověřte, že je pravé.',
+    puedes: 'Můžete se zeptat, zda se vás únik týká a kterých údajů. Před odesláním si dopis pečlivě přečtěte.',
+    escrito: 'Pokud uplynul měsíc bez odpovědi, můžete poslat připomínku nebo se obrátit na úřad pro ochranu údajů.',
+  },
+}
+
+export default casos

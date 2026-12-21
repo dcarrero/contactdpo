@@ -20,7 +20,7 @@ const et: Interfaz = {
   pie: {
     lema: 'Tasuta, registreerimata ja ilma sinu kirjutatut salvestamata.',
     fuentes: 'Rikkumiste allikad',
-    aviso: 'Enne kaebuse saatmist veenduge, et saate seda oma juhtumi puhul esitada. See veebisait ei anna õigusnõu ega soovita midagi saata: see pakub vaid välja, mida võiksite teha, kui see teid puudutab.',
+    aviso: 'Enne kaebuse saatmist veendu, et saad seda oma juhtumi puhul esitada. See veebisait ei anna õigusnõu ega soovita midagi saata: see pakub vaid välja, mida võiksid teha, kui see sind puudutab.',
   },
 
   portada: {
@@ -68,7 +68,7 @@ const et: Interfaz = {
     dpdDerechos: 'E-post õiguste kasutamiseks',
     dpdPostal: 'Ainult posti teel',
     pendiente: 'Ulatus selgitamata: organisatsioon ei ole veel täpsustanud, milliseid andmeid rikkumine puudutas.',
-    esperar: 'Praegu ei ole mõtet rikkumise kohta kirja saata: organisatsioon ei pruugi veel teada, kas see puudutab teid. Oodake, kuni ta selle välja selgitab või teid teavitab.',
+    esperar: 'Praegu ei ole mõtet rikkumise kohta kirja saata: organisatsioon ei pruugi veel teada, kas see puudutab sind. Oota, kuni ta selle välja selgitab või sind teavitab.',
     noVerificada: 'Have I Been Pwned ei ole saanud seda rikkumist kinnitada.',
     quePaso: 'Mis juhtus',
     datos: 'Mõjutatud andmed',

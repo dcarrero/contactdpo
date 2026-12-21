@@ -44,6 +44,7 @@ const pais = paisInicial(lang)
       <a href={ruta(lang, 'escribir')}>{d.portada.noEsta}</a>
     </div>
     <Listado {lang} {pais} n={1} />
+    <p><a href={ruta(lang, 'proveedores')}>{d.proveedores.titulo} →</a> <span class="apagado">{d.proveedores.lema}</span></p>
   </section>
 </Base>
 

@@ -1,0 +1,32 @@
+---
+import Base from '../../../layouts/Base.astro'
+import FilaBrecha from '../../../components/FilaBrecha.astro'
+import { idiomas, ruta, rutas, t, idiomaDeParam, paramIdioma } from '../../../i18n'
+import { proveedores, type Proveedor } from '../../../lib/proveedores'
+
+export const getStaticPaths = () =>
+  idiomas.flatMap((lang) =>
+    proveedores.map((x) => ({ params: { lang: paramIdioma(lang), proveedores: rutas[lang].proveedores, proveedor: x.id }, props: { x } })),
+  )
+const { x } = Astro.props as { x: Proveedor }
+const lang = idiomaDeParam(Astro.params.lang)
+const d = t(lang)
+const p = d.proveedores
+const con = (texto: string) => texto.replaceAll('{x}', x.nombre)
+---
+
+<Base titulo={con(p.de)} descripcion={con(p.texto)} {lang} pagina="proveedores" id={x.id}>
+  <header class="ficha-cabecera">
+    <a class="volver" href={ruta(lang, 'proveedores')}><span class="ic ic-atras" aria-hidden="true"></span> {p.titulo}</a>
+    <h1>{con(p.de)}</h1>
+    <p class="entradilla">{con(p.texto)}</p>
+    <p class="aviso-pendiente">{p.quien}</p>
+    {x.ficha && <p><a href={ruta(lang, 'brecha', x.ficha)}>{con(p.ficha)}</a></p>}
+  </header>
+  <h2>{d.filtro.empresas} ({d.numero(x.casos.length)})</h2>
+  <ul class="filas">{x.casos.map((b) => <FilaBrecha {b} {lang} />)}</ul>
+  <h2>{p.otros}</h2>
+  <ul class="chips">
+    {proveedores.filter((o) => o.id !== x.id).map((o) => <li><a href={ruta(lang, 'proveedores', o.id)}>{o.nombre}</a></li>)}
+  </ul>
+</Base>

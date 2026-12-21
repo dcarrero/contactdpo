@@ -23,7 +23,7 @@ const lv: Interfaz = {
   pie: {
     lema: 'Bez maksas, bez reģistrācijas un nekas no ierakstītā netiek saglabāts.',
     fuentes: 'Pārkāpumu avoti',
-    aviso: 'Pirms sūdzības nosūtīšanas pārliecinieties, ka savā gadījumā varat to iesniegt. Šī vietne nesniedz juridiskas konsultācijas un neiesaka neko sūtīt: tā tikai norāda, ko jūs varētu darīt, ja tas attiecas uz jums.',
+    aviso: 'Pirms sūdzības nosūtīšanas pārliecinies, ka savā gadījumā vari to iesniegt. Šī vietne nesniedz juridiskas konsultācijas un neiesaka neko sūtīt: tā tikai norāda, ko tu varētu darīt, ja tas attiecas uz tevi.',
   },
 
   portada: {
@@ -71,7 +71,7 @@ const lv: Interfaz = {
     dpdDerechos: 'E-pasts tiesību īstenošanai',
     dpdPostal: 'Tikai pa pastu',
     pendiente: 'Apjoms nav zināms: organizācija vēl nav precizējusi, kuri dati ir skarti.',
-    esperar: 'Pagaidām nav jēgas sūtīt vēstuli par pārkāpumu: organizācija, iespējams, vēl nezina, vai tas skar jūs. Pagaidiet, līdz tā to precizē vai jums paziņo.',
+    esperar: 'Pagaidām nav jēgas sūtīt vēstuli par pārkāpumu: organizācija, iespējams, vēl nezina, vai tas skar tevi. Pagaidi, līdz tā to precizē vai tev paziņo.',
     noVerificada: 'Have I Been Pwned nav varējis apstiprināt šo pārkāpumu.',
     quePaso: 'Kas notika',
     datos: 'Skartie dati',

@@ -1,10 +1,11 @@
+import type { Casos } from './idiomas/es/casos'
 import type { Interfaz } from './idiomas/es/interfaz'
 import type { Paginas } from './idiomas/es/paginas'
 
 /** Todos los textos de un idioma. El castellano es la referencia: los demás deben tener las mismas claves. */
-export type Textos = Interfaz & Paginas
+export type Textos = Interfaz & Paginas & Casos
 
-export type Seccion = 'escribir' | 'como' | 'privacidad' | 'brecha' | 'manifiesto' | 'criterios' | 'colaborar' | 'recientes'
+export type Seccion = 'escribir' | 'como' | 'privacidad' | 'brecha' | 'manifiesto' | 'criterios' | 'colaborar' | 'recientes' | 'proveedores'
 export type Pagina = 'inicio' | Seccion
 
 export interface Legal {

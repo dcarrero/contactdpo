@@ -17,6 +17,7 @@ Each language is a folder, `src/i18n/idiomas/<ISO 639-1 code>/`, with five files
 | `index.ts` | Translation status, country suggested as residence and page paths. |
 | `plantillas.ts` | The five letters: breach, access, erasure, reminder and complaint to the authority. |
 | `interfaz.ts` | Menus, home page, breach pages and form. |
+| `casos.ts` | Status of each case, attacked suppliers and the “Does it make sense to write now?” questions. Keep `{x}`: it is the supplier’s name. |
 | `paginas.ts` | Long texts: “How it works”, privacy, manifesto, criteria, contribute and footer. |
 | `legal.ts` | Changes for organisations in the United Kingdom and legal sentences added to the letters. |
 

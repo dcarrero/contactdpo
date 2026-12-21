@@ -21,7 +21,7 @@ const nl: Interfaz = {
   pie: {
     lema: 'Gratis, zonder account en zonder op te slaan wat je typt.',
     fuentes: 'Bronnen van de datalekken',
-    aviso: 'Ga voordat u een klacht verstuurt goed na of u dat in uw geval kunt doen. Deze website geeft geen juridisch advies en raadt geen verzending aan: ze laat alleen zien wat u zou kunnen doen als het op u van toepassing is.',
+    aviso: 'Ga voordat je een klacht verstuurt goed na of je dat in jouw geval kunt doen. Deze website geeft geen juridisch advies en raadt geen verzending aan: ze laat alleen zien wat je zou kunnen doen als het op jou van toepassing is.',
   },
 
   portada: {
@@ -69,7 +69,7 @@ const nl: Interfaz = {
     dpdDerechos: 'E-mailadres voor privacyverzoeken',
     dpdPostal: 'Alleen per post',
     pendiente: 'Omvang nog onduidelijk: de organisatie heeft nog niet laten weten welke gegevens zijn getroffen.',
-    esperar: 'Het heeft nu nog geen zin om de brief over het datalek te versturen: de organisatie weet mogelijk zelf nog niet of het u betreft. Wacht tot zij dat duidelijk maakt of u informeert.',
+    esperar: 'Het heeft nu nog geen zin om de brief over het datalek te versturen: de organisatie weet mogelijk zelf nog niet of het jou betreft. Wacht tot zij dat duidelijk maakt of je informeert.',
     noVerificada: 'Have I Been Pwned heeft dit datalek niet kunnen verifiëren.',
     quePaso: 'Wat er is gebeurd',
     datos: 'Welke gegevens zijn getroffen',

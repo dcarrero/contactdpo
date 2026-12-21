@@ -2,7 +2,7 @@
 // a partir de /datos/listado.json. Nada de lo que se elige se envía a ningún sitio.
 import { cargarIdioma } from '../i18n/cliente'
 
-type Fila = [id: string, entidad: string, fecha: string, fuente: string, dpd: number, pais: string, resumen: string, idioma: string, riesgo: string]
+type Fila = [id: string, entidad: string, fecha: string, fuente: string, dpd: number, pais: string, resumen: string, idioma: string, riesgo: string, estado: '' | 'confirmada' | 'pendiente' | 'anunciada']
 const TANDA = 20
 const NIVELES = ['muy-alto', 'alto', 'medio', 'bajo']
 
@@ -15,6 +15,7 @@ function iniciar(caja: HTMLElement) {
   const botones = [...caja.querySelectorAll<HTMLButtonElement>('[data-vista]')]
   const anio = uno<HTMLSelectElement>('[data-anio]')
   const riesgo = uno<HTMLSelectElement>('[data-riesgo]')
+  const situacion = uno<HTMLSelectElement>('[data-situacion]')
   const dpd = uno<HTMLInputElement>('[data-dpd]')
   const estatico = uno('[data-estatico]')
   const dinamico = uno('[data-dinamico]')
@@ -51,14 +52,16 @@ function iniciar(caja: HTMLElement) {
     if (conDpd) e.append(span('etiqueta etiqueta-dpd', d.portada.conDpd))
     return e
   }
-  const filaBrecha = ([id, entidad, fecha, fuente, conDpd, , resumen, lang, nivel]: Fila) => {
+  const filaBrecha = ([id, entidad, fecha, fuente, conDpd, , resumen, lang, nivel, estado]: Fila) => {
     const li = document.createElement('li')
     const a = document.createElement('a')
     a.className = 'fila'
     a.href = `${rutaBrecha}${id}/`
     const texto = span('fila-resumen', resumen)
     texto.lang = lang
-    a.append(fechaCon(fecha, fuente), span('fila-entidad', entidad), texto, etiquetas(nivel, !!conDpd), span('ic ic-flecha'))
+    const nombre = span('fila-entidad', entidad)
+    if (estado && estado !== 'confirmada') nombre.append(' ', Object.assign(document.createElement('small'), { className: `estado estado-${estado}`, textContent: d.estados[estado] }))
+    a.append(fechaCon(fecha, fuente), nombre, texto, etiquetas(nivel, !!conDpd), span('ic ic-flecha'))
     li.append(a)
     return li
   }
@@ -85,7 +88,7 @@ function iniciar(caja: HTMLElement) {
   }
 
   async function pintar() {
-    const partida = vista === 'brechas' && pais === inicial && !anio.value && !riesgo.value && !dpd.checked
+    const partida = vista === 'brechas' && pais === inicial && !anio.value && !riesgo.value && !situacion.value && !dpd.checked
     if (!datos) {
       if (partida) return
       const [definicion, respuesta] = await Promise.all([cargarIdioma(idioma), fetch('/datos/listado.json')])
@@ -93,14 +96,14 @@ function iniciar(caja: HTMLElement) {
       d = definicion.textos
       datos = await respuesta.json()
     }
-    const filas = datos!.filter((f) => (!pais || f[5] === pais) && (!anio.value || f[2].startsWith(anio.value)) && (!riesgo.value || f[8] === riesgo.value) && (!dpd.checked || f[4]))
+    const filas = datos!.filter((f) => (!pais || f[5] === pais) && (!anio.value || f[2].startsWith(anio.value)) && (!riesgo.value || f[8] === riesgo.value) && (!situacion.value || f[9] === situacion.value) && (!dpd.checked || f[4]))
     const empresas = new Map<string, Fila[]>()
     for (const f of filas) empresas.set(clave(f[1]), [...(empresas.get(clave(f[1])) ?? []), f])
     uno('[data-cuenta=brechas]').textContent = d.numero(filas.length)
     uno('[data-cuenta=empresas]').textContent = d.numero(empresas.size)
     for (const b of botones) b.setAttribute('aria-pressed', String(b.dataset.vista === vista))
 
-    const activos = [anio.value, riesgo.value, dpd.checked].filter(Boolean).length
+    const activos = [anio.value, riesgo.value, situacion.value, dpd.checked].filter(Boolean).length
     uno('[data-activos]').textContent = String(activos)
     uno('[data-activos]').hidden = uno('[data-limpiar]').hidden = !activos
     estatico.hidden = !partida
@@ -129,6 +132,7 @@ function iniciar(caja: HTMLElement) {
   }
   anio.addEventListener('change', cambiar)
   riesgo.addEventListener('change', cambiar)
+  situacion.addEventListener('change', cambiar)
   dpd.addEventListener('change', cambiar)
   const abrir = uno<HTMLButtonElement>('[data-abrir]')
   abrir.addEventListener('click', () => {
@@ -137,7 +141,7 @@ function iniciar(caja: HTMLElement) {
     abrir.setAttribute('aria-expanded', String(!panel.hidden))
   })
   uno('[data-limpiar]').addEventListener('click', () => {
-    anio.value = riesgo.value = ''
+    anio.value = riesgo.value = situacion.value = ''
     dpd.checked = false
     anio.focus()
     cambiar()

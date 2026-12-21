@@ -1,0 +1,36 @@
+import type { Casos } from '../es/casos'
+
+const casos: Casos = {
+  proveedores: {
+    titulo: 'Fornituri attakkati',
+    lema: 'Xi drabi l-attakk ma jkunx fuq il-kumpanija li taf, iżda fuq oħra li taħdem għaliha.',
+    de: 'Entitajiet milquta permezz ta’ {x}',
+    texto: 'Jekk kellek x’taqsam ma’ xi waħda minn dawn l-entitajiet, id-data tiegħek setgħet ħarġet mis-sistemi ta’ {x}, anki jekk dan l-isem ma jfissirlek xejn. Jista’ jkun hemm aktar minn attakk wieħed.',
+    quien: 'Lil min tikteb? Normalment lill-entità li kellek x’taqsam magħha: hija li qabbdet is-servizz u hija li għandha twieġbek.',
+    ficha: 'Paġna dwar {x}',
+    otros: 'Fornituri oħra',
+  },
+  estados: {
+    estado: 'Stat',
+    confirmada: 'Ikkonfermat',
+    pendiente: 'Għad irid jiġi kkonfermat',
+    anunciada: 'Imħabbar mill-attakkant',
+    todos: 'L-istati kollha',
+    nota: '“Ikkonfermat” ifisser li ssemmih l-entità, awtorità, l-istampa jew ir-reġistru oriġinali. “Imħabbar mill-attakkant” ifisser li l-entità ma kkonfermatux.',
+  },
+  consulta: {
+    titulo: 'Jagħmel sens li tikteb minn issa?',
+    ayuda: 'Tliet mistoqsijiet biex jiggwidawk. Ma naħżnux ir-risposti tiegħek.',
+    p1: 'Int jew kont klijent, utent jew impjegat ta’ din l-entità?',
+    p2: 'Avżatek jew ikkonfermat liema data ntlaqtet?',
+    p3: 'Diġà ktibtilha?',
+    si: 'Iva',
+    no: 'Le',
+    inicio: 'Wieġeb u nissuġġerulek il-pass li jmiss. Id-deċiżjoni hija tiegħek.',
+    ajeno: 'Jekk qatt ma kellek x’taqsam mal-entità, forsi ma ntlaqattx. Jekk irċevejt avviż, l-ewwel iċċekkja li hu ġenwin.',
+    puedes: 'Tista’ tistaqsiha jekk intlaqattx u b’liema data. Aqra sew l-ittra qabel tibgħatha.',
+    escrito: 'Jekk għadda xahar mingħajr risposta, tista’ tibgħat tfakkira jew tmur għand l-awtorità tal-protezzjoni tad-data.',
+  },
+}
+
+export default casos
