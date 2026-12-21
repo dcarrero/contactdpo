@@ -98,12 +98,13 @@ const enlaces = (['escribir', 'avisar', 'como', 'privacidad'] as const).map((p) 
     <a class="saltar" href="#contenido">{d.saltar}</a>
     <header class="cabecera">
       <div class="envoltura cabecera-fila">
-        <a class="marca" href={ruta(lang, 'inicio')} aria-label={`${sitio.marca}, ${d.inicio}`}>
+        <a class="marca" href={ruta(lang, 'inicio')} aria-label={`${sitio.marca} beta, ${d.inicio}`}>
           <img src="/icono.svg" alt="" width="28" height="28" />
           <span>{sitio.marca}</span>
-          <small class="marca-descriptor">{d.descriptor}</small>
+          {/* Mientras la web esté en pruebas. */}
+          <span class="marca-beta">beta</span>
         </a>
-        <nav aria-label={sitio.marca}>
+        <nav class="menu-principal" aria-label={sitio.marca}>
           <ul>
             {enlaces.map((e) => (
               <li>
@@ -115,6 +116,23 @@ const enlaces = (['escribir', 'avisar', 'como', 'privacidad'] as const).map((p) 
             ))}
           </ul>
         </nav>
+        {/* En el móvil, los mismos enlaces caben en un menú plegable. Es un <details>: funciona sin JavaScript. */}
+        <details class="menu-movil" data-menu>
+          <summary>
+            <span class="ic ic-hamburguesa" aria-hidden="true"></span>
+            <span class="menu-texto">{d.nav.menu}</span>
+          </summary>
+          <ul>
+            {enlaces.map((e) => (
+              <li>
+                <a href={e.href} aria-current={e.actual ? 'page' : undefined}>
+                  <span class={`ic ic-${e.icono}`} aria-hidden="true"></span>
+                  {e.texto}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </details>
         <details class="idiomas" data-menu data-menu-idiomas>
           <summary aria-label={`${d.idioma}: ${d.nombre}`}>
             <span class="ic ic-globo" aria-hidden="true"></span>

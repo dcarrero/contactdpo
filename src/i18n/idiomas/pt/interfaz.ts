@@ -17,7 +17,7 @@ const pt: Interfaz = {
   saltar: 'Saltar para o conteúdo',
   inicio: 'início',
   idioma: 'Idioma',
-  nav: { escribir: 'Escrever a um EPD', como: 'Como funciona', avisar: 'Onde comunicar', privacidad: 'Privacidade' },
+  nav: { menu: 'Menu', escribir: 'Escrever a um EPD', como: 'Como funciona', avisar: 'Onde comunicar', privacidad: 'Privacidade' },
   pie: {
     lema: 'Gratuito, sem registo e sem guardar o que escreve.',
     fuentes: 'Fontes das violações de dados',

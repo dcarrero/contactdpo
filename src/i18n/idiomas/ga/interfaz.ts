@@ -17,7 +17,7 @@ const ga: Interfaz = {
   saltar: 'Téigh chuig an ábhar',
   inicio: 'baile',
   idioma: 'Teanga',
-  nav: { escribir: 'Scríobh chuig OCS', como: 'Conas a oibríonn sé', avisar: 'Cá háit le tuairisciú', privacidad: 'Príobháideachas' },
+  nav: { menu: 'Roghchlár', escribir: 'Scríobh chuig OCS', como: 'Conas a oibríonn sé', avisar: 'Cá háit le tuairisciú', privacidad: 'Príobháideachas' },
   pie: {
     lema: 'Saor in aisce, gan chlárú, agus ní stóráiltear an méid a scríobhann tú.',
     fuentes: 'Foinsí na sáruithe',

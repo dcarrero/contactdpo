@@ -16,7 +16,7 @@ const hu: Interfaz = {
   saltar: 'Ugrás a tartalomra',
   inicio: 'kezdőlap',
   idioma: 'Nyelv',
-  nav: { escribir: 'Írjon egy DPO-nak', como: 'Hogyan működik?', avisar: 'Hol jelentse', privacidad: 'Adatvédelem' },
+  nav: { menu: 'Menü', escribir: 'Írjon egy DPO-nak', como: 'Hogyan működik?', avisar: 'Hol jelentse', privacidad: 'Adatvédelem' },
   pie: {
     lema: 'Ingyenes, regisztráció nélkül, és nem tároljuk, amit beír.',
     fuentes: 'Az incidensek forrásai',

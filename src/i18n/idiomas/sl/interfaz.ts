@@ -20,7 +20,7 @@ const sl: Interfaz = {
   saltar: 'Skoči na vsebino',
   inicio: 'domov',
   idioma: 'Jezik',
-  nav: { escribir: 'Pišite DPO', como: 'Kako deluje', avisar: 'Kam prijaviti', privacidad: 'Zasebnost' },
+  nav: { menu: 'Meni', escribir: 'Pišite DPO', como: 'Kako deluje', avisar: 'Kam prijaviti', privacidad: 'Zasebnost' },
   pie: {
     lema: 'Brezplačno, brez registracije in brez shranjevanja tega, kar napišete.',
     fuentes: 'Viri o kršitvah',

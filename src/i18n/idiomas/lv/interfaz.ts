@@ -19,7 +19,7 @@ const lv: Interfaz = {
   saltar: 'Pāriet uz saturu',
   inicio: 'sākums',
   idioma: 'Valoda',
-  nav: { escribir: 'Rakstīt datu aizsardzības speciālistam', como: 'Kā tas darbojas', avisar: 'Kur ziņot', privacidad: 'Privātums' },
+  nav: { menu: 'Izvēlne', escribir: 'Rakstīt datu aizsardzības speciālistam', como: 'Kā tas darbojas', avisar: 'Kur ziņot', privacidad: 'Privātums' },
   pie: {
     lema: 'Bez maksas, bez reģistrācijas un nekas no ierakstītā netiek saglabāts.',
     fuentes: 'Pārkāpumu avoti',

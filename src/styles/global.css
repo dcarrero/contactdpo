@@ -316,7 +316,14 @@ mark { background: #fff1b8; color: inherit; border-radius: 3px; padding: 0 0.15e
 }
 
 /* Selector de idioma (desplegable) y portada neutra */
-.idiomas { position: relative; }
+.idiomas, .menu-movil { position: relative; }
+.menu-movil { display: none; }
+.menu-movil summary { display: inline-flex; align-items: center; justify-content: center; gap: 0.4rem; min-height: 44px; min-width: 44px; padding: 0 0.6rem; border: 1px solid var(--linea); border-radius: 8px; cursor: pointer; list-style: none; font-size: 0.9rem; font-weight: 600; color: #3b3d44; }
+.menu-movil summary::-webkit-details-marker { display: none; }
+.menu-movil[open] summary { background: var(--fondo-suave); }
+.cabecera .menu-movil ul { position: absolute; right: 0; top: calc(100% + 0.4rem); z-index: 20; display: block; width: min(18rem, calc(100vw - 2rem)); margin: 0; padding: 0.35rem; list-style: none; background: #fff; border: 1px solid var(--linea); border-radius: 12px; box-shadow: var(--sombra); }
+.cabecera .menu-movil a { display: flex; align-items: center; gap: 0.6rem; min-height: 48px; padding: 0 0.75rem; border-radius: 8px; color: var(--tinta); text-decoration: none; font-size: 1rem; }
+.cabecera .menu-movil a[aria-current='page'] { background: var(--acento-fondo); color: var(--acento); font-weight: 600; }
 .idiomas summary { display: inline-flex; align-items: center; gap: 0.35rem; min-height: 44px; padding: 0 0.6rem; border: 1px solid var(--linea); border-radius: 8px; cursor: pointer; list-style: none; font-size: 0.85rem; font-weight: 600; letter-spacing: 0.03em; color: #3b3d44; }
 .idiomas summary::-webkit-details-marker { display: none; }
 .idiomas summary:hover { background: var(--fondo-suave); }
@@ -404,6 +411,7 @@ mark { background: #fff1b8; color: inherit; border-radius: 3px; padding: 0 0.15e
 .ic-flecha { --i: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12h14M13 6l6 6-6 6'/%3E%3C/svg%3E"); }
 .ic-atras { --i: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M19 12H5M11 6l-6 6 6 6'/%3E%3C/svg%3E"); }
 .ic-sobre { --i: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linejoin='round'%3E%3Crect x='3' y='5' width='18' height='14' rx='2'/%3E%3Cpath d='m3 7 9 6 9-6'/%3E%3C/svg%3E"); }
+.ic-hamburguesa { --i: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round'%3E%3Cpath d='M4 7h16M4 12h16M4 17h16'/%3E%3C/svg%3E"); }
 .ic-campana { --i: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9a6 6 0 0 1 12 0c0 5 2 7 2 7H4s2-2 2-7M10 20a2 2 0 0 0 4 0'/%3E%3C/svg%3E"); }
 .ic-candado { --i: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linejoin='round'%3E%3Crect x='5' y='11' width='14' height='10' rx='2'/%3E%3Cpath d='M8 11V8a4 4 0 0 1 8 0v3'/%3E%3C/svg%3E"); }
 .ic-ayuda { --i: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round'%3E%3Ccircle cx='12' cy='12' r='9'/%3E%3Cpath d='M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.6V14M12 17.5v.01'/%3E%3C/svg%3E"); }
@@ -415,13 +423,16 @@ mark { background: #fff1b8; color: inherit; border-radius: 3px; padding: 0 0.15e
 .ic-calendario { --i: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='3' y='5' width='18' height='16' rx='2'/%3E%3Cpath d='M3 10h18M8 3v4M16 3v4'/%3E%3C/svg%3E"); }
 
 /* Cabecera con cuatro enlaces: sin descriptor cuando falta sitio y, en tableta, el menú en su propia fila. */
-@media (max-width: 96rem) { .marca-descriptor { display: none; } }
 @media (max-width: 64rem) {
   .cabecera nav .ic { display: none; }
   .cabecera nav a { padding: 0 0.5rem; }
   .cabecera-fila > nav { order: 3; width: 100%; margin-left: 0; }
   .cabecera-fila > .idiomas { margin-left: auto; }
 }
+
+/* El botón del menú es solo el icono; el nombre queda para lectores de pantalla. En móviles muy estrechos, el idioma va sin flecha. */
+.menu-texto { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+@media (max-width: 22.5rem) { .cabecera .idiomas .ic-chevron { display: none; } }
 
 /* Móvil */
 @media (max-width: 40rem) {
@@ -441,9 +452,13 @@ mark { background: #fff1b8; color: inherit; border-radius: 3px; padding: 0 0.15e
   .pasos-numero { grid-row: span 2; margin: 0; }
   .pasos h3 { margin: 0.2rem 0 0.15rem; }
   .cabecera-fila { min-height: 0; gap: 0.25rem; }
-  .cabecera nav { width: 100%; order: 2; margin-left: 0; }
-  .cabecera .idiomas { order: 1; }
-  .cabecera nav ul { flex-wrap: wrap; }
+  .cabecera-fila { flex-wrap: nowrap; }
+  .cabecera .menu-principal { display: none; }
+  .cabecera .menu-movil { display: block; margin-left: auto; }
+  .cabecera-fila { position: relative; }
+  .cabecera .menu-movil { position: static; }
+  .cabecera .menu-movil ul { left: 0; right: 0; width: auto; top: calc(100% + 0.1rem); }
+  .cabecera-fila > .idiomas { margin-left: 0; }
   .buscador .ayuda { text-align: left; }
 }
 
@@ -510,8 +525,7 @@ mark { background: #fff1b8; color: inherit; border-radius: 3px; padding: 0 0.15e
 /* Con muchos idiomas, el menú se desplaza */
 .cabecera .idiomas ul { max-height: min(70vh, 30rem); overflow-y: auto; }
 
-.marca-descriptor { font-weight: 500; font-size: 0.82rem; color: var(--apagado); padding-left: 0.6rem; border-left: 1px solid var(--linea); letter-spacing: 0; }
-@media (max-width: 720px) { .marca-descriptor { display: none; } }
+.marca-beta { align-self: center; padding: 0.1rem 0.4rem; border-radius: 999px; background: var(--acento-fondo); color: var(--acento); font-size: 0.68rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; line-height: 1.4; }
 .elegir-idioma h1 { font-family: var(--serif); font-size: clamp(2rem, 5vw, 2.8rem); margin: -1rem 0 0; letter-spacing: -0.02em; }
 
 /* Las anclas no quedan bajo la cabecera fija */
