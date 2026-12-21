@@ -133,7 +133,9 @@ const da: Interfaz = {
     copiarAsunto: 'Kopiér emnet',
     copiarMensaje: 'Kopiér beskeden',
     copiado: 'Kopieret',
-    largo: 'Beskeden er lang, og nogle e-mailprogrammer afkorter den. Hvis det sker, så brug »Kopiér beskeden«.',
+    largo: 'Beskeden er for lang til dit e-mailprogram. Vi kopierer teksten, når du åbner det: Indsæt den i selve e-mailen.',
+    sinCorreo: 'Åbner din e-mail ikke, eller er teksten afkortet? Kopiér modtageren, emnet og beskeden, og indsæt dem i en ny e-mail.',
+    sinJs: 'Søgningen og formularen kræver JavaScript, fordi brevet udarbejdes i din browser.',
     falta: (cosas: string[]) => `Mangler: ${cosas.join(', ').replace(/, ([^,]*)$/, ' og $1')}.`,
     faltas: {
       entidad: 'organisationens navn',

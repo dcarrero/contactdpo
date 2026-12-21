@@ -40,7 +40,7 @@ if (form) {
       .filter(({ texto }) => texto.includes(n))
       .sort((a, b) => Number(b.texto.startsWith(n)) - Number(a.texto.startsWith(n)))
       .slice(0, 20)
-    general.href = `${rutaEscribir}?entidad=${encodeURIComponent(q.trim())}`
+    general.href = `${rutaEscribir}#entidad=${encodeURIComponent(q.trim())}`
     vacio.hidden = coincidencias.length > 0
     lista.hidden = coincidencias.length === 0
     estado.textContent = d.portada.resultados(coincidencias.length)
@@ -50,7 +50,7 @@ if (form) {
       const a = document.createElement('a')
       a.className = 'fila'
       // Las entidades del ICO no tienen ficha: se abren en «escribir» con sus notificaciones.
-      a.href = fuente === 'ico' ? `${rutaEscribir}?ico=${encodeURIComponent(id)}&entidad=${encodeURIComponent(nombre)}` : `${rutaBrecha}${id}/`
+      a.href = fuente === 'ico' ? `${rutaEscribir}#ico=${encodeURIComponent(id)}&entidad=${encodeURIComponent(nombre)}` : `${rutaBrecha}${id}/`
       const etiquetas = span('fila-etiquetas')
       etiquetas.append(span('etiqueta', nombres[fuente] ?? fuente))
       if (conDpd) etiquetas.append(span('etiqueta etiqueta-dpd', d.portada.conDpd))

@@ -10,7 +10,7 @@ Web gratuita para pedir explicaciones al Delegado de Protección de Datos (DPD) 
 
 ## Idiomas
 
-Las 24 lenguas oficiales de la UE, cada una con sus rutas (`/es/`, `/en/`, `/pt/`…). Cada idioma es una carpeta en `src/i18n/idiomas/<código>/` que se registra sola; en el navegador solo se descarga el idioma que se usa. Los textos de las brechas se muestran en el idioma de la fuente, sin traducir, indicando cuál es. La portada `/` deja elegir idioma.
+Las 24 lenguas oficiales de la UE, cada una con sus rutas (el inglés en la raíz; el resto en `/es/`, `/pt/`…). Cada idioma es una carpeta en `src/i18n/idiomas/<código>/` que se registra sola; en el navegador solo se descarga el idioma que se usa. Los textos de las brechas se muestran en el idioma de la fuente, sin traducir, indicando cuál es. La portada `/` deja elegir idioma.
 
 Salvo el castellano, los idiomas están traducidos con IA y muestran un aviso hasta que los revise una persona nativa. Cómo traducir, revisar o añadir un idioma: [TRADUCIR.md](TRADUCIR.md). `pnpm idiomas` comprueba que cada idioma está completo y que sus reglas legales encajan con sus plantillas.
 
@@ -57,7 +57,7 @@ Los artículos citados conservan su número en el UK GDPR. Pendiente de revisió
 
 ## Desarrollo
 
-Con Node 26 y pnpm:
+Con Node 22.12 o posterior y pnpm:
 
 ```bash
 pnpm install

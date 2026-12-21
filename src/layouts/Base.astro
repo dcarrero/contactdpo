@@ -71,13 +71,16 @@ const enlaces = (['escribir', 'como', 'privacidad'] as const).map((p) => ({
     <meta name="color-scheme" content="light" />
     <title>{titulo}</title>
     <meta name="description" content={descripcion} />
-    <link rel="canonical" href={canonica} />
+    {indexar && <link rel="canonical" href={canonica} />}
     {indexar && idiomas.map((l) => <link rel="alternate" hreflang={l} href={new URL(ruta(l, pagina, id), Astro.site)} />)}
     {indexar && <link rel="alternate" hreflang="x-default" href={new URL(ruta('en', pagina, id), Astro.site)} />}
     <link rel="icon" href="/icono.svg" type="image/svg+xml" />
     {!indexar && <meta name="robots" content="noindex" />}
     <meta name="referrer" content="no-referrer" />
     <meta property="og:title" content={titulo} />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content={canonica} />
+    <meta name="twitter:card" content="summary" />
     <meta property="og:site_name" content={sitio.marca} />
     <meta property="og:description" content={descripcion} />
     <meta property="og:locale" content={d.locale.replace('-', '_')} />

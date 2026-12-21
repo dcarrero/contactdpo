@@ -130,11 +130,10 @@ const paginas = {
       {
         id: 'codigo',
         h2: 'Código fuente',
-        parrafos: [
-          'La web es de código abierto con licencia MIT. Mientras el repositorio no sea público, puedes escribir al autor desde su web.',
-        ],
+        parrafos: ['La web es de código abierto con licencia MIT.'],
       },
     ],
+    acceso: 'El repositorio aún es privado. Si quieres colaborar, escribe al autor con tu usuario de GitHub y te damos acceso.',
     contacto: 'Escribir al autor',
     repositorio: 'Ver el repositorio',
   },

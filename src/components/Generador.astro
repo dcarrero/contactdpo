@@ -1,8 +1,6 @@
 ---
-import { autoridades } from '../data/autoridades'
-import { definiciones, idiomas } from '../i18n'
+import { definiciones, idiomas, ruta, t, type Idioma } from '../i18n'
 import SelectorPais from './SelectorPais.astro'
-import { t, type Idioma } from '../i18n'
 
 interface Props {
   lang: Idioma
@@ -13,6 +11,7 @@ interface Props {
   dpdFuente?: string | null
   /** «directorio» si lo comprobamos nosotros; «brechas.es» si lo cita su ficha. */
   dpdOrigen?: 'directorio' | 'brechas.es'
+  /** Solo si es la fecha en que la propia entidad avisó, no la de alta en una fuente. */
   fechaAviso?: string
   /** País de la entidad, si se conoce (ES para brechas.es, GB para el ICO). */
   pais?: string | null
@@ -22,12 +21,11 @@ const d = t(lang)
 const g = d.generador
 const fija = Boolean(entidad)
 const residencia = definiciones[lang].residencia
-// Solo lo que necesita el navegador para elegir la autoridad según el país de residencia.
-const datosAutoridades = JSON.stringify(
-  Object.fromEntries(
-    autoridades.map((a) => [a.pais, { n: a.nombre, s: a.siglas, r: lang === 'en' && a.reclamarEn ? a.reclamarEn : a.reclamar, v: a.aviso ?? '', l: a.listaLander ?? '' }]),
-  ),
-)
+// Sin una brecha conocida se propone el derecho de acceso: la otra carta afirma que la hubo.
+const tipoInicial = fija ? 'brecha' : 'acceso'
+// new URL() valida la dirección y escapa las comillas: el directorio admite propuestas de terceros.
+const urlDpd = dpdFuente ? new URL(dpdFuente).href.replaceAll('&', '&amp;') : ''
+if (urlDpd && !/^https?:/.test(urlDpd)) throw new Error(`dpd.json: dirección no válida «${dpdFuente}»`)
 const grupos = (['inicial', 'seguimiento'] as const).map((id) => ({
   id,
   titulo: g.grupos[id],
@@ -36,11 +34,13 @@ const grupos = (['inicial', 'seguimiento'] as const).map((id) => ({
 const enlaceUe = 'https://www.edpb.europa.eu/about-edpb/about-edpb/members_en'
 ---
 
-<section class="generador" data-generador data-idioma={lang} aria-labelledby="generador-titulo">
+<section class="generador" data-generador data-idioma={lang} data-brecha={fija ? '' : undefined} aria-labelledby="generador-titulo">
   <div class="generador-cabecera">
     <h2 id="generador-titulo">{g.titulo}</h2>
     <p class="nota-privada"><span class="ic ic-candado" aria-hidden="true"></span> {g.privacidad}</p>
   </div>
+
+  <noscript><p class="aviso-pendiente">{g.sinJs}</p></noscript>
 
   <div class="generador-rejilla">
     <form class="generador-form" autocomplete="on" novalidate>
@@ -50,9 +50,9 @@ const enlaceUe = 'https://www.edpb.europa.eu/about-edpb/about-edpb/members_en'
           <div class="tipos-grupo" role="group" aria-labelledby={`grupo-${grupo.id}`}>
             <p class="tipos-titulo" id={`grupo-${grupo.id}`}>{grupo.titulo}</p>
             <div class="tipos">
-              {grupo.plantillas.map((p, i) => (
+              {grupo.plantillas.map((p) => (
                 <label class="tipo">
-                  <input type="radio" name="tipo" value={p.tipo} checked={grupo.id === 'inicial' && i === 0} />
+                  <input type="radio" name="tipo" value={p.tipo} checked={p.tipo === tipoInicial} />
                   <span class="tipo-texto">
                     <strong>{p.titulo}</strong>
                     <small>{p.descripcion}</small>
@@ -70,15 +70,15 @@ const enlaceUe = 'https://www.edpb.europa.eu/about-edpb/about-edpb/members_en'
           <div class="campo">
             <label for="g-entidad">{g.campos.entidad} <span class="obligatorio">{g.obligatorio}</span></label>
             <div class="entrada-con-boton">
-              <input id="g-entidad" name="entidad" value={entidad} autocomplete="organization" readonly={fija} />
-              {fija && <button type="button" class="boton-mini" data-cambiar-entidad>{g.cambiarEntidad}</button>}
+              <input id="g-entidad" name="entidad" value={entidad} autocomplete="off" aria-required="true" readonly={fija} />
+              {fija && <a class="boton-mini" href={ruta(lang, 'escribir')}>{g.cambiarEntidad}</a>}
             </div>
           </div>
           <div class="campo" data-destino>
             <label for="g-dpd">{g.correoDpd} <span class="obligatorio">{g.paraEnviar}</span></label>
             <p class="ayuda" id="ayuda-dpd">
               {dpd && dpdFuente && dpdOrigen === 'directorio' ? (
-                <Fragment set:html={g.dpdComprobado(`<a href="${dpdFuente}" rel="noopener noreferrer">${g.dpdPolitica}</a>`)} />
+                <Fragment set:html={g.dpdComprobado(`<a href="${urlDpd}" rel="noopener noreferrer">${g.dpdPolitica}</a>`)} />
               ) : dpd && dpdOrigen === 'brechas.es' ? (
                 g.dpdDeBrechas
               ) : (
@@ -89,7 +89,7 @@ const enlaceUe = 'https://www.edpb.europa.eu/about-edpb/about-edpb/members_en'
               )}
             </p>
             <input id="g-dpd" name="dpd" type="email" value={dpd ?? ''} inputmode="email" autocomplete="off" placeholder={g.ejemplos.dpd} aria-describedby="ayuda-dpd error-dpd" data-validar="correo" />
-            <p class="error" id="error-dpd" hidden><span class="ic ic-alerta" aria-hidden="true"></span> {g.errorCorreo}</p>
+            <p class="error" role="alert" id="error-dpd" hidden><span class="ic ic-alerta" aria-hidden="true"></span> {g.errorCorreo}</p>
           </div>
           <div class="campos campos-carta">
             <div class="campo">
@@ -115,13 +115,13 @@ const enlaceUe = 'https://www.edpb.europa.eu/about-edpb/about-edpb/members_en'
           <div class="campos">
             <div class="campo ancho" data-campo="nombre">
               <label for="g-nombre">{g.campos.nombre} <span class="obligatorio">{g.obligatorio}</span></label>
-              <input id="g-nombre" name="nombre" autocomplete="name" placeholder={g.ejemplos.nombre} />
+              <input id="g-nombre" name="nombre" autocomplete="name" aria-required="true" placeholder={g.ejemplos.nombre} />
             </div>
             <div class="campo ancho" data-campo="correo">
               <label for="g-correo">{g.campos.correo} <span class="obligatorio">{g.obligatorio}</span></label>
               <p class="ayuda" id="ayuda-correo">{g.ayudaCorreo}</p>
-              <input id="g-correo" name="correo" type="email" autocomplete="email" inputmode="email" placeholder={g.ejemplos.correo} aria-describedby="ayuda-correo error-correo" data-validar="correo" />
-              <p class="error" id="error-correo" hidden><span class="ic ic-alerta" aria-hidden="true"></span> {g.errorCorreo}</p>
+              <input id="g-correo" name="correo" type="email" aria-required="true" autocomplete="email" inputmode="email" placeholder={g.ejemplos.correo} aria-describedby="ayuda-correo error-correo" data-validar="correo" />
+              <p class="error" role="alert" id="error-correo" hidden><span class="ic ic-alerta" aria-hidden="true"></span> {g.errorCorreo}</p>
             </div>
             <div class="campo ancho">
               <label for="g-residencia">{d.marco.residencia}</label>
@@ -145,7 +145,7 @@ const enlaceUe = 'https://www.edpb.europa.eu/about-edpb/about-edpb/members_en'
                 <label for="g-documento">{g.campos.documento}</label>
                 <p class="ayuda" id="ayuda-documento">{g.ayudaDocumento}</p>
                 <input id="g-documento" name="documento" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder={g.ejemplos.documento} class="corto" aria-describedby="ayuda-documento error-documento" data-validar={lang === 'es' ? 'documento' : undefined} />
-                <p class="error" id="error-documento" hidden><span class="ic ic-alerta" aria-hidden="true"></span> {g.errorDocumento}</p>
+                <p class="error" role="alert" id="error-documento" hidden><span class="ic ic-alerta" aria-hidden="true"></span> {g.errorDocumento}</p>
               </div>
               <div class="campo" data-campo="telefono">
                 <label for="g-telefono">{g.campos.telefono}</label>
@@ -176,7 +176,7 @@ const enlaceUe = 'https://www.edpb.europa.eu/about-edpb/about-edpb/members_en'
           <span class="carta-valor" data-asunto></span>
           <button type="button" class="boton-mini" data-copiar="asunto" aria-label={g.copiarAsunto}><span class="ic ic-copiar" aria-hidden="true"></span> <span data-copiar-texto>{g.copiar}</span></button>
         </div>
-        <pre class="carta-cuerpo" data-vista tabindex="0" aria-label={g.textoEscrito}></pre>
+        <pre class="carta-cuerpo" data-vista tabindex="0" role="region" aria-label={g.textoEscrito}></pre>
       </div>
 
       <div class="acciones">
@@ -185,7 +185,8 @@ const enlaceUe = 'https://www.edpb.europa.eu/about-edpb/about-edpb/members_en'
       </div>
       <p class="visualmente-oculto" aria-live="polite" data-anuncio></p>
       <p class="ayuda" data-largo hidden>{g.largo}</p>
-      <div class="ayuda" data-autoridad hidden data-autoridades={datosAutoridades}>
+      <p class="ayuda" data-destino>{g.sinCorreo}</p>
+      <div class="ayuda" data-autoridad hidden>
         <p data-autoridad-pais hidden></p>
         <p data-autoridad-generica>{g.autoridadGenerica} <a href={enlaceUe} rel="noopener noreferrer">{g.autoridadesUe}</a>.</p>
         <p data-autoridad-fuera hidden>{d.marco.fueraAyuda} <a href={enlaceUe} rel="noopener noreferrer">{g.autoridadesUe}</a>.</p>
@@ -199,10 +200,10 @@ const enlaceUe = 'https://www.edpb.europa.eu/about-edpb/about-edpb/members_en'
 
       <div class="acciones-extra">
         <button class="enlace-boton" type="button" data-imprimir><span class="ic ic-imprimir" aria-hidden="true"></span> {g.imprimir}</button>
-        <button class="enlace-boton" type="button" data-recordar aria-describedby="ayuda-recordar"><span class="ic ic-calendario" aria-hidden="true"></span> {g.recordar}</button>
+        <button class="enlace-boton" type="button" data-recordar data-destino aria-describedby="ayuda-recordar"><span class="ic ic-calendario" aria-hidden="true"></span> {g.recordar}</button>
       </div>
-      <p class="ayuda" id="ayuda-recordar">{g.recordarAyuda}</p>
-      <div class="plazo">
+      <p class="ayuda" id="ayuda-recordar" data-destino>{g.recordarAyuda}</p>
+      <div class="plazo" data-destino>
         <p><strong>{g.plazo}</strong> {g.plazoTexto}</p>
       </div>
     </div>

@@ -133,7 +133,9 @@ const de: Interfaz = {
     copiarAsunto: 'Betreff kopieren',
     copiarMensaje: 'Nachricht kopieren',
     copiado: 'Kopiert',
-    largo: 'Die Nachricht ist lang und manche E-Mail-Programme kürzen sie. Nutzen Sie dann „Nachricht kopieren“.',
+    largo: 'Die Nachricht ist zu lang für Ihr E-Mail-Programm. Beim Öffnen kopieren wir den Text: Fügen Sie ihn in die E-Mail ein.',
+    sinCorreo: 'Ihr E-Mail-Programm öffnet sich nicht oder der Text ist abgeschnitten? Kopieren Sie Empfänger, Betreff und Nachricht in eine neue E-Mail.',
+    sinJs: 'Suche und Formular benötigen JavaScript, weil das Schreiben in Ihrem Browser erstellt wird.',
     falta: (cosas: string[]) => `Es fehlt noch: ${cosas.join(', ').replace(/, ([^,]*)$/, ' und $1')}.`,
     faltas: {
       entidad: 'der Name der Organisation',

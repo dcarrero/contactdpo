@@ -131,11 +131,10 @@ const paginas: Paginas = {
       {
         id: 'codigo',
         h2: 'Pirminis kodas',
-        parrafos: [
-          'Svetainė yra atvirojo kodo, licencijuota pagal MIT licenciją. Kol saugykla nėra vieša, galite parašyti autoriui per jo svetainę.',
-        ],
+        parrafos: ['Svetainė yra atvirojo kodo, licencijuota pagal MIT licenciją.'],
       },
     ],
+    acceso: 'Saugykla dar privati. Jei norite prisidėti, parašykite autoriui savo „GitHub“ naudotojo vardą ir suteiksime prieigą.',
     contacto: 'Parašyti autoriui',
     repositorio: 'Peržiūrėti saugyklą',
   },

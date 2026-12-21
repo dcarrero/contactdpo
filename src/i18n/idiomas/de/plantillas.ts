@@ -1,4 +1,4 @@
-import type { Datos, Plantilla } from '../../../lib/plantillas'
+import { numerar, type Datos, type Plantilla } from '../../../lib/plantillas'
 import { formatoFecha } from '../../comun'
 
 export const locale = 'de-DE'
@@ -131,11 +131,13 @@ ${firma(d)}`,
 
 Sachverhalt:
 
-1. ${d.fechaAviso ? `Am ${fecha(d.fechaAviso)} hat die Organisation` : 'Die Organisation hat'} eine Sicherheitsverletzung ${d.fechaAviso ? 'bekannt gegeben' : 'erlitten'}, die meine personenbezogenen Daten betreffen kann.
-2. Am ${d.fechaSolicitud ? fecha(d.fechaSolicitud) : '[Datum Ihrer Anfrage]'} habe ich ihre(n) Datenschutzbeauftragte(n) gemäß Art. 15 DSGVO um Auskunft über die betroffenen Daten und um eine Kopie meiner Daten gebeten.
-3. Die Monatsfrist nach Art. 12 Abs. 3 DSGVO ist ohne vollständige Antwort verstrichen.
+${numerar([
+  d.brecha && `${d.fechaAviso ? `Am ${fecha(d.fechaAviso)} hat die Organisation` : 'Die Organisation hat'} eine Sicherheitsverletzung ${d.fechaAviso ? 'bekannt gegeben' : 'erlitten'}, die meine personenbezogenen Daten betreffen kann.`,
+  `Am ${d.fechaSolicitud ? fecha(d.fechaSolicitud) : '[Datum Ihrer Anfrage]'} habe ich bei ihrer/ihrem Datenschutzbeauftragten meine Rechte nach den Art. 15 bis 22 DSGVO geltend gemacht.`,
+  `Die Monatsfrist nach Art. 12 Abs. 3 DSGVO ist ohne vollständige Antwort verstrichen.`,
+])}
 
-Ich beantrage, die Organisation zur Beantwortung meiner Anfrage aufzufordern und zu prüfen, ob sie ihre Pflichten zur Sicherheit und zur Meldung (Art. 32, 33 und 34 DSGVO) erfüllt hat.
+${d.brecha ? `Ich beantrage, die Organisation zur Beantwortung meiner Anfrage aufzufordern und zu prüfen, ob sie ihre Pflichten zur Sicherheit und zur Meldung (Art. 32, 33 und 34 DSGVO) erfüllt hat.` : `Ich beantrage, die Organisation zur Beantwortung meiner Anfrage aufzufordern.`}
 
 Eine Kopie meiner Anfrage und gegebenenfalls der erhaltenen Antwort füge ich bei.
 

@@ -128,9 +128,10 @@ const paginas: Paginas = {
       {
         id: 'codigo',
         h2: 'Pirmkods',
-        parrafos: ['Vietnei ir atvērtais pirmkods ar MIT licenci. Kamēr repozitorijs nav publisks, ar autoru vari sazināties, izmantojot viņa tīmekļa vietni.'],
+        parrafos: ['Vietnei ir atvērtais pirmkods ar MIT licenci.'],
       },
     ],
+    acceso: 'Repozitorijs vēl ir privāts. Ja vēlies piedalīties, uzraksti autoram savu GitHub lietotājvārdu, un mēs tev dosim piekļuvi.',
     contacto: 'Sazināties ar autoru',
     repositorio: 'Skatīt repozitoriju',
   },

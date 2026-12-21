@@ -138,7 +138,9 @@ const sl: Interfaz = {
     copiarAsunto: 'Kopiraj zadevo',
     copiarMensaje: 'Kopiraj sporočilo',
     copiado: 'Kopirano',
-    largo: 'Sporočilo je dolgo in nekateri e-poštni programi ga odrežejo. Če se to zgodi, uporabite »Kopiraj sporočilo«.',
+    largo: 'Sporočilo je predolgo za vaš e-poštni program. Ob odprtju besedilo kopiramo: prilepite ga v telo sporočila.',
+    sinCorreo: 'Se e-pošta ne odpre ali je besedilo odrezano? Kopirajte prejemnika, zadevo in sporočilo ter jih prilepite v novo e-poštno sporočilo.',
+    sinJs: 'Iskalnik in obrazec potrebujeta JavaScript, ker se dopis pripravi v vašem brskalniku.',
     falta: (cosas: string[]) => `Manjka še: ${cosas.join(', ').replace(/, ([^,]*)$/, ' in $1')}.`,
     faltas: {
       entidad: 'naziv organizacije',

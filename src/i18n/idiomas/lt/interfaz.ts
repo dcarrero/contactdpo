@@ -133,7 +133,9 @@ const lt: Interfaz = {
     copiarAsunto: 'Kopijuoti temą',
     copiarMensaje: 'Kopijuoti laišką',
     copiado: 'Nukopijuota',
-    largo: 'Laiškas ilgas, o kai kurios el. pašto programos jį nukerpa. Jei taip nutiktų, naudokite „Kopijuoti laišką“.',
+    largo: 'Laiškas per ilgas jūsų el. pašto programai. Ją atveriant nukopijuojame tekstą: įklijuokite jį į laišką.',
+    sinCorreo: 'El. paštas neatsidaro arba tekstas nukirptas? Nukopijuokite gavėją, temą ir laišką ir įklijuokite į naują el. laišką.',
+    sinJs: 'Paieškai ir formai reikia „JavaScript“, nes raštas parengiamas jūsų naršyklėje.',
     falta: (cosas: string[]) => `Trūksta ${cosas.join(', ').replace(/, ([^,]*)$/, ' ir $1')}.`,
     faltas: {
       entidad: 'organizacijos pavadinimo',

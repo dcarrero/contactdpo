@@ -1,4 +1,4 @@
-import type { Datos, Plantilla } from '../../../lib/plantillas'
+import { numerar, type Datos, type Plantilla } from '../../../lib/plantillas'
 import { formatoFecha } from '../../comun'
 
 export const locale = 'es-ES'
@@ -126,11 +126,13 @@ ${firma(d)}`,
 
 Hechos:
 
-1. ${d.fechaAviso ? `El ${fecha(d.fechaAviso)} la entidad comunicó` : 'La entidad ha sufrido'} una brecha de seguridad que puede afectar a mis datos personales.
-2. El ${d.fechaSolicitud ? fecha(d.fechaSolicitud) : '[fecha de tu solicitud]'} solicité a su Delegado de Protección de Datos información sobre los datos afectados y una copia de mis datos, conforme al artículo 15 del RGPD.
-3. Ha transcurrido el plazo de un mes del artículo 12.3 del RGPD sin una respuesta completa.
+${numerar([
+  d.brecha && `${d.fechaAviso ? `El ${fecha(d.fechaAviso)} la entidad comunicó` : 'La entidad ha sufrido'} una brecha de seguridad que puede afectar a mis datos personales.`,
+  `El ${d.fechaSolicitud ? fecha(d.fechaSolicitud) : '[fecha de tu solicitud]'} presenté a su Delegado de Protección de Datos una solicitud para ejercer mis derechos, conforme a los artículos 15 a 22 del RGPD.`,
+  `Ha transcurrido el plazo de un mes del artículo 12.3 del RGPD sin una respuesta completa.`,
+])}
 
-Solicito que se requiera a la entidad para que atienda mi solicitud y que se investigue si ha cumplido sus obligaciones de seguridad y de notificación (artículos 32, 33 y 34 del RGPD).
+${d.brecha ? `Solicito que se requiera a la entidad para que atienda mi solicitud y que se investigue si ha cumplido sus obligaciones de seguridad y de notificación (artículos 32, 33 y 34 del RGPD).` : `Solicito que se requiera a la entidad para que atienda mi solicitud.`}
 
 Adjunto copia de mi solicitud y, en su caso, de la respuesta recibida.
 

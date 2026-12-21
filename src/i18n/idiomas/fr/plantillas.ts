@@ -1,4 +1,4 @@
-import type { Datos, Plantilla } from '../../../lib/plantillas'
+import { numerar, type Datos, type Plantilla } from '../../../lib/plantillas'
 import { formatoFecha } from '../../comun'
 
 export const locale = 'fr-FR'
@@ -128,11 +128,13 @@ ${firma(d)}`,
 
 Faits :
 
-1. ${d.fechaAviso ? `Le ${fecha(d.fechaAviso)}, l'organisme a annoncé` : "L'organisme a subi"} une violation de sécurité susceptible de concerner mes données personnelles.
-2. Le ${d.fechaSolicitud ? fecha(d.fechaSolicitud) : '[date de votre demande]'}, j'ai demandé à son délégué à la protection des données des informations sur les données concernées et une copie de mes données, en application de l'article 15 du RGPD.
-3. Le délai d'un mois prévu à l'article 12, paragraphe 3, du RGPD a expiré sans réponse complète.
+${numerar([
+  d.brecha && `${d.fechaAviso ? `Le ${fecha(d.fechaAviso)}, l'organisme a annoncé` : "L'organisme a subi"} une violation de sécurité susceptible de concerner mes données personnelles.`,
+  `Le ${d.fechaSolicitud ? fecha(d.fechaSolicitud) : '[date de votre demande]'}, j'ai adressé à son délégué à la protection des données une demande d'exercice de mes droits, en application des articles 15 à 22 du RGPD.`,
+  `Le délai d'un mois prévu à l'article 12, paragraphe 3, du RGPD a expiré sans réponse complète.`,
+])}
 
-Je demande que l'organisme soit mis en demeure de répondre à ma demande et que soit examiné le respect de ses obligations de sécurité et de notification (articles 32, 33 et 34 du RGPD).
+${d.brecha ? `Je demande que l'organisme soit mis en demeure de répondre à ma demande et que soit examiné le respect de ses obligations de sécurité et de notification (articles 32, 33 et 34 du RGPD).` : `Je demande que l'organisme soit mis en demeure de répondre à ma demande.`}
 
 Je joins une copie de ma demande et, le cas échéant, de la réponse reçue.
 

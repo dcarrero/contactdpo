@@ -133,7 +133,9 @@ const ga: Interfaz = {
     copiarAsunto: 'Cóipeáil an t-ábhar',
     copiarMensaje: 'Cóipeáil an teachtaireacht',
     copiado: 'Cóipeáilte',
-    largo: 'Tá an teachtaireacht fada agus gearrann roinnt aipeanna ríomhphoist í. Má tharlaíonn sé sin, úsáid “Cóipeáil an teachtaireacht”.',
+    largo: 'Tá an teachtaireacht rófhada do d’aip ríomhphoist. Cóipeálaimid an téacs nuair a osclaíonn tú í: greamaigh sa ríomhphost é.',
+    sinCorreo: 'Nach n-osclaíonn do ríomhphost nó an bhfuil an téacs gearrtha? Cóipeáil an faighteoir, an t-ábhar agus an teachtaireacht agus greamaigh i ríomhphost nua iad.',
+    sinJs: 'Tá JavaScript ag teastáil ón gcuardach agus ón bhfoirm, mar ullmhaítear an litir i do bhrabhsálaí.',
     falta: (cosas: string[]) => `Fós in easnamh: ${cosas.join(', ').replace(/, ([^,]*)$/, ' agus $1')}.`,
     faltas: {
       entidad: 'ainm na heagraíochta',

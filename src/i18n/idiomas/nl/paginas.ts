@@ -131,11 +131,10 @@ const paginas: Paginas = {
       {
         id: 'codigo',
         h2: 'Broncode',
-        parrafos: [
-          'De website is open source onder de MIT-licentie. Zolang de repository niet openbaar is, kun je de auteur via zijn website bereiken.',
-        ],
+        parrafos: ['De website is open source onder de MIT-licentie.'],
       },
     ],
+    acceso: 'De repository is nog privé. Wil je meewerken? Schrijf de auteur met je GitHub-gebruikersnaam en we geven je toegang.',
     contacto: 'Schrijf de auteur',
     repositorio: 'Bekijk de repository',
   },

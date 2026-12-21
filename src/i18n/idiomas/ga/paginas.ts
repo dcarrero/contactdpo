@@ -131,11 +131,10 @@ const paginas: Paginas = {
       {
         id: 'codigo',
         h2: 'Cód foinseach',
-        parrafos: [
-          'Is foinse oscailte é an suíomh faoin gceadúnas MIT. Go dtí go mbeidh an stór poiblí, is féidir leat scríobh chuig an údar trína shuíomh gréasáin.',
-        ],
+        parrafos: ['Is foinse oscailte é an suíomh faoin gceadúnas MIT.'],
       },
     ],
+    acceso: 'Tá an stór príobháideach fós. Más mian leat cuidiú, scríobh chuig an údar le d’ainm úsáideora GitHub agus tabharfaimid rochtain duit.',
     contacto: 'Scríobh chuig an údar',
     repositorio: 'Féach ar an stór',
   },

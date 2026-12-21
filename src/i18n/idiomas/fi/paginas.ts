@@ -125,9 +125,10 @@ const paginas: Paginas = {
       {
         id: 'codigo',
         h2: 'Lähdekoodi',
-        parrafos: ['Sivusto on avointa lähdekoodia MIT-lisenssillä. Kunnes tietovarasto on julkinen, voit ottaa yhteyttä tekijään hänen verkkosivujensa kautta.'],
+        parrafos: ['Sivusto on avointa lähdekoodia MIT-lisenssillä.'],
       },
     ],
+    acceso: 'Tietovarasto on vielä yksityinen. Jos haluat osallistua, lähetä tekijälle GitHub-käyttäjänimesi, niin annamme sinulle pääsyn.',
     contacto: 'Ota yhteyttä tekijään',
     repositorio: 'Näytä tietovarasto',
   },

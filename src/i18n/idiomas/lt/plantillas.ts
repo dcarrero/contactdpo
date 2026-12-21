@@ -1,4 +1,4 @@
-import type { Datos, Plantilla } from '../../../lib/plantillas'
+import { numerar, type Datos, type Plantilla } from '../../../lib/plantillas'
 import { formatoFecha } from '../../comun'
 
 export const locale = 'lt-LT'
@@ -131,11 +131,13 @@ ${firma(d)}`,
 
 Faktinės aplinkybės:
 
-1. ${d.fechaAviso ? `${fecha(d.fechaAviso)} organizacija pranešė apie saugumo pažeidimą` : 'Organizacijoje įvyko saugumo pažeidimas'}, kuris gali būti susijęs su mano asmens duomenimis.
-2. ${d.fechaSolicitud ? fecha(d.fechaSolicitud) : '[prašymo data]'} pateikiau jos duomenų apsaugos pareigūnui prašymą suteikti informacijos apie paveiktus duomenis ir pateikti mano duomenų kopiją pagal BDAR 15 straipsnį.
-3. BDAR 12 straipsnio 3 dalyje nustatytas vieno mėnesio terminas praėjo, o išsamaus atsakymo negauta.
+${numerar([
+  d.brecha && `${d.fechaAviso ? `${fecha(d.fechaAviso)} organizacija pranešė apie saugumo pažeidimą` : 'Organizacijoje įvyko saugumo pažeidimas'}, kuris gali būti susijęs su mano asmens duomenimis.`,
+  `${d.fechaSolicitud ? fecha(d.fechaSolicitud) : '[prašymo data]'} pateikiau jos duomenų apsaugos pareigūnui prašymą įgyvendinti mano teises pagal BDAR 15–22 straipsnius.`,
+  `BDAR 12 straipsnio 3 dalyje nustatytas vieno mėnesio terminas praėjo, o išsamaus atsakymo negauta.`,
+])}
 
-Prašau įpareigoti organizaciją įvykdyti mano prašymą ir ištirti, ar ji laikėsi savo saugumo ir pranešimo pareigų (BDAR 32, 33 ir 34 straipsniai).
+${d.brecha ? `Prašau įpareigoti organizaciją įvykdyti mano prašymą ir ištirti, ar ji laikėsi savo saugumo ir pranešimo pareigų (BDAR 32, 33 ir 34 straipsniai).` : `Prašau įpareigoti organizaciją įvykdyti mano prašymą.`}
 
 Pridedu savo prašymo kopiją ir, jei toks gautas, atsakymo kopiją.
 

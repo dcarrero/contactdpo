@@ -17,10 +17,14 @@ fi
 command -v node >/dev/null || { echo "✗ No encuentro Node. Instálalo con nvm (ver DESPLIEGUE.md)."; exit 1; }
 echo "Node $(node -v)"
 
-# pnpm, en la versión que fija package.json, vía corepack (viene con Node).
-export COREPACK_ENABLE_DOWNLOAD_PROMPT=0
-command -v pnpm >/dev/null || corepack enable --install-directory "$HOME/.local/bin"
+# pnpm, en la versión que fija package.json («packageManager»).
 export PATH="$HOME/.local/bin:$PATH"
+PNPM="$(node -p "require('./package.json').packageManager")"
+if [ "pnpm@$(pnpm -v 2>/dev/null || true)" != "$PNPM" ]; then
+  npm install --global --prefix "$HOME/.local" "$PNPM"
+  hash -r
+fi
+echo "pnpm $(pnpm -v)"
 
 pnpm install --frozen-lockfile
 pnpm build

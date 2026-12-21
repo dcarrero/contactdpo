@@ -6,12 +6,14 @@ import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { parse as leerYaml } from 'yaml'
 
-const AGENTE = 'reclamaciones-dpd (importador de brechas públicas)'
+const AGENTE = 'ContactDPO (importador de brechas públicas)'
 const SALIDA = new URL('../src/data/brechas.json', import.meta.url)
 const DIRECTORIO = new URL('../src/data/dpd.json', import.meta.url)
 
 const riesgosBrechasEs = ['muy-alto', 'alto', 'medio', 'bajo']
 const CACHE_DETALLE = new URL('../src/data/brechas-es-detalle.json', import.meta.url)
+/** Solo enlaces web: las direcciones vienen de terceros y acaban en un href. */
+const esWeb = (u) => /^https?:\/\//i.test(u ?? '')
 const espera = (ms) => new Promise((r) => setTimeout(r, ms))
 
 // La ficha completa (qué pasó, datos, respuesta, consejo y fuentes) sale del MCP público de brechas.es,
@@ -50,7 +52,7 @@ async function detallesBrechasEs() {
           datosTexto: n.affectedData,
           respuesta: n.response,
           consejo: n.advice,
-          fuentes: n.sources.map((f) => ({ titulo: f.title, url: f.url })),
+          fuentes: n.sources.filter((f) => esWeb(f.url)).map((f) => ({ titulo: f.title, url: f.url })),
         }
       offset = result.structuredContent.nextOffset
       process.stdout.write(`\r  fichas de brechas.es: ${Object.keys(detalle).length}`)
@@ -132,7 +134,7 @@ async function hibp() {
       datos: x.DataClasses,
       afectados: x.PwnCount,
       verificada: x.IsVerified,
-      fuentes: x.DisclosureUrl ? [{ titulo: 'Disclosure', url: x.DisclosureUrl }] : [],
+      fuentes: esWeb(x.DisclosureUrl) ? [{ titulo: 'Disclosure', url: x.DisclosureUrl }] : [],
       url: `https://haveibeenpwned.com/Breach/${encodeURIComponent(x.Name)}`,
     }))
 }
@@ -225,6 +227,16 @@ const brechas = fuentes
   .flatMap((f) => (f.status === 'fulfilled' ? f.value : []))
   .map((b) => ({ ...b, dpd: correoDpd(b) }))
   .sort((a, b) => b.fecha.localeCompare(a.fecha))
+
+// El identificador es la ruta de la ficha: ni caracteres raros ni repetidos.
+const ids = new Set()
+for (const b of brechas) {
+  if (!/^[a-z0-9][a-z0-9._-]*$/i.test(b.id) || ids.has(b.id)) {
+    console.error(`✗ Identificador no válido o repetido: «${b.id}» (${b.fuente})`)
+    process.exit(1)
+  }
+  ids.add(b.id)
+}
 
 writeFileSync(SALIDA, JSON.stringify({ generado: new Date().toISOString(), brechas }))
 const porFuente = Object.groupBy(brechas, (b) => b.fuente)

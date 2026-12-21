@@ -131,11 +131,10 @@ const paginas: Paginas = {
       {
         id: 'codigo',
         h2: 'Kodiċi sors',
-        parrafos: [
-          'Il-websajt hija open source b’liċenzja MIT. Sakemm ir-repożitorju ma jsirx pubbliku, tista’ tikteb lill-awtur mis-sit web tiegħu.',
-        ],
+        parrafos: ['Il-websajt hija open source b’liċenzja MIT.'],
       },
     ],
+    acceso: 'Ir-repożitorju għadu privat. Jekk trid tikkontribwixxi, ikteb lill-awtur bl-isem tal-utent tiegħek fuq GitHub u nagħtuk aċċess.',
     contacto: 'Ikteb lill-awtur',
     repositorio: 'Ara r-repożitorju',
   },

@@ -1,4 +1,4 @@
-import type { Datos, Plantilla } from '../../../lib/plantillas'
+import { numerar, type Datos, type Plantilla } from '../../../lib/plantillas'
 import { formatoFecha } from '../../comun'
 
 export const locale = 'ga-IE'
@@ -135,11 +135,13 @@ ${firma(d)}`,
 
 Fíorais:
 
-1. ${d.fechaAviso ? `Ar an ${fecha(d.fechaAviso)} d’fhógair an eagraíocht` : 'D’fhulaing an eagraíocht'} sárú slándála a d’fhéadfadh tionchar a bheith aige ar mo shonraí pearsanta.
-2. Ar an ${d.fechaSolicitud ? fecha(d.fechaSolicitud) : '[dáta d’iarratais]'} d’iarr mé ar a hOifigeach Cosanta Sonraí faisnéis faoi na sonraí lena mbaineann agus cóip de mo shonraí, faoi Airteagal 15 den RGCS.
-3. Tá an tréimhse míosa a leagtar síos in Airteagal 12(3) den RGCS caite gan freagra iomlán a fháil.
+${numerar([
+  d.brecha && `${d.fechaAviso ? `Ar an ${fecha(d.fechaAviso)} d’fhógair an eagraíocht` : 'D’fhulaing an eagraíocht'} sárú slándála a d’fhéadfadh tionchar a bheith aige ar mo shonraí pearsanta.`,
+  `Ar an ${d.fechaSolicitud ? fecha(d.fechaSolicitud) : '[dáta d’iarratais]'} chuir mé iarratas chuig a hOifigeach Cosanta Sonraí chun mo chearta a fheidhmiú faoi Airteagail 15 go 22 den RGCS.`,
+  `Tá an tréimhse míosa a leagtar síos in Airteagal 12(3) den RGCS caite gan freagra iomlán a fháil.`,
+])}
 
-Iarraim go gceanglófaí ar an eagraíocht freagra a thabhairt ar m’iarratas agus go ndéanfaí imscrúdú i dtaobh ar chomhlíon sí a hoibleagáidí slándála agus fógartha (Airteagail 32, 33 agus 34 den RGCS).
+${d.brecha ? `Iarraim go gceanglófaí ar an eagraíocht freagra a thabhairt ar m’iarratas agus go ndéanfaí imscrúdú i dtaobh ar chomhlíon sí a hoibleagáidí slándála agus fógartha (Airteagail 32, 33 agus 34 den RGCS).` : `Iarraim go gceanglófaí ar an eagraíocht freagra a thabhairt ar m’iarratas.`}
 
 Tá cóip de m’iarratas ceangailte agam agus, más infheidhme, cóip den fhreagra a fuarthas.
 

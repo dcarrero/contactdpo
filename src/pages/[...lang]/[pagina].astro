@@ -125,6 +125,7 @@ const aepd = autoridadDe('ES')!
           <section id={x.id}>
             <h2>{x.h2}</h2>
             {x.parrafos.map((p) => <p>{p}</p>)}
+            {tipo === 'colaborar' && x.id === 'codigo' && !sitio.repositorio && <p class="aviso-pendiente">{d.colaborar.acceso}</p>}
             {tipo === 'criterios' && x.id === 'fuentes' && <p>{d.ico.criterio}</p>}
             {tipo === 'criterios' && x.id === 'responsable' && (
               <p><a href={sitio.webAutor} rel="author noopener">{sitio.autor}</a></p>

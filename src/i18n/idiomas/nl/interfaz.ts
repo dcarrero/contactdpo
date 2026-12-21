@@ -133,7 +133,9 @@ const nl: Interfaz = {
     copiarAsunto: 'Onderwerp kopiëren',
     copiarMensaje: 'Bericht kopiëren',
     copiado: 'Gekopieerd',
-    largo: 'Het bericht is lang en sommige e-mailprogramma’s korten het in. Gebeurt dat, gebruik dan “Bericht kopiëren”.',
+    largo: 'Het bericht is te lang voor je e-mailprogramma. Bij het openen kopiëren we de tekst: plak die in het bericht.',
+    sinCorreo: 'Opent je e-mail niet of is de tekst afgekapt? Kopieer de ontvanger, het onderwerp en het bericht en plak ze in een nieuwe e-mail.',
+    sinJs: 'De zoekfunctie en het formulier hebben JavaScript nodig, omdat de brief in je browser wordt opgesteld.',
     falta: (cosas: string[]) => `Nog nodig: ${cosas.join(', ').replace(/, ([^,]*)$/, ' en $1')}.`,
     faltas: {
       entidad: 'de naam van de organisatie',

@@ -24,8 +24,9 @@ try {
     entidad: 'Entidad Prueba',
     fechaAviso: '2026-12-01',
     fechaSolicitud: '2026-11-01',
+    brecha: true,
   }
-  const vacios = { ...datos, nombre: '', correo: '', entidad: '', fechaAviso: '', fechaSolicitud: '' }
+  const vacios = { ...datos, nombre: '', correo: '', entidad: '', fechaAviso: '', fechaSolicitud: '', brecha: false }
 
   for (const [codigo, def] of Object.entries(definiciones)) {
     if (pedidos.length && !pedidos.includes(codigo)) continue
@@ -58,6 +59,7 @@ try {
         if (/undefined|NaN|\[object/.test(cuerpo + asunto)) mal(`${p.tipo}: el texto contiene undefined/NaN`)
         if (p.tipo !== 'autoridad' && !def.legal.frases.cierre.test(cuerpo)) mal(`${p.tipo}: la expresión «cierre» no encuentra la despedida`)
       }
+      if (p.tipo === 'autoridad' && /\b3[234]\b/.test(p.cuerpo(vacios))) mal('autoridad: sin brecha no debe citar los artículos 32 a 34')
       const cuerpo = p.cuerpo(datos)
       if (!cuerpo.includes('2016/679')) mal(`${p.tipo}: no cita el Reglamento (UE) 2016/679`)
       const uk = adaptar(def, { entidad: 'GB', residencia: 'GB' }, cuerpo, { cuerpo: true })

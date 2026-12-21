@@ -133,7 +133,9 @@ const it: Interfaz = {
     copiarAsunto: 'Copia l’oggetto',
     copiarMensaje: 'Copia messaggio',
     copiado: 'Copiato',
-    largo: 'Il messaggio è lungo e alcuni programmi di posta lo tagliano. Se succede, usa «Copia messaggio».',
+    largo: 'Il messaggio è troppo lungo per il tuo programma di posta. All’apertura copiamo il testo: incollalo nel corpo del messaggio.',
+    sinCorreo: 'La posta non si apre o il testo è tagliato? Copia il destinatario, l’oggetto e il messaggio e incollali in una nuova e-mail.',
+    sinJs: 'La ricerca e il modulo richiedono JavaScript, perché la lettera viene preparata nel tuo browser.',
     falta: (cosas: string[]) => `Manca ${cosas.join(', ').replace(/, ([^,]*)$/, ' e $1')}.`,
     faltas: {
       entidad: 'il nome dell’organizzazione',

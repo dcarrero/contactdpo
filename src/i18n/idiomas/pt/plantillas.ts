@@ -1,4 +1,4 @@
-import type { Datos, Plantilla } from '../../../lib/plantillas'
+import { numerar, type Datos, type Plantilla } from '../../../lib/plantillas'
 import { formatoFecha } from '../../comun'
 
 export const locale = 'pt-PT'
@@ -130,11 +130,13 @@ ${firma(d)}`,
 
 Factos:
 
-1. ${d.fechaAviso ? `Em ${fecha(d.fechaAviso)}, a entidade comunicou` : 'A entidade sofreu'} uma violação de segurança que pode afetar os meus dados pessoais.
-2. Em ${d.fechaSolicitud ? fecha(d.fechaSolicitud) : '[data do seu pedido]'}, solicitei ao seu Encarregado da Proteção de Dados informações sobre os dados afetados e uma cópia dos meus dados, nos termos do artigo 15.º do RGPD.
-3. Decorreu o prazo de um mês previsto no artigo 12.º, n.º 3, do RGPD sem que tenha obtido uma resposta completa.
+${numerar([
+  d.brecha && `${d.fechaAviso ? `Em ${fecha(d.fechaAviso)}, a entidade comunicou` : 'A entidade sofreu'} uma violação de segurança que pode afetar os meus dados pessoais.`,
+  `Em ${d.fechaSolicitud ? fecha(d.fechaSolicitud) : '[data do seu pedido]'}, apresentei ao seu Encarregado da Proteção de Dados um pedido de exercício dos meus direitos, nos termos dos artigos 15.º a 22.º do RGPD.`,
+  `Decorreu o prazo de um mês previsto no artigo 12.º, n.º 3, do RGPD sem que tenha obtido uma resposta completa.`,
+])}
 
-Solicito que a entidade seja instada a responder ao meu pedido e que se investigue se cumpriu as suas obrigações de segurança e de notificação (artigos 32.º, 33.º e 34.º do RGPD).
+${d.brecha ? `Solicito que a entidade seja instada a responder ao meu pedido e que se investigue se cumpriu as suas obrigações de segurança e de notificação (artigos 32.º, 33.º e 34.º do RGPD).` : `Solicito que a entidade seja instada a responder ao meu pedido.`}
 
 Junto cópia do meu pedido e, se for o caso, da resposta recebida.
 

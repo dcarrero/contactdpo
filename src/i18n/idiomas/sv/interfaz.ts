@@ -133,7 +133,9 @@ const sv: Interfaz = {
     copiarAsunto: 'Kopiera ämnet',
     copiarMensaje: 'Kopiera meddelandet',
     copiado: 'Kopierat',
-    largo: 'Meddelandet är långt och vissa e-postprogram kortar av det. Om det händer, använd ”Kopiera meddelandet”.',
+    largo: 'Meddelandet är för långt för ditt e-postprogram. Vi kopierar texten när du öppnar det: klistra in den i mejlet.',
+    sinCorreo: 'Öppnas inte din e-post, eller är texten avkortad? Kopiera mottagaren, ämnet och meddelandet och klistra in dem i ett nytt mejl.',
+    sinJs: 'Sökningen och formuläret kräver JavaScript, eftersom brevet skapas i din webbläsare.',
     falta: (cosas: string[]) => `Saknas: ${cosas.join(', ').replace(/, ([^,]*)$/, ' och $1')}.`,
     faltas: {
       entidad: 'organisationens namn',

@@ -125,9 +125,10 @@ const paginas: Paginas = {
       {
         id: 'codigo',
         h2: 'Source code',
-        parrafos: ['The website is open source under the MIT licence. Until the repository is public, you can contact the author through his website.'],
+        parrafos: ['The website is open source under the MIT licence.'],
       },
     ],
+    acceso: 'The repository is still private. If you would like to contribute, contact the author with your GitHub username and we will give you access.',
     contacto: 'Contact the author',
     repositorio: 'View the repository',
   },

@@ -133,7 +133,9 @@ const en: Interfaz = {
     copiarAsunto: 'Copy subject',
     copiarMensaje: 'Copy message',
     copiado: 'Copied',
-    largo: 'The message is long and some email apps cut it off. If that happens, use “Copy message”.',
+    largo: 'The message is too long for your email app. We copy the text when you open it: paste it into the body of the email.',
+    sinCorreo: 'Email app not opening, or text cut off? Copy the recipient, the subject and the message and paste them into a new email.',
+    sinJs: 'The search and the form need JavaScript, because the letter is prepared in your browser.',
     falta: (cosas: string[]) => `Still missing: ${cosas.join(', ').replace(/, ([^,]*)$/, ' and $1')}.`,
     faltas: {
       entidad: 'the organisation name',

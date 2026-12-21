@@ -1,4 +1,4 @@
-import type { Datos, Plantilla } from '../../../lib/plantillas'
+import { numerar, type Datos, type Plantilla } from '../../../lib/plantillas'
 import { formatoFecha } from '../../comun'
 
 export const locale = 'it-IT'
@@ -130,11 +130,13 @@ ${firma(d)}`,
 
 Fatti:
 
-1. ${d.fechaAviso ? `In data ${fecha(d.fechaAviso)} l’organizzazione ha comunicato` : 'L’organizzazione ha subito'} una violazione della sicurezza che può riguardare i miei dati personali.
-2. In data ${d.fechaSolicitud ? fecha(d.fechaSolicitud) : '[data della tua richiesta]'} ho chiesto al suo Responsabile della protezione dei dati informazioni sui dati coinvolti e una copia dei miei dati, ai sensi dell’articolo 15 del RGPD.
-3. È decorso il termine di un mese previsto dall’articolo 12, paragrafo 3, del RGPD senza che sia pervenuta una risposta completa.
+${numerar([
+  d.brecha && `${d.fechaAviso ? `In data ${fecha(d.fechaAviso)} l’organizzazione ha comunicato` : 'L’organizzazione ha subito'} una violazione della sicurezza che può riguardare i miei dati personali.`,
+  `In data ${d.fechaSolicitud ? fecha(d.fechaSolicitud) : '[data della tua richiesta]'} ho presentato al suo Responsabile della protezione dei dati una richiesta di esercizio dei miei diritti, ai sensi degli articoli da 15 a 22 del RGPD.`,
+  `È decorso il termine di un mese previsto dall’articolo 12, paragrafo 3, del RGPD senza che sia pervenuta una risposta completa.`,
+])}
 
-Chiedo che all’organizzazione sia ingiunto di dare seguito alla mia richiesta e che si verifichi se abbia adempiuto ai propri obblighi di sicurezza e di notifica (articoli 32, 33 e 34 del RGPD).
+${d.brecha ? `Chiedo che all’organizzazione sia ingiunto di dare seguito alla mia richiesta e che si verifichi se abbia adempiuto ai propri obblighi di sicurezza e di notifica (articoli 32, 33 e 34 del RGPD).` : `Chiedo che all’organizzazione sia ingiunto di dare seguito alla mia richiesta.`}
 
 Allego copia della mia richiesta e, se del caso, della risposta ricevuta.
 

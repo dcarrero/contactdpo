@@ -139,7 +139,9 @@ const pl: Interfaz = {
     copiarAsunto: 'Kopiuj temat',
     copiarMensaje: 'Kopiuj wiadomość',
     copiado: 'Skopiowano',
-    largo: 'Wiadomość jest długa i niektóre programy pocztowe ją obcinają. Jeśli tak się stanie, użyj „Kopiuj wiadomość”.',
+    largo: 'Wiadomość jest za długa dla Twojego programu pocztowego. Przy otwieraniu kopiujemy tekst: wklej go w treść wiadomości.',
+    sinCorreo: 'Poczta się nie otwiera albo tekst jest ucięty? Skopiuj adresata, temat i wiadomość i wklej je do nowego e-maila.',
+    sinJs: 'Wyszukiwarka i formularz wymagają JavaScriptu, ponieważ pismo powstaje w Twojej przeglądarce.',
     falta: (cosas: string[]) => `Brakuje: ${cosas.join(', ').replace(/, ([^,]*)$/, ' i $1')}.`,
     faltas: {
       entidad: 'nazwy podmiotu',

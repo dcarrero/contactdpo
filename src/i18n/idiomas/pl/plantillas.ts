@@ -1,4 +1,4 @@
-import type { Datos, Plantilla } from '../../../lib/plantillas'
+import { numerar, type Datos, type Plantilla } from '../../../lib/plantillas'
 import { formatoFecha } from '../../comun'
 
 export const locale = 'pl-PL'
@@ -134,11 +134,13 @@ ${firma(d)}`,
 
 Stan faktyczny:
 
-1. ${d.fechaAviso ? `Dnia ${fecha(d.fechaAviso)} r. administrator poinformował o naruszeniu` : 'U administratora doszło do naruszenia'} ochrony danych, które może dotyczyć moich danych osobowych.
-2. Dnia ${d.fechaSolicitud ? `${fecha(d.fechaSolicitud)} r.` : '[data Twojego wniosku]'} skierowano do inspektora ochrony danych administratora mój wniosek o informacje na temat danych objętych naruszeniem oraz o kopię moich danych, na podstawie art. 15 RODO.
-3. Upłynął miesięczny termin określony w art. 12 ust. 3 RODO, a wniosek nie doczekał się pełnej odpowiedzi.
+${numerar([
+  d.brecha && `${d.fechaAviso ? `Dnia ${fecha(d.fechaAviso)} r. administrator poinformował o naruszeniu` : 'U administratora doszło do naruszenia'} ochrony danych, które może dotyczyć moich danych osobowych.`,
+  `Dnia ${d.fechaSolicitud ? `${fecha(d.fechaSolicitud)} r.` : '[data Twojego wniosku]'} skierowano do inspektora ochrony danych administratora mój wniosek o realizację praw na podstawie art. 15–22 RODO.`,
+  `Upłynął miesięczny termin określony w art. 12 ust. 3 RODO, a wniosek nie doczekał się pełnej odpowiedzi.`,
+])}
 
-Wnoszę o zobowiązanie administratora do rozpatrzenia mojego wniosku oraz o zbadanie, czy wypełnił on swoje obowiązki w zakresie bezpieczeństwa danych i zgłaszania naruszeń (art. 32, 33 i 34 RODO).
+${d.brecha ? `Wnoszę o zobowiązanie administratora do rozpatrzenia mojego wniosku oraz o zbadanie, czy wypełnił on swoje obowiązki w zakresie bezpieczeństwa danych i zgłaszania naruszeń (art. 32, 33 i 34 RODO).` : `Wnoszę o zobowiązanie administratora do rozpatrzenia mojego wniosku.`}
 
 W załączeniu przekazuję kopię mojego wniosku oraz, w stosownych przypadkach, otrzymanej odpowiedzi.
 

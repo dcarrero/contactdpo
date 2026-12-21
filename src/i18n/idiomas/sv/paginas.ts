@@ -131,11 +131,10 @@ const paginas: Paginas = {
       {
         id: 'codigo',
         h2: 'Källkod',
-        parrafos: [
-          'Webbplatsen är öppen källkod under MIT-licensen. Så länge kodförrådet inte är offentligt kan du kontakta upphovspersonen via hans webbplats.',
-        ],
+        parrafos: ['Webbplatsen är öppen källkod under MIT-licensen.'],
       },
     ],
+    acceso: 'Kodförrådet är fortfarande privat. Vill du bidra, skriv till upphovspersonen med ditt GitHub-användarnamn så ger vi dig åtkomst.',
     contacto: 'Skriv till upphovspersonen',
     repositorio: 'Visa kodförrådet',
   },

@@ -1,4 +1,4 @@
-import type { Datos, Plantilla } from '../../../lib/plantillas'
+import { numerar, type Datos, type Plantilla } from '../../../lib/plantillas'
 import { formatoFecha } from '../../comun'
 
 export const locale = 'mt-MT'
@@ -131,11 +131,13 @@ ${firma(d)}`,
 
 Fatti:
 
-1. ${d.fechaAviso ? `Nhar ${fecha(d.fechaAviso)} l-entità kkomunikat` : 'L-entità sofriet'} ksur tas-sigurtà li jista’ jolqot id-data personali tiegħi.
-2. Nhar ${d.fechaSolicitud ? fecha(d.fechaSolicitud) : '[id-data tat-talba tiegħek]'} tlabt lill-Uffiċjal tal-Protezzjoni tad-Data tagħha informazzjoni dwar id-data milquta u kopja tad-data tiegħi, skont l-Artikolu 15 tal-GDPR.
-3. Għadda l-perjodu ta’ xahar stabbilit fl-Artikolu 12(3) tal-GDPR mingħajr tweġiba sħiħa.
+${numerar([
+  d.brecha && `${d.fechaAviso ? `Nhar ${fecha(d.fechaAviso)} l-entità kkomunikat` : 'L-entità sofriet'} ksur tas-sigurtà li jista’ jolqot id-data personali tiegħi.`,
+  `Nhar ${d.fechaSolicitud ? fecha(d.fechaSolicitud) : '[id-data tat-talba tiegħek]'} bgħatt lill-Uffiċjal tal-Protezzjoni tad-Data tagħha talba biex neżerċita d-drittijiet tiegħi skont l-Artikoli 15 sa 22 tal-GDPR.`,
+  `Għadda l-perjodu ta’ xahar stabbilit fl-Artikolu 12(3) tal-GDPR mingħajr tweġiba sħiħa.`,
+])}
 
-Nitlob li l-entità tkun meħtieġa twieġeb għat-talba tiegħi u li jiġi investigat jekk ikkonformatx mal-obbligi tagħha ta’ sigurtà u ta’ notifika (l-Artikoli 32, 33 u 34 tal-GDPR).
+${d.brecha ? `Nitlob li l-entità tkun meħtieġa twieġeb għat-talba tiegħi u li jiġi investigat jekk ikkonformatx mal-obbligi tagħha ta’ sigurtà u ta’ notifika (l-Artikoli 32, 33 u 34 tal-GDPR).` : `Nitlob li l-entità tkun meħtieġa twieġeb għat-talba tiegħi.`}
 
 Qed nehmeż kopja tat-talba tiegħi u, fejn applikabbli, tat-tweġiba li rċevejt.
 

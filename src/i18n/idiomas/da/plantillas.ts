@@ -1,4 +1,4 @@
-import type { Datos, Plantilla } from '../../../lib/plantillas'
+import { numerar, type Datos, type Plantilla } from '../../../lib/plantillas'
 import { formatoFecha } from '../../comun'
 
 export const locale = 'da-DK'
@@ -129,11 +129,13 @@ ${firma(d)}`,
 
 Faktiske forhold:
 
-1. ${d.fechaAviso ? `Den ${fecha(d.fechaAviso)} meddelte organisationen` : 'Organisationen har været udsat for'} et sikkerhedsbrud, der kan omfatte mine personoplysninger.
-2. Den ${d.fechaSolicitud ? fecha(d.fechaSolicitud) : '[dato for din anmodning]'} anmodede jeg organisationens databeskyttelsesrådgiver om oplysninger om de berørte data og om en kopi af mine personoplysninger i henhold til artikel 15 i databeskyttelsesforordningen.
-3. Fristen på en måned i artikel 12, stk. 3, i databeskyttelsesforordningen er udløbet uden et fyldestgørende svar.
+${numerar([
+  d.brecha && `${d.fechaAviso ? `Den ${fecha(d.fechaAviso)} meddelte organisationen` : 'Organisationen har været udsat for'} et sikkerhedsbrud, der kan omfatte mine personoplysninger.`,
+  `Den ${d.fechaSolicitud ? fecha(d.fechaSolicitud) : '[dato for din anmodning]'} sendte jeg organisationens databeskyttelsesrådgiver en anmodning om udøvelse af mine rettigheder i henhold til artikel 15-22 i databeskyttelsesforordningen.`,
+  `Fristen på en måned i artikel 12, stk. 3, i databeskyttelsesforordningen er udløbet uden et fyldestgørende svar.`,
+])}
 
-Jeg anmoder om, at organisationen pålægges at besvare min anmodning, og at det undersøges, om den har overholdt sine forpligtelser vedrørende sikkerhed og anmeldelse (artikel 32, 33 og 34 i databeskyttelsesforordningen).
+${d.brecha ? `Jeg anmoder om, at organisationen pålægges at besvare min anmodning, og at det undersøges, om den har overholdt sine forpligtelser vedrørende sikkerhed og anmeldelse (artikel 32, 33 og 34 i databeskyttelsesforordningen).` : `Jeg anmoder om, at organisationen pålægges at besvare min anmodning.`}
 
 Vedlagt er en kopi af min anmodning og i givet fald af det modtagne svar.
 

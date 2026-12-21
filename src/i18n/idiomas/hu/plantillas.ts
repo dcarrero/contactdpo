@@ -1,4 +1,4 @@
-import type { Datos, Plantilla } from '../../../lib/plantillas'
+import { numerar, type Datos, type Plantilla } from '../../../lib/plantillas'
 
 export const locale = 'hu-HU'
 
@@ -148,11 +148,13 @@ ${firma(d)}`,
 
 Tényállás:
 
-1. ${d.fechaAviso ? `${fecha(d.fechaAviso)} napján a szervezet olyan biztonsági incidenst jelentett be` : 'A szervezetnél olyan biztonsági incidens történt'}, amely érintheti a személyes adataimat.
-2. ${nap(d.fechaSolicitud)} a GDPR 15. cikke alapján tájékoztatást kértem a szervezet adatvédelmi tisztviselőjétől az érintett adatokról, és kértem az adataim másolatát.
-3. A GDPR 12. cikkének (3) bekezdésében előírt egyhónapos határidő teljes körű válasz nélkül telt el.
+${numerar([
+  d.brecha && `${d.fechaAviso ? `${fecha(d.fechaAviso)} napján a szervezet olyan biztonsági incidenst jelentett be` : 'A szervezetnél olyan biztonsági incidens történt'}, amely érintheti a személyes adataimat.`,
+  `${nap(d.fechaSolicitud)} kérelmet nyújtottam be a szervezet adatvédelmi tisztviselőjéhez a GDPR 15–22. cikke szerinti jogaim gyakorlására.`,
+  `A GDPR 12. cikkének (3) bekezdésében előírt egyhónapos határidő teljes körű válasz nélkül telt el.`,
+])}
 
-Kérem, hogy a hatóság kötelezze a szervezetet a kérelmem teljesítésére, és vizsgálja meg, hogy eleget tett-e az adatbiztonsággal és az incidensbejelentéssel kapcsolatos kötelezettségeinek (a GDPR 32., 33. és 34. cikke).
+${d.brecha ? `Kérem, hogy a hatóság kötelezze a szervezetet a kérelmem teljesítésére, és vizsgálja meg, hogy eleget tett-e az adatbiztonsággal és az incidensbejelentéssel kapcsolatos kötelezettségeinek (a GDPR 32., 33. és 34. cikke).` : `Kérem, hogy a hatóság kötelezze a szervezetet a kérelmem teljesítésére.`}
 
 Mellékelem a kérelmem és – ha van ilyen – a kapott válasz másolatát.
 

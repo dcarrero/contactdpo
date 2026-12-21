@@ -133,7 +133,9 @@ const ro: Interfaz = {
     copiarAsunto: 'Copiază subiectul',
     copiarMensaje: 'Copiază mesajul',
     copiado: 'Copiat',
-    largo: 'Mesajul este lung și unele programe de e-mail îl taie. Dacă se întâmplă, folosește „Copiază mesajul”.',
+    largo: 'Mesajul este prea lung pentru programul tău de e-mail. La deschidere copiem textul: lipește-l în corpul mesajului.',
+    sinCorreo: 'Nu se deschide e-mailul sau textul apare tăiat? Copiază destinatarul, subiectul și mesajul și lipește-le într-un e-mail nou.',
+    sinJs: 'Căutarea și formularul au nevoie de JavaScript, deoarece scrisoarea este pregătită în browserul tău.',
     falta: (cosas: string[]) => `Lipsește ${cosas.join(', ').replace(/, ([^,]*)$/, ' și $1')}.`,
     faltas: {
       entidad: 'numele entității',

@@ -18,7 +18,7 @@ Si la importación o la compilación fallan, RunCloud no activa la versión nuev
 
 1. **Node 22.12 o posterior** para el usuario de sistema de la web, con [nvm](https://github.com/nvm-sh/nvm):
    entra por SSH como ese usuario, instala nvm siguiendo su README y ejecuta
-   `nvm install 22 && nvm alias default 22`. pnpm no hace falta: el script lo activa con corepack.
+   `nvm install 22 && nvm alias default 22`. pnpm no hace falta: el script instala la versión que fija `package.json`.
 2. **Memoria:** la compilación genera decenas de miles de páginas. Mejor 2 GB de RAM libres como mínimo.
 3. **Disco:** cada versión ocupa unos 1,5 GB entre `node_modules` y `dist`. En RunCloud, deja que guarde
    pocas versiones antiguas (2 o 3).
@@ -42,8 +42,9 @@ Si la importación o la compilación fallan, RunCloud no activa la versión nuev
 
 `pnpm build` hace todo el trabajo: importa brechas.es y Have I Been Pwned (`scripts/importar.mjs`), el ICO
 (`scripts/importar-ico.mjs`), comprueba los datos (`scripts/comprobar-publicacion.mjs`) y compila.
-La comprobación frena el despliegue si entran datos de Bonjour la fuite, que aún no ha dado permiso, o si
-la importación ha traído muy pocas brechas.
+La comprobación frena el despliegue si entran datos de Bonjour la fuite, que aún no ha dado permiso, si alguna
+fuente trae muchas menos entradas de lo normal o si las fichas de brechas.es llegan sin texto. Si una fuente baja
+de verdad, se ajustan los mínimos en `scripts/comprobar-publicacion.mjs`.
 
 ## 3. Cloudflare
 
@@ -66,9 +67,14 @@ la importación ha traído muy pocas brechas.
 4. **Caché** (*Rules → Cache Rules*):
    - `/_astro/*`: los nombres llevan un hash, así que caché de navegador y de Cloudflare de 1 año.
    - El resto (HTML y `indice.json`): apto para caché con una vida corta en Cloudflare, por ejemplo 2 horas,
-     para que un despliegue se vea pronto. Tras desplegar, *Purge Everything* si hay prisa.
-5. **Analítica y cookies:** no actives Web Analytics ni nada que añada scripts o cookies. La CSP los
-   bloquearía igualmente.
+     para que un despliegue se vea pronto.
+   - **Después de cada despliegue, *Purge Everything*.** Las páginas en caché apuntan a los `/_astro/` de la versión
+     anterior, que ya no existen: sin purgar, alguna podría salir sin estilos ni formulario.
+5. **Desactiva lo que añade scripts, cookies o cambia el HTML.** Algunas opciones pueden venir activadas:
+   *Email Address Obfuscation* (reescribe los correos de las fichas), *Web Analytics / RUM*, *Rocket Loader* y
+   *Bot Fight Mode*.
+6. **Redirecciones** (*Rules → Redirect Rules*), 301 y conservando la ruta: `contactdpo.eu`, `www.contactdpo.eu` y
+   `www.contactdpo.com` → `https://contactdpo.com`.
 
 ## Comprobar después de desplegar
 

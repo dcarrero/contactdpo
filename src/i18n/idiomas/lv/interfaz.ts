@@ -135,7 +135,9 @@ const lv: Interfaz = {
     copiarAsunto: 'Kopēt tematu',
     copiarMensaje: 'Kopēt ziņojumu',
     copiado: 'Nokopēts',
-    largo: 'Ziņojums ir garš, un dažas e-pasta lietotnes to saīsina. Ja tā notiek, izmanto “Kopēt ziņojumu”.',
+    largo: 'Ziņojums ir pārāk garš tavai e-pasta lietotnei. Atverot mēs nokopējam tekstu: ielīmē to vēstulē.',
+    sinCorreo: 'E-pasts neatveras vai teksts ir aprauts? Nokopē adresātu, tematu un ziņojumu un ielīmē tos jaunā e-pasta vēstulē.',
+    sinJs: 'Meklēšanai un veidlapai ir vajadzīgs JavaScript, jo vēstule tiek sagatavota tavā pārlūkprogrammā.',
     falta: (cosas: string[]) => `Vēl trūkst: ${cosas.join(', ').replace(/, ([^,]*)$/, ' un $1')}.`,
     faltas: {
       entidad: 'organizācijas nosaukums',

@@ -132,7 +132,9 @@ const fi: Interfaz = {
     copiarAsunto: 'Kopioi aihe',
     copiarMensaje: 'Kopioi viesti',
     copiado: 'Kopioitu',
-    largo: 'Viesti on pitkä, ja jotkin sähköpostisovellukset katkaisevat sen. Jos niin käy, käytä painiketta ”Kopioi viesti”.',
+    largo: 'Viesti on liian pitkä sähköpostisovelluksellesi. Kopioimme tekstin, kun avaat sovelluksen: liitä se viestiin.',
+    sinCorreo: 'Eikö sähköposti avaudu tai katkeaako teksti? Kopioi vastaanottaja, aihe ja viesti ja liitä ne uuteen sähköpostiin.',
+    sinJs: 'Haku ja lomake vaativat JavaScriptin, koska kirje laaditaan selaimessasi.',
     falta: (cosas: string[]) => `Vielä puuttuu: ${cosas.join(', ').replace(/, ([^,]*)$/, ' ja $1')}.`,
     faltas: {
       entidad: 'organisaation nimi',

@@ -133,7 +133,9 @@ const mt: Interfaz = {
     copiarAsunto: 'Ikkopja s-suġġett',
     copiarMensaje: 'Ikkopja l-messaġġ',
     copiado: 'Ikkupjat',
-    largo: 'Il-messaġġ huwa twil u xi programmi tal-email jaqtgħuh. Jekk jiġri hekk, uża “Ikkopja l-messaġġ”.',
+    largo: 'Il-messaġġ huwa twil wisq għall-programm tal-email tiegħek. Meta tiftħu nikkopjaw it-test: waħħlu fil-messaġġ.',
+    sinCorreo: 'L-email ma tinfetaħx jew it-test maqtugħ? Ikkopja d-destinatarju, is-suġġett u l-messaġġ u waħħalhom f’email ġdida.',
+    sinJs: 'It-tiftix u l-formola jeħtieġu JavaScript, għax l-ittra titħejja fil-browser tiegħek.',
     falta: (cosas: string[]) => `Għad irid jimtela: ${cosas.join(', ').replace(/, ([^,]*)$/, ' u $1')}.`,
     faltas: {
       entidad: 'l-isem tal-entità',

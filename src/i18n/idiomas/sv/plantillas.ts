@@ -1,4 +1,4 @@
-import type { Datos, Plantilla } from '../../../lib/plantillas'
+import { numerar, type Datos, type Plantilla } from '../../../lib/plantillas'
 import { formatoFecha } from '../../comun'
 
 export const locale = 'sv-SE'
@@ -129,11 +129,13 @@ ${firma(d)}`,
 
 Omständigheter:
 
-1. ${d.fechaAviso ? `Den ${fecha(d.fechaAviso)} meddelade organisationen` : 'Organisationen har drabbats av'} en säkerhetsincident som kan påverka mina personuppgifter.
-2. Den ${d.fechaSolicitud ? fecha(d.fechaSolicitud) : '[datum för din begäran]'} begärde jag hos organisationens dataskyddsombud information om de berörda uppgifterna och en kopia av mina personuppgifter, enligt artikel 15 i dataskyddsförordningen.
-3. Tidsfristen på en månad enligt artikel 12.3 i dataskyddsförordningen har löpt ut utan ett fullständigt svar.
+${numerar([
+  d.brecha && `${d.fechaAviso ? `Den ${fecha(d.fechaAviso)} meddelade organisationen` : 'Organisationen har drabbats av'} en säkerhetsincident som kan påverka mina personuppgifter.`,
+  `Den ${d.fechaSolicitud ? fecha(d.fechaSolicitud) : '[datum för din begäran]'} skickade jag en begäran till organisationens dataskyddsombud om att utöva mina rättigheter enligt artiklarna 15–22 i dataskyddsförordningen.`,
+  `Tidsfristen på en månad enligt artikel 12.3 i dataskyddsförordningen har löpt ut utan ett fullständigt svar.`,
+])}
 
-Jag begär att organisationen föreläggs att besvara min begäran och att det utreds om den har fullgjort sina skyldigheter avseende säkerhet och anmälan (artiklarna 32, 33 och 34 i dataskyddsförordningen).
+${d.brecha ? `Jag begär att organisationen föreläggs att besvara min begäran och att det utreds om den har fullgjort sina skyldigheter avseende säkerhet och anmälan (artiklarna 32, 33 och 34 i dataskyddsförordningen).` : `Jag begär att organisationen föreläggs att besvara min begäran.`}
 
 Jag bifogar en kopia av min begäran och i förekommande fall av det svar jag har fått.
 

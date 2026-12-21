@@ -1,4 +1,4 @@
-import type { Datos, Plantilla } from '../../../lib/plantillas'
+import { numerar, type Datos, type Plantilla } from '../../../lib/plantillas'
 import { formatoFecha } from '../../comun'
 
 export const locale = 'en-GB'
@@ -128,11 +128,13 @@ ${firma(d)}`,
 
 Facts:
 
-1. ${d.fechaAviso ? `On ${fecha(d.fechaAviso)} the organisation disclosed` : 'The organisation has suffered'} a security breach that may affect my personal data.
-2. On ${d.fechaSolicitud ? fecha(d.fechaSolicitud) : '[date of your request]'} I asked its Data Protection Officer for information about the affected data and for a copy of my data, under Article 15 GDPR.
-3. The one-month period set by Article 12(3) GDPR has passed without a complete reply.
+${numerar([
+  d.brecha && `${d.fechaAviso ? `On ${fecha(d.fechaAviso)} the organisation disclosed` : 'The organisation has suffered'} a security breach that may affect my personal data.`,
+  `On ${d.fechaSolicitud ? fecha(d.fechaSolicitud) : '[date of your request]'} I sent its Data Protection Officer a request to exercise my rights under Articles 15 to 22 GDPR.`,
+  `The one-month period set by Article 12(3) GDPR has passed without a complete reply.`,
+])}
 
-I request that the organisation be required to answer my request and that it be investigated whether it has complied with its security and notification obligations (Articles 32, 33 and 34 GDPR).
+${d.brecha ? `I request that the organisation be required to answer my request and that it be investigated whether it has complied with its security and notification obligations (Articles 32, 33 and 34 GDPR).` : `I request that the organisation be required to answer my request.`}
 
 I attach a copy of my request and, where applicable, of the reply received.
 

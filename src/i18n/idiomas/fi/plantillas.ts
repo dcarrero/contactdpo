@@ -1,4 +1,4 @@
-import type { Datos, Plantilla } from '../../../lib/plantillas'
+import { numerar, type Datos, type Plantilla } from '../../../lib/plantillas'
 
 export const locale = 'fi-FI'
 /** Suomessa kirjeissä käytetään numeerista päivämäärää (1.12.2026): se ei vaadi taivutusta lauseessa. */
@@ -133,11 +133,13 @@ ${firma(d)}`,
 
 Tosiseikat:
 
-1. ${d.fechaAviso ? `Organisaatio ilmoitti ${fecha(d.fechaAviso)} tietoturvaloukkauksesta` : 'Organisaatiossa on tapahtunut tietoturvaloukkaus'}, joka saattaa koskea henkilötietojani.
-2. Pyysin ${d.fechaSolicitud ? fecha(d.fechaSolicitud) : '[pyyntösi päivämäärä]'} organisaation tietosuojavastaavalta tietoja vaarantuneista tiedoista sekä jäljennöstä henkilötiedoistani tietosuoja-asetuksen 15 artiklan nojalla.
-3. Kuukauden määräaika, josta säädetään tietosuoja-asetuksen 12 artiklan 3 kohdassa, on kulunut ilman täydellistä vastausta.
+${numerar([
+  d.brecha && `${d.fechaAviso ? `Organisaatio ilmoitti ${fecha(d.fechaAviso)} tietoturvaloukkauksesta` : 'Organisaatiossa on tapahtunut tietoturvaloukkaus'}, joka saattaa koskea henkilötietojani.`,
+  `Lähetin ${d.fechaSolicitud ? fecha(d.fechaSolicitud) : '[pyyntösi päivämäärä]'} organisaation tietosuojavastaavalle pyynnön, joka koskee oikeuksieni käyttämistä tietosuoja-asetuksen 15–22 artiklan nojalla.`,
+  `Kuukauden määräaika, josta säädetään tietosuoja-asetuksen 12 artiklan 3 kohdassa, on kulunut ilman täydellistä vastausta.`,
+])}
 
-Pyydän, että organisaatio velvoitetaan vastaamaan pyyntööni ja että selvitetään, onko se noudattanut tietoturvaa ja ilmoittamista koskevia velvollisuuksiaan (tietosuoja-asetuksen 32, 33 ja 34 artikla).
+${d.brecha ? `Pyydän, että organisaatio velvoitetaan vastaamaan pyyntööni ja että selvitetään, onko se noudattanut tietoturvaa ja ilmoittamista koskevia velvollisuuksiaan (tietosuoja-asetuksen 32, 33 ja 34 artikla).` : `Pyydän, että organisaatio velvoitetaan vastaamaan pyyntööni.`}
 
 Liitän oheen jäljennöksen pyynnöstäni ja tarvittaessa saamastani vastauksesta.
 

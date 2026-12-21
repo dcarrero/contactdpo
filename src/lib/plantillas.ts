@@ -9,6 +9,8 @@ export interface Datos {
   fechaAviso: string
   /** Fecha en que se envió la primera solicitud, para el recordatorio. */
   fechaSolicitud: string
+  /** Si consta o se afirma una brecha; si no, la reclamación ante la autoridad no la menciona. */
+  brecha?: boolean
 }
 
 export type TipoPlantilla = 'brecha' | 'acceso' | 'supresion' | 'recordatorio' | 'autoridad'
@@ -25,3 +27,7 @@ export interface Plantilla {
   asunto: (d: Datos) => string
   cuerpo: (d: Datos) => string
 }
+
+/** Lista numerada; omite los puntos que no procedan. */
+export const numerar = (puntos: (string | false | undefined)[]) =>
+  puntos.filter(Boolean).map((p, i) => `${i + 1}. ${p}`).join('\n')

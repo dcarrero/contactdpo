@@ -1,4 +1,4 @@
-import type { Datos, Plantilla } from '../../../lib/plantillas'
+import { numerar, type Datos, type Plantilla } from '../../../lib/plantillas'
 import { formatoFecha } from '../../comun'
 
 export const locale = 'nl-NL'
@@ -130,11 +130,13 @@ ${firma(d)}`,
 
 Feiten:
 
-1. ${d.fechaAviso ? `Op ${fecha(d.fechaAviso)} meldde de organisatie` : 'De organisatie had te maken met'} een inbreuk op de beveiliging die mijn persoonsgegevens kan raken.
-2. Op ${d.fechaSolicitud ? fecha(d.fechaSolicitud) : '[datum van je verzoek]'} heb ik haar functionaris voor gegevensbescherming op grond van artikel 15 AVG verzocht om informatie over de getroffen gegevens en om een kopie van mijn gegevens.
-3. De termijn van een maand van artikel 12, lid 3, AVG is verstreken zonder volledig antwoord.
+${numerar([
+  d.brecha && `${d.fechaAviso ? `Op ${fecha(d.fechaAviso)} meldde de organisatie` : 'De organisatie had te maken met'} een inbreuk op de beveiliging die mijn persoonsgegevens kan raken.`,
+  `Op ${d.fechaSolicitud ? fecha(d.fechaSolicitud) : '[datum van je verzoek]'} heb ik bij haar functionaris voor gegevensbescherming een verzoek ingediend om mijn rechten uit te oefenen op grond van de artikelen 15 tot en met 22 AVG.`,
+  `De termijn van een maand van artikel 12, lid 3, AVG is verstreken zonder volledig antwoord.`,
+])}
 
-Ik verzoek u de organisatie op te dragen mijn verzoek te beantwoorden en te onderzoeken of zij haar verplichtingen inzake beveiliging en melding (artikelen 32, 33 en 34 AVG) is nagekomen.
+${d.brecha ? `Ik verzoek u de organisatie op te dragen mijn verzoek te beantwoorden en te onderzoeken of zij haar verplichtingen inzake beveiliging en melding (artikelen 32, 33 en 34 AVG) is nagekomen.` : `Ik verzoek u de organisatie op te dragen mijn verzoek te beantwoorden.`}
 
 Bijgevoegd zijn een kopie van mijn verzoek en, indien van toepassing, van het ontvangen antwoord.
 

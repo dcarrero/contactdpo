@@ -1,11 +1,15 @@
-// Rellena la plantilla en el navegador. No guarda nada (ni localStorage ni cookies) y no hace
-// peticiones: el texto solo sale del equipo cuando la persona lo envía desde su propio correo.
+// Rellena la plantilla en el navegador. No guarda nada (ni localStorage ni cookies) y solo pide al
+// propio sitio los textos del idioma elegido: lo escrito solo sale del equipo cuando la persona lo envía desde su propio correo.
 import { cargarIdioma, idiomaCargado } from '../i18n/cliente'
 import type { Datos, TipoPlantilla } from '../lib/plantillas'
 import { adaptar, FUERA, type Contexto } from '../lib/marcos'
+import { autoridades as listaAutoridades } from '../data/autoridades'
 
-/** Algunos programas de correo cortan los enlaces mailto: de más de unos 2.000 caracteres. */
-const LIMITE_MAILTO = 2000
+/**
+ * En Windows, los enlaces mailto: de más de unos 2.000 caracteres pueden cortarse o no abrirse. Ahí se abre
+ * el correo solo con destinatario y asunto, y el mensaje se copia para pegarlo.
+ */
+const LIMITE_MAILTO = /Windows/i.test(navigator.userAgent) ? 2000 : Infinity
 const esCorreo = (t: string) => /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(t)
 
 /** DNI (8 cifras y letra) o NIE (X, Y o Z, 7 cifras y letra), con su letra de control. */
@@ -31,19 +35,27 @@ async function iniciar(raiz: HTMLElement) {
   const anuncio = $('[data-anuncio]')
   const entidad = $<HTMLInputElement>('input[name="entidad"]')
 
-  // Desde el buscador se puede llegar con ?entidad=: solo el nombre de la empresa, nunca datos personales.
-  const params = new URLSearchParams(location.search)
+  // Desde el buscador se llega con #entidad=…: tras la almohadilla, el navegador no lo envía al servidor.
+  const params = new URLSearchParams(location.hash.slice(1))
   if (!entidad.value) entidad.value = params.get('entidad') ?? ''
   // Las entidades del ICO están en el Reino Unido: la carta cita el UK GDPR y va en inglés,
   // salvo que la persona lo cambie.
+  let conBrecha = raiz.hasAttribute('data-brecha')
+  let cartaElegida = false
   if (params.has('ico')) {
+    conBrecha = true
+    $<HTMLInputElement>('input[name="tipo"][value="brecha"]').checked = true
     $<HTMLSelectElement>('select[name="paisEntidad"]').value = 'GB'
     $<HTMLSelectElement>('select[name="idiomaCarta"]').value = 'en'
   }
 
   // Autoridad ante la que reclamar: la del país donde vive la persona (art. 77 RGPD).
-  const cajaAutoridad = $('[data-autoridad]')
-  const autoridades = JSON.parse(cajaAutoridad.dataset.autoridades ?? '{}') as Record<string, { n: string; s: string; r: string; v: string; l: string }>
+  const autoridades = Object.fromEntries(
+    listaAutoridades.map((a) => [
+      a.pais,
+      { n: a.nombre, s: a.siglas, r: (web.codigo === 'en' && a.reclamarEn) || a.reclamar, v: a.aviso ?? '', l: a.listaLander ?? '' },
+    ]),
+  )
   const conEnlace = (plantilla: string, a: { n: string; s: string; r: string }) => {
     const trozo = ($<HTMLTemplateElement>(plantilla).content.cloneNode(true) as DocumentFragment)
     const enlace = trozo.querySelector('a')!
@@ -84,14 +96,18 @@ async function iniciar(raiz: HTMLElement) {
       entidad: v('entidad'),
       fechaAviso: v('fechaAviso'),
       fechaSolicitud: v('fechaSolicitud'),
+      brecha: conBrecha || Boolean(v('fechaAviso')),
     }
     // La carta puede ir en otro idioma que la web; mientras se descarga, se usa el de la web.
-    const carta = idiomaCargado(v('idiomaCarta')) ?? web
+    const tipo = v('tipo') as TipoPlantilla
+    const paraAutoridad = tipo === 'autoridad'
+    const ctx: Contexto = { entidad: v('paisEntidad'), residencia: v('residencia') }
+    // El inglés que se propone para una entidad británica no vale para la autoridad del país de residencia.
+    const propuesta = paraAutoridad && !cartaElegida && ctx.residencia !== 'GB' ? web.codigo : v('idiomaCarta')
+    const carta = idiomaCargado(propuesta) ?? web
     const idiomaCarta = carta.codigo
     const plantillas = carta.textos.plantillas
-    const plantilla = plantillas.find((p) => p.tipo === (v('tipo') as TipoPlantilla)) ?? plantillas[0]
-    const ctx: Contexto = { entidad: v('paisEntidad'), residencia: v('residencia') }
-    const paraAutoridad = plantilla.tipo === 'autoridad'
+    const plantilla = plantillas.find((p) => p.tipo === tipo) ?? plantillas[0]
     const asunto = adaptar(carta, ctx, plantilla.asunto(datos), { paraAutoridad })
     const cuerpo = adaptar(carta, ctx, plantilla.cuerpo(datos), { paraAutoridad, cuerpo: true })
     return { datos, plantilla, dpd: v('dpd'), ctx, asunto, cuerpo, idiomaCarta }
@@ -131,15 +147,21 @@ async function iniciar(raiz: HTMLElement) {
     if (plantilla.campos.includes('nombre') && !datos.nombre) faltan.push(g.faltas.nombre)
     if (plantilla.campos.includes('correo') && !esCorreo(datos.correo)) faltan.push(g.faltas.correo)
     if (plantilla.campos.includes('fechaSolicitud') && !datos.fechaSolicitud) faltan.push(g.faltas.fechaSolicitud)
-    pendientes.textContent = faltan.length ? g.falta(faltan) : plantilla.porCorreo ? g.listoEnviar : g.listoCopiar
+    // Solo se toca si cambia: si no, el lector de pantalla lo repetiría en cada tecla.
+    const estado = faltan.length ? g.falta(faltan) : plantilla.porCorreo ? g.listoEnviar : g.listoCopiar
+    if (pendientes.textContent !== estado) pendientes.textContent = estado
     pendientes.classList.toggle('listo', !faltan.length)
 
-    const enlace = `mailto:${encodeURIComponent(dpd)}?subject=${encodeURIComponent(asunto)}&body=${encodeURIComponent(cuerpo.replaceAll('\n', '\r\n'))}`
-    const valido = plantilla.porCorreo && esCorreo(dpd)
+    // No se puede abrir el correo con la carta a medias: saldría firmada como «[nombre y apellidos]».
+    const corto = `mailto:${encodeURIComponent(dpd).replace('%40', '@')}?subject=${encodeURIComponent(asunto)}`
+    const enlace = `${corto}&body=${encodeURIComponent(cuerpo.replaceAll('\n', '\r\n'))}`
+    const valido = plantilla.porCorreo && !faltan.length
+    const largo = enlace.length > LIMITE_MAILTO
     enviar.hidden = !valido
-    if (valido) enviar.href = enlace
+    if (valido) enviar.href = largo ? corto : enlace
     else enviar.removeAttribute('href')
-    $('[data-largo]').hidden = !valido || enlace.length <= LIMITE_MAILTO
+    enviar.toggleAttribute('data-pegar', largo)
+    $('[data-largo]').hidden = !valido || !largo
     $('[data-copiar="mensaje"]').classList.toggle('secundario', valido)
 
     const buscar = raiz.querySelector<HTMLAnchorElement>('[data-buscar-dpd]')
@@ -161,11 +183,9 @@ async function iniciar(raiz: HTMLElement) {
     input.addEventListener('input', () => validar(input, true))
   }
 
-  raiz.querySelector<HTMLButtonElement>('[data-cambiar-entidad]')?.addEventListener('click', (e) => {
-    entidad.readOnly = false
-    entidad.focus()
-    entidad.select()
-    ;(e.currentTarget as HTMLElement).hidden = true
+  // Mensaje demasiado largo para el enlace: se copia al abrir el correo, para pegarlo.
+  enviar.addEventListener('click', () => {
+    if (enviar.hasAttribute('data-pegar')) navigator.clipboard?.writeText(leer().cuerpo).catch(() => {})
   })
 
   // Copiar: correo del DPD, asunto o mensaje completo.
@@ -176,7 +196,13 @@ async function iniciar(raiz: HTMLElement) {
       const { dpd, asunto, cuerpo } = leer()
       const que = boton.dataset.copiar
       const texto = que === 'dpd' ? dpd : que === 'asunto' ? asunto : cuerpo
-      await navigator.clipboard.writeText(texto)
+      try {
+        await navigator.clipboard.writeText(texto)
+      } catch {
+        // Sin permiso para copiar: se deja el texto seleccionado para hacerlo a mano.
+        getSelection()?.selectAllChildren($(que === 'dpd' ? '[data-para]' : que === 'asunto' ? '[data-asunto]' : '[data-vista]'))
+        return
+      }
       const etiqueta = boton.querySelector<HTMLElement>('[data-copiar-texto]')!
       const antes = etiqueta.textContent
       etiqueta.textContent = g.copiado
@@ -199,7 +225,7 @@ async function iniciar(raiz: HTMLElement) {
     const ics = [
       'BEGIN:VCALENDAR',
       'VERSION:2.0',
-      'PRODID:-//reclamaciones-dpd//ES',
+      'PRODID:-//contactdpo.com//ContactDPO//EN',
       'BEGIN:VEVENT',
       `UID:${crypto.randomUUID()}`,
       `DTSTAMP:${hoy.toISOString().replace(/[-:]/g, '').slice(0, 15)}Z`,
@@ -226,7 +252,14 @@ async function iniciar(raiz: HTMLElement) {
     await cargarIdioma(selectorCarta.value)
     actualizar()
   }
-  selectorCarta.addEventListener('change', cargarCarta)
+  selectorCarta.addEventListener('change', () => {
+    cartaElegida = true
+    cargarCarta()
+  })
+  $<HTMLInputElement>('input[name="fechaSolicitud"]').max = new Date().toISOString().slice(0, 10)
+  // Al cambiar de idioma se conserva la entidad con la que se llegó.
+  if (params.has('entidad'))
+    for (const a of document.querySelectorAll<HTMLAnchorElement>('[data-menu-idiomas] a')) a.hash = params.toString()
 
   form.addEventListener('submit', (e) => e.preventDefault())
   form.addEventListener('input', actualizar)

@@ -131,11 +131,10 @@ const paginas: Paginas = {
       {
         id: 'codigo',
         h2: 'Zdrojový kód',
-        parrafos: [
-          'Web je open source s licenciou MIT. Kým repozitár nie je verejný, môžete autorovi napísať cez jeho web.',
-        ],
+        parrafos: ['Web je open source s licenciou MIT.'],
       },
     ],
+    acceso: 'Repozitár je zatiaľ súkromný. Ak chcete prispieť, napíšte autorovi svoje používateľské meno na GitHube a dáme vám prístup.',
     contacto: 'Napísať autorovi',
     repositorio: 'Zobraziť repozitár',
   },

@@ -131,11 +131,10 @@ const paginas: Paginas = {
       {
         id: 'codigo',
         h2: 'Cod sursă',
-        parrafos: [
-          'Site-ul are cod deschis, sub licența MIT. Până când depozitul nu devine public, îi poți scrie autorului prin site-ul său.',
-        ],
+        parrafos: ['Site-ul are cod deschis, sub licența MIT.'],
       },
     ],
+    acceso: 'Depozitul este încă privat. Dacă vrei să contribui, scrie-i autorului cu numele tău de utilizator GitHub și îți dăm acces.',
     contacto: 'Scrie-i autorului',
     repositorio: 'Vezi depozitul',
   },

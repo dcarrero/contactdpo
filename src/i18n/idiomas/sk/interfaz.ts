@@ -132,7 +132,9 @@ const sk: Interfaz = {
     copiarAsunto: 'Kopírovať predmet',
     copiarMensaje: 'Kopírovať správu',
     copiado: 'Skopírované',
-    largo: 'Správa je dlhá a niektoré e-mailové programy ju skracujú. Ak sa to stane, použite „Kopírovať správu“.',
+    largo: 'Správa je pre váš e-mailový program príliš dlhá. Pri otvorení text skopírujeme: vložte ho do tela správy.',
+    sinCorreo: 'Neotvoril sa e-mail alebo je text skrátený? Skopírujte príjemcu, predmet a správu a vložte ich do nového e-mailu.',
+    sinJs: 'Vyhľadávanie a formulár vyžadujú JavaScript, pretože list sa pripravuje vo vašom prehliadači.',
     falta: (cosas: string[]) => `Chýba: ${cosas.join(', ').replace(/, ([^,]*)$/, ' a $1')}.`,
     faltas: {
       entidad: 'názov subjektu',

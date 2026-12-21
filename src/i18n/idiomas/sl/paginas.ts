@@ -131,11 +131,10 @@ const paginas: Paginas = {
       {
         id: 'codigo',
         h2: 'Izvorna koda',
-        parrafos: [
-          'Spletno mesto je odprtokodno z licenco MIT. Dokler repozitorij ni javen, lahko avtorju pišete prek njegovega spletnega mesta.',
-        ],
+        parrafos: ['Spletno mesto je odprtokodno z licenco MIT.'],
       },
     ],
+    acceso: 'Repozitorij je še zaseben. Če želite sodelovati, pišite avtorju in navedite svoje uporabniško ime na GitHubu, pa vam omogočimo dostop.',
     contacto: 'Pišite avtorju',
     repositorio: 'Oglejte si repozitorij',
   },

@@ -132,7 +132,9 @@ const hu: Interfaz = {
     copiarAsunto: 'A tárgy másolása',
     copiarMensaje: 'Üzenet másolása',
     copiado: 'Kimásolva',
-    largo: 'Az üzenet hosszú, és egyes e-mail-programok levágják. Ha ez történik, használja az „Üzenet másolása” gombot.',
+    largo: 'Az üzenet túl hosszú az Ön e-mail-programjának. Megnyitáskor a szöveget a vágólapra másoljuk: illessze be az üzenet törzsébe.',
+    sinCorreo: 'Nem nyílik meg az e-mail, vagy csonka a szöveg? Másolja ki a címzettet, a tárgyat és az üzenetet, és illessze be egy új e-mailbe.',
+    sinJs: 'A kereső és az űrlap JavaScriptet igényel, mert a levél az Ön böngészőjében készül.',
     falta: (cosas: string[]) => `Hiányzik: ${cosas.join(', ').replace(/, ([^,]*)$/, ' és $1')}.`,
     faltas: {
       entidad: 'a szervezet neve',

@@ -132,7 +132,9 @@ const et: Interfaz = {
     copiarAsunto: 'Kopeeri teema',
     copiarMensaje: 'Kopeeri sõnum',
     copiado: 'Kopeeritud',
-    largo: 'Sõnum on pikk ja mõni e-posti rakendus lõikab selle ära. Kui nii juhtub, kasuta nuppu „Kopeeri sõnum“.',
+    largo: 'Sõnum on sinu e-posti rakenduse jaoks liiga pikk. Avamisel kopeerime teksti: kleebi see kirja sisusse.',
+    sinCorreo: 'Kas e-post ei avane või on tekst poolik? Kopeeri saaja, teema ja sõnum ning kleebi need uude e-kirja.',
+    sinJs: 'Otsing ja vorm vajavad JavaScripti, sest kiri koostatakse sinu brauseris.',
     falta: (cosas: string[]) => `Veel puudu: ${cosas.join(', ').replace(/, ([^,]*)$/, ' ja $1')}.`,
     faltas: {
       entidad: 'organisatsiooni nimi',

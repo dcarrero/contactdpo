@@ -1,4 +1,4 @@
-import type { Datos, Plantilla } from '../../../lib/plantillas'
+import { numerar, type Datos, type Plantilla } from '../../../lib/plantillas'
 
 export const locale = 'sl-SI'
 /** Datum v slovenski obliki (»1. december 2026«), s piko za dnevom. */
@@ -140,11 +140,13 @@ ${firma(d)}`,
 
 Dejstva:
 
-1. ${d.fechaAviso ? `Upravljavec je dne ${fecha(d.fechaAviso)} sporočil, da je prišlo do` : 'Pri upravljavcu je prišlo do'} kršitve varnosti, ki lahko zadeva moje osebne podatke.
-2. Dne ${d.fechaSolicitud ? fecha(d.fechaSolicitud) : '[datum vaše zahteve]'} je pooblaščena oseba za varstvo podatkov upravljavca prejela mojo zahtevo za informacije o prizadetih podatkih in za kopijo mojih podatkov v skladu s členom 15 GDPR.
-3. Enomesečni rok iz člena 12(3) GDPR je potekel brez popolnega odgovora.
+${numerar([
+  d.brecha && `${d.fechaAviso ? `Upravljavec je dne ${fecha(d.fechaAviso)} sporočil, da je prišlo do` : 'Pri upravljavcu je prišlo do'} kršitve varnosti, ki lahko zadeva moje osebne podatke.`,
+  `Dne ${d.fechaSolicitud ? fecha(d.fechaSolicitud) : '[datum vaše zahteve]'} je pooblaščena oseba za varstvo podatkov upravljavca prejela mojo zahtevo za uveljavljanje pravic v skladu s členi 15 do 22 GDPR.`,
+  `Enomesečni rok iz člena 12(3) GDPR je potekel brez popolnega odgovora.`,
+])}
 
-Predlagam, da se upravljavcu naloži, naj odgovori na mojo zahtevo, in da se preveri, ali je izpolnil svoje obveznosti glede varnosti in uradnega obveščanja (členi 32, 33 in 34 GDPR).
+${d.brecha ? `Predlagam, da se upravljavcu naloži, naj odgovori na mojo zahtevo, in da se preveri, ali je izpolnil svoje obveznosti glede varnosti in uradnega obveščanja (členi 32, 33 in 34 GDPR).` : `Predlagam, da se upravljavcu naloži, naj odgovori na mojo zahtevo.`}
 
 Prilagam kopijo svoje zahteve in, če obstaja, prejetega odgovora.
 

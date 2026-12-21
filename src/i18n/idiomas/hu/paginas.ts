@@ -131,11 +131,10 @@ const paginas: Paginas = {
       {
         id: 'codigo',
         h2: 'Forráskód',
-        parrafos: [
-          'A weboldal nyílt forráskódú, MIT-licenccel. Amíg a tároló nem nyilvános, a szerzőnek a honlapján keresztül írhat.',
-        ],
+        parrafos: ['A weboldal nyílt forráskódú, MIT-licenccel.'],
       },
     ],
+    acceso: 'A tároló egyelőre privát. Ha közreműködne, írja meg a szerzőnek a GitHub-felhasználónevét, és hozzáférést adunk.',
     contacto: 'Írjon a szerzőnek',
     repositorio: 'A tároló megtekintése',
   },

@@ -1,4 +1,4 @@
-import type { Datos, Plantilla } from '../../../lib/plantillas'
+import { numerar, type Datos, type Plantilla } from '../../../lib/plantillas'
 
 export const locale = 'sk-SK'
 
@@ -143,11 +143,13 @@ ${firma(d)}`,
 
 Skutkový stav:
 
-1. ${d.fechaAviso ? `Dňa ${fecha(d.fechaAviso)} prevádzkovateľ oznámil porušenie` : 'U prevádzkovateľa došlo k porušeniu'} ochrany údajov, ktoré sa môže týkať mojich osobných údajov.
-2. Dňa ${d.fechaSolicitud ? fecha(d.fechaSolicitud) : '[dátum vašej žiadosti]'} bola jeho zodpovednej osobe zaslaná moja žiadosť o informácie o dotknutých údajoch a o kópiu mojich údajov podľa článku 15 GDPR.
-3. Uplynula jednomesačná lehota podľa čl. 12 ods. 3 GDPR bez toho, aby bola poskytnutá úplná odpoveď.
+${numerar([
+  d.brecha && `${d.fechaAviso ? `Dňa ${fecha(d.fechaAviso)} prevádzkovateľ oznámil porušenie` : 'U prevádzkovateľa došlo k porušeniu'} ochrany údajov, ktoré sa môže týkať mojich osobných údajov.`,
+  `Dňa ${d.fechaSolicitud ? fecha(d.fechaSolicitud) : '[dátum vašej žiadosti]'} bola jeho zodpovednej osobe zaslaná moja žiadosť o uplatnenie práv podľa článkov 15 až 22 GDPR.`,
+  `Uplynula jednomesačná lehota podľa čl. 12 ods. 3 GDPR bez toho, aby bola poskytnutá úplná odpoveď.`,
+])}
 
-Žiadam, aby bol prevádzkovateľ vyzvaný na vybavenie mojej žiadosti a aby sa prešetrilo, či splnil svoje povinnosti v oblasti bezpečnosti a oznamovania (články 32, 33 a 34 GDPR).
+${d.brecha ? `Žiadam, aby bol prevádzkovateľ vyzvaný na vybavenie mojej žiadosti a aby sa prešetrilo, či splnil svoje povinnosti v oblasti bezpečnosti a oznamovania (články 32, 33 a 34 GDPR).` : `Žiadam, aby bol prevádzkovateľ vyzvaný na vybavenie mojej žiadosti.`}
 
 Prikladám kópiu svojej žiadosti a prípadne aj prijatej odpovede.
 

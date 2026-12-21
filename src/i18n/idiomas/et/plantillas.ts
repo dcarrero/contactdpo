@@ -1,4 +1,4 @@
-import type { Datos, Plantilla } from '../../../lib/plantillas'
+import { numerar, type Datos, type Plantilla } from '../../../lib/plantillas'
 
 export const locale = 'et-EE'
 /** Eesti kirjades kasutatakse numbrilist kuupäeva (01.12.2026): see ei nõua lauses käänamist. */
@@ -133,11 +133,13 @@ ${firma(d)}`,
 
 Asjaolud:
 
-1. ${d.fechaAviso ? `Organisatsioon teatas ${fecha(d.fechaAviso)} turvarikkumisest` : 'Organisatsioonis on toimunud turvarikkumine'}, mis võib puudutada minu isikuandmeid.
-2. Palusin ${d.fechaSolicitud ? fecha(d.fechaSolicitud) : '[sinu taotluse kuupäev]'} organisatsiooni andmekaitseametnikult IKÜM artikli 15 alusel teavet mõjutatud andmete kohta ja koopiat minu andmetest.
-3. IKÜM artikli 12 lõikes 3 sätestatud ühekuuline tähtaeg on möödunud ilma täieliku vastuseta.
+${numerar([
+  d.brecha && `${d.fechaAviso ? `Organisatsioon teatas ${fecha(d.fechaAviso)} turvarikkumisest` : 'Organisatsioonis on toimunud turvarikkumine'}, mis võib puudutada minu isikuandmeid.`,
+  `Esitasin ${d.fechaSolicitud ? fecha(d.fechaSolicitud) : '[sinu taotluse kuupäev]'} organisatsiooni andmekaitseametnikule taotluse oma õiguste kasutamiseks IKÜM artiklite 15–22 alusel.`,
+  `IKÜM artikli 12 lõikes 3 sätestatud ühekuuline tähtaeg on möödunud ilma täieliku vastuseta.`,
+])}
 
-Palun kohustada organisatsiooni minu taotlusele vastama ning uurida, kas see on täitnud oma turvalisuse ja teavitamisega seotud kohustusi (IKÜM artiklid 32, 33 ja 34).
+${d.brecha ? `Palun kohustada organisatsiooni minu taotlusele vastama ning uurida, kas see on täitnud oma turvalisuse ja teavitamisega seotud kohustusi (IKÜM artiklid 32, 33 ja 34).` : `Palun kohustada organisatsiooni minu taotlusele vastama.`}
 
 Lisan koopia oma taotlusest ja vajaduse korral saadud vastusest.
 

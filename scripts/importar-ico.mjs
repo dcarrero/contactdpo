@@ -6,7 +6,7 @@
 // (un correo enviado a quien no era, papeles perdidos…) son decenas de miles de casos menores.
 import { writeFileSync } from 'node:fs'
 
-const AGENTE = 'Mozilla/5.0 (compatible; reclamaciones-dpd importer)'
+const AGENTE = 'Mozilla/5.0 (compatible; ContactDPO importer)'
 const BASE = 'https://cy.ico.org.uk'
 const PAGINA = `${BASE}/action-weve-taken/complaints-and-concerns-data-sets/self-reported-personal-data-breach-cases/`
 const SALIDA = new URL('../src/data/ico.json', import.meta.url)

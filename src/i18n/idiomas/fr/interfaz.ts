@@ -133,7 +133,9 @@ const fr: Interfaz = {
     copiarAsunto: 'Copier l’objet',
     copiarMensaje: 'Copier le message',
     copiado: 'Copié',
-    largo: 'Le message est long et certaines messageries le coupent. Dans ce cas, utilisez « Copier le message ».',
+    largo: 'Le message est trop long pour votre messagerie. Nous copions le texte à l’ouverture : collez-le dans le corps du message.',
+    sinCorreo: 'Votre messagerie ne s’ouvre pas ou le texte est coupé ? Copiez le destinataire, l’objet et le message, puis collez-les dans un nouveau message.',
+    sinJs: 'La recherche et le formulaire nécessitent JavaScript, car la lettre est préparée dans votre navigateur.',
     falta: (cosas: string[]) => `Il manque ${cosas.join(', ').replace(/, ([^,]*)$/, ' et $1')}.`,
     faltas: {
       entidad: 'le nom de l’organisme',
