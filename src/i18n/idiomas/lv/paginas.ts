@@ -17,7 +17,7 @@ const paginas: Paginas = {
     proponerDpd: 'Ieteikt DAS e-pastu',
     creado: 'Autori:',
     y: 'un',
-    alojamiento: 'Mitināšana: privātais mākonis pie Stackscale.',
+    alojamiento: 'Sadarbība privātā mākoņa mitināšanā ar Stackscale.',
     cookies: 'Šī vietne neizmanto sīkdatnes, izņemot obligāti nepieciešamās tehniskās sīkdatnes,',
     cookiesEnlace: 'ko var iestatīt mitināšanas pakalpojuma sniedzējs',
     cookiesTitulo: 'Sīkdatnes',

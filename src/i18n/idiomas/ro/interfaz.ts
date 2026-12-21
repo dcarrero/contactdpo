@@ -190,7 +190,7 @@ const ro: Interfaz = {
     ],
     h2b: 'Ce se înregistrează totuși',
     parrafos: [
-      'Pentru a-ți livra paginile și a le proteja de atacuri, adresa ta IP și alte date tehnice ale cererii trec prin Cloudflare, care distribuie site-ul, și prin serverul nostru. Serverul nostru este găzduit la Stackscale. Pe serverul nostru nu păstrăm un jurnal al vizitelor. Cloudflare poate păstra aceste date pentru o perioadă limitată, conform politicii sale de confidențialitate.',
+      'Ca să îți livrăm paginile și să le protejăm de atacuri, adresa ta IP și alte date tehnice ale cererii trec prin Cloudflare, care găzduiește și distribuie site-ul. Nu ținem un registru al vizitelor. Cloudflare poate păstra aceste date o perioadă limitată, conform politicii sale de confidențialitate.',
       'Browserul tău se poate oferi să completeze automat numele sau e-mailul: este o funcție a sa, iar aceste date rămân pe dispozitivul tău.',
     ],
     h2c: 'Operator și drepturi',

@@ -14,7 +14,7 @@ const paginas: Paginas = {
     proponerDpd: 'Ipproponi email ta’ DPO',
     creado: 'Maħluq minn',
     y: 'u',
-    alojamiento: 'Hosting: cloud privat għand Stackscale.',
+    alojamiento: 'Kollaborazzjoni fl-hosting privat fil-cloud ma’ Stackscale.',
     cookies: 'Din il-websajt ma tużax cookies, ħlief dawk tekniċi strettament meħtieġa',
     cookiesEnlace: 'li jista’ jpoġġi l-fornitur tal-hosting',
     cookiesTitulo: 'Cookies',

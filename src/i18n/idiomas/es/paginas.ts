@@ -13,7 +13,7 @@ const paginas = {
     proponerDpd: 'Proponer un correo de DPD',
     creado: 'Creado por',
     y: 'y',
-    alojamiento: 'Alojamiento cloud privado en Stackscale.',
+    alojamiento: 'Colaboración en alojamiento cloud privado con Stackscale.',
     cookies: 'Esta web no usa cookies, salvo las técnicas imprescindibles',
     cookiesEnlace: 'que pueda poner el alojamiento',
     cookiesTitulo: 'Cookies',

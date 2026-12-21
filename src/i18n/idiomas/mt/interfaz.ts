@@ -190,7 +190,7 @@ const mt: Interfaz = {
     ],
     h2b: 'X’jiġi rreġistrat',
     parrafos: [
-      'Biex nibagħtulek il-paġni u nipproteġuhom minn attakki, l-indirizz IP tiegħek u data teknika oħra tat-talba jgħaddu minn Cloudflare, li jqassam is-sit, u mis-server tagħna. Is-server tagħna huwa ospitat għand Stackscale. Fis-server tagħna ma nżommux reġistru taż-żjarat. Cloudflare jista’ jżomm din id-data għal żmien limitat, skont il-politika tal-privatezza tiegħu.',
+      'Biex inwasslulek il-paġni u nipproteġuhom minn attakki, l-indirizz IP tiegħek u data teknika oħra tat-talba jgħaddu minn Cloudflare, li jospita u jxerred is-sit. Ma nżommux reġistru taż-żjarat. Cloudflare jista’ jżomm din id-data għal żmien limitat, skont il-politika tal-privatezza tiegħu.',
       'Il-browser tiegħek jista’ joffrilek li jimla awtomatikament ismek jew l-email tiegħek: din hija funzjoni tiegħu, u dik id-data tibqa’ fuq l-apparat tiegħek.',
     ],
     h2c: 'Kontrollur u drittijiet',

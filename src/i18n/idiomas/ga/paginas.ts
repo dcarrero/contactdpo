@@ -14,7 +14,7 @@ const paginas: Paginas = {
     proponerDpd: 'Mol ríomhphost OCS',
     creado: 'Cruthaithe ag',
     y: 'agus',
-    alojamiento: 'Óstáil: néal príobháideach ag Stackscale.',
+    alojamiento: 'Comhoibriú ar óstáil scamall phríobháideach le Stackscale.',
     cookies: 'Ní úsáideann an suíomh seo fianáin, seachas na fianáin theicniúla atá fíor-riachtanach',
     cookiesEnlace: 'a d’fhéadfadh an soláthraí óstála a shocrú',
     cookiesTitulo: 'Fianáin',

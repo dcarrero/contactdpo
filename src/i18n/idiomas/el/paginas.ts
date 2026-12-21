@@ -14,7 +14,7 @@ const paginas: Paginas = {
     proponerDpd: 'Προτείνετε ένα email ΥΠΔ',
     creado: 'Δημιουργήθηκε από τον',
     y: 'και τη',
-    alojamiento: 'Φιλοξενία: ιδιωτικό cloud στη Stackscale.',
+    alojamiento: 'Συνεργασία για ιδιωτική φιλοξενία cloud με τη Stackscale.',
     cookies: 'Αυτός ο ιστότοπος δεν χρησιμοποιεί cookies, εκτός από τα απολύτως απαραίτητα τεχνικά',
     cookiesEnlace: 'που ενδέχεται να ορίσει ο πάροχος φιλοξενίας',
     cookiesTitulo: 'Cookies',

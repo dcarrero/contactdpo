@@ -14,7 +14,7 @@ const paginas: Paginas = {
     proponerDpd: 'Pasiūlyti DAP el. paštą',
     creado: 'Sukūrė',
     y: 'ir',
-    alojamiento: 'Priegloba: privatusis debesis „Stackscale“.',
+    alojamiento: 'Bendradarbiavimas privačiame debesijos talpinime su Stackscale.',
     cookies: 'Ši svetainė nenaudoja slapukų, išskyrus būtinuosius techninius slapukus,',
     cookiesEnlace: 'kuriuos gali įrašyti prieglobos paslaugų teikėjas',
     cookiesTitulo: 'Slapukai',

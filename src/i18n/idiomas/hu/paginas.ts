@@ -14,7 +14,7 @@ const paginas: Paginas = {
     proponerDpd: 'DPO e-mail-cím javaslata',
     creado: 'Készítette:',
     y: 'és',
-    alojamiento: 'Tárhely: privát felhő a Stackscale-nél.',
+    alojamiento: 'Együttműködés a privát felhőalapú tárhelyben a Stackscale-lel.',
     cookies: 'Ez a weboldal nem használ sütiket, kivéve azokat a feltétlenül szükséges technikai sütiket,',
     cookiesEnlace: 'amelyeket a tárhelyszolgáltató elhelyezhet',
     cookiesTitulo: 'Sütik',

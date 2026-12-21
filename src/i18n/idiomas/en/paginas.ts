@@ -14,7 +14,7 @@ const paginas: Paginas = {
     proponerDpd: 'Suggest a DPO email',
     creado: 'Created by',
     y: 'and',
-    alojamiento: 'Hosted on a private cloud at Stackscale.',
+    alojamiento: 'Private cloud hosting partnership with Stackscale.',
     cookies: 'This website uses no cookies, except the strictly necessary technical ones',
     cookiesEnlace: 'that the hosting provider may set',
     cookiesTitulo: 'Cookies',

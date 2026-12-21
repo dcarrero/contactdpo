@@ -190,7 +190,7 @@ const pt: Interfaz = {
     ],
     h2b: 'O que fica registado',
     parrafos: [
-      'Para lhe entregar as páginas e protegê-las de ataques, o seu endereço IP e outros dados técnicos do pedido passam pela Cloudflare, que distribui o site, e pelo nosso servidor. O nosso servidor está alojado na Stackscale. No nosso servidor não guardamos um registo de visitas. A Cloudflare pode conservar esses dados durante um período limitado, de acordo com a sua política de privacidade.',
+      'Para lhe entregar as páginas e protegê-las de ataques, o seu endereço IP e outros dados técnicos do pedido passam pela Cloudflare, que aloja e distribui o site. Não guardamos um registo de visitas. A Cloudflare pode conservar esses dados durante um tempo limitado, segundo a sua política de privacidade.',
       'O seu navegador pode oferecer-se para preencher automaticamente o seu nome ou o seu e-mail: é uma função dele, e esses dados ficam no seu equipamento.',
     ],
     h2c: 'Responsável e direitos',

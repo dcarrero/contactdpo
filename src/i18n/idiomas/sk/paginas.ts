@@ -14,7 +14,7 @@ const paginas: Paginas = {
     proponerDpd: 'Navrhnúť e-mail zodpovednej osoby',
     creado: 'Vytvorili',
     y: 'a',
-    alojamiento: 'Hosting: privátny cloud u Stackscale.',
+    alojamiento: 'Spolupráca na privátnom cloudovom hostingu so Stackscale.',
     cookies: 'Tento web nepoužíva súbory cookie, okrem nevyhnutných technických súborov cookie,',
     cookiesEnlace: 'ktoré môže nastaviť poskytovateľ hostingu',
     cookiesTitulo: 'Súbory cookie',

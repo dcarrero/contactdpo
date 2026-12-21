@@ -190,7 +190,7 @@ const lt: Interfaz = {
     ],
     h2b: 'Kas vis dėlto registruojama',
     parrafos: [
-      'Kad puslapiai jus pasiektų ir būtų apsaugoti nuo atakų, jūsų IP adresas ir kiti techniniai užklausos duomenys perduodami per „Cloudflare“, kuri platina svetainę, ir per mūsų serverį. Mūsų serveris talpinamas pas „Stackscale“. Savo serveryje apsilankymų žurnalo nesaugome. „Cloudflare“ šiuos duomenis gali saugoti ribotą laiką pagal savo privatumo politiką.',
+      'Kad pristatytume puslapius ir apsaugotume juos nuo atakų, jūsų IP adresas ir kiti techniniai užklausos duomenys keliauja per Cloudflare, kuri talpina ir platina svetainę. Lankymosi žurnalo nevedame. Cloudflare gali saugoti šiuos duomenis ribotą laiką pagal savo privatumo politiką.',
       'Jūsų naršyklė gali pasiūlyti automatiškai įrašyti jūsų vardą ar el. paštą: tai jos funkcija, o tie duomenys lieka jūsų įrenginyje.',
     ],
     h2c: 'Duomenų valdytojas ir jūsų teisės',

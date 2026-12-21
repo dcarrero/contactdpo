@@ -190,7 +190,7 @@ const de: Interfaz = {
     ],
     h2b: 'Was protokolliert wird',
     parrafos: [
-      'Um die Seiten auszuliefern und vor Angriffen zu schützen, laufen Ihre IP-Adresse und andere technische Daten der Anfrage über Cloudflare, das die Website verteilt, und über unseren Server. Unser Server wird bei Stackscale gehostet. Auf unserem Server führen wir kein Besuchsprotokoll. Cloudflare kann diese Daten gemäß seiner Datenschutzerklärung für begrenzte Zeit aufbewahren.',
+      'Um Ihnen die Seiten auszuliefern und sie vor Angriffen zu schützen, laufen Ihre IP-Adresse und weitere technische Daten der Anfrage über Cloudflare, das die Website hostet und verteilt. Wir führen kein Besucherprotokoll. Cloudflare kann diese Daten gemäß seiner Datenschutzrichtlinie für begrenzte Zeit speichern.',
       'Ihr Browser kann anbieten, Name oder E-Mail automatisch auszufüllen: Das ist eine Browserfunktion, und die Daten bleiben auf Ihrem Gerät.',
     ],
     h2c: 'Verantwortlicher und Ihre Rechte',

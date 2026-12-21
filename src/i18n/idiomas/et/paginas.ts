@@ -14,7 +14,7 @@ const paginas: Paginas = {
     proponerDpd: 'Soovita andmekaitseametniku e-posti',
     creado: 'Autorid:',
     y: 'ja',
-    alojamiento: 'Majutus: privaatpilv Stackscale’is.',
+    alojamiento: 'Koostöö privaatpilve majutuses Stackscale’iga.',
     cookies: 'See veebisait ei kasuta küpsiseid, välja arvatud hädavajalikud tehnilised küpsised,',
     cookiesEnlace: 'mida majutusteenuse pakkuja võib seada',
     cookiesTitulo: 'Küpsised',

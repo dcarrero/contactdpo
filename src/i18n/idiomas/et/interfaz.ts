@@ -189,7 +189,7 @@ const et: Interfaz = {
     ],
     h2b: 'Mida logitakse',
     parrafos: [
-      'Lehtede edastamiseks ja rünnete eest kaitsmiseks liiguvad sinu IP-aadress ja muud päringu tehnilised andmed läbi Cloudflare’i, mis veebisaiti levitab, ja läbi meie serveri. Meie server on majutatud Stackscale’is. Oma serveris me külastuste logi ei pea. Cloudflare võib neid andmeid piiratud aja jooksul säilitada oma privaatsuspoliitika kohaselt.',
+      'Lehtede edastamiseks ja rünnakute eest kaitsmiseks liiguvad sinu IP-aadress ja muud päringu tehnilised andmed läbi Cloudflare’i, mis majutab ja levitab veebisaiti. Me ei pea külastuste logi. Cloudflare võib neid andmeid oma privaatsuspoliitika kohaselt piiratud aja säilitada.',
       'Sinu brauser võib pakkuda sinu nime või e-posti aadressi automaatset täitmist: see on brauseri funktsioon ja andmed jäävad sinu seadmesse.',
     ],
     h2c: 'Vastutav töötleja ja sinu õigused',

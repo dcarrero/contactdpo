@@ -14,7 +14,7 @@ const paginas: Paginas = {
     proponerDpd: 'Föreslå ett dataskyddsombuds e-post',
     creado: 'Skapad av',
     y: 'och',
-    alojamiento: 'Drift: privat moln hos Stackscale.',
+    alojamiento: 'Samarbete om privat molnhosting med Stackscale.',
     cookies: 'Den här webbplatsen använder inga kakor, förutom de tekniska kakor som är absolut nödvändiga',
     cookiesEnlace: 'och som webbhotellet kan sätta',
     cookiesTitulo: 'Kakor',

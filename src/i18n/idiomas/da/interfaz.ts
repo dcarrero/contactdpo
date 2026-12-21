@@ -190,7 +190,7 @@ const da: Interfaz = {
     ],
     h2b: 'Hvad der bliver registreret',
     parrafos: [
-      'For at levere siderne og beskytte dem mod angreb passerer din IP-adresse og andre tekniske data om forespørgslen gennem Cloudflare, der distribuerer hjemmesiden, og gennem vores server. Vores server hostes hos Stackscale. Vi fører ingen besøgslog på vores server. Cloudflare kan opbevare disse data i en begrænset periode i henhold til sin privatlivspolitik.',
+      'For at levere siderne og beskytte dem mod angreb går din IP-adresse og andre tekniske oplysninger om forespørgslen gennem Cloudflare, som hoster og distribuerer webstedet. Vi fører ikke en log over besøg. Cloudflare kan opbevare oplysningerne i en begrænset periode i henhold til sin privatlivspolitik.',
       'Din browser kan tilbyde at udfylde dit navn eller din e-mail automatisk: det er en funktion i browseren, og oplysningerne bliver på din enhed.',
     ],
     h2c: 'Dataansvarlig og dine rettigheder',

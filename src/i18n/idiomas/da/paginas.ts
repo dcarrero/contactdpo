@@ -14,7 +14,7 @@ const paginas: Paginas = {
     proponerDpd: 'Foreslå en DPO-e-mail',
     creado: 'Lavet af',
     y: 'og',
-    alojamiento: 'Hosting: privat cloud hos Stackscale.',
+    alojamiento: 'Samarbejde om privat cloud-hosting med Stackscale.',
     cookies: 'Denne hjemmeside bruger ingen cookies, bortset fra de strengt nødvendige tekniske cookies',
     cookiesEnlace: 'som hostingudbyderen kan sætte',
     cookiesTitulo: 'Cookies',

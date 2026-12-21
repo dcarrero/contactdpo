@@ -192,7 +192,7 @@ const lv: Interfaz = {
     ],
     h2b: 'Kas tiek reģistrēts',
     parrafos: [
-      'Lai piegādātu lapas un aizsargātu tās pret uzbrukumiem, tava IP adrese un citi pieprasījuma tehniskie dati iet caur Cloudflare, kas izplata vietni, un caur mūsu serveri. Mūsu serveris tiek mitināts pie Stackscale. Savā serverī mēs neveidojam apmeklējumu žurnālu. Cloudflare šos datus var glabāt ierobežotu laiku saskaņā ar savu privātuma politiku.',
+      'Lai tev piegādātu lapas un aizsargātu tās no uzbrukumiem, tava IP adrese un citi pieprasījuma tehniskie dati iet caur Cloudflare, kas mitina un izplata vietni. Mēs neveidojam apmeklējumu žurnālu. Cloudflare var glabāt šos datus ierobežotu laiku saskaņā ar savu privātuma politiku.',
       'Tavs pārlūks var piedāvāt automātiski aizpildīt tavu vārdu vai e-pastu: tā ir pārlūka funkcija, un dati paliek tavā ierīcē.',
     ],
     h2c: 'Pārzinis un tavas tiesības',

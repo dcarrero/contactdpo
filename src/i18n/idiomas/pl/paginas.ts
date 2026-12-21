@@ -14,7 +14,7 @@ const paginas: Paginas = {
     proponerDpd: 'Zaproponuj adres e-mail IOD',
     creado: 'Autorzy:',
     y: 'i',
-    alojamiento: 'Hosting: chmura prywatna w Stackscale.',
+    alojamiento: 'Współpraca w zakresie prywatnego hostingu w chmurze ze Stackscale.',
     cookies: 'Ta strona nie używa plików cookie, z wyjątkiem niezbędnych plików technicznych,',
     cookiesEnlace: 'które może ustawić dostawca hostingu',
     cookiesTitulo: 'Pliki cookie',

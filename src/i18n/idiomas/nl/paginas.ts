@@ -14,7 +14,7 @@ const paginas: Paginas = {
     proponerDpd: 'Een e-mailadres van een FG voorstellen',
     creado: 'Gemaakt door',
     y: 'en',
-    alojamiento: 'Hosting: private cloud bij Stackscale.',
+    alojamiento: 'Samenwerking voor private cloudhosting met Stackscale.',
     cookies: 'Deze website gebruikt geen cookies, behalve de strikt noodzakelijke technische cookies',
     cookiesEnlace: 'die de hostingprovider kan plaatsen',
     cookiesTitulo: 'Cookies',

@@ -190,7 +190,7 @@ const fr: Interfaz = {
     ],
     h2b: 'Ce qui est enregistré',
     parrafos: [
-      'Pour vous transmettre les pages et les protéger des attaques, votre adresse IP et d’autres données techniques de la requête passent par Cloudflare, qui distribue le site, et par notre serveur. Notre serveur est hébergé chez Stackscale. Nous ne conservons aucun journal des visites sur notre serveur. Cloudflare peut conserver ces données pendant une durée limitée, selon sa politique de confidentialité.',
+      'Pour vous servir les pages et les protéger des attaques, votre adresse IP et d’autres données techniques de la requête passent par Cloudflare, qui héberge et diffuse le site. Nous ne tenons pas de journal des visites. Cloudflare peut conserver ces données pendant une durée limitée, selon sa politique de confidentialité.',
       'Votre navigateur peut proposer de remplir votre nom ou votre e-mail : c’est une fonction du navigateur, et ces données restent sur votre appareil.',
     ],
     h2c: 'Responsable et droits',

@@ -14,7 +14,7 @@ const paginas: Paginas = {
     proponerDpd: 'Navrhnout e-mail pověřence',
     creado: 'Vytvořili',
     y: 'a',
-    alojamiento: 'Hosting: privátní cloud u Stackscale.',
+    alojamiento: 'Spolupráce na privátním cloudovém hostingu se Stackscale.',
     cookies: 'Tento web nepoužívá cookies, kromě nezbytných technických cookies,',
     cookiesEnlace: 'které může nastavit poskytovatel hostingu',
     cookiesTitulo: 'Cookies',

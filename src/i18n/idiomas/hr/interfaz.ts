@@ -195,7 +195,7 @@ const hr: Interfaz = {
     ],
     h2b: 'Što se ipak bilježi',
     parrafos: [
-      'Kako bismo vam isporučili stranice i zaštitili ih od napada, vaša IP adresa i drugi tehnički podaci zahtjeva prolaze kroz Cloudflare, koji distribuira stranicu, i kroz naš poslužitelj. Naš je poslužitelj smješten kod tvrtke Stackscale. Na našem poslužitelju ne vodimo zapisnik posjeta. Cloudflare te podatke može čuvati ograničeno vrijeme u skladu sa svojim pravilima o privatnosti.',
+      'Kako bismo vam isporučili stranice i zaštitili ih od napada, vaša IP adresa i drugi tehnički podaci zahtjeva prolaze kroz Cloudflare, koji hostira i distribuira stranicu. Ne vodimo evidenciju posjeta. Cloudflare te podatke može čuvati ograničeno vrijeme, u skladu sa svojim pravilima o privatnosti.',
       'Vaš preglednik može ponuditi automatsko popunjavanje imena ili adrese e-pošte: to je njegova funkcija i ti podaci ostaju na vašem uređaju.',
     ],
     h2c: 'Voditelj obrade i vaša prava',

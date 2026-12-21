@@ -14,7 +14,7 @@ const paginas: Paginas = {
     proponerDpd: 'Propune un e-mail de DPO',
     creado: 'Creat de',
     y: 'și',
-    alojamiento: 'Găzduire: cloud privat la Stackscale.',
+    alojamiento: 'Colaborare pentru găzduire cloud privată cu Stackscale.',
     cookies: 'Acest site nu folosește cookie-uri, cu excepția celor tehnice strict necesare',
     cookiesEnlace: 'pe care le poate seta furnizorul de găzduire',
     cookiesTitulo: 'Cookie-uri',

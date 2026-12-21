@@ -14,7 +14,7 @@ const paginas: Paginas = {
     proponerDpd: 'DSB-E-Mail vorschlagen',
     creado: 'Erstellt von',
     y: 'und',
-    alojamiento: 'Hosting: Private Cloud bei Stackscale.',
+    alojamiento: 'Zusammenarbeit beim privaten Cloud-Hosting mit Stackscale.',
     cookies: 'Diese Website verwendet keine Cookies, außer den technisch notwendigen',
     cookiesEnlace: 'die der Hosting-Anbieter setzen kann',
     cookiesTitulo: 'Cookies',

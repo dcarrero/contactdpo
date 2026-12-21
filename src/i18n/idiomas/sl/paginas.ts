@@ -14,7 +14,7 @@ const paginas: Paginas = {
     proponerDpd: 'Predlagajte e-naslov DPO',
     creado: 'Avtorja:',
     y: 'in',
-    alojamiento: 'Gostovanje: zasebni oblak pri Stackscale.',
+    alojamiento: 'Sodelovanje pri zasebnem gostovanju v oblaku s Stackscale.',
     cookies: 'To spletno mesto ne uporablja piškotkov, razen nujno potrebnih tehničnih piškotkov,',
     cookiesEnlace: 'ki jih lahko nastavi ponudnik gostovanja',
     cookiesTitulo: 'Piškotki',

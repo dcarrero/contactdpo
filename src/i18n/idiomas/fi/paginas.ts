@@ -14,7 +14,7 @@ const paginas: Paginas = {
     proponerDpd: 'Ehdota tietosuojavastaavan sähköpostia',
     creado: 'Tekijät:',
     y: 'ja',
-    alojamiento: 'Palvelintila: yksityinen pilvi, Stackscale.',
+    alojamiento: 'Yhteistyö yksityisessä pilvipalvelinpalvelussa Stackscalen kanssa.',
     cookies: 'Tämä sivusto ei käytä evästeitä lukuun ottamatta välttämättömiä teknisiä evästeitä,',
     cookiesEnlace: 'joita palveluntarjoaja voi asettaa',
     cookiesTitulo: 'Evästeet',

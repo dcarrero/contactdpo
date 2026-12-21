@@ -190,7 +190,7 @@ const en: Interfaz = {
     ],
     h2b: 'What is logged',
     parrafos: [
-      'To deliver the pages and protect them from attacks, your IP address and other technical request data pass through Cloudflare, which distributes the website, and through our server. Our server is hosted at Stackscale. We keep no visitor log on our server. Cloudflare may keep those data for a limited time, as set out in its privacy policy.',
+      'To deliver the pages and protect them from attacks, your IP address and other technical request data pass through Cloudflare, which hosts and distributes the site. We do not keep a log of visits. Cloudflare may retain this data for a limited time, under its privacy policy.',
       'Your browser may offer to autofill your name or email: that is a browser feature, and the data stay on your device.',
     ],
     h2c: 'Controller and your rights',

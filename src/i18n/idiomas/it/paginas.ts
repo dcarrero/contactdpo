@@ -14,7 +14,7 @@ const paginas: Paginas = {
     proponerDpd: 'Proponi un’e-mail di RPD',
     creado: 'Creato da',
     y: 'e',
-    alojamiento: 'Hosting: cloud privato presso Stackscale.',
+    alojamiento: 'Collaborazione per l’hosting cloud privato con Stackscale.',
     cookies: 'Questo sito non usa cookie, salvo quelli tecnici strettamente necessari',
     cookiesEnlace: 'che può impostare il fornitore di hosting',
     cookiesTitulo: 'Cookie',
