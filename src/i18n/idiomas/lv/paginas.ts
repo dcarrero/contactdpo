@@ -22,7 +22,7 @@ const paginas: Paginas = {
     cookiesEnlace: 'ko var iestatīt mitināšanas pakalpojuma sniedzējs',
     cookiesTitulo: 'Sīkdatnes',
     cookiesTexto:
-      'Šī vietne neiestata ne savas, ne trešo pušu sīkdatnes, ne reklāmas, ne analītikas sīkdatnes. Tikai mitināšanas pakalpojuma sniedzējs (Cloudflare) dažkārt var izmantot obligāti nepieciešamu tehnisku sīkdatni, lai aizsargātu vietni pret automatizētiem uzbrukumiem. Tā netiek izmantota, lai tevi identificētu vai izsekotu, tāpēc mēs neprasām tavu piekrišanu.',
+      'Šī vietne neiestata ne savas, ne trešo pušu sīkdatnes, ne reklāmas, ne analītikas sīkdatnes. Tikai tīkls, kas izplata un aizsargā vietni (Cloudflare), dažkārt var izmantot obligāti nepieciešamu tehnisku sīkdatni, lai aizsargātu vietni pret automatizētiem uzbrukumiem. Tā netiek izmantota, lai tevi identificētu vai izsekotu, tāpēc mēs neprasām tavu piekrišanu.',
   },
 
   manifiesto: {

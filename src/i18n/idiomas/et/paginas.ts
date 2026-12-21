@@ -19,7 +19,7 @@ const paginas: Paginas = {
     cookiesEnlace: 'mida majutusteenuse pakkuja võib seada',
     cookiesTitulo: 'Küpsised',
     cookiesTexto:
-      'See veebisait ei sea oma ega kolmandate osapoolte küpsiseid, ei reklaami- ega analüütikaküpsiseid. Ainult majutusteenuse pakkuja (Cloudflare) võib aeg-ajalt kasutada hädavajalikku tehnilist küpsist, et kaitsta saiti automatiseeritud rünnakute eest. Seda ei kasutata sinu tuvastamiseks ega jälgimiseks, mistõttu me ei küsi sinu nõusolekut.',
+      'See veebisait ei sea oma ega kolmandate osapoolte küpsiseid, ei reklaami- ega analüütikaküpsiseid. Ainult saiti levitav ja kaitsev võrk (Cloudflare) võib aeg-ajalt kasutada hädavajalikku tehnilist küpsist, et kaitsta saiti automatiseeritud rünnakute eest. Seda ei kasutata sinu tuvastamiseks ega jälgimiseks, mistõttu me ei küsi sinu nõusolekut.',
   },
 
   manifiesto: {

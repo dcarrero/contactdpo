@@ -19,7 +19,7 @@ const paginas: Paginas = {
     cookiesEnlace: 'that the hosting provider may set',
     cookiesTitulo: 'Cookies',
     cookiesTexto:
-      'This website sets no first-party or third-party cookies, and none for advertising or analytics. Only the hosting provider (Cloudflare) may occasionally use a strictly necessary technical cookie to protect the site from automated attacks. It is not used to identify or track you, which is why we do not ask for consent.',
+      'This website sets no first-party or third-party cookies, and none for advertising or analytics. Only the network that distributes and protects the site (Cloudflare) may occasionally use a strictly necessary technical cookie to protect the site from automated attacks. It is not used to identify or track you, which is why we do not ask for consent.',
   },
 
   manifiesto: {

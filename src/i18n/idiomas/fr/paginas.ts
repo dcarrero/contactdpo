@@ -19,7 +19,7 @@ const paginas: Paginas = {
     cookiesEnlace: 'que l’hébergeur peut déposer',
     cookiesTitulo: 'Cookies',
     cookiesTexto:
-      'Ce site ne dépose aucun cookie propre ou tiers, ni publicitaire ni de mesure d’audience. Seul l’hébergeur (Cloudflare) peut, ponctuellement, utiliser un cookie technique indispensable pour protéger le site contre les attaques automatisées. Il ne sert ni à vous identifier ni à vous suivre : c’est pourquoi nous ne demandons pas de consentement.',
+      'Ce site ne dépose aucun cookie propre ou tiers, ni publicitaire ni de mesure d’audience. Seul le réseau qui distribue et protège le site (Cloudflare) peut, ponctuellement, utiliser un cookie technique indispensable pour protéger le site contre les attaques automatisées. Il ne sert ni à vous identifier ni à vous suivre : c’est pourquoi nous ne demandons pas de consentement.',
   },
 
   manifiesto: {

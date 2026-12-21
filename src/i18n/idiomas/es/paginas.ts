@@ -18,7 +18,7 @@ const paginas = {
     cookiesEnlace: 'que pueda poner el alojamiento',
     cookiesTitulo: 'Cookies',
     cookiesTexto:
-      'Esta web no pone cookies propias ni de terceros, ni de publicidad ni de analítica. Solo el alojamiento (Cloudflare) puede usar, en casos puntuales, una cookie técnica imprescindible para proteger el sitio frente a ataques automatizados. No sirve para identificarte ni para seguirte, y por eso no te pedimos consentimiento.',
+      'Esta web no pone cookies propias ni de terceros, ni de publicidad ni de analítica. Solo la red que distribuye y protege la web (Cloudflare) puede usar, en casos puntuales, una cookie técnica imprescindible para proteger el sitio frente a ataques automatizados. No sirve para identificarte ni para seguirte, y por eso no te pedimos consentimiento.',
   },
 
   manifiesto: {

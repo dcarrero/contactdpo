@@ -19,7 +19,7 @@ const paginas: Paginas = {
     cookiesEnlace: 'které může nastavit poskytovatel hostingu',
     cookiesTitulo: 'Cookies',
     cookiesTexto:
-      'Tento web nenastavuje vlastní cookies ani cookies třetích stran, reklamní ani analytické. Pouze poskytovatel hostingu (Cloudflare) může ve výjimečných případech použít nezbytnou technickou cookie k ochraně webu před automatizovanými útoky. Neslouží k vaší identifikaci ani ke sledování, a proto vás nežádáme o souhlas.',
+      'Tento web nenastavuje vlastní cookies ani cookies třetích stran, reklamní ani analytické. Pouze síť, která web distribuuje a chrání (Cloudflare), může ve výjimečných případech použít nezbytnou technickou cookie k ochraně webu před automatizovanými útoky. Neslouží k vaší identifikaci ani ke sledování, a proto vás nežádáme o souhlas.',
   },
 
   manifiesto: {

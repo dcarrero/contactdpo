@@ -19,7 +19,7 @@ const paginas: Paginas = {
     cookiesEnlace: 'li jista’ jpoġġi l-fornitur tal-hosting',
     cookiesTitulo: 'Cookies',
     cookiesTexto:
-      'Din il-websajt ma tpoġġix cookies tagħha jew ta’ partijiet terzi, la għar-reklamar u lanqas għall-analitika. Il-fornitur tal-hosting biss (Cloudflare) jista’, f’każijiet partikolari, juża cookie teknika strettament meħtieġa biex jipproteġi s-sit minn attakki awtomatizzati. Ma sservix biex tidentifikak jew issegwik, u għalhekk ma nitolbukx il-kunsens.',
+      'Din il-websajt ma tpoġġix cookies tagħha jew ta’ partijiet terzi, la għar-reklamar u lanqas għall-analitika. In-network li jqassam u jipproteġi s-sit biss (Cloudflare) jista’, f’każijiet partikolari, juża cookie teknika strettament meħtieġa biex jipproteġi s-sit minn attakki awtomatizzati. Ma sservix biex tidentifikak jew issegwik, u għalhekk ma nitolbukx il-kunsens.',
   },
 
   manifiesto: {

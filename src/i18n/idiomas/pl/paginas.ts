@@ -19,7 +19,7 @@ const paginas: Paginas = {
     cookiesEnlace: 'które może ustawić dostawca hostingu',
     cookiesTitulo: 'Pliki cookie',
     cookiesTexto:
-      'Ta strona nie ustawia własnych plików cookie ani plików cookie stron trzecich, reklamowych czy analitycznych. Jedynie dostawca hostingu (Cloudflare) może w wyjątkowych przypadkach użyć niezbędnego technicznego pliku cookie, aby chronić stronę przed zautomatyzowanymi atakami. Nie służy on do identyfikowania ani śledzenia Cię, dlatego nie prosimy o zgodę.',
+      'Ta strona nie ustawia własnych plików cookie ani plików cookie stron trzecich, reklamowych czy analitycznych. Jedynie sieć, która rozprowadza i chroni stronę (Cloudflare), może w wyjątkowych przypadkach użyć niezbędnego technicznego pliku cookie, aby chronić stronę przed zautomatyzowanymi atakami. Nie służy on do identyfikowania ani śledzenia Cię, dlatego nie prosimy o zgodę.',
   },
 
   manifiesto: {

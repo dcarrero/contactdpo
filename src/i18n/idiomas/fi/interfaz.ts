@@ -180,7 +180,7 @@ const fi: Interfaz = {
     ],
     h2b: 'Mitä kirjataan',
     parrafos: [
-      'Jotta sivut voidaan toimittaa sinulle ja suojata hyökkäyksiltä, IP-osoitteesi ja muut pyynnön tekniset tiedot kulkevat sivustoa jakelevan Cloudflaren ja oman palvelimemme kautta. Palvelimellamme emme pidä kävijälokia. Cloudflare voi säilyttää näitä tietoja rajoitetun ajan tietosuojakäytäntönsä mukaisesti.',
+      'Jotta sivut voidaan toimittaa sinulle ja suojata hyökkäyksiltä, IP-osoitteesi ja muut pyynnön tekniset tiedot kulkevat sivustoa jakelevan Cloudflaren ja oman palvelimemme kautta. Palvelimemme sijaitsee Stackscale-yhtiön pilvessä. Palvelimellamme emme pidä kävijälokia. Cloudflare voi säilyttää näitä tietoja rajoitetun ajan tietosuojakäytäntönsä mukaisesti.',
       'Selaimesi voi tarjoutua täyttämään nimesi tai sähköpostiosoitteesi automaattisesti: se on selaimen ominaisuus, ja tiedot pysyvät laitteellasi.',
     ],
     h2c: 'Rekisterinpitäjä ja oikeutesi',

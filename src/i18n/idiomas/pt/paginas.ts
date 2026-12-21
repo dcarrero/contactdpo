@@ -19,7 +19,7 @@ const paginas: Paginas = {
     cookiesEnlace: 'que o alojamento possa colocar',
     cookiesTitulo: 'Cookies',
     cookiesTexto:
-      'Este site não coloca cookies próprios nem de terceiros, nem de publicidade nem de analítica. Só o alojamento (Cloudflare) pode usar, em casos pontuais, um cookie técnico estritamente necessário para proteger o site contra ataques automatizados. Não serve para o identificar nem para o seguir, e por isso não lhe pedimos consentimento.',
+      'Este site não coloca cookies próprios nem de terceiros, nem de publicidade nem de analítica. Só a rede que distribui e protege o site (Cloudflare) pode usar, em casos pontuais, um cookie técnico estritamente necessário para proteger o site contra ataques automatizados. Não serve para o identificar nem para o seguir, e por isso não lhe pedimos consentimento.',
   },
 
   manifiesto: {

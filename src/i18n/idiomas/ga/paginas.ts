@@ -19,7 +19,7 @@ const paginas: Paginas = {
     cookiesEnlace: 'a d’fhéadfadh an soláthraí óstála a shocrú',
     cookiesTitulo: 'Fianáin',
     cookiesTexto:
-      'Ní shocraíonn an suíomh seo fianáin dá chuid féin ná fianáin tríú páirtí, ná fianáin fógraíochta ná anailísíochta. Ní féidir ach leis an soláthraí óstála (Cloudflare), ó am go chéile, fianán teicniúil atá fíor-riachtanach a úsáid chun an suíomh a chosaint ar ionsaithe uathoibrithe. Ní úsáidtear é chun tú a aithint ná a rianú, agus sin é an fáth nach n-iarraimid do thoiliú.',
+      'Ní shocraíonn an suíomh seo fianáin dá chuid féin ná fianáin tríú páirtí, ná fianáin fógraíochta ná anailísíochta. Ní féidir ach leis an líonra a dháileann agus a chosnaíonn an suíomh (Cloudflare), ó am go chéile, fianán teicniúil atá fíor-riachtanach a úsáid chun an suíomh a chosaint ar ionsaithe uathoibrithe. Ní úsáidtear é chun tú a aithint ná a rianú, agus sin é an fáth nach n-iarraimid do thoiliú.',
   },
 
   manifiesto: {

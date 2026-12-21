@@ -181,7 +181,7 @@ const nl: Interfaz = {
     ],
     h2b: 'Wat wel wordt vastgelegd',
     parrafos: [
-      'Om de pagina’s te leveren en tegen aanvallen te beschermen, gaan je IP-adres en andere technische gegevens van het verzoek via Cloudflare, dat de website verspreidt, en via onze server. Op onze server houden we geen bezoekerslogboek bij. Cloudflare kan die gegevens gedurende beperkte tijd bewaren, volgens zijn privacybeleid.',
+      'Om de pagina’s te leveren en tegen aanvallen te beschermen, gaan je IP-adres en andere technische gegevens van het verzoek via Cloudflare, dat de website verspreidt, en via onze server. Onze server wordt gehost bij Stackscale. Op onze server houden we geen bezoekerslogboek bij. Cloudflare kan die gegevens gedurende beperkte tijd bewaren, volgens zijn privacybeleid.',
       'Je browser kan aanbieden je naam of e-mailadres automatisch in te vullen: dat is een functie van de browser, en die gegevens blijven op je apparaat.',
     ],
     h2c: 'Verantwoordelijke en je rechten',

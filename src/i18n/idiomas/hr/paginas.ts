@@ -19,7 +19,7 @@ const paginas: Paginas = {
     cookiesEnlace: 'koje može postaviti pružatelj usluge smještaja',
     cookiesTitulo: 'Kolačići',
     cookiesTexto:
-      'Ova stranica ne postavlja vlastite kolačiće ni kolačiće trećih strana, ni oglašivačke ni analitičke. Samo pružatelj usluge smještaja (Cloudflare) može u pojedinim slučajevima upotrijebiti nužan tehnički kolačić kako bi zaštitio stranicu od automatiziranih napada. On ne služi za vašu identifikaciju ni praćenje i zato ne tražimo vašu privolu.',
+      'Ova stranica ne postavlja vlastite kolačiće ni kolačiće trećih strana, ni oglašivačke ni analitičke. Samo mreža koja distribuira i štiti stranicu (Cloudflare) može u pojedinim slučajevima upotrijebiti nužan tehnički kolačić kako bi zaštitio stranicu od automatiziranih napada. On ne služi za vašu identifikaciju ni praćenje i zato ne tražimo vašu privolu.',
   },
 
   manifiesto: {

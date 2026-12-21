@@ -19,7 +19,7 @@ const paginas: Paginas = {
     cookiesEnlace: 'kuriuos gali įrašyti prieglobos paslaugų teikėjas',
     cookiesTitulo: 'Slapukai',
     cookiesTexto:
-      'Ši svetainė neįrašo nei savo, nei trečiųjų šalių slapukų, nei reklaminių, nei analitinių. Tik prieglobos paslaugų teikėjas (Cloudflare) kai kuriais atvejais gali naudoti būtinąjį techninį slapuką, kad apsaugotų svetainę nuo automatizuotų atakų. Jis nenaudojamas jums identifikuoti ar sekti, todėl mes neprašome sutikimo.',
+      'Ši svetainė neįrašo nei savo, nei trečiųjų šalių slapukų, nei reklaminių, nei analitinių. Tik svetainę platinantis ir saugantis tinklas (Cloudflare) kai kuriais atvejais gali naudoti būtinąjį techninį slapuką, kad apsaugotų svetainę nuo automatizuotų atakų. Jis nenaudojamas jums identifikuoti ar sekti, todėl mes neprašome sutikimo.',
   },
 
   manifiesto: {

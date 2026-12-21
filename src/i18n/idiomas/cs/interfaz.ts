@@ -180,7 +180,7 @@ const cs: Interfaz = {
     ],
     h2b: 'Co se zaznamenává',
     parrafos: [
-      'Abychom vám stránky doručili a chránili je před útoky, prochází vaše IP adresa a další technické údaje požadavku přes Cloudflare, který web distribuuje, a přes náš server. Na našem serveru nevedeme záznam návštěv. Cloudflare může tyto údaje po omezenou dobu uchovávat podle svých zásad ochrany soukromí.',
+      'Abychom vám stránky doručili a chránili je před útoky, prochází vaše IP adresa a další technické údaje požadavku přes Cloudflare, který web distribuuje, a přes náš server. Náš server je umístěn u společnosti Stackscale. Na našem serveru nevedeme záznam návštěv. Cloudflare může tyto údaje po omezenou dobu uchovávat podle svých zásad ochrany soukromí.',
       'Váš prohlížeč vám může nabídnout automatické vyplnění jména nebo e-mailu: je to jeho funkce a tyto údaje zůstávají ve vašem zařízení.',
     ],
     h2c: 'Správce a vaše práva',

@@ -19,7 +19,7 @@ const paginas: Paginas = {
     cookiesEnlace: 'pe care le poate seta furnizorul de găzduire',
     cookiesTitulo: 'Cookie-uri',
     cookiesTexto:
-      'Acest site nu setează cookie-uri proprii sau ale terților, nici de publicitate, nici de analiză. Doar furnizorul de găzduire (Cloudflare) poate folosi, în cazuri punctuale, un cookie tehnic strict necesar pentru a proteja site-ul de atacuri automatizate. Acesta nu servește la identificarea sau urmărirea ta și de aceea nu îți cerem consimțământul.',
+      'Acest site nu setează cookie-uri proprii sau ale terților, nici de publicitate, nici de analiză. Doar rețeaua care distribuie și protejează site-ul (Cloudflare) poate folosi, în cazuri punctuale, un cookie tehnic strict necesar pentru a proteja site-ul de atacuri automatizate. Acesta nu servește la identificarea sau urmărirea ta și de aceea nu îți cerem consimțământul.',
   },
 
   manifiesto: {

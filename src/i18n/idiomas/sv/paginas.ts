@@ -19,7 +19,7 @@ const paginas: Paginas = {
     cookiesEnlace: 'och som webbhotellet kan sätta',
     cookiesTitulo: 'Kakor',
     cookiesTexto:
-      'Den här webbplatsen sätter varken egna kakor eller kakor från tredje part, och inga kakor för reklam eller statistik. Endast webbhotellet (Cloudflare) kan i enstaka fall använda en absolut nödvändig teknisk kaka för att skydda webbplatsen mot automatiserade attacker. Den används inte för att identifiera eller spåra dig, och därför ber vi inte om samtycke.',
+      'Den här webbplatsen sätter varken egna kakor eller kakor från tredje part, och inga kakor för reklam eller statistik. Endast nätverket som distribuerar och skyddar webbplatsen (Cloudflare) kan i enstaka fall använda en absolut nödvändig teknisk kaka för att skydda webbplatsen mot automatiserade attacker. Den används inte för att identifiera eller spåra dig, och därför ber vi inte om samtycke.',
   },
 
   manifiesto: {

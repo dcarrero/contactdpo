@@ -181,7 +181,7 @@ const it: Interfaz = {
     ],
     h2b: 'Cosa viene registrato',
     parrafos: [
-      'Per inviarti le pagine e proteggerle dagli attacchi, il tuo indirizzo IP e altri dati tecnici della richiesta passano da Cloudflare, che distribuisce il sito, e dal nostro server. Sul nostro server non conserviamo un registro delle visite. Cloudflare può conservare questi dati per un periodo limitato, secondo la sua informativa sulla privacy.',
+      'Per inviarti le pagine e proteggerle dagli attacchi, il tuo indirizzo IP e altri dati tecnici della richiesta passano da Cloudflare, che distribuisce il sito, e dal nostro server. Il nostro server è ospitato presso Stackscale. Sul nostro server non conserviamo un registro delle visite. Cloudflare può conservare questi dati per un periodo limitato, secondo la sua informativa sulla privacy.',
       'Il tuo browser può proporti di compilare automaticamente il tuo nome o la tua e-mail: è una sua funzione, e quei dati restano sul tuo dispositivo.',
     ],
     h2c: 'Titolare e diritti',

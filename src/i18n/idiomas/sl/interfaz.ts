@@ -189,7 +189,7 @@ const sl: Interfaz = {
     ],
     h2b: 'Kaj se vendarle beleži',
     parrafos: [
-      'Da vam dostavimo strani in jih zaščitimo pred napadi, vaš naslov IP in drugi tehnični podatki zahteve potujejo prek podjetja Cloudflare, ki distribuira spletno mesto, in prek našega strežnika. Na našem strežniku ne vodimo dnevnika obiskov. Cloudflare lahko te podatke hrani omejen čas v skladu s svojo politiko zasebnosti.',
+      'Da vam dostavimo strani in jih zaščitimo pred napadi, vaš naslov IP in drugi tehnični podatki zahteve potujejo prek podjetja Cloudflare, ki distribuira spletno mesto, in prek našega strežnika. Naš strežnik gostuje pri podjetju Stackscale. Na našem strežniku ne vodimo dnevnika obiskov. Cloudflare lahko te podatke hrani omejen čas v skladu s svojo politiko zasebnosti.',
       'Vaš brskalnik vam lahko ponudi samodejno izpolnjevanje imena ali e-poštnega naslova: to je njegova funkcija in ti podatki ostanejo v vaši napravi.',
     ],
     h2c: 'Upravljavec in vaše pravice',

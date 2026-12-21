@@ -19,7 +19,7 @@ const paginas: Paginas = {
     cookiesEnlace: 'die der Hosting-Anbieter setzen kann',
     cookiesTitulo: 'Cookies',
     cookiesTexto:
-      'Diese Website setzt keine eigenen Cookies und keine von Dritten, weder für Werbung noch für Analyse. Nur der Hosting-Anbieter (Cloudflare) kann im Einzelfall ein technisch notwendiges Cookie verwenden, um die Website vor automatisierten Angriffen zu schützen. Es dient nicht dazu, Sie zu identifizieren oder zu verfolgen, deshalb fragen wir nicht nach Einwilligung.',
+      'Diese Website setzt keine eigenen Cookies und keine von Dritten, weder für Werbung noch für Analyse. Nur das Netzwerk, das die Website verteilt und schützt (Cloudflare), kann im Einzelfall ein technisch notwendiges Cookie verwenden, um die Website vor automatisierten Angriffen zu schützen. Es dient nicht dazu, Sie zu identifizieren oder zu verfolgen, deshalb fragen wir nicht nach Einwilligung.',
   },
 
   manifiesto: {

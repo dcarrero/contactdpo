@@ -19,7 +19,7 @@ const paginas: Paginas = {
     cookiesEnlace: 'amelyeket a tárhelyszolgáltató elhelyezhet',
     cookiesTitulo: 'Sütik',
     cookiesTexto:
-      'Ez a weboldal nem helyez el sem saját, sem harmadik féltől származó sütiket, sem reklám-, sem analitikai célra. Kizárólag a tárhelyszolgáltató (Cloudflare) használhat esetenként egy feltétlenül szükséges technikai sütit, hogy megvédje az oldalt az automatizált támadásoktól. Ez nem alkalmas az Ön azonosítására vagy követésére, ezért nem kérjük a hozzájárulását.',
+      'Ez a weboldal nem helyez el sem saját, sem harmadik féltől származó sütiket, sem reklám-, sem analitikai célra. Kizárólag a weboldalt terjesztő és védő hálózat (Cloudflare) használhat esetenként egy feltétlenül szükséges technikai sütit, hogy megvédje az oldalt az automatizált támadásoktól. Ez nem alkalmas az Ön azonosítására vagy követésére, ezért nem kérjük a hozzájárulását.',
   },
 
   manifiesto: {

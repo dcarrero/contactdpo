@@ -181,7 +181,7 @@ const ga: Interfaz = {
     ],
     h2b: 'Cad a chláraítear',
     parrafos: [
-      'Chun na leathanaigh a sheachadadh agus a chosaint ar ionsaithe, téann do sheoladh IP agus sonraí teicniúla eile an iarratais trí Cloudflare, a dháileann an suíomh, agus tríd ár bhfreastalaí. Ní choinnímid loga cuairteanna ar ár bhfreastalaí. Féadfaidh Cloudflare na sonraí sin a choinneáil ar feadh tréimhse theoranta, de réir a bheartais phríobháideachais.',
+      'Chun na leathanaigh a sheachadadh agus a chosaint ar ionsaithe, téann do sheoladh IP agus sonraí teicniúla eile an iarratais trí Cloudflare, a dháileann an suíomh, agus tríd ár bhfreastalaí. Tá ár bhfreastalaí á óstáil ag Stackscale. Ní choinnímid loga cuairteanna ar ár bhfreastalaí. Féadfaidh Cloudflare na sonraí sin a choinneáil ar feadh tréimhse theoranta, de réir a bheartais phríobháideachais.',
       'Féadfaidh do bhrabhsálaí d’ainm nó do ríomhphost a líonadh isteach go huathoibríoch: is gné den bhrabhsálaí é sin, agus fanann na sonraí sin ar do ghléas.',
     ],
     h2c: 'Rialaitheoir agus do chearta',

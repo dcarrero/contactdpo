@@ -19,7 +19,7 @@ const paginas: Paginas = {
     cookiesEnlace: 'joita palveluntarjoaja voi asettaa',
     cookiesTitulo: 'Evästeet',
     cookiesTexto:
-      'Tämä sivusto ei aseta omia eikä kolmansien osapuolten evästeitä, ei mainonta- eikä analytiikkaevästeitä. Ainoastaan palveluntarjoaja (Cloudflare) voi satunnaisesti käyttää välttämätöntä teknistä evästettä suojatakseen sivustoa automatisoiduilta hyökkäyksiltä. Sitä ei käytetä sinun tunnistamiseesi eikä seuraamiseesi, minkä vuoksi emme pyydä suostumustasi.',
+      'Tämä sivusto ei aseta omia eikä kolmansien osapuolten evästeitä, ei mainonta- eikä analytiikkaevästeitä. Ainoastaan sivustoa jakeleva ja suojaava verkko (Cloudflare) voi satunnaisesti käyttää välttämätöntä teknistä evästettä suojatakseen sivustoa automatisoiduilta hyökkäyksiltä. Sitä ei käytetä sinun tunnistamiseesi eikä seuraamiseesi, minkä vuoksi emme pyydä suostumustasi.',
   },
 
   manifiesto: {

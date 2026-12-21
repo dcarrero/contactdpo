@@ -19,7 +19,7 @@ const paginas: Paginas = {
     cookiesEnlace: 'ki jih lahko nastavi ponudnik gostovanja',
     cookiesTitulo: 'Piškotki',
     cookiesTexto:
-      'To spletno mesto ne nastavlja lastnih piškotkov ali piškotkov tretjih oseb, niti oglaševalskih niti analitičnih. Le ponudnik gostovanja (Cloudflare) lahko v posameznih primerih uporabi nujno potreben tehnični piškotek za zaščito spletnega mesta pred avtomatiziranimi napadi. Ta piškotek ne služi vaši identifikaciji ali sledenju, zato vas ne prosimo za privolitev.',
+      'To spletno mesto ne nastavlja lastnih piškotkov ali piškotkov tretjih oseb, niti oglaševalskih niti analitičnih. Le omrežje, ki distribuira in varuje spletno mesto (Cloudflare), lahko v posameznih primerih uporabi nujno potreben tehnični piškotek za zaščito spletnega mesta pred avtomatiziranimi napadi. Ta piškotek ne služi vaši identifikaciji ali sledenju, zato vas ne prosimo za privolitev.',
   },
 
   manifiesto: {

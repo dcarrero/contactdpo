@@ -187,7 +187,7 @@ const pl: Interfaz = {
     ],
     h2b: 'Co jest rejestrowane',
     parrafos: [
-      'Aby dostarczyć strony i chronić je przed atakami, Twój adres IP i inne dane techniczne żądania przechodzą przez Cloudflare, które rozprowadza stronę, oraz przez nasz serwer. Na naszym serwerze nie prowadzimy rejestru odwiedzin. Cloudflare może przechowywać te dane przez ograniczony czas, zgodnie ze swoją polityką prywatności.',
+      'Aby dostarczyć strony i chronić je przed atakami, Twój adres IP i inne dane techniczne żądania przechodzą przez Cloudflare, które rozprowadza stronę, oraz przez nasz serwer. Nasz serwer jest hostowany w Stackscale. Na naszym serwerze nie prowadzimy rejestru odwiedzin. Cloudflare może przechowywać te dane przez ograniczony czas, zgodnie ze swoją polityką prywatności.',
       'Twoja przeglądarka może proponować autouzupełnianie imienia lub adresu e-mail: to jej funkcja, a te dane pozostają na Twoim urządzeniu.',
     ],
     h2c: 'Administrator i Twoje prawa',

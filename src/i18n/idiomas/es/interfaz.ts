@@ -182,7 +182,7 @@ const es = {
     ],
     h2b: 'Lo que sí queda registrado',
     parrafos: [
-      'Para entregarte las páginas y protegerlas de ataques, tu dirección IP y otros datos técnicos de la petición pasan por Cloudflare, que distribuye la web, y por nuestro servidor. En nuestro servidor no guardamos un registro de visitas. Cloudflare puede conservar esos datos durante un tiempo limitado, según su política de privacidad.',
+      'Para entregarte las páginas y protegerlas de ataques, tu dirección IP y otros datos técnicos de la petición pasan por Cloudflare, que distribuye la web, y por nuestro servidor. Nuestro servidor está alojado en Stackscale. En nuestro servidor no guardamos un registro de visitas. Cloudflare puede conservar esos datos durante un tiempo limitado, según su política de privacidad.',
       'Tu navegador puede ofrecerte autocompletar tu nombre o tu correo: es una función suya, y esos datos se quedan en tu equipo.',
     ],
     h2c: 'Responsable y derechos',

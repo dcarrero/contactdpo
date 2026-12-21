@@ -181,7 +181,7 @@ const sv: Interfaz = {
     ],
     h2b: 'Vad som faktiskt registreras',
     parrafos: [
-      'För att leverera sidorna och skydda dem mot angrepp passerar din IP-adress och andra tekniska uppgifter om begäran genom Cloudflare, som distribuerar webbplatsen, och genom vår server. Vi för ingen besökslogg på vår server. Cloudflare kan spara uppgifterna under en begränsad tid enligt sin integritetspolicy.',
+      'För att leverera sidorna och skydda dem mot angrepp passerar din IP-adress och andra tekniska uppgifter om begäran genom Cloudflare, som distribuerar webbplatsen, och genom vår server. Vår server finns hos Stackscale. Vi för ingen besökslogg på vår server. Cloudflare kan spara uppgifterna under en begränsad tid enligt sin integritetspolicy.',
       'Din webbläsare kan erbjuda att fylla i ditt namn eller din e-postadress automatiskt: det är en funktion i webbläsaren, och uppgifterna stannar på din enhet.',
     ],
     h2c: 'Personuppgiftsansvarig och dina rättigheter',
