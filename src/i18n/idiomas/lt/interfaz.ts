@@ -12,7 +12,8 @@ const lt: Interfaz = {
   numero: (n: number) => n.toLocaleString(locale),
   plantillas,
 
-  sitio: 'Kreipimaisi į DAP',
+  /** Qué hace la web, en este idioma; la marca (ContactDPO) es la misma en todos. */
+  descriptor: 'Kreipimaisi į DAP',
   saltar: 'Pereiti prie turinio',
   inicio: 'pradžia',
   idioma: 'Kalba',
@@ -24,7 +25,7 @@ const lt: Interfaz = {
   },
 
   portada: {
-    titulo: 'Kreipimaisi į DAP: sužinokite, kas nutiko jūsų nutekintiems duomenims',
+    titulo: 'ContactDPO: sužinokite, kas nutiko jūsų nutekintiems duomenims',
     antetitulo: 'Nemokamai · Be registracijos · Jūsų duomenys nesaugomi',
     lema: 'Paklauskite tų, kurie nutekino jūsų duomenis, kas su jais nutiko.',
     entradilla:

@@ -11,7 +11,8 @@ const et: Interfaz = {
   numero: (n: number) => n.toLocaleString(locale),
   plantillas,
 
-  sitio: 'Küsi andmekaitseametnikult',
+  /** Qué hace la web, en este idioma; la marca (ContactDPO) es la misma en todos. */
+  descriptor: 'Küsi andmekaitseametnikult',
   saltar: 'Liigu sisu juurde',
   inicio: 'avaleht',
   idioma: 'Keel',
@@ -23,7 +24,7 @@ const et: Interfaz = {
   },
 
   portada: {
-    titulo: 'Küsi andmekaitseametnikult: uuri, mis juhtus sinu lekkinud andmetega',
+    titulo: 'ContactDPO: uuri, mis juhtus sinu lekkinud andmetega',
     antetitulo: 'Tasuta · Registreerimata · Sinu andmed jäävad sinu kätte',
     lema: 'Küsi sellelt, kes sinu andmed lekitas, mis nendega juhtus.',
     entradilla:

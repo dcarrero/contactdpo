@@ -2,7 +2,7 @@ import { defineConfig } from 'astro/config'
 
 // Sitio estático: no hay servidor que reciba ni guarde los datos de quien escribe.
 export default defineConfig({
-  site: 'https://reclamaciones-dpd.example',
+  site: 'https://contactdpo.com',
   output: 'static',
   trailingSlash: 'always',
   build: { inlineStylesheets: 'never' },

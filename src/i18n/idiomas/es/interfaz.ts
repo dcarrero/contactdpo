@@ -12,7 +12,8 @@ const es = {
   numero: (n: number) => n.toLocaleString(locale),
   plantillas,
 
-  sitio: 'Reclamaciones al DPD',
+  /** Qué hace la web, en este idioma; la marca (ContactDPO) es la misma en todos. */
+  descriptor: 'Reclamaciones al DPD',
   saltar: 'Saltar al contenido',
   inicio: 'inicio',
   idioma: 'Idioma',
@@ -24,7 +25,7 @@ const es = {
   },
 
   portada: {
-    titulo: 'Reclamaciones al DPD: pide explicaciones por tus datos filtrados',
+    titulo: 'ContactDPO: pide explicaciones por tus datos filtrados',
     antetitulo: 'Gratis · Sin registro · Sin guardar tus datos',
     lema: 'Pregunta a quien ha filtrado tus datos qué ha pasado con ellos.',
     entradilla:

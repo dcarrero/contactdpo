@@ -78,6 +78,7 @@ const enlaces = (['escribir', 'como', 'privacidad'] as const).map((p) => ({
     {!indexar && <meta name="robots" content="noindex" />}
     <meta name="referrer" content="no-referrer" />
     <meta property="og:title" content={titulo} />
+    <meta property="og:site_name" content={sitio.marca} />
     <meta property="og:description" content={descripcion} />
     <meta property="og:locale" content={d.locale.replace('-', '_')} />
   </head>
@@ -85,11 +86,12 @@ const enlaces = (['escribir', 'como', 'privacidad'] as const).map((p) => ({
     <a class="saltar" href="#contenido">{d.saltar}</a>
     <header class="cabecera">
       <div class="envoltura cabecera-fila">
-        <a class="marca" href={ruta(lang, 'inicio')} aria-label={`${d.sitio}, ${d.inicio}`}>
+        <a class="marca" href={ruta(lang, 'inicio')} aria-label={`${sitio.marca}, ${d.inicio}`}>
           <img src="/icono.svg" alt="" width="28" height="28" />
-          <span>{d.sitio}</span>
+          <span>{sitio.marca}</span>
+          <small class="marca-descriptor">{d.descriptor}</small>
         </a>
-        <nav aria-label={d.sitio}>
+        <nav aria-label={sitio.marca}>
           <ul>
             {enlaces.map((e) => (
               <li>
@@ -134,9 +136,9 @@ const enlaces = (['escribir', 'como', 'privacidad'] as const).map((p) => ({
           <div class="pie-lema">
             <a href={ruta(lang, 'inicio')} class="marca">
               <img src="/icono.svg" alt="" width="28" height="28" />
-              <span>{d.sitio}</span>
+              <span>{sitio.marca}</span>
             </a>
-            <p>{pp.lema}</p>
+            <p><strong>{d.descriptor}.</strong> {pp.lema}</p>
           </div>
           <nav aria-label={pp.navegacion} class="pie-columnas">
             {columnasPie.map((c) => (

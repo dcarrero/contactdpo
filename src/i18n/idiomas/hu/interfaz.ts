@@ -11,7 +11,8 @@ const hu: Interfaz = {
   numero: (n: number) => n.toLocaleString(locale),
   plantillas,
 
-  sitio: 'Kérdezze a DPO-t',
+  /** Qué hace la web, en este idioma; la marca (ContactDPO) es la misma en todos. */
+  descriptor: 'Kérdezze a DPO-t',
   saltar: 'Ugrás a tartalomra',
   inicio: 'kezdőlap',
   idioma: 'Nyelv',
@@ -23,7 +24,7 @@ const hu: Interfaz = {
   },
 
   portada: {
-    titulo: 'Kérdezze a DPO-t: kérjen magyarázatot a kiszivárgott adataira',
+    titulo: 'ContactDPO: kérjen magyarázatot a kiszivárgott adataira',
     antetitulo: 'Ingyenes · Regisztráció nélkül · Adatait nem tároljuk',
     lema: 'Kérdezze meg azt, aki kiszivárogtatta az adatait, hogy mi történt velük.',
     entradilla:

@@ -12,7 +12,8 @@ const en: Interfaz = {
   numero: (n: number) => n.toLocaleString(locale),
   plantillas,
 
-  sitio: 'Ask the DPO',
+  /** Qué hace la web, en este idioma; la marca (ContactDPO) es la misma en todos. */
+  descriptor: 'Ask the DPO',
   saltar: 'Skip to content',
   inicio: 'home',
   idioma: 'Language',
@@ -24,7 +25,7 @@ const en: Interfaz = {
   },
 
   portada: {
-    titulo: 'Ask the DPO: find out what happened to your leaked data',
+    titulo: 'ContactDPO: find out what happened to your leaked data',
     antetitulo: 'Free · No sign-up · Your data stays with you',
     lema: 'Ask whoever leaked your data what happened to it.',
     entradilla:

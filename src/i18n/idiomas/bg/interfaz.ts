@@ -12,7 +12,8 @@ const bg: Interfaz = {
   numero: (n: number) => n.toLocaleString(locale),
   plantillas,
 
-  sitio: 'Попитайте ДЛЗД',
+  /** Qué hace la web, en este idioma; la marca (ContactDPO) es la misma en todos. */
+  descriptor: 'Попитайте ДЛЗД',
   saltar: 'Към съдържанието',
   inicio: 'начало',
   idioma: 'Език',
@@ -24,7 +25,7 @@ const bg: Interfaz = {
   },
 
   portada: {
-    titulo: 'Попитайте ДЛЗД: разберете какво е станало с изтеклите ви данни',
+    titulo: 'ContactDPO: разберете какво е станало с изтеклите ви данни',
     antetitulo: 'Безплатно · Без регистрация · Без съхраняване на данните ви',
     lema: 'Попитайте онези, от които са изтекли данните ви, какво е станало с тях.',
     entradilla:

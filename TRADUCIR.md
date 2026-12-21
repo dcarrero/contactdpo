@@ -23,6 +23,10 @@ Cada idioma es una carpeta, `src/i18n/idiomas/<código ISO 639-1>/`, con cinco a
 | `paginas.ts` | Textos largos: «Cómo funciona», privacidad, manifiesto, criterios, colaborar y pie. |
 | `legal.ts` | Cambios para entidades del Reino Unido y frases legales que se añaden a las cartas. |
 
+La marca, **ContactDPO**, es la misma en todos los idiomas y no se traduce. Lo que sí se traduce es `descriptor`
+(en `interfaz.ts`): una frase corta que dice qué hace la web, con el término oficial del idioma para el DPO
+(DPD, DSB, RPD, IOD…).
+
 El castellano (`es/`) es la referencia: los demás idiomas deben tener exactamente las mismas claves. Si falta o
 sobra alguna, `pnpm check` y `pnpm idiomas` lo dicen.
 

@@ -12,7 +12,8 @@ const pl: Interfaz = {
   numero: (n: number) => n.toLocaleString(locale),
   plantillas,
 
-  sitio: 'Wnioski do IOD',
+  /** Qué hace la web, en este idioma; la marca (ContactDPO) es la misma en todos. */
+  descriptor: 'Wnioski do IOD',
   saltar: 'Przejdź do treści',
   inicio: 'strona główna',
   idioma: 'Język',
@@ -24,7 +25,7 @@ const pl: Interfaz = {
   },
 
   portada: {
-    titulo: 'Wnioski do IOD: zapytaj, co się stało z Twoimi wyciekniętymi danymi',
+    titulo: 'ContactDPO: zapytaj, co się stało z Twoimi wyciekniętymi danymi',
     antetitulo: 'Za darmo · Bez rejestracji · Bez zapisywania Twoich danych',
     lema: 'Zapytaj tego, kto dopuścił do wycieku Twoich danych, co się z nimi stało.',
     entradilla:

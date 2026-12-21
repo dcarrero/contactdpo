@@ -12,7 +12,8 @@ const pt: Interfaz = {
   numero: (n: number) => n.toLocaleString(locale),
   plantillas,
 
-  sitio: 'Reclamações ao EPD',
+  /** Qué hace la web, en este idioma; la marca (ContactDPO) es la misma en todos. */
+  descriptor: 'Reclamações ao EPD',
   saltar: 'Saltar para o conteúdo',
   inicio: 'início',
   idioma: 'Idioma',
@@ -24,7 +25,7 @@ const pt: Interfaz = {
   },
 
   portada: {
-    titulo: 'Reclamações ao EPD: peça explicações sobre os seus dados divulgados',
+    titulo: 'ContactDPO: peça explicações sobre os seus dados divulgados',
     antetitulo: 'Gratuito · Sem registo · Sem guardar os seus dados',
     lema: 'Pergunte a quem deixou escapar os seus dados o que aconteceu com eles.',
     entradilla:

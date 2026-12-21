@@ -12,7 +12,8 @@ const sv: Interfaz = {
   numero: (n: number) => n.toLocaleString(locale),
   plantillas,
 
-  sitio: 'Fråga dataskyddsombudet',
+  /** Qué hace la web, en este idioma; la marca (ContactDPO) es la misma en todos. */
+  descriptor: 'Fråga dataskyddsombudet',
   saltar: 'Hoppa till innehållet',
   inicio: 'start',
   idioma: 'Språk',
@@ -24,7 +25,7 @@ const sv: Interfaz = {
   },
 
   portada: {
-    titulo: 'Fråga dataskyddsombudet: få svar om dina läckta uppgifter',
+    titulo: 'ContactDPO: få svar om dina läckta uppgifter',
     antetitulo: 'Gratis · Utan registrering · Dina uppgifter stannar hos dig',
     lema: 'Fråga den som har läckt dina uppgifter vad som har hänt med dem.',
     entradilla:

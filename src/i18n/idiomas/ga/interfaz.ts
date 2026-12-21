@@ -12,7 +12,8 @@ const ga: Interfaz = {
   numero: (n: number) => n.toLocaleString(locale),
   plantillas,
 
-  sitio: 'Gearáin chuig an OCS',
+  /** Qué hace la web, en este idioma; la marca (ContactDPO) es la misma en todos. */
+  descriptor: 'Gearáin chuig an OCS',
   saltar: 'Téigh chuig an ábhar',
   inicio: 'baile',
   idioma: 'Teanga',
@@ -24,7 +25,7 @@ const ga: Interfaz = {
   },
 
   portada: {
-    titulo: 'Gearáin chuig an OCS: faigh amach cad a tharla do do shonraí a sceitheadh',
+    titulo: 'ContactDPO: faigh amach cad a tharla do do shonraí a sceitheadh',
     antetitulo: 'Saor in aisce · Gan chlárú · Ní stóráiltear do shonraí',
     lema: 'Fiafraigh díobh siúd a sceith do shonraí cad a tharla dóibh.',
     entradilla:

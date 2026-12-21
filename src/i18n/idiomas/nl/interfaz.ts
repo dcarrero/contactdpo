@@ -12,7 +12,8 @@ const nl: Interfaz = {
   numero: (n: number) => n.toLocaleString(locale),
   plantillas,
 
-  sitio: 'Vraag het de FG',
+  /** Qué hace la web, en este idioma; la marca (ContactDPO) es la misma en todos. */
+  descriptor: 'Vraag het de FG',
   saltar: 'Naar de inhoud',
   inicio: 'home',
   idioma: 'Taal',
@@ -24,7 +25,7 @@ const nl: Interfaz = {
   },
 
   portada: {
-    titulo: 'Vraag het de FG: vraag uitleg over je gelekte gegevens',
+    titulo: 'ContactDPO: vraag uitleg over je gelekte gegevens',
     antetitulo: 'Gratis · Zonder account · Je gegevens blijven bij jou',
     lema: 'Vraag wie je gegevens heeft gelekt wat ermee is gebeurd.',
     entradilla:

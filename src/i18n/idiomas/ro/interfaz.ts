@@ -12,7 +12,8 @@ const ro: Interfaz = {
   numero: (n: number) => n.toLocaleString(locale),
   plantillas,
 
-  sitio: 'Reclamații către DPO',
+  /** Qué hace la web, en este idioma; la marca (ContactDPO) es la misma en todos. */
+  descriptor: 'Reclamații către DPO',
   saltar: 'Salt la conținut',
   inicio: 'acasă',
   idioma: 'Limbă',
@@ -24,7 +25,7 @@ const ro: Interfaz = {
   },
 
   portada: {
-    titulo: 'Reclamații către DPO: cere explicații despre datele tale scurse',
+    titulo: 'ContactDPO: cere explicații despre datele tale scurse',
     antetitulo: 'Gratuit · Fără cont · Fără să-ți păstrăm datele',
     lema: 'Întreabă-i pe cei care ți-au scurs datele ce s-a întâmplat cu ele.',
     entradilla:

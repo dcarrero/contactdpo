@@ -14,7 +14,8 @@ const lv: Interfaz = {
   numero: (n: number) => n.toLocaleString(locale),
   plantillas,
 
-  sitio: 'Jautā datu aizsardzības speciālistam',
+  /** Qué hace la web, en este idioma; la marca (ContactDPO) es la misma en todos. */
+  descriptor: 'Jautā datu aizsardzības speciālistam',
   saltar: 'Pāriet uz saturu',
   inicio: 'sākums',
   idioma: 'Valoda',
@@ -26,7 +27,7 @@ const lv: Interfaz = {
   },
 
   portada: {
-    titulo: 'Jautā datu aizsardzības speciālistam: uzzini, kas noticis ar taviem nopludinātajiem datiem',
+    titulo: 'ContactDPO: uzzini, kas noticis ar taviem nopludinātajiem datiem',
     antetitulo: 'Bez maksas · Bez reģistrācijas · Tavi dati paliek pie tevis',
     lema: 'Pajautā tiem, kas nopludināja tavus datus, kas ar tiem noticis.',
     entradilla:

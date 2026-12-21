@@ -11,7 +11,8 @@ const sk: Interfaz = {
   numero: (n: number) => n.toLocaleString(locale),
   plantillas,
 
-  sitio: 'Žiadosti pre zodpovednú osobu',
+  /** Qué hace la web, en este idioma; la marca (ContactDPO) es la misma en todos. */
+  descriptor: 'Žiadosti pre zodpovednú osobu',
   saltar: 'Prejsť na obsah',
   inicio: 'úvod',
   idioma: 'Jazyk',
@@ -23,7 +24,7 @@ const sk: Interfaz = {
   },
 
   portada: {
-    titulo: 'Žiadosti pre zodpovednú osobu: opýtajte sa, čo sa stalo s vašimi uniknutými údajmi',
+    titulo: 'ContactDPO: opýtajte sa, čo sa stalo s vašimi uniknutými údajmi',
     antetitulo: 'Zadarmo · Bez registrácie · Bez ukladania vašich údajov',
     lema: 'Opýtajte sa toho, kto nechal uniknúť vaše údaje, čo sa s nimi stalo.',
     entradilla:

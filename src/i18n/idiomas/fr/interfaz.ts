@@ -12,7 +12,8 @@ const fr: Interfaz = {
   numero: (n: number) => n.toLocaleString(locale),
   plantillas,
 
-  sitio: 'Écrire au DPD',
+  /** Qué hace la web, en este idioma; la marca (ContactDPO) es la misma en todos. */
+  descriptor: 'Écrire au DPD',
   saltar: 'Aller au contenu',
   inicio: 'accueil',
   idioma: 'Langue',
@@ -24,7 +25,7 @@ const fr: Interfaz = {
   },
 
   portada: {
-    titulo: 'Écrire au DPD : demandez ce que sont devenues vos données divulguées',
+    titulo: 'ContactDPO : demandez ce que sont devenues vos données divulguées',
     antetitulo: 'Gratuit · Sans inscription · Vos données restent chez vous',
     lema: 'Demandez à qui a laissé fuiter vos données ce qu’il en est advenu.',
     entradilla:

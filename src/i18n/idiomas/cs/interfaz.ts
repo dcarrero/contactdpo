@@ -11,7 +11,8 @@ const cs: Interfaz = {
   numero: (n: number) => n.toLocaleString(locale),
   plantillas,
 
-  sitio: 'Dotazy na pověřence',
+  /** Qué hace la web, en este idioma; la marca (ContactDPO) es la misma en todos. */
+  descriptor: 'Dotazy na pověřence',
   saltar: 'Přejít na obsah',
   inicio: 'úvod',
   idioma: 'Jazyk',
@@ -23,7 +24,7 @@ const cs: Interfaz = {
   },
 
   portada: {
-    titulo: 'Dotazy na pověřence: zeptejte se, co se stalo s vašimi uniklými údaji',
+    titulo: 'ContactDPO: zeptejte se, co se stalo s vašimi uniklými údaji',
     antetitulo: 'Zdarma · Bez registrace · Bez ukládání vašich údajů',
     lema: 'Zeptejte se toho, kdo vaše údaje nechal uniknout, co se s nimi stalo.',
     entradilla:

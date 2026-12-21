@@ -3,6 +3,7 @@
 import '@fontsource-variable/inter'
 import '@fontsource-variable/source-serif-4'
 import '../styles/global.css'
+import { sitio } from '../data/sitio'
 import { idiomas, ruta, t } from '../i18n'
 ---
 
@@ -12,21 +13,23 @@ import { idiomas, ruta, t } from '../i18n'
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="color-scheme" content="light" />
-    <title>{t('es').sitio} · {t('en').sitio}</title>
+    <title>{sitio.marca} · {t('es').descriptor} · {t('en').descriptor}</title>
     <meta name="description" content={`${t('es').portada.lema} ${t('en').portada.lema}`} />
     <link rel="icon" href="/icono.svg" type="image/svg+xml" />
-    {idiomas.map((l) => <link rel="alternate" hreflang={l} href={ruta(l, 'inicio')} />)}
-    <link rel="alternate" hreflang="x-default" href="/" />
+    {idiomas.map((l) => <link rel="alternate" hreflang={l} href={new URL(ruta(l, 'inicio'), Astro.site)} />)}
+    <link rel="alternate" hreflang="x-default" href={new URL('/', Astro.site)} />
+    <link rel="canonical" href={new URL('/', Astro.site)} />
   </head>
   <body>
     <main class="envoltura elegir-idioma">
       <img src="/icono.svg" alt="" width="56" height="56" />
+      <h1>{sitio.marca}</h1>
       <ul>
         {idiomas.map((l) => (
           <li lang={l}>
             <a href={ruta(l, 'inicio')} hreflang={l}>
               <strong>{t(l).nombre}</strong>
-              <span>{t(l).sitio}</span>
+              <span>{t(l).descriptor}</span>
             </a>
           </li>
         ))}

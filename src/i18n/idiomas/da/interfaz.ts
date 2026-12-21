@@ -12,7 +12,8 @@ const da: Interfaz = {
   numero: (n: number) => n.toLocaleString(locale),
   plantillas,
 
-  sitio: 'Spørg DPO’en',
+  /** Qué hace la web, en este idioma; la marca (ContactDPO) es la misma en todos. */
+  descriptor: 'Spørg DPO’en',
   saltar: 'Gå til indhold',
   inicio: 'forside',
   idioma: 'Sprog',
@@ -24,7 +25,7 @@ const da: Interfaz = {
   },
 
   portada: {
-    titulo: 'Spørg DPO’en: få svar om dine lækkede oplysninger',
+    titulo: 'ContactDPO: få svar om dine lækkede oplysninger',
     antetitulo: 'Gratis · Uden oprettelse · Dine oplysninger bliver hos dig',
     lema: 'Spørg dem, der har lækket dine oplysninger, hvad der er sket med dem.',
     entradilla:

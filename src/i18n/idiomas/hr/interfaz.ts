@@ -12,7 +12,8 @@ const hr: Interfaz = {
   numero: (n: number) => n.toLocaleString(locale),
   plantillas,
 
-  sitio: 'Pitajte DPO-a',
+  /** Qué hace la web, en este idioma; la marca (ContactDPO) es la misma en todos. */
+  descriptor: 'Pitajte DPO-a',
   saltar: 'Preskoči na sadržaj',
   inicio: 'početna',
   idioma: 'Jezik',
@@ -24,7 +25,7 @@ const hr: Interfaz = {
   },
 
   portada: {
-    titulo: 'Pitajte DPO-a: saznajte što se dogodilo s vašim procurjelim podacima',
+    titulo: 'ContactDPO: saznajte što se dogodilo s vašim procurjelim podacima',
     antetitulo: 'Besplatno · Bez registracije · Vaši podaci se ne spremaju',
     lema: 'Pitajte one od kojih su procurjeli vaši podaci što se s njima dogodilo.',
     entradilla:

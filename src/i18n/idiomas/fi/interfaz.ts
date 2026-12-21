@@ -11,7 +11,8 @@ const fi: Interfaz = {
   numero: (n: number) => n.toLocaleString(locale),
   plantillas,
 
-  sitio: 'Kysy tietosuojavastaavalta',
+  /** Qué hace la web, en este idioma; la marca (ContactDPO) es la misma en todos. */
+  descriptor: 'Kysy tietosuojavastaavalta',
   saltar: 'Siirry sisältöön',
   inicio: 'etusivu',
   idioma: 'Kieli',
@@ -23,7 +24,7 @@ const fi: Interfaz = {
   },
 
   portada: {
-    titulo: 'Kysy tietosuojavastaavalta: selvitä, mitä vuotaneille tiedoillesi tapahtui',
+    titulo: 'ContactDPO: selvitä, mitä vuotaneille tiedoillesi tapahtui',
     antetitulo: 'Maksuton · Ei rekisteröitymistä · Tietosi pysyvät sinulla',
     lema: 'Kysy tietosi vuotaneelta organisaatiolta, mitä niille tapahtui.',
     entradilla:

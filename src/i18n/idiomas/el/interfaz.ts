@@ -12,7 +12,8 @@ const el: Interfaz = {
   numero: (n: number) => n.toLocaleString(locale),
   plantillas,
 
-  sitio: 'Αιτήματα στον ΥΠΔ',
+  /** Qué hace la web, en este idioma; la marca (ContactDPO) es la misma en todos. */
+  descriptor: 'Αιτήματα στον ΥΠΔ',
   saltar: 'Μετάβαση στο περιεχόμενο',
   inicio: 'αρχική',
   idioma: 'Γλώσσα',
@@ -24,7 +25,7 @@ const el: Interfaz = {
   },
 
   portada: {
-    titulo: 'Αιτήματα στον ΥΠΔ: ζητήστε εξηγήσεις για τα δεδομένα σας που διέρρευσαν',
+    titulo: 'ContactDPO: ζητήστε εξηγήσεις για τα δεδομένα σας που διέρρευσαν',
     antetitulo: 'Δωρεάν · Χωρίς εγγραφή · Χωρίς αποθήκευση των δεδομένων σας',
     lema: 'Ρωτήστε όποιον διέρρευσε τα δεδομένα σας τι συνέβη με αυτά.',
     entradilla:

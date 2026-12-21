@@ -1,5 +1,9 @@
 /** Datos del proyecto que aparecen en el pie y en Criterios. */
 export const sitio = {
+  /** Marca, igual en todos los idiomas. */
+  marca: 'ContactDPO',
+  /** Dominio principal; contactdpo.eu redirige aquí. */
+  url: 'https://contactdpo.com',
   autor: 'David Carrero Fernández-Baillo',
   webAutor: 'https://carrero.es',
   /** URL del repositorio público. Mientras sea null, el pie dice que el código se publicará pronto. */

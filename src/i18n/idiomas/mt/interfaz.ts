@@ -12,7 +12,8 @@ const mt: Interfaz = {
   numero: (n: number) => n.toLocaleString(locale),
   plantillas,
 
-  sitio: 'Ilmenti lid-DPO',
+  /** Qué hace la web, en este idioma; la marca (ContactDPO) es la misma en todos. */
+  descriptor: 'Ilmenti lid-DPO',
   saltar: 'Aqbeż għall-kontenut',
   inicio: 'paġna ewlenija',
   idioma: 'Lingwa',
@@ -24,7 +25,7 @@ const mt: Interfaz = {
   },
 
   portada: {
-    titulo: 'Ilmenti lid-DPO: itlob spjegazzjonijiet dwar id-data tiegħek li nxterdet',
+    titulo: 'ContactDPO: itlob spjegazzjonijiet dwar id-data tiegħek li nxterdet',
     antetitulo: 'B’xejn · Mingħajr reġistrazzjoni · Mingħajr ma nżommu d-data tiegħek',
     lema: 'Staqsi lil min xerred id-data tiegħek x’ġara minnha.',
     entradilla:

@@ -12,7 +12,8 @@ const it: Interfaz = {
   numero: (n: number) => n.toLocaleString(locale),
   plantillas,
 
-  sitio: 'Reclami al RPD',
+  /** Qué hace la web, en este idioma; la marca (ContactDPO) es la misma en todos. */
+  descriptor: 'Reclami al RPD',
   saltar: 'Vai al contenuto',
   inicio: 'home',
   idioma: 'Lingua',
@@ -24,7 +25,7 @@ const it: Interfaz = {
   },
 
   portada: {
-    titulo: 'Reclami al RPD: chiedi spiegazioni sui tuoi dati divulgati',
+    titulo: 'ContactDPO: chiedi spiegazioni sui tuoi dati divulgati',
     antetitulo: 'Gratis · Senza registrazione · Senza conservare i tuoi dati',
     lema: 'Chiedi a chi ha perso i tuoi dati che cosa ne è stato.',
     entradilla:

@@ -12,7 +12,8 @@ const de: Interfaz = {
   numero: (n: number) => n.toLocaleString(locale),
   plantillas,
 
-  sitio: 'Frag den DSB',
+  /** Qué hace la web, en este idioma; la marca (ContactDPO) es la misma en todos. */
+  descriptor: 'Frag den DSB',
   saltar: 'Zum Inhalt springen',
   inicio: 'Startseite',
   idioma: 'Sprache',
@@ -24,7 +25,7 @@ const de: Interfaz = {
   },
 
   portada: {
-    titulo: 'Frag den DSB: Erfahren Sie, was mit Ihren geleakten Daten passiert ist',
+    titulo: 'ContactDPO: Erfahren Sie, was mit Ihren geleakten Daten passiert ist',
     antetitulo: 'Kostenlos · Ohne Anmeldung · Ihre Daten bleiben bei Ihnen',
     lema: 'Fragen Sie, wer Ihre Daten verloren hat, was mit ihnen passiert ist.',
     entradilla:
