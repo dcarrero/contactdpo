@@ -77,6 +77,7 @@ const hr: Interfaz = {
     esperar: 'Zasad nema smisla slati dopis o povredi podataka: organizacija možda još ne zna odnosi li se na vas. Pričekajte da to pojasni ili da vas obavijesti.',
     noVerificada: 'Have I Been Pwned nije mogao provjeriti ovu povredu.',
     quePaso: 'Što se dogodilo',
+    cronologia: 'Vremenski slijed',
     datos: 'Zahvaćeni podaci',
     respuesta: 'Što je organizacija poduzela',
     consejo: 'Što možete učiniti',

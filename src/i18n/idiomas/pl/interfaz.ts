@@ -78,6 +78,7 @@ const pl: Interfaz = {
     esperar: 'Na razie nie ma sensu wysyłać pisma w sprawie naruszenia: podmiot może jeszcze nie wiedzieć, czy dotyczy ono Twoich danych. Poczekaj, aż to wyjaśni lub Cię powiadomi.',
     noVerificada: 'Have I Been Pwned nie zdołał zweryfikować tego naruszenia.',
     quePaso: 'Co się stało',
+    cronologia: 'Przebieg zdarzeń',
     datos: 'Których danych dotyczy',
     respuesta: 'Co zrobił podmiot',
     consejo: 'Co możesz zrobić',

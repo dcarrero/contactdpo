@@ -72,6 +72,7 @@ const nl: Interfaz = {
     esperar: 'Het heeft nu nog geen zin om de brief over het datalek te versturen: de organisatie weet mogelijk zelf nog niet of het jou betreft. Wacht tot zij dat duidelijk maakt of je informeert.',
     noVerificada: 'Have I Been Pwned heeft dit datalek niet kunnen verifiëren.',
     quePaso: 'Wat er is gebeurd',
+    cronologia: 'Tijdlijn',
     datos: 'Welke gegevens zijn getroffen',
     respuesta: 'Wat de organisatie heeft gedaan',
     consejo: 'Wat je kunt doen',

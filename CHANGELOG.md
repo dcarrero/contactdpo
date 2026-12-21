@@ -30,6 +30,7 @@ First version of the site, not published yet.
 - “What to do for each type of data”: first steps for passwords, cards, bank accounts, identity documents, health data and
   contact details. The whole guide is readable without JavaScript; ticking types shows only those.
   Based on advice from INCIBE, the AEPD, the CNIL and Cybermalveillance, all linked on the page.
+- Timeline on the breach pages we write ourselves, only with dates found in their sources.
 - Pages for attacked suppliers, listing the organisations affected through each one and explaining who to write to.
 - A reminder next to the letter and in the footer: check that you are entitled to complain; the site gives no legal
   advice and does not recommend sending anything.

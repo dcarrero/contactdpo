@@ -566,6 +566,15 @@ body { overflow-wrap: break-word; }
 .proveedores-ejemplos { color: #3b3d44; }
 @media (max-width: 40rem) { .proveedores li { grid-template-columns: 1fr; } }
 
+/* Cronología de la ficha */
+.cronologia { list-style: none; margin: 0.25rem 0 0; padding: 0; }
+.cronologia li { position: relative; display: grid; grid-template-columns: 13rem minmax(0, 1fr); gap: 0 1.25rem; padding: 0 0 1rem 1.5rem; }
+.cronologia li:last-child { padding-bottom: 0; }
+.cronologia li::before { content: ''; position: absolute; left: 0; top: 0.5em; width: 0.65rem; height: 0.65rem; border-radius: 50%; background: var(--acento); }
+.cronologia li:not(:last-child)::after { content: ''; position: absolute; left: calc(0.325rem - 1px); top: 1.4em; bottom: -0.3em; width: 2px; background: var(--linea-fuerte); }
+.cronologia time { color: var(--apagado); font-size: 0.95rem; }
+@media (max-width: 40rem) { .cronologia li { grid-template-columns: 1fr; } }
+
 /* Qué hacer con cada dato */
 .que-hacer-datos { margin: 0; padding: 0; border: 0; min-width: 0; }
 .que-hacer-datos legend { padding: 0; margin-bottom: 0.75rem; font-weight: 600; }

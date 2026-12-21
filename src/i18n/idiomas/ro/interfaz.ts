@@ -72,6 +72,7 @@ const ro: Interfaz = {
     esperar: 'Deocamdată nu are sens să trimiți scrisoarea privind încălcarea: este posibil ca entitatea să nu știe încă dacă ești afectat. Așteaptă să clarifice acest lucru sau să te anunțe.',
     noVerificada: 'Have I Been Pwned nu a putut verifica această încălcare de date.',
     quePaso: 'Ce s-a întâmplat',
+    cronologia: 'Cronologie',
     datos: 'Ce date au fost afectate',
     respuesta: 'Ce a făcut entitatea',
     consejo: 'Ce poți face',

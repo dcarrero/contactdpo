@@ -71,6 +71,7 @@ const sk: Interfaz = {
     esperar: 'Zatiaľ nemá zmysel posielať list o úniku údajov: subjekt možno ešte sám nevie, či sa vás týka. Počkajte, kým to objasní alebo vás upovedomí.',
     noVerificada: 'Have I Been Pwned tento únik nedokázal overiť.',
     quePaso: 'Čo sa stalo',
+    cronologia: 'Časová os',
     datos: 'Ktorých údajov sa únik týkal',
     respuesta: 'Čo subjekt urobil',
     consejo: 'Čo môžete urobiť',

@@ -71,6 +71,7 @@ const hu: Interfaz = {
     esperar: 'Egyelőre nincs értelme elküldeni az incidensről szóló levelet: lehet, hogy a szervezet még maga sem tudja, érinti-e Önt. Várja meg, amíg tisztázza vagy értesíti Önt.',
     noVerificada: 'A Have I Been Pwned nem tudta ellenőrizni ezt az incidenst.',
     quePaso: 'Mi történt',
+    cronologia: 'Idővonal',
     datos: 'Mely adatokat érintette',
     respuesta: 'Mit tett a szervezet',
     consejo: 'Mit tehet Ön',

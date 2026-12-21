@@ -29,6 +29,8 @@ export interface Brecha {
   titulo?: string
   quePaso?: string
   datosTexto?: string
+  /** Fichas propias: hechos con fecha (AAAA-MM-DD, o AAAA-MM si solo consta el mes), del más antiguo al más reciente. */
+  cronologia?: { fecha: string; texto: string }[]
   respuesta?: string
   consejo?: string
   fuentes?: { titulo: string; url: string | null; idioma?: string }[]

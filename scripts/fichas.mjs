@@ -18,6 +18,12 @@ function errores(f) {
   for (const c of ['entidad', 'dominio', 'pais', ...TEXTOS]) if (!f[c]?.trim()) e.push(`falta «${c}»`)
   for (const c of ['fecha', 'revisado']) if (!FECHA.test(f[c] ?? '') || f[c] > hoy) e.push(`«${c}» no es una fecha pasada`)
   if (f.fechaIncidente && (!FECHA.test(f.fechaIncidente) || f.fechaIncidente > f.fecha)) e.push('«fechaIncidente» es posterior al aviso')
+  if (f.cronologia) {
+    const fechas = f.cronologia.map((x) => x.fecha ?? '')
+    if (fechas.length < 2) e.push('«cronologia» necesita al menos dos hechos')
+    if (f.cronologia.some((x) => !x.texto?.trim()) || fechas.some((x) => !/^\d{4}-\d{2}(-\d{2})?$/.test(x) || x > hoy)) e.push('«cronologia» tiene un hecho sin texto o con una fecha no válida')
+    if (fechas.some((x, i) => i && x < fechas[i - 1])) e.push('«cronologia» no está en orden')
+  }
   // Sin datos confirmados no hay riesgo que valorar: solo se deja vacío (null) con «pendiente», que muestra el aviso.
   if (!(f.riesgo === null && f.pendiente === true) && !['muy-alto', 'alto', 'medio', 'bajo'].includes(f.riesgo)) e.push('falta «riesgo»: muy-alto, alto, medio o bajo (criterio en src/lib/riesgo.ts)')
   const sitios = (f.fuentes ?? []).map((x) => (URL.canParse(x.url) && x.url.startsWith('https://') ? sitio(x.url) : null))

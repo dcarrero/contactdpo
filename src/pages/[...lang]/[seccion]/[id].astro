@@ -126,6 +126,24 @@ const riesgo = b.riesgo ? f.riesgos[b.riesgo] : null
             </div>
           </details>
         ))}
+        {b.cronologia && (
+          <details class="pliegue" open>
+            <summary>
+              <span class="pliegue-titulo">{f.cronologia}</span>
+              <span class="ic ic-chevron" aria-hidden="true"></span>
+            </summary>
+            <div class="pliegue-cuerpo">
+              <ol class="cronologia">
+                {b.cronologia.map((x) => (
+                  <li>
+                    <time datetime={x.fecha}>{d.fecha(x.fecha)}</time>
+                    <span lang={b.idioma}>{x.texto}</span>
+                  </li>
+                ))}
+              </ol>
+            </div>
+          </details>
+        )}
         {b.datos.length > 0 && (
           <details class="pliegue" open>
             <summary>

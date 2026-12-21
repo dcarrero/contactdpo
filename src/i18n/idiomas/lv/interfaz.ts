@@ -74,6 +74,7 @@ const lv: Interfaz = {
     esperar: 'Pagaidām nav jēgas sūtīt vēstuli par pārkāpumu: organizācija, iespējams, vēl nezina, vai tas skar tevi. Pagaidi, līdz tā to precizē vai tev paziņo.',
     noVerificada: 'Have I Been Pwned nav varējis apstiprināt šo pārkāpumu.',
     quePaso: 'Kas notika',
+    cronologia: 'Notikumu gaita',
     datos: 'Skartie dati',
     respuesta: 'Ko organizācija darīja',
     consejo: 'Ko tu vari darīt',

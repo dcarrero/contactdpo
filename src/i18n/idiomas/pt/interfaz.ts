@@ -72,6 +72,7 @@ const pt: Interfaz = {
     esperar: 'Por agora não faz sentido enviar a reclamação por violação de dados: a entidade pode ainda não saber se é afetado. Espere que o esclareça ou que o avise.',
     noVerificada: 'O Have I Been Pwned não conseguiu verificar esta violação de dados.',
     quePaso: 'O que aconteceu',
+    cronologia: 'Cronologia',
     datos: 'Que dados foram afetados',
     respuesta: 'O que fez a entidade',
     consejo: 'O que pode fazer',

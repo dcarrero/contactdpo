@@ -72,6 +72,7 @@ const fr: Interfaz = {
     esperar: 'Pour l’instant, il ne sert à rien d’envoyer la lettre sur la fuite : l’organisme ne sait peut-être pas encore si vous êtes concerné. Attendez qu’il le précise ou qu’il vous prévienne.',
     noVerificada: 'Have I Been Pwned n’a pas pu vérifier cette fuite.',
     quePaso: 'Ce qui s’est passé',
+    cronologia: 'Chronologie',
     datos: 'Données touchées',
     respuesta: 'Ce qu’a fait l’organisme',
     consejo: 'Ce que vous pouvez faire',

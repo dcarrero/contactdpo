@@ -72,6 +72,7 @@ const da: Interfaz = {
     esperar: 'Lige nu giver det ikke mening at sende brevet om bruddet: organisationen ved måske endnu ikke, om du er berørt. Vent, til den afklarer det eller giver dig besked.',
     noVerificada: 'Have I Been Pwned har ikke kunnet bekræfte dette databrud.',
     quePaso: 'Hvad skete der',
+    cronologia: 'Tidslinje',
     datos: 'Hvilke oplysninger er ramt',
     respuesta: 'Hvad organisationen har gjort',
     consejo: 'Hvad du kan gøre',

@@ -72,6 +72,7 @@ const ga: Interfaz = {
     esperar: 'Níl aon chiall leis an litir faoin sárú a sheoladh faoi láthair: b’fhéidir nach bhfuil a fhios ag an eagraíocht fós an ndearnadh difear duit. Fan go soiléireoidh sí é nó go gcuirfidh sí ar an eolas thú.',
     noVerificada: 'Níor éirigh le Have I Been Pwned an sárú seo a fhíorú.',
     quePaso: 'Cad a tharla',
+    cronologia: 'Amlíne',
     datos: 'Na sonraí a ndearnadh difear dóibh',
     respuesta: 'Cad a rinne an eagraíocht',
     consejo: 'Cad is féidir leat a dhéanamh',

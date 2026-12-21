@@ -72,6 +72,7 @@ const lt: Interfaz = {
     esperar: 'Kol kas nėra prasmės siųsti rašto dėl pažeidimo: organizacija galbūt dar nežino, ar jis jus paveikė. Palaukite, kol ji tai patikslins arba jums praneš.',
     noVerificada: 'Have I Been Pwned nepavyko patvirtinti šio pažeidimo.',
     quePaso: 'Kas nutiko',
+    cronologia: 'Įvykių eiga',
     datos: 'Kurie duomenys buvo paveikti',
     respuesta: 'Ką padarė organizacija',
     consejo: 'Ką galite padaryti',

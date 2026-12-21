@@ -80,6 +80,7 @@ const sl: Interfaz = {
     esperar: 'Za zdaj nima smisla pošiljati dopisa o kršitvi: organizacija morda še ne ve, ali vas zadeva. Počakajte, da to pojasni ali vas obvesti.',
     noVerificada: 'Have I Been Pwned te kršitve ni mogel preveriti.',
     quePaso: 'Kaj se je zgodilo',
+    cronologia: 'Časovnica',
     datos: 'Prizadeti podatki',
     respuesta: 'Kaj je storila organizacija',
     consejo: 'Kaj lahko storite',

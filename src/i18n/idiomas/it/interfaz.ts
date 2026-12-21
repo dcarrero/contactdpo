@@ -72,6 +72,7 @@ const it: Interfaz = {
     esperar: 'Per ora non ha senso inviare la lettera sulla violazione: l’organizzazione potrebbe non sapere ancora se sei coinvolto. Aspetta che lo chiarisca o che ti avvisi.',
     noVerificada: 'Have I Been Pwned non è riuscito a verificare questa violazione.',
     quePaso: 'Cosa è successo',
+    cronologia: 'Cronologia',
     datos: 'Quali dati sono stati coinvolti',
     respuesta: 'Cosa ha fatto l’organizzazione',
     consejo: 'Cosa puoi fare',

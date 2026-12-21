@@ -72,6 +72,7 @@ const en: Interfaz = {
     esperar: 'For now there is no point in sending the breach letter: the organisation may not yet know whether you are affected. Wait until it clarifies this or notifies you.',
     noVerificada: 'Have I Been Pwned has not been able to verify this breach.',
     quePaso: 'What happened',
+    cronologia: 'Timeline',
     datos: 'Data affected',
     respuesta: 'What the organisation did',
     consejo: 'What you can do',

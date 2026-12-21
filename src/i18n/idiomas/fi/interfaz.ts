@@ -71,6 +71,7 @@ const fi: Interfaz = {
     esperar: 'Tietoturvaloukkausta koskevaa kirjettä ei kannata vielä lähettää: organisaatio ei ehkä vielä tiedä, koskeeko asia sinua. Odota, että se selvittää asian tai ilmoittaa sinulle.',
     noVerificada: 'Have I Been Pwned ei ole pystynyt vahvistamaan tätä tietoturvaloukkausta.',
     quePaso: 'Mitä tapahtui',
+    cronologia: 'Aikajana',
     datos: 'Vaarantuneet tiedot',
     respuesta: 'Mitä organisaatio teki',
     consejo: 'Mitä voit tehdä',

@@ -72,6 +72,7 @@ const es = {
     esperar: 'Por ahora no tiene sentido enviar la reclamación por brecha: puede que la entidad aún no sepa si te afecta. Espera a que lo aclare o te avise.',
     noVerificada: 'Have I Been Pwned no ha podido verificar esta brecha.',
     quePaso: 'Qué pasó',
+    cronologia: 'Cronología',
     datos: 'Qué datos se vieron afectados',
     respuesta: 'Qué ha hecho la entidad',
     consejo: 'Qué puedes hacer',

@@ -71,6 +71,7 @@ const cs: Interfaz = {
     esperar: 'Zatím nemá smysl posílat dopis kvůli úniku údajů: subjekt možná ještě sám neví, zda se vás týká. Počkejte, až to upřesní nebo vás vyrozumí.',
     noVerificada: 'Have I Been Pwned tento únik nedokázal ověřit.',
     quePaso: 'Co se stalo',
+    cronologia: 'Časová osa',
     datos: 'Kterých údajů se únik týkal',
     respuesta: 'Co subjekt udělal',
     consejo: 'Co můžete udělat',

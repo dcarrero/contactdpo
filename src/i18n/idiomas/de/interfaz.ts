@@ -72,6 +72,7 @@ const de: Interfaz = {
     esperar: 'Im Moment ist es nicht sinnvoll, das Schreiben zur Datenpanne zu senden: Die Organisation weiß womöglich selbst noch nicht, ob Sie betroffen sind. Warten Sie, bis sie das klärt oder Sie benachrichtigt.',
     noVerificada: 'Have I Been Pwned konnte diese Datenpanne nicht verifizieren.',
     quePaso: 'Was passiert ist',
+    cronologia: 'Zeitlicher Ablauf',
     datos: 'Betroffene Daten',
     respuesta: 'Was die Organisation getan hat',
     consejo: 'Was Sie tun können',

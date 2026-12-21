@@ -71,6 +71,7 @@ const et: Interfaz = {
     esperar: 'Praegu ei ole mõtet rikkumise kohta kirja saata: organisatsioon ei pruugi veel teada, kas see puudutab sind. Oota, kuni ta selle välja selgitab või sind teavitab.',
     noVerificada: 'Have I Been Pwned ei ole saanud seda rikkumist kinnitada.',
     quePaso: 'Mis juhtus',
+    cronologia: 'Ajajoon',
     datos: 'Mõjutatud andmed',
     respuesta: 'Mida organisatsioon tegi',
     consejo: 'Mida sa saad teha',

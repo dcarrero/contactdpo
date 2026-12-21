@@ -72,6 +72,7 @@ const mt: Interfaz = {
     esperar: 'Għalissa ma jagħmilx sens li tibgħat l-ittra dwar il-ksur: l-entità forsi għadha ma tafx jekk intlaqattx. Stenna sakemm tiċċara dan jew tavżak.',
     noVerificada: 'Have I Been Pwned ma setax jivverifika dan il-ksur.',
     quePaso: 'X’ġara',
+    cronologia: 'Kronoloġija',
     datos: 'Liema data intlaqtet',
     respuesta: 'X’għamlet l-entità',
     consejo: 'X’tista’ tagħmel',

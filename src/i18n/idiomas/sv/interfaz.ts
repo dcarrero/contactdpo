@@ -72,6 +72,7 @@ const sv: Interfaz = {
     esperar: 'Just nu är det ingen mening med att skicka brevet om incidenten: organisationen vet kanske inte ännu om du är drabbad. Vänta tills den klargör det eller meddelar dig.',
     noVerificada: 'Have I Been Pwned har inte kunnat verifiera denna dataläcka.',
     quePaso: 'Vad som hände',
+    cronologia: 'Tidslinje',
     datos: 'Vilka uppgifter som påverkades',
     respuesta: 'Vad organisationen har gjort',
     consejo: 'Vad du kan göra',
