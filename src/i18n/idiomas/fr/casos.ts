@@ -38,9 +38,9 @@ const casos: Casos = {
     despues: 'Vous voulez interroger l’organisme ? Cherchez-le et voyez s’il est utile d’écrire dès maintenant.',
     datos: {
       clave: { nombre: 'Mot de passe', primero: 'Changez-le sur ce service et partout où vous l’utilisez.', luego: 'Activez ensuite la double authentification.' },
-      tarjeta: { nombre: 'Carte bancaire', primero: 'Vérifiez les débits et demandez à votre banque s’il faut la remplacer.', luego: 'Contestez au plus vite auprès de la banque les paiements que vous ne reconnaissez pas.' },
-      banco: { nombre: 'Compte bancaire', primero: 'Vérifiez les prélèvements et les mouvements de votre compte.', luego: 'Contestez auprès de votre banque ceux que vous n’avez pas autorisés.' },
-      documento: { nombre: 'Pièce d’identité ou sécurité sociale', primero: 'Surveillez les contrats ou crédits à votre nom que vous n’avez pas demandés.', luego: 'Si vous en découvrez un, portez plainte et prévenez l’entreprise qui l’a traité.' },
+      tarjeta: { nombre: 'Carte bancaire', primero: 'Prévenez votre banque et demandez s’il faut faire opposition.', luego: 'Vérifiez les débits et contestez au plus vite ceux que vous ne reconnaissez pas.' },
+      banco: { nombre: 'Compte bancaire', primero: 'Prévenez votre banque que votre IBAN a fuité et surveillez les opérations.', luego: 'Contestez auprès de votre banque ceux que vous n’avez pas autorisés.' },
+      documento: { nombre: 'Pièce d’identité ou sécurité sociale', primero: 'Surveillez les contrats ou crédits à votre nom que vous n’avez pas demandés.', luego: 'Si une copie a fuité, demandez à la police s’il faut le signaler et renouveler le document. Si quelqu’un utilise votre identité, portez plainte.' },
       salud: { nombre: 'Données de santé', primero: 'Méfiez-vous de toute personne qui les évoque pour demander de l’argent ou d’autres données.', luego: 'Même si elle connaît des détails réels, il peut s’agir d’une arnaque.' },
       contacto: { nombre: 'Téléphone, e-mail ou adresse', primero: 'Méfiez-vous des appels et messages qui citent cette fuite pour obtenir des codes ou un paiement.', luego: 'Allez vous-même sur le site officiel, sans passer par le lien reçu.' },
     },

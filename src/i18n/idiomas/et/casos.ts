@@ -38,9 +38,9 @@ const casos: Casos = {
     despues: 'Tahad organisatsioonilt küsida? Otsi see üles ja vaata, kas on mõtet juba kirjutada.',
     datos: {
       clave: { nombre: 'Parool', primero: 'Muuda see selles teenuses ja kõikjal mujal, kus seda kasutad.', luego: 'Seejärel lülita sisse kaheastmeline autentimine.' },
-      tarjeta: { nombre: 'Pangakaart', primero: 'Kontrolli makseid ja küsi pangalt, kas kaart tuleks välja vahetada.', luego: 'Vaidlusta tundmatud maksed pangas võimalikult kiiresti.' },
-      banco: { nombre: 'Pangakonto', primero: 'Kontrolli konto otsekorraldusi ja tehinguid.', luego: 'Vaidlusta pangas need, mida sa ei ole lubanud.' },
-      documento: { nombre: 'Isikut tõendav dokument või isikukood', primero: 'Jälgi, kas sinu nimel on lepinguid või laene, mida sa ei ole taotlenud.', luego: 'Kui mõni ilmneb, teata politseile ja ettevõttele, kes seda menetles.' },
+      tarjeta: { nombre: 'Pangakaart', primero: 'Teavita panka ja küsi, kas kaart tuleks sulgeda.', luego: 'Kontrolli makseid ja vaidlusta tundmatud võimalikult kiiresti.' },
+      banco: { nombre: 'Pangakonto', primero: 'Teavita panka, et sinu kontonumber on lekkinud, ja kontrolli tehinguid.', luego: 'Vaidlusta pangas need, mida sa ei ole lubanud.' },
+      documento: { nombre: 'Isikut tõendav dokument või isikukood', primero: 'Jälgi, kas sinu nimel on lepinguid või laene, mida sa ei ole taotlenud.', luego: 'Kui lekkis koopia, küsi politseilt, kas peaksid sellest teatama ja dokumendi uuendama. Kui keegi kasutab sinu identiteeti, teata politseile.' },
       salud: { nombre: 'Terviseandmed', primero: 'Ära usalda kedagi, kes neile viidates raha või lisaandmeid küsib.', luego: 'Isegi kui ta teab tõelisi üksikasju, võib see olla pettus.' },
       contacto: { nombre: 'Telefon, e-post või aadress', primero: 'Ära usalda kõnesid ega sõnumeid, mis juhtumile viidates paroole või makseid küsivad.', luego: 'Mine ametlikule veebisaidile ise, mitte saadetud lingi kaudu.' },
     },

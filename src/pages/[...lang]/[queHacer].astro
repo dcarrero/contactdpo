@@ -7,6 +7,14 @@ const lang = idiomaDeParam(Astro.params.lang)
 const d = t(lang)
 const q = d.queHacer
 const datos = Object.entries(q.datos)
+/** Páginas oficiales en las que se apoyan los consejos (consultadas el 21 de diciembre de 2026). */
+const fuentes = [
+  { titulo: 'INCIBE: contraseñas, copia del DNI y mensajes falsos', url: 'https://www.incibe.es/ciudadania/avisos/fuden-avisa-de-una-brecha-de-seguridad-que-afecta-los-datos-personales-de-sus', idioma: 'es' },
+  { titulo: 'INCIBE: tarjetas bancarias expuestas', url: 'https://www.incibe.es/ciudadania/avisos/air-europa-informa-de-un-ciberataque-y-comunica-sus-clientes-cancelar-su-tarjeta', idioma: 'es' },
+  { titulo: 'AEPD: qué hacer ante una suplantación de identidad', url: 'https://www.aepd.es/preguntas-frecuentes/17-internet-y-redes-sociales/FAQ-1702-ante-la-suplantacion-de-mi-identidad-que-puedo-hacer', idioma: 'es' },
+  { titulo: 'Cybermalveillance.gouv.fr : que faire en cas de fuite de données', url: 'https://www.cybermalveillance.gouv.fr/tous-nos-contenus/fiches-reflexes/que-faire-en-cas-de-fuite-de-donnees-personnelles', idioma: 'fr' },
+  { titulo: 'CNIL : se protéger après le vol de son IBAN', url: 'https://www.cnil.fr/fr/fuite-de-donnees-sur-internet-et-vol-de-votre-iban-comment-vous-proteger-si-vous-etes-concerne', idioma: 'fr' },
+]
 ---
 
 <Base titulo={q.titulo} descripcion={q.lema} {lang} pagina="queHacer">
@@ -35,6 +43,10 @@ const datos = Object.entries(q.datos)
     ))}
   </div>
   <p><a href={ruta(lang, 'inicio')}>{q.despues}</a></p>
+  <h2>{d.ficha.fuentes}</h2>
+  <ul>
+    {fuentes.map((f) => <li><a href={f.url} lang={f.idioma} hreflang={f.idioma} rel="noopener">{f.titulo}</a></li>)}
+  </ul>
 </Base>
 
 <script>

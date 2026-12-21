@@ -38,9 +38,9 @@ const casos: Casos = {
     despues: 'Vuoi chiedere all’organizzazione? Cercala e guarda se ha senso scriverle già ora.',
     datos: {
       clave: { nombre: 'Password', primero: 'Cambiala in quel servizio e in tutti gli altri in cui la usi.', luego: 'Poi attiva la verifica in due passaggi.' },
-      tarjeta: { nombre: 'Carta bancaria', primero: 'Controlla gli addebiti e chiedi alla tua banca se conviene sostituirla.', luego: 'Contesta al più presto alla banca i pagamenti che non riconosci.' },
-      banco: { nombre: 'Conto bancario', primero: 'Controlla gli addebiti e i movimenti del conto.', luego: 'Contesta alla tua banca quelli che non hai autorizzato.' },
-      documento: { nombre: 'Documento d’identità o codice previdenziale', primero: 'Fai attenzione a contratti o prestiti a tuo nome che non hai richiesto.', luego: 'Se ne compare uno, denuncialo e avvisa l’azienda che lo ha gestito.' },
+      tarjeta: { nombre: 'Carta bancaria', primero: 'Avvisa la tua banca e chiedi se devi bloccarla.', luego: 'Controlla gli addebiti e contesta al più presto quelli che non riconosci.' },
+      banco: { nombre: 'Conto bancario', primero: 'Avvisa la tua banca che il tuo numero di conto è stato esposto e controlla i movimenti.', luego: 'Contesta alla tua banca quelli che non hai autorizzato.' },
+      documento: { nombre: 'Documento d’identità o codice previdenziale', primero: 'Fai attenzione a contratti o prestiti a tuo nome che non hai richiesto.', luego: 'Se è uscita una copia, chiedi alla polizia se devi denunciarlo e rinnovare il documento. Se qualcuno usa la tua identità, sporgi denuncia.' },
       salud: { nombre: 'Dati sanitari', primero: 'Diffida di chi li cita per chiederti denaro o altri dati.', luego: 'Anche se conosce dettagli reali, può essere una truffa.' },
       contacto: { nombre: 'Telefono, e-mail o indirizzo', primero: 'Diffida di chiamate e messaggi che citano il caso per chiederti password o pagamenti.', luego: 'Vai tu sul sito ufficiale, non dal link che ti inviano.' },
     },

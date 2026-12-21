@@ -38,9 +38,9 @@ const casos: Casos = {
     despues: 'Möchten Sie die Organisation fragen? Suchen Sie sie und prüfen Sie, ob es sinnvoll ist, jetzt schon zu schreiben.',
     datos: {
       clave: { nombre: 'Passwort', primero: 'Ändern Sie es bei diesem Dienst und überall, wo Sie es sonst verwenden.', luego: 'Aktivieren Sie danach die Zwei-Faktor-Authentifizierung.' },
-      tarjeta: { nombre: 'Bankkarte', primero: 'Prüfen Sie die Abbuchungen und fragen Sie Ihre Bank, ob die Karte ersetzt werden sollte.', luego: 'Reklamieren Sie unbekannte Zahlungen so schnell wie möglich bei der Bank.' },
-      banco: { nombre: 'Bankkonto', primero: 'Prüfen Sie Lastschriften und Kontobewegungen.', luego: 'Reklamieren Sie bei Ihrer Bank, was Sie nicht genehmigt haben.' },
-      documento: { nombre: 'Ausweis oder Sozialversicherungsnummer', primero: 'Achten Sie auf Verträge oder Kredite in Ihrem Namen, die Sie nicht beantragt haben.', luego: 'Taucht so etwas auf, erstatten Sie Anzeige und informieren Sie das beteiligte Unternehmen.' },
+      tarjeta: { nombre: 'Bankkarte', primero: 'Informieren Sie Ihre Bank und fragen Sie, ob die Karte gesperrt werden soll.', luego: 'Prüfen Sie die Abbuchungen und reklamieren Sie unbekannte so schnell wie möglich.' },
+      banco: { nombre: 'Bankkonto', primero: 'Teilen Sie Ihrer Bank mit, dass Ihre Kontonummer betroffen ist, und prüfen Sie die Kontobewegungen.', luego: 'Reklamieren Sie bei Ihrer Bank, was Sie nicht genehmigt haben.' },
+      documento: { nombre: 'Ausweis oder Sozialversicherungsnummer', primero: 'Achten Sie auf Verträge oder Kredite in Ihrem Namen, die Sie nicht beantragt haben.', luego: 'Ist eine Kopie betroffen, fragen Sie die Polizei, ob Sie dies melden und das Dokument erneuern sollten. Nutzt jemand Ihre Identität, erstatten Sie Anzeige.' },
       salud: { nombre: 'Gesundheitsdaten', primero: 'Misstrauen Sie allen, die sie erwähnen, um Geld oder weitere Daten zu verlangen.', luego: 'Auch wenn echte Details genannt werden, kann es Betrug sein.' },
       contacto: { nombre: 'Telefon, E-Mail oder Adresse', primero: 'Misstrauen Sie Anrufen und Nachrichten, die den Vorfall erwähnen und Passwörter oder Zahlungen verlangen.', luego: 'Rufen Sie die offizielle Website selbst auf, nicht über einen zugesandten Link.' },
     },

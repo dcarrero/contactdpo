@@ -38,9 +38,9 @@ const casos: Casos = {
     despues: 'Želite pitati organizaciju? Potražite je i provjerite ima li smisla već sada pisati.',
     datos: {
       clave: { nombre: 'Lozinka', primero: 'Promijenite je na toj usluzi i svugdje drugdje gdje je koristite.', luego: 'Zatim uključite provjeru u dva koraka.' },
-      tarjeta: { nombre: 'Bankovna kartica', primero: 'Provjerite terećenja i pitajte banku treba li je zamijeniti.', luego: 'Plaćanja koja ne prepoznajete što prije reklamirajte banci.' },
-      banco: { nombre: 'Bankovni račun', primero: 'Provjerite izravna terećenja i promet na računu.', luego: 'Ona koja niste odobrili reklamirajte banci.' },
-      documento: { nombre: 'Osobni dokument ili OIB', primero: 'Pripazite na ugovore ili kredite na vaše ime koje niste zatražili.', luego: 'Ako se takvo što pojavi, prijavite policiji i obavijestite tvrtku koja je to obradila.' },
+      tarjeta: { nombre: 'Bankovna kartica', primero: 'Obavijestite banku i pitajte treba li karticu blokirati.', luego: 'Provjerite terećenja i što prije reklamirajte ona koja ne prepoznajete.' },
+      banco: { nombre: 'Bankovni račun', primero: 'Obavijestite banku da je iscurio broj vašeg računa i provjerite promet.', luego: 'Ona koja niste odobrili reklamirajte banci.' },
+      documento: { nombre: 'Osobni dokument ili OIB', primero: 'Pripazite na ugovore ili kredite na vaše ime koje niste zatražili.', luego: 'Ako je iscurila kopija, pitajte policiju trebate li to prijaviti i zamijeniti dokument. Ako se netko koristi vašim identitetom, prijavite to policiji.' },
       salud: { nombre: 'Zdravstveni podaci', primero: 'Ne vjerujte nikome tko ih spominje kako bi tražio novac ili dodatne podatke.', luego: 'Čak i ako zna stvarne pojedinosti, može biti riječ o prijevari.' },
       contacto: { nombre: 'Telefon, e-pošta ili adresa', primero: 'Ne vjerujte pozivima i porukama koje spominju slučaj i traže lozinke ili plaćanja.', luego: 'Službenu stranicu otvorite sami, a ne putem poslane poveznice.' },
     },

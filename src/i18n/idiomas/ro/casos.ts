@@ -38,9 +38,9 @@ const casos: Casos = {
     despues: 'Vrei să întrebi entitatea? Caut-o și vezi dacă are sens să îi scrii deja.',
     datos: {
       clave: { nombre: 'Parolă', primero: 'Schimb-o în serviciul respectiv și peste tot unde o mai folosești.', luego: 'Apoi activează verificarea în doi pași.' },
-      tarjeta: { nombre: 'Card bancar', primero: 'Verifică plățile și întreabă banca dacă este bine să îl înlocuiești.', luego: 'Contestă cât mai repede la bancă plățile pe care nu le recunoști.' },
-      banco: { nombre: 'Cont bancar', primero: 'Verifică debitările și tranzacțiile din cont.', luego: 'Contestă la bancă pe cele pe care nu le-ai autorizat.' },
-      documento: { nombre: 'Act de identitate sau CNP', primero: 'Fii atent la contracte sau credite pe numele tău pe care nu le-ai cerut.', luego: 'Dacă apare vreunul, depune plângere la poliție și anunță compania care l-a procesat.' },
+      tarjeta: { nombre: 'Card bancar', primero: 'Anunță banca și întreabă dacă trebuie blocat.', luego: 'Verifică plățile și contestă cât mai repede pe cele pe care nu le recunoști.' },
+      banco: { nombre: 'Cont bancar', primero: 'Anunță banca că numărul contului tău a fost expus și verifică tranzacțiile.', luego: 'Contestă la bancă pe cele pe care nu le-ai autorizat.' },
+      documento: { nombre: 'Act de identitate sau CNP', primero: 'Fii atent la contracte sau credite pe numele tău pe care nu le-ai cerut.', luego: 'Dacă a fost expusă o copie, întreabă poliția dacă trebuie să o raportezi și să reînnoiești actul. Dacă cineva îți folosește identitatea, depune plângere.' },
       salud: { nombre: 'Date medicale', primero: 'Nu avea încredere în cine le menționează ca să îți ceară bani sau alte date.', luego: 'Chiar dacă știe detalii reale, poate fi o înșelătorie.' },
       contacto: { nombre: 'Telefon, e-mail sau adresă', primero: 'Nu avea încredere în apeluri și mesaje care invocă incidentul ca să îți ceară parole sau plăți.', luego: 'Intră tu pe site-ul oficial, nu prin linkul primit.' },
     },

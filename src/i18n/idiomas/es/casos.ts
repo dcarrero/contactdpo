@@ -37,9 +37,9 @@ const casos = {
     despues: '¿Quieres preguntar a la entidad? Búscala y mira si tiene sentido escribirle ya.',
     datos: {
       clave: { nombre: 'Contraseña', primero: 'Cámbiala en ese servicio y en todos los demás donde la uses.', luego: 'Después, activa la verificación en dos pasos.' },
-      tarjeta: { nombre: 'Tarjeta bancaria', primero: 'Revisa los cargos y pregunta a tu banco si conviene cambiarla.', luego: 'Reclama cuanto antes al banco los pagos que no reconozcas.' },
-      banco: { nombre: 'Cuenta bancaria', primero: 'Revisa los recibos y movimientos de tu cuenta.', luego: 'Reclama a tu banco los que no hayas autorizado.' },
-      documento: { nombre: 'Documento de identidad o Seguridad Social', primero: 'Estate atento a contratos o créditos a tu nombre que no hayas pedido.', luego: 'Si aparece alguno, denúncialo y avisa a la empresa que lo tramitó.' },
+      tarjeta: { nombre: 'Tarjeta bancaria', primero: 'Avisa a tu banco y pregunta si debes cancelarla.', luego: 'Revisa los cargos y reclama cuanto antes los que no reconozcas.' },
+      banco: { nombre: 'Cuenta bancaria', primero: 'Avisa a tu banco de que tu número de cuenta ha salido y revisa los movimientos.', luego: 'Reclama a tu banco los que no hayas autorizado.' },
+      documento: { nombre: 'Documento de identidad o Seguridad Social', primero: 'Estate atento a contratos o créditos a tu nombre que no hayas pedido.', luego: 'Si ha salido una copia, pregunta a la policía si debes denunciarlo y renovarlo. Si alguien usa tu identidad, denúncialo.' },
       salud: { nombre: 'Datos de salud', primero: 'Desconfía de quien los mencione para pedirte dinero o más datos.', luego: 'Aunque conozca detalles reales, puede ser una estafa.' },
       contacto: { nombre: 'Teléfono, correo o dirección', primero: 'Desconfía de llamadas y mensajes que citen el caso para pedirte claves o pagos.', luego: 'Entra tú en la web oficial, no desde el enlace que te envíen.' },
     },

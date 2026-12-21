@@ -38,9 +38,9 @@ const casos: Casos = {
     despues: 'Haluatko kysyä organisaatiolta? Etsi se ja katso, kannattaako sille jo kirjoittaa.',
     datos: {
       clave: { nombre: 'Salasana', primero: 'Vaihda se kyseisessä palvelussa ja kaikkialla muualla, missä käytät sitä.', luego: 'Ota sitten käyttöön kaksivaiheinen tunnistus.' },
-      tarjeta: { nombre: 'Pankkikortti', primero: 'Tarkista veloitukset ja kysy pankistasi, kannattaako kortti vaihtaa.', luego: 'Reklamoi tuntemattomista maksuista pankille mahdollisimman pian.' },
-      banco: { nombre: 'Pankkitili', primero: 'Tarkista tilisi veloitukset ja tapahtumat.', luego: 'Reklamoi pankille niistä, joita et ole hyväksynyt.' },
-      documento: { nombre: 'Henkilöllisyystodistus tai henkilötunnus', primero: 'Tarkkaile nimissäsi tehtyjä sopimuksia tai lainoja, joita et ole hakenut.', luego: 'Jos sellainen ilmenee, tee rikosilmoitus ja kerro asiasta sen käsitelleelle yritykselle.' },
+      tarjeta: { nombre: 'Pankkikortti', primero: 'Ilmoita pankillesi ja kysy, pitäisikö kortti sulkea.', luego: 'Tarkista veloitukset ja reklamoi tuntemattomista mahdollisimman pian.' },
+      banco: { nombre: 'Pankkitili', primero: 'Ilmoita pankillesi, että tilinumerosi on vuotanut, ja tarkista tapahtumat.', luego: 'Reklamoi pankille niistä, joita et ole hyväksynyt.' },
+      documento: { nombre: 'Henkilöllisyystodistus tai henkilötunnus', primero: 'Tarkkaile nimissäsi tehtyjä sopimuksia tai lainoja, joita et ole hakenut.', luego: 'Jos asiakirjasta on vuotanut kopio, kysy poliisilta, pitäisikö siitä ilmoittaa ja uusia asiakirja. Jos joku käyttää henkilöllisyyttäsi, tee rikosilmoitus.' },
       salud: { nombre: 'Terveystiedot', primero: 'Suhtaudu epäillen jokaiseen, joka mainitsee ne pyytääkseen rahaa tai lisätietoja.', luego: 'Vaikka hän tietäisi todellisia yksityiskohtia, kyse voi olla huijauksesta.' },
       contacto: { nombre: 'Puhelin, sähköposti tai osoite', primero: 'Suhtaudu epäillen puheluihin ja viesteihin, joissa tapaukseen vedoten pyydetään salasanoja tai maksuja.', luego: 'Siirry viralliselle sivustolle itse, älä sinulle lähetetyn linkin kautta.' },
     },

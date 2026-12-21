@@ -38,9 +38,9 @@ const casos: Casos = {
     despues: 'Trid tistaqsi lill-entità? Fittixha u ara jekk jagħmilx sens li tikteb minn issa.',
     datos: {
       clave: { nombre: 'Password', primero: 'Ibdilha f’dak is-servizz u kull fejn tużaha.', luego: 'Imbagħad ixgħel il-verifika f’żewġ passi.' },
-      tarjeta: { nombre: 'Kard tal-bank', primero: 'Iċċekkja l-ħlasijiet u staqsi lill-bank jekk għandekx tibdilha.', luego: 'Ikkontesta mal-bank kemm jista’ jkun malajr il-ħlasijiet li ma tagħrafx.' },
-      banco: { nombre: 'Kont tal-bank', primero: 'Iċċekkja d-debiti diretti u t-tranżazzjonijiet tal-kont.', luego: 'Ikkontesta mal-bank dawk li ma awtorizzajtx.' },
-      documento: { nombre: 'Dokument tal-identità jew sigurtà soċjali', primero: 'Oqgħod attent għal kuntratti jew self f’ismek li ma tlabtx.', luego: 'Jekk jitfaċċa xi wieħed, irrapportah lill-pulizija u avża lill-kumpanija li pproċessatu.' },
+      tarjeta: { nombre: 'Kard tal-bank', primero: 'Avża lill-bank u staqsi jekk il-kard għandhiex titħassar.', luego: 'Iċċekkja l-ħlasijiet u kkontesta kemm jista’ jkun malajr dawk li ma tagħrafx.' },
+      banco: { nombre: 'Kont tal-bank', primero: 'Avża lill-bank li n-numru tal-kont tiegħek ħareġ u ċċekkja t-tranżazzjonijiet.', luego: 'Ikkontesta mal-bank dawk li ma awtorizzajtx.' },
+      documento: { nombre: 'Dokument tal-identità jew sigurtà soċjali', primero: 'Oqgħod attent għal kuntratti jew self f’ismek li ma tlabtx.', luego: 'Jekk ħarġet kopja, staqsi lill-pulizija jekk għandekx tirrapportaha u ġġedded id-dokument. Jekk xi ħadd juża l-identità tiegħek, irrapportah.' },
       salud: { nombre: 'Data dwar is-saħħa', primero: 'Tafdax lil min isemmiha biex jitolbok flus jew aktar data.', luego: 'Anki jekk jaf dettalji veri, tista’ tkun frodi.' },
       contacto: { nombre: 'Telefon, email jew indirizz', primero: 'Tafdax telefonati u messaġġi li jsemmu l-każ biex jitolbuk passwords jew ħlasijiet.', luego: 'Idħol int fis-sit uffiċjali, mhux minn link li jibagħtulek.' },
     },

@@ -38,9 +38,9 @@ const casos: Casos = {
     despues: 'Chcete se zeptat subjektu? Vyhledejte ho a zjistěte, zda má smysl psát už teď.',
     datos: {
       clave: { nombre: 'Heslo', primero: 'Změňte ho v dané službě i všude jinde, kde ho používáte.', luego: 'Poté zapněte dvoufázové ověření.' },
-      tarjeta: { nombre: 'Platební karta', primero: 'Zkontrolujte platby a zeptejte se banky, zda kartu vyměnit.', luego: 'Platby, které nepoznáváte, co nejdříve reklamujte u banky.' },
-      banco: { nombre: 'Bankovní účet', primero: 'Zkontrolujte inkasa a pohyby na účtu.', luego: 'Ty, které jste neschválili, reklamujte u banky.' },
-      documento: { nombre: 'Doklad totožnosti nebo rodné číslo', primero: 'Dávejte pozor na smlouvy a úvěry na vaše jméno, o které jste nežádali.', luego: 'Pokud se nějaká objeví, oznamte to policii a informujte firmu, která ji vyřídila.' },
+      tarjeta: { nombre: 'Platební karta', primero: 'Informujte banku a zeptejte se, zda kartu zablokovat.', luego: 'Zkontrolujte platby a ty, které nepoznáváte, co nejdříve reklamujte.' },
+      banco: { nombre: 'Bankovní účet', primero: 'Informujte banku, že uniklo číslo vašeho účtu, a zkontrolujte pohyby.', luego: 'Ty, které jste neschválili, reklamujte u banky.' },
+      documento: { nombre: 'Doklad totožnosti nebo rodné číslo', primero: 'Dávejte pozor na smlouvy a úvěry na vaše jméno, o které jste nežádali.', luego: 'Pokud unikla kopie, zeptejte se policie, zda to máte oznámit a doklad vyměnit. Pokud někdo zneužije vaši totožnost, podejte trestní oznámení.' },
       salud: { nombre: 'Zdravotní údaje', primero: 'Nedůvěřujte nikomu, kdo se o nich zmíní a chce peníze nebo další údaje.', luego: 'I když zná skutečné podrobnosti, může jít o podvod.' },
       contacto: { nombre: 'Telefon, e-mail nebo adresa', primero: 'Nedůvěřujte hovorům a zprávám, které zmiňují únik a chtějí hesla nebo platby.', luego: 'Na oficiální web přejděte sami, ne přes zaslaný odkaz.' },
     },

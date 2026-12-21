@@ -38,9 +38,9 @@ const casos: Casos = {
     despues: 'Wil je het de organisatie vragen? Zoek haar op en kijk of het nu al zin heeft om te schrijven.',
     datos: {
       clave: { nombre: 'Wachtwoord', primero: 'Wijzig het bij die dienst en overal waar je het nog meer gebruikt.', luego: 'Zet daarna tweestapsverificatie aan.' },
-      tarjeta: { nombre: 'Bankpas of creditcard', primero: 'Controleer de afschrijvingen en vraag je bank of je de kaart moet vervangen.', luego: 'Betwist betalingen die je niet herkent zo snel mogelijk bij de bank.' },
-      banco: { nombre: 'Bankrekening', primero: 'Controleer de incasso’s en transacties op je rekening.', luego: 'Betwist bij je bank wat je niet hebt goedgekeurd.' },
-      documento: { nombre: 'Identiteitsbewijs of burgerservicenummer', primero: 'Let op contracten of leningen op jouw naam die je niet hebt aangevraagd.', luego: 'Duikt er een op, doe dan aangifte en waarschuw het bedrijf dat de aanvraag verwerkte.' },
+      tarjeta: { nombre: 'Bankpas of creditcard', primero: 'Waarschuw je bank en vraag of je de kaart moet laten blokkeren.', luego: 'Controleer de afschrijvingen en betwist wat je niet herkent zo snel mogelijk.' },
+      banco: { nombre: 'Bankrekening', primero: 'Meld je bank dat je rekeningnummer is gelekt en controleer je transacties.', luego: 'Betwist bij je bank wat je niet hebt goedgekeurd.' },
+      documento: { nombre: 'Identiteitsbewijs of burgerservicenummer', primero: 'Let op contracten of leningen op jouw naam die je niet hebt aangevraagd.', luego: 'Is er een kopie gelekt, vraag dan aan de politie of je dit moet melden en het document moet vernieuwen. Gebruikt iemand jouw identiteit, doe dan aangifte.' },
       salud: { nombre: 'Gezondheidsgegevens', primero: 'Wantrouw iedereen die ze noemt om geld of meer gegevens te vragen.', luego: 'Ook als iemand echte details kent, kan het oplichting zijn.' },
       contacto: { nombre: 'Telefoon, e-mail of adres', primero: 'Wantrouw telefoontjes en berichten die het lek noemen om wachtwoorden of betalingen te vragen.', luego: 'Ga zelf naar de officiële website, niet via een toegestuurde link.' },
     },

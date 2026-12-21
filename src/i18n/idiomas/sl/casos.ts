@@ -38,9 +38,9 @@ const casos: Casos = {
     despues: 'Želite vprašati organizacijo? Poiščite jo in preverite, ali je smiselno pisati že zdaj.',
     datos: {
       clave: { nombre: 'Geslo', primero: 'Spremenite ga v tej storitvi in povsod drugje, kjer ga uporabljate.', luego: 'Nato vklopite preverjanje v dveh korakih.' },
-      tarjeta: { nombre: 'Bančna kartica', primero: 'Preverite bremenitve in vprašajte banko, ali jo je treba zamenjati.', luego: 'Plačila, ki jih ne prepoznate, čim prej reklamirajte pri banki.' },
-      banco: { nombre: 'Bančni račun', primero: 'Preverite direktne obremenitve in promet na računu.', luego: 'Tiste, ki jih niste odobrili, reklamirajte pri banki.' },
-      documento: { nombre: 'Osebni dokument ali EMŠO', primero: 'Bodite pozorni na pogodbe ali posojila na vaše ime, za katera niste zaprosili.', luego: 'Če se kaj takega pojavi, to prijavite policiji in obvestite podjetje, ki je to obravnavalo.' },
+      tarjeta: { nombre: 'Bančna kartica', primero: 'Obvestite banko in vprašajte, ali je treba kartico blokirati.', luego: 'Preverite bremenitve in tiste, ki jih ne prepoznate, čim prej reklamirajte.' },
+      banco: { nombre: 'Bančni račun', primero: 'Obvestite banko, da je ušla številka vašega računa, in preverite promet.', luego: 'Tiste, ki jih niste odobrili, reklamirajte pri banki.' },
+      documento: { nombre: 'Osebni dokument ali EMŠO', primero: 'Bodite pozorni na pogodbe ali posojila na vaše ime, za katera niste zaprosili.', luego: 'Če je ušla kopija, vprašajte policijo, ali morate to prijaviti in dokument zamenjati. Če nekdo uporablja vašo identiteto, to prijavite policiji.' },
       salud: { nombre: 'Zdravstveni podatki', primero: 'Ne zaupajte nikomur, ki jih omenja, da bi dobil denar ali dodatne podatke.', luego: 'Tudi če pozna resnične podrobnosti, gre lahko za prevaro.' },
       contacto: { nombre: 'Telefon, e-pošta ali naslov', primero: 'Ne zaupajte klicem in sporočilom, ki omenjajo primer in zahtevajo gesla ali plačila.', luego: 'Uradno spletno mesto odprite sami, ne prek poslane povezave.' },
     },

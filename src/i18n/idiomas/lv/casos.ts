@@ -38,9 +38,9 @@ const casos: Casos = {
     despues: 'Vēlies jautāt organizācijai? Atrodi to un uzzini, vai ir jēga rakstīt jau tagad.',
     datos: {
       clave: { nombre: 'Parole', primero: 'Nomaini to šajā pakalpojumā un visur citur, kur to izmanto.', luego: 'Pēc tam ieslēdz divpakāpju verifikāciju.' },
-      tarjeta: { nombre: 'Bankas karte', primero: 'Pārbaudi maksājumus un jautā bankai, vai karti vajadzētu nomainīt.', luego: 'Maksājumus, kurus neatpazīsti, pēc iespējas ātrāk apstrīdi bankā.' },
-      banco: { nombre: 'Bankas konts', primero: 'Pārbaudi tiešā debeta maksājumus un darījumus kontā.', luego: 'Apstrīdi bankā tos, kurus neesi atļāvis.' },
-      documento: { nombre: 'Personu apliecinošs dokuments vai personas kods', primero: 'Uzmanies no līgumiem vai aizdevumiem uz tava vārda, kurus neesi pieprasījis.', luego: 'Ja tāds parādās, ziņo policijai un informē uzņēmumu, kas to apstrādāja.' },
+      tarjeta: { nombre: 'Bankas karte', primero: 'Informē banku un jautā, vai karte jābloķē.', luego: 'Pārbaudi maksājumus un pēc iespējas ātrāk apstrīdi tos, kurus neatpazīsti.' },
+      banco: { nombre: 'Bankas konts', primero: 'Informē banku, ka tavs konta numurs ir nopludināts, un pārbaudi darījumus.', luego: 'Apstrīdi bankā tos, kurus neesi atļāvis.' },
+      documento: { nombre: 'Personu apliecinošs dokuments vai personas kods', primero: 'Uzmanies no līgumiem vai aizdevumiem uz tava vārda, kurus neesi pieprasījis.', luego: 'Ja nopludināta kopija, jautā policijai, vai par to jāziņo un dokuments jāmaina. Ja kāds izmanto tavu identitāti, ziņo policijai.' },
       salud: { nombre: 'Veselības dati', primero: 'Neuzticies nevienam, kas tos piemin, lai prasītu naudu vai vēl citus datus.', luego: 'Pat ja šis cilvēks zina patiesas detaļas, tā var būt krāpšana.' },
       contacto: { nombre: 'Tālrunis, e-pasts vai adrese', primero: 'Neuzticies zvaniem un ziņām, kas piemin šo gadījumu, lai prasītu paroles vai maksājumus.', luego: 'Atver oficiālo vietni pats, nevis no atsūtītas saites.' },
     },

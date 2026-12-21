@@ -38,9 +38,9 @@ const casos: Casos = {
     despues: 'Szeretné megkérdezni a szervezetet? Keresse meg, és nézze meg, érdemes-e már most írni.',
     datos: {
       clave: { nombre: 'Jelszó', primero: 'Változtassa meg az adott szolgáltatásnál és mindenhol, ahol még használja.', luego: 'Ezután kapcsolja be a kétlépcsős azonosítást.' },
-      tarjeta: { nombre: 'Bankkártya', primero: 'Ellenőrizze a terheléseket, és kérdezze meg bankját, érdemes-e lecserélni.', luego: 'Az ismeretlen fizetéseket mielőbb reklamálja meg a banknál.' },
-      banco: { nombre: 'Bankszámla', primero: 'Ellenőrizze a beszedéseket és a számlamozgásokat.', luego: 'Amit nem Ön hagyott jóvá, azt reklamálja meg a banknál.' },
-      documento: { nombre: 'Személyi okmány vagy TAJ-szám', primero: 'Figyeljen a nevére szóló olyan szerződésekre vagy hitelekre, amelyeket nem Ön kért.', luego: 'Ha ilyet talál, tegyen feljelentést, és értesítse az ügyet intéző céget.' },
+      tarjeta: { nombre: 'Bankkártya', primero: 'Értesítse bankját, és kérdezze meg, le kell-e tiltani a kártyát.', luego: 'Ellenőrizze a terheléseket, és mielőbb reklamálja meg az ismeretleneket.' },
+      banco: { nombre: 'Bankszámla', primero: 'Jelezze bankjának, hogy kiszivárgott a számlaszáma, és ellenőrizze a számlamozgásokat.', luego: 'Amit nem Ön hagyott jóvá, azt reklamálja meg a banknál.' },
+      documento: { nombre: 'Személyi okmány vagy TAJ-szám', primero: 'Figyeljen a nevére szóló olyan szerződésekre vagy hitelekre, amelyeket nem Ön kért.', luego: 'Ha másolat szivárgott ki, kérdezze meg a rendőrséget, kell-e bejelentést tennie és az okmányt cserélnie. Ha valaki visszaél a személyazonosságával, tegyen feljelentést.' },
       salud: { nombre: 'Egészségügyi adatok', primero: 'Ne bízzon abban, aki ezekre hivatkozva pénzt vagy további adatokat kér.', luego: 'Akkor is lehet csalás, ha valós részleteket ismer.' },
       contacto: { nombre: 'Telefon, e-mail vagy cím', primero: 'Ne bízzon az esetre hivatkozó hívásokban és üzenetekben, amelyek jelszót vagy fizetést kérnek.', luego: 'A hivatalos webhelyet maga nyissa meg, ne a kapott linken keresztül.' },
     },

@@ -38,9 +38,9 @@ const casos: Casos = {
     despues: 'Quer perguntar à entidade? Procure-a e veja se faz sentido escrever já.',
     datos: {
       clave: { nombre: 'Palavra-passe', primero: 'Altere-a nesse serviço e em todos os outros onde a usa.', luego: 'Depois, ative a verificação em dois passos.' },
-      tarjeta: { nombre: 'Cartão bancário', primero: 'Verifique os movimentos e pergunte ao seu banco se convém substituí-lo.', luego: 'Conteste junto do banco, logo que possível, os pagamentos que não reconhece.' },
-      banco: { nombre: 'Conta bancária', primero: 'Verifique os débitos diretos e os movimentos da conta.', luego: 'Conteste junto do seu banco os que não autorizou.' },
-      documento: { nombre: 'Documento de identificação ou Segurança Social', primero: 'Esteja atento a contratos ou créditos em seu nome que não pediu.', luego: 'Se surgir algum, apresente queixa e avise a empresa que o tratou.' },
+      tarjeta: { nombre: 'Cartão bancário', primero: 'Avise o seu banco e pergunte se deve cancelá-lo.', luego: 'Verifique os movimentos e conteste logo que possível os que não reconhece.' },
+      banco: { nombre: 'Conta bancária', primero: 'Avise o seu banco de que o seu número de conta foi exposto e verifique os movimentos.', luego: 'Conteste junto do seu banco os que não autorizou.' },
+      documento: { nombre: 'Documento de identificação ou Segurança Social', primero: 'Esteja atento a contratos ou créditos em seu nome que não pediu.', luego: 'Se foi exposta uma cópia, pergunte à polícia se deve comunicá-lo e renovar o documento. Se alguém usar a sua identidade, apresente queixa.' },
       salud: { nombre: 'Dados de saúde', primero: 'Desconfie de quem os mencione para lhe pedir dinheiro ou mais dados.', luego: 'Mesmo que conheça pormenores reais, pode ser uma burla.' },
       contacto: { nombre: 'Telefone, e-mail ou morada', primero: 'Desconfie de chamadas e mensagens que citem o caso para lhe pedir palavras-passe ou pagamentos.', luego: 'Aceda diretamente ao site oficial, não pela ligação que lhe enviarem.' },
     },

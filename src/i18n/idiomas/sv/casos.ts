@@ -38,9 +38,9 @@ const casos: Casos = {
     despues: 'Vill du fråga organisationen? Sök upp den och se om det är läge att skriva redan nu.',
     datos: {
       clave: { nombre: 'Lösenord', primero: 'Byt det i den tjänsten och överallt där du använder det.', luego: 'Slå sedan på tvåstegsverifiering.' },
-      tarjeta: { nombre: 'Bankkort', primero: 'Kontrollera dragningarna och fråga banken om kortet bör bytas ut.', luego: 'Reklamera betalningar du inte känner igen till banken så snart som möjligt.' },
-      banco: { nombre: 'Bankkonto', primero: 'Kontrollera autogiron och transaktioner på kontot.', luego: 'Reklamera till banken dem du inte har godkänt.' },
-      documento: { nombre: 'Id-handling eller personnummer', primero: 'Var uppmärksam på avtal eller lån i ditt namn som du inte har ansökt om.', luego: 'Om något dyker upp, polisanmäl det och kontakta företaget som hanterade det.' },
+      tarjeta: { nombre: 'Bankkort', primero: 'Kontakta banken och fråga om kortet bör spärras.', luego: 'Kontrollera dragningarna och reklamera dem du inte känner igen så snart som möjligt.' },
+      banco: { nombre: 'Bankkonto', primero: 'Berätta för banken att ditt kontonummer har läckt och kontrollera transaktionerna.', luego: 'Reklamera till banken dem du inte har godkänt.' },
+      documento: { nombre: 'Id-handling eller personnummer', primero: 'Var uppmärksam på avtal eller lån i ditt namn som du inte har ansökt om.', luego: 'Om en kopia har läckt, fråga polisen om du bör anmäla det och förnya handlingen. Om någon använder din identitet, polisanmäl det.' },
       salud: { nombre: 'Hälsouppgifter', primero: 'Var misstänksam mot den som nämner dem för att be om pengar eller fler uppgifter.', luego: 'Även om personen känner till verkliga detaljer kan det vara bedrägeri.' },
       contacto: { nombre: 'Telefon, e-post eller adress', primero: 'Var misstänksam mot samtal och meddelanden som nämner incidenten för att få lösenord eller betalningar.', luego: 'Gå själv till den officiella webbplatsen, inte via en länk du får.' },
     },

@@ -29,6 +29,7 @@ First version of the site, not published yet.
   reminder. They run in the browser and nothing is stored.
 - “What to do for each type of data”: first steps for passwords, cards, bank accounts, identity documents, health data and
   contact details. The whole guide is readable without JavaScript; ticking types shows only those.
+  Based on advice from INCIBE, the AEPD, the CNIL and Cybermalveillance, all linked on the page.
 - Pages for attacked suppliers, listing the organisations affected through each one and explaining who to write to.
 - A reminder next to the letter and in the footer: check that you are entitled to complain; the site gives no legal
   advice and does not recommend sending anything.
