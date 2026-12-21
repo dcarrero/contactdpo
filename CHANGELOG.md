@@ -16,6 +16,7 @@ First version of the site, not published yet.
 - Our own notices on cases in Spain, written from official statements (many of them from INCIBE, the Spanish
   national cybersecurity institute) and the press. They replace those of other sources about the same case.
 - Links to articles about each breach from outlets run by the same person as the site, disclosed on the criteria page.
+  Next come official bodies (INCIBE, data protection authorities), then the press, and last the register it came from.
 - Filter of recent breaches by country, a drop-down list with its own search. Each language opens with its own country
   when there are enough breaches; English shows them all.
 - Tabs for breaches and companies, with filters by year, risk and known DPO email. They run in the browser; without

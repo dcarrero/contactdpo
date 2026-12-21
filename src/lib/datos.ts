@@ -42,12 +42,26 @@ export interface Brecha {
   postal: { direccion: string; comprobado: string } | null
 }
 
-/** Artículos de nuestros medios sobre cada brecha, por id de ficha. Van delante y sobreviven a cada importación. */
+/** Fuentes que hemos añadido nosotros a cada brecha, por id de ficha. Sobreviven a cada importación. */
 const deMedios = medios as Record<string, { titulo: string; url: string; idioma?: string }[]>
+/** Orden de las fuentes: nuestros medios, organismos oficiales y el resto. */
+const NUESTROS = /^https?:\/\/(www\.)?(opensecurity\.es|revistacloud\.com|cloudnews\.tech)\//
+const OFICIALES: [string, RegExp][] = [
+  ['INCIBE', /^https?:\/\/(www\.)?incibe\.es\//],
+  ['AEPD', /^https?:\/\/(www\.)?aepd\.es\//],
+  ['APDCAT', /^https?:\/\/([\w-]+\.)?apdcat\.(cat|gencat\.cat)\//],
+  ['CTPDA', /^https?:\/\/(www\.)?ctpdandalucia\.es\//],
+  ['CNIL', /^https?:\/\/(www\.)?cnil\.fr\//],
+]
+const oficial = (url: string | null) => (url ? OFICIALES.find(([, r]) => r.test(url))?.[0] : undefined)
+const orden = (f: { url: string | null }) => (NUESTROS.test(f.url ?? '') ? 0 : oficial(f.url) ? 1 : 2)
+/** Organismo oficial que recoge el caso, si está entre sus fuentes. */
+export const organismoDe = (b: Brecha) => b.fuentes?.map((f) => oficial(f.url)).find(Boolean)
 const todas = (fuente.brechas as Brecha[]).map((b) => {
-  const nuestros = (deMedios[b.id] ?? []).filter((m) => !b.fuentes?.some((x) => x.url === m.url))
+  const anadidas = (deMedios[b.id] ?? []).filter((m) => !b.fuentes?.some((x) => x.url === m.url))
+  const fuentes = [...anadidas, ...(b.fuentes ?? [])].sort((x, y) => orden(x) - orden(y))
   const riesgo = b.riesgo ?? riesgoDe(b.datos, b.sensible)
-  return { ...b, riesgo, ...(nuestros.length && { fuentes: [...nuestros, ...(b.fuentes ?? [])] }) }
+  return { ...b, riesgo, fuentes }
 })
 /** Un caso con ficha nuestra no se repite con la de otra fuente: cada ficha propia dice a cuáles sustituye. */
 const sustituidas = new Set(todas.flatMap((b) => b.repite ?? []))

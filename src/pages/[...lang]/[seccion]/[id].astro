@@ -128,22 +128,22 @@ const riesgo = b.riesgo ? f.riesgos[b.riesgo] : null
         <details class="pliegue">
           <summary>
             <span class="pliegue-titulo">{f.fuentes}</span>
-            <span class="pliegue-resumen">{fuente.nombre}{(b.fuentes ?? []).length > 0 && ` + ${(b.fuentes ?? []).length}`}</span>
+            <span class="pliegue-resumen">{(b.fuentes ?? []).length + (propia ? 0 : 1)}</span>
             <span class="ic ic-chevron" aria-hidden="true"></span>
           </summary>
           <div class="pliegue-cuerpo">
             <ul class="lista-fuentes">
-              {!propia && (
-                <li>
-                  {f.fichaDe} <a href={b.url} rel="noopener">{fuente.nombre}</a>{fuente.licencia && <span class="apagado"> ({fuente.avisoLicencia ? <a href={fuente.avisoLicencia}>{fuente.licencia}</a> : fuente.licencia})</span>}
-                </li>
-              )}
               {(b.fuentes ?? []).map((x) =>
                 x.url ? (
                   <li lang={x.idioma ?? b.idioma}><a href={x.url} rel="noopener noreferrer">{x.titulo}</a></li>
                 ) : (
                   <li lang={b.idioma}>{x.titulo}</li>
                 ),
+              )}
+              {!propia && (
+                <li>
+                  {f.fichaDe} <a href={b.url} rel="noopener">{fuente.nombre}</a>{fuente.licencia && <span class="apagado"> ({fuente.avisoLicencia ? <a href={fuente.avisoLicencia}>{fuente.licencia}</a> : fuente.licencia})</span>}
+                </li>
               )}
             </ul>
           </div>

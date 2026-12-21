@@ -15,6 +15,9 @@ const AGENTE = 'ContactDPO (importador de brechas públicas)'
 const CACHE_DETALLE = new URL('../src/data/brechas-es-detalle.json', import.meta.url)
 /** Solo enlaces web, y nunca a las listas vetadas: las direcciones vienen de terceros y acaban en un href. */
 const sitioDe = (u) => new URL(u).hostname.replace(/^www\./, '')
+/** Fuentes que añadimos nosotros a cada ficha: cuentan al decir si hay más fuentes enlazadas. */
+const ANADIDAS = JSON.parse(readFileSync(new URL('../src/data/medios.json', import.meta.url), 'utf8'))
+const cuantas = (id, enlaces) => enlaces.length + (ANADIDAS[id]?.length ?? 0)
 const esWeb = (u) => URL.canParse(u ?? '') && /^https?:$/.test(new URL(u).protocol) && !VETADAS.test(sitioDe(u))
 const espera = (ms) => new Promise((r) => setTimeout(r, ms))
 
@@ -94,7 +97,7 @@ async function brechasEs() {
     const { fuentes = [], correoIndicado = null } = detalle[url] ?? {}
     const tipos = tiposBrechasEs(letras)
     return {
-      ...redactar('es', { entidad: nombre, fecha, tipos, dudosa: revisar === 1, enlaces: fuentes.length }),
+      ...redactar('es', { entidad: nombre, fecha, tipos, dudosa: revisar === 1, enlaces: cuantas(`es-${empresa}-${fecha}`, fuentes) }),
       fuentes,
       correoIndicado,
       id: `es-${empresa}-${fecha}`,
@@ -176,9 +179,10 @@ async function bonjourLaFuite() {
           .map((url) => ({ titulo: sitioDe(url), url }))
         const encargado = x.subcontractor ? String(x.subcontractor) : undefined
         const dudosa = x.status === 'claimed'
+        const id = `fr-${f.replace(/\.yml$/, '').toLowerCase().replace(/[^a-z0-9]+/g, '-')}`
         return {
-          ...redactar('fr', { entidad: String(x.processor), fecha, tipos: tiposFrances(datos), datos, dudosa, enlaces: enlaces.length, encargado, nota: !!x.note }),
-          id: `fr-${f.replace(/\.yml$/, '').toLowerCase().replace(/[^a-z0-9]+/g, '-')}`,
+          ...redactar('fr', { entidad: String(x.processor), fecha, tipos: tiposFrances(datos), datos, dudosa, enlaces: cuantas(id, enlaces), encargado, nota: !!x.note }),
+          id,
           fuente: 'bonjourlafuite',
           clave: f,
           entidad: String(x.processor),

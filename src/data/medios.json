@@ -277,12 +277,22 @@
       "titulo": "Cloud News: Massive Leak of 6 Million Oracle Cloud Records: A Security Breach",
       "url": "https://cloudnews.tech/massive-leak-of-6-million-oracle-cloud-records-a-security-breach/",
       "idioma": "en"
+    },
+    {
+      "titulo": "ZATAZ",
+      "url": "https://www.zataz.com/oracle-cloud-vise-par-une-attaque-revendiquee-un-pirate-affirme-avoir-vole-6-millions-denregistrements/",
+      "idioma": "fr"
     }
   ],
   "fr-20250813-google": [
     {
       "titulo": "Open Security: Google confirma una brecha de seguridad tras un ciberataque vinculado a ShinyHunters que expuso datos corporativos",
       "url": "https://www.opensecurity.es/google-confirma-una-brecha-de-seguridad-tras-un-ciberataque-vinculado-a-shinyhunters-que-expuso-datos-corporativos/",
+      "idioma": "es"
+    },
+    {
+      "titulo": "INCIBE-CERT",
+      "url": "https://www.incibe.es/incibe-cert/publicaciones/bitacora-de-seguridad/los-hackers-de-shinyhunters-violan-la-base-de-0",
       "idioma": "es"
     }
   ],
@@ -298,6 +308,11 @@
       "titulo": "Open Security: Decathlon confirma una brecha en un proveedor con datos de clientes franceses",
       "url": "https://www.opensecurity.es/decathlon-brecha-proveedor-datos-clientes-francia/",
       "idioma": "es"
+    },
+    {
+      "titulo": "Have I Been Pwned",
+      "url": "https://haveibeenpwned.com/Breach/Decathlon",
+      "idioma": "en"
     }
   ],
   "fr-20261126-1password": [
@@ -310,6 +325,11 @@
       "titulo": "Open Security: 1Password sufre un acceso por el GitHub de un empleado; las bóvedas, a salvo",
       "url": "https://www.opensecurity.es/1password-incidente-seguridad-github-empleado-datos-administrativos/",
       "idioma": "es"
+    },
+    {
+      "titulo": "Cyberattaque.org",
+      "url": "https://www.cyberattaque.org/1password-un-hacker-infiltre-ses-systemes-internes-et-vole-des-donnees-clients/",
+      "idioma": "fr"
     }
   ],
   "fr-20261210-nestle": [
@@ -317,6 +337,16 @@
       "titulo": "Open Security: Nestlé confirma una brecha de datos: qué está probado y qué solo dicen los atacantes",
       "url": "https://www.opensecurity.es/nestle-brecha-datos-empleados-consumidores/",
       "idioma": "es"
+    },
+    {
+      "titulo": "Cyberattaque.org",
+      "url": "https://www.cyberattaque.org/nestle-un-groupe-ransomware-reclame-80-millions-de-dollars-et-menace-de-diffuser-des-donnees-internes/",
+      "idioma": "fr"
+    },
+    {
+      "titulo": "Have I Been Pwned",
+      "url": "https://haveibeenpwned.com/Breach/Nestle",
+      "idioma": "en"
     }
   ],
   "fr-20261217-booking": [
@@ -324,6 +354,16 @@
       "titulo": "Open Security: Filtración en Booking.com: qué se sabe del acceso a pasaportes y documentos de identidad",
       "url": "https://www.opensecurity.es/filtracion-booking-com-pasaportes-documentos-identidad/",
       "idioma": "es"
+    },
+    {
+      "titulo": "Cyberattaque.org",
+      "url": "https://www.cyberattaque.org/booking-com-une-cyberattaque-expose-les-pieces-didentite-de-ses-utilisateurs/",
+      "idioma": "fr"
+    },
+    {
+      "titulo": "ZATAZ",
+      "url": "https://www.zataz.com/booking-com-alerte-sur-les-donnees-didentite/",
+      "idioma": "fr"
     }
   ],
   "hibp-decathlon": [
@@ -395,6 +435,2094 @@
       "titulo": "Open Security: Banco Santander sufre un ciberataque a su base de datos de clientes y empleados alojada en un proveedor externo",
       "url": "https://www.opensecurity.es/banco-santander-sufre-un-ciberataque-a-su-base-de-datos-de-clientes-y-empleados-alojada-en-un-proveedor-externo/",
       "idioma": "es"
+    }
+  ],
+  "fr-20261221-darty": [
+    {
+      "titulo": "Cyberattaque.org",
+      "url": "https://www.cyberattaque.org/fnac-darty-confirme-une-cyberattaque/",
+      "idioma": "fr"
+    }
+  ],
+  "fr-20261221-monclub": [
+    {
+      "titulo": "Cyberattaque.org",
+      "url": "https://www.cyberattaque.org/cyberattaque-monclub-les-donnees-personnelles-des-adherents-de-clubs-sportifs-en-fuite/",
+      "idioma": "fr"
+    }
+  ],
+  "fr-20261219-birkenstock": [
+    {
+      "titulo": "Cyberattaque.org",
+      "url": "https://www.cyberattaque.org/birkenstock-les-donnees-personnelles-et-les-commandes-de-ses-clients-derobees-lors-dune-cyberattaque/",
+      "idioma": "fr"
+    }
+  ],
+  "fr-20261219-patagonia": [
+    {
+      "titulo": "Cyberattaque.org",
+      "url": "https://www.cyberattaque.org/patagonia-les-achats-de-ses-clients-entre-les-mains-de-hackers/",
+      "idioma": "fr"
+    }
+  ],
+  "fr-20261218-passage-du-desir": [
+    {
+      "titulo": "Cyberattaque.org",
+      "url": "https://www.cyberattaque.org/passage-du-desir-les-achats-intimes-de-ses-clients-exposes-apres-une-cyberattaque/",
+      "idioma": "fr"
+    }
+  ],
+  "fr-20261220-pour-la-science": [
+    {
+      "titulo": "Cyberattaque.org",
+      "url": "https://www.cyberattaque.org/le-magazine-pour-la-science-contraint-de-reinitialiser-tous-les-mots-de-passe-apres-une-cyberattaque/",
+      "idioma": "fr"
+    }
+  ],
+  "fr-20261221-charlie-hebdo": [
+    {
+      "titulo": "Cyberattaque.org",
+      "url": "https://www.cyberattaque.org/charlie-hebdo-confirme-une-fuite-de-donnees/",
+      "idioma": "fr"
+    }
+  ],
+  "fr-20261217-coucou-suzette": [
+    {
+      "titulo": "Cyberattaque.org",
+      "url": "https://www.cyberattaque.org/la-marque-francaise-coucou-suzette-aussi-touchee-par-la-cyberattaque-yotpo/",
+      "idioma": "fr"
+    }
+  ],
+  "fr-20261217-domifa": [
+    {
+      "titulo": "Cyberattaque.org",
+      "url": "https://www.cyberattaque.org/cyberattaque-des-ministeres-sociaux-les-donnees-des-francais-les-plus-precaires-compromises-sur-domifa/",
+      "idioma": "fr"
+    }
+  ],
+  "fr-20261217-vestiaire-collective": [
+    {
+      "titulo": "Cyberattaque.org",
+      "url": "https://www.cyberattaque.org/vestiaire-collective-victime-dune-cyberattaque-les-donnees-personnelles-de-ses-clients-compromises/",
+      "idioma": "fr"
+    },
+    {
+      "titulo": "ZATAZ",
+      "url": "https://www.zataz.com/vestiaire-collective-fuite-de-donnees-danciens-clients/",
+      "idioma": "fr"
+    }
+  ],
+  "fr-20261215-cdiscount": [
+    {
+      "titulo": "Cyberattaque.org",
+      "url": "https://www.cyberattaque.org/cdiscount-victime-dune-cyberattaque-les-mots-de-passe-de-ses-clients-derobes/",
+      "idioma": "fr"
+    }
+  ],
+  "fr-20261215-cotral-lab": [
+    {
+      "titulo": "Cyberattaque.org",
+      "url": "https://www.cyberattaque.org/cotral-lab-le-geant-francais-de-la-protection-auditive-ferme-son-extranet-apres-une-cyberattaque/",
+      "idioma": "fr"
+    }
+  ],
+  "fr-20261215-darjeeling": [
+    {
+      "titulo": "Cyberattaque.org",
+      "url": "https://www.cyberattaque.org/darjeeling-les-achats-de-lingerie-de-ses-clientes-exposes-apres-une-cyberattaque/",
+      "idioma": "fr"
+    }
+  ],
+  "fr-20261215-msi": [
+    {
+      "titulo": "Cyberattaque.org",
+      "url": "https://www.cyberattaque.org/cyberattaque-msi-suspecte-une-nouvelle-intrusion-dans-ses-systemes/",
+      "idioma": "fr"
+    }
+  ],
+  "fr-20261218-alwaysdata": [
+    {
+      "titulo": "Cyberattaque.org",
+      "url": "https://www.cyberattaque.org/alwaysdata-lintegralite-des-donnees-hebergees-exposee-apres-une-cyberattaque/",
+      "idioma": "fr"
+    }
+  ],
+  "es-ilovepdf-2026-12-14": [
+    {
+      "titulo": "Cyberattaque.org",
+      "url": "https://www.cyberattaque.org/ilovepdf-pirate-les-donnees-personnelles-de-ses-utilisateurs-derobees/",
+      "idioma": "fr"
+    }
+  ],
+  "fr-20261214-alltricks": [
+    {
+      "titulo": "Cyberattaque.org",
+      "url": "https://www.cyberattaque.org/alltricks-les-achats-des-sportifs-exposes-apres-une-cyberattaque-chez-son-fournisseur/",
+      "idioma": "fr"
+    }
+  ],
+  "fr-20261214-alpine": [
+    {
+      "titulo": "Cyberattaque.org",
+      "url": "https://www.cyberattaque.org/alpine-les-donnees-des-clients-de-sa-boutique-en-ligne-derobees-lors-dune-cyberattaque/",
+      "idioma": "fr"
+    }
+  ],
+  "fr-20261214-cerballiance": [
+    {
+      "titulo": "Cyberattaque.org",
+      "url": "https://www.cyberattaque.org/cyberattaque-de-cerballiance-le-hacker-revendique-plus-de-21-millions-de-patients/",
+      "idioma": "fr"
+    }
+  ],
+  "fr-20261214-cos-mediterranee": [
+    {
+      "titulo": "Cyberattaque.org",
+      "url": "https://www.cyberattaque.org/cos-mediterranee-meme-les-anciens-beneficiaires-rattrapes-par-une-cyberattaque/",
+      "idioma": "fr"
+    }
+  ],
+  "fr-20261217-linxo": [
+    {
+      "titulo": "Cyberattaque.org",
+      "url": "https://www.cyberattaque.org/cyberattaque-chez-linxo-les-soldes-et-transactions-bancaires-des-utilisateurs-en-fuite/",
+      "idioma": "fr"
+    }
+  ],
+  "fr-20261216-oh-my-cream": [
+    {
+      "titulo": "Cyberattaque.org",
+      "url": "https://www.cyberattaque.org/oh-my-cream-les-achats-de-ses-clients-en-fuite-apres-la-cyberattaque-de-yotpo/",
+      "idioma": "fr"
+    }
+  ],
+  "fr-20261217-atida": [
+    {
+      "titulo": "Cyberattaque.org",
+      "url": "https://www.cyberattaque.org/atida-santediscount-le-geant-francais-de-la-parapharmacie-en-ligne-confirme-une-cyberattaque/",
+      "idioma": "fr"
+    }
+  ],
+  "fr-20261217-bonsoirs": [
+    {
+      "titulo": "Cyberattaque.org",
+      "url": "https://www.cyberattaque.org/les-commandes-des-clients-de-bonsoirs-exposees-dans-une-fuite-de-donnees/",
+      "idioma": "fr"
+    }
+  ],
+  "fr-20261212-direction-generale-du-tresor": [
+    {
+      "titulo": "Cyberattaque.org",
+      "url": "https://www.cyberattaque.org/cyberattaque-a-bercy-des-pirates-infiltrent-la-direction-generale-du-tresor-en-exploitant-une-faille-microsoft/",
+      "idioma": "fr"
+    }
+  ],
+  "fr-20261214-haix": [
+    {
+      "titulo": "Cyberattaque.org",
+      "url": "https://www.cyberattaque.org/haix-le-fournisseur-de-chaussures-des-forces-de-lordre-victime-dune-cyberattaque/",
+      "idioma": "fr"
+    }
+  ],
+  "fr-20261210-hey": [
+    {
+      "titulo": "Cyberattaque.org",
+      "url": "https://www.cyberattaque.org/cyberattaque-chez-hey-orange-les-donnees-didentite-de-30-000-clients-derobees/",
+      "idioma": "fr"
+    }
+  ],
+  "fr-20261212-cercle-du-marais": [
+    {
+      "titulo": "Cyberattaque.org",
+      "url": "https://www.cyberattaque.org/les-donnees-des-adherents-du-cercle-du-marais-en-fuite/",
+      "idioma": "fr"
+    }
+  ],
+  "fr-20261216-quad-lock": [
+    {
+      "titulo": "Cyberattaque.org",
+      "url": "https://www.cyberattaque.org/quad-lock-les-achats-de-ses-clients-en-fuite-apres-une-cyberattaque-chez-yotpo/",
+      "idioma": "fr"
+    }
+  ],
+  "fr-20261217-ultra-premium-direct": [
+    {
+      "titulo": "Cyberattaque.org",
+      "url": "https://www.cyberattaque.org/ultra-premium-direct-deuxieme-fuite-de-donnees-clients-en-moins-de-quatre-mois/",
+      "idioma": "fr"
+    }
+  ],
+  "fr-20261206-avatacar": [
+    {
+      "titulo": "Cyberattaque.org",
+      "url": "https://www.cyberattaque.org/avatacar-une-cyberattaque-expose-les-donnees-des-clients-et-de-leurs-vehicules/",
+      "idioma": "fr"
+    }
+  ],
+  "fr-20261214-sushi-shop": [
+    {
+      "titulo": "Cyberattaque.org",
+      "url": "https://www.cyberattaque.org/sushi-shop-un-an-de-donnees-de-livraison-derobees-lors-dune-cyberattaque/",
+      "idioma": "fr"
+    }
+  ],
+  "fr-20261204-gironde-numerique": [
+    {
+      "titulo": "ZATAZ",
+      "url": "https://www.zataz.com/gironde-numerique-les-pirates-revendiquent-le-vol-de-milliers-de-documents/",
+      "idioma": "fr"
+    }
+  ],
+  "fr-20261204-yazio": [
+    {
+      "titulo": "Open Security: Yazio avisa a sus usuarios de un robo de datos: peso, altura, objetivos de dieta y facturas en manos de un atacante",
+      "url": "https://www.opensecurity.es/yazio-robo-datos-usuarios-peso-dieta-facturas/",
+      "idioma": "es"
+    },
+    {
+      "titulo": "Cyberattaque.org",
+      "url": "https://www.cyberattaque.org/yazio-une-cyberattaque-expose-le-poids-et-les-objectifs-alimentaires-de-ses-utilisateurs/",
+      "idioma": "fr"
+    }
+  ],
+  "fr-20261203-socram-banque": [
+    {
+      "titulo": "Cyberattaque.org",
+      "url": "https://www.cyberattaque.org/socram-banque-une-cyberattaque-expose-les-donnees-bancaires-et-financieres-de-ses-clients/",
+      "idioma": "fr"
+    }
+  ],
+  "fr-20261209-lendahand": [
+    {
+      "titulo": "Cyberattaque.org",
+      "url": "https://www.cyberattaque.org/la-cyberattaque-dintersolve-paralyse-lendahand-et-expose-les-iban-de-ses-investisseurs/",
+      "idioma": "fr"
+    }
+  ],
+  "es-yazio-2026-12-02": [
+    {
+      "titulo": "Open Security: Yazio avisa a sus usuarios de un robo de datos: peso, altura, objetivos de dieta y facturas en manos de un atacante",
+      "url": "https://www.opensecurity.es/yazio-robo-datos-usuarios-peso-dieta-facturas/",
+      "idioma": "es"
+    },
+    {
+      "titulo": "Cyberattaque.org",
+      "url": "https://www.cyberattaque.org/yazio-une-cyberattaque-expose-le-poids-et-les-objectifs-alimentaires-de-ses-utilisateurs/",
+      "idioma": "fr"
+    }
+  ],
+  "fr-20261201-devesset": [
+    {
+      "titulo": "Cyberattaque.org",
+      "url": "https://www.cyberattaque.org/saint-agreve-devesset-gravieres-les-sites-de-sept-communes-vises-par-des-hackers/",
+      "idioma": "fr"
+    }
+  ],
+  "fr-20261201-eurexpo-lyon": [
+    {
+      "titulo": "Cyberattaque.org",
+      "url": "https://www.cyberattaque.org/eurexpo-lyon-une-cyberattaque-expose-des-mots-de-passe-et-des-plaques-dimmatriculation/",
+      "idioma": "fr"
+    }
+  ],
+  "fr-20261201-gravieres": [
+    {
+      "titulo": "Cyberattaque.org",
+      "url": "https://www.cyberattaque.org/saint-agreve-devesset-gravieres-les-sites-de-sept-communes-vises-par-des-hackers/",
+      "idioma": "fr"
+    }
+  ],
+  "fr-20261201-saint-agreve": [
+    {
+      "titulo": "Cyberattaque.org",
+      "url": "https://www.cyberattaque.org/saint-agreve-devesset-gravieres-les-sites-de-sept-communes-vises-par-des-hackers/",
+      "idioma": "fr"
+    }
+  ],
+  "fr-20261202-bred": [
+    {
+      "titulo": "Cyberattaque.org",
+      "url": "https://www.cyberattaque.org/cyberattaque-la-bred-banque-populaire-confirme-une-fuite-de-donnees/",
+      "idioma": "fr"
+    },
+    {
+      "titulo": "ZATAZ",
+      "url": "https://www.zataz.com/cyberattaque-a-la-bred-une-fuite-de-donnees-confirmee/",
+      "idioma": "fr"
+    }
+  ],
+  "fr-20261203-crystal": [
+    {
+      "titulo": "Cyberattaque.org",
+      "url": "https://www.cyberattaque.org/crystal-laplace-le-leader-francais-de-la-gestion-de-patrimoine-victime-dune-cyberattaque/",
+      "idioma": "fr"
+    }
+  ],
+  "fr-20261219-la-clusaz": [
+    {
+      "titulo": "Cyberattaque.org",
+      "url": "https://www.cyberattaque.org/la-clusaz-les-donnees-des-skieurs-exposees-apres-une-cyberattaque/",
+      "idioma": "fr"
+    }
+  ],
+  "fr-20261130-buffalo-grill": [
+    {
+      "titulo": "Cyberattaque.org",
+      "url": "https://www.cyberattaque.org/buffalo-grill-la-cyberattaque-chez-brevo-pousse-lenseigne-a-alerter-tous-ses-clients/",
+      "idioma": "fr"
+    }
+  ],
+  "fr-20261130-chu-de-bordeaux": [
+    {
+      "titulo": "Cyberattaque.org",
+      "url": "https://www.cyberattaque.org/chu-de-bordeaux-un-ransomware-menace-de-divulguer-des-dossiers-medicaux-de-patients-apres-une-cyberattaque/",
+      "idioma": "fr"
+    },
+    {
+      "titulo": "ZATAZ",
+      "url": "https://www.zataz.com/chu-de-bordeaux-le-pirate-diffuse-les-donnees-volees/",
+      "idioma": "fr"
+    }
+  ],
+  "fr-20261130-direct-optic": [
+    {
+      "titulo": "Cyberattaque.org",
+      "url": "https://www.cyberattaque.org/direct-optic-les-commandes-de-lunettes-de-ses-clients-diffuses-apres-une-cyberattaque/",
+      "idioma": "fr"
+    }
+  ],
+  "fr-20261130-entoria": [
+    {
+      "titulo": "Cyberattaque.org",
+      "url": "https://www.cyberattaque.org/entoria-les-dossiers-dinvalidite-et-pres-de-10-000-numeros-de-securite-sociale-en-fuite/",
+      "idioma": "fr"
+    }
+  ],
+  "fr-20261130-institut-national-du-cancer": [
+    {
+      "titulo": "Cyberattaque.org",
+      "url": "https://www.cyberattaque.org/linstitut-national-du-cancer-victime-dune-cyberattaque-avec-fuite-de-donnees/",
+      "idioma": "fr"
+    }
+  ],
+  "fr-20261130-kubii": [
+    {
+      "titulo": "Cyberattaque.org",
+      "url": "https://www.cyberattaque.org/kubii-un-pirate-accede-aux-donnees-clients-du-specialiste-francais-du-raspberry-pi/",
+      "idioma": "fr"
+    }
+  ],
+  "fr-20261202-macompta-fr": [
+    {
+      "titulo": "Cyberattaque.org",
+      "url": "https://www.cyberattaque.org/macompta-fr-une-cyberattaque-paralyse-la-comptabilite-et-la-facturation-des-entreprises/",
+      "idioma": "fr"
+    }
+  ],
+  "fr-20261204-naolib": [
+    {
+      "titulo": "Cyberattaque.org",
+      "url": "https://www.cyberattaque.org/naolib-les-transports-nantais-victimes-dune-fuite-de-donnees/",
+      "idioma": "fr"
+    }
+  ],
+  "fr-20261209-soulet": [
+    {
+      "titulo": "Cyberattaque.org",
+      "url": "https://www.cyberattaque.org/soulet-les-donnees-clients-du-specialiste-des-jeux-pour-enfants-en-fuite-apres-une-cyberattaque/",
+      "idioma": "fr"
+    }
+  ],
+  "fr-20261214-sos-oxygene": [
+    {
+      "titulo": "Cyberattaque.org",
+      "url": "https://www.cyberattaque.org/sos-oxygene-confirme-une-cyberattaque-710-000-patients-revendiques/",
+      "idioma": "fr"
+    }
+  ],
+  "fr-20261216-bebe9": [
+    {
+      "titulo": "Cyberattaque.org",
+      "url": "https://www.cyberattaque.org/bebe9-un-hacker-met-en-vente-12-million-demails-et-des-listes-de-naissance/",
+      "idioma": "fr"
+    }
+  ],
+  "fr-20261207-change-vivienne": [
+    {
+      "titulo": "Cyberattaque.org",
+      "url": "https://www.cyberattaque.org/change-vivienne-une-cyberattaque-menace-les-donnees-et-la-securite-des-acheteurs-dor/",
+      "idioma": "fr"
+    }
+  ],
+  "fr-20261210-electro-depot": [
+    {
+      "titulo": "Cyberattaque.org",
+      "url": "https://www.cyberattaque.org/electro-depot-donnees-clients-informations-bancaires-et-cartes-cadeaux-derobees-apres-une-cyberattaque/",
+      "idioma": "fr"
+    }
+  ],
+  "fr-20261126-todoist": [
+    {
+      "titulo": "Cyberattaque.org",
+      "url": "https://www.cyberattaque.org/todoist-une-cyberattaque-expose-les-donnees-de-milliers-dutilisateurs/",
+      "idioma": "fr"
+    }
+  ],
+  "fr-20261210-olympique-lyonnais": [
+    {
+      "titulo": "Cyberattaque.org",
+      "url": "https://www.cyberattaque.org/olympique-lyonnais-les-donnees-personnelles-des-supporters-exposees-apres-une-cyberattaque/",
+      "idioma": "fr"
+    }
+  ],
+  "fr-20261124-interservices": [
+    {
+      "titulo": "Cyberattaque.org",
+      "url": "https://www.cyberattaque.org/cyberattaque-chez-interservices-des-milliers-de-personnes-touchees-par-une-fuite-de-donnees/",
+      "idioma": "fr"
+    }
+  ],
+  "fr-20261124-locservice": [
+    {
+      "titulo": "Cyberattaque.org",
+      "url": "https://www.cyberattaque.org/locservice-confirme-une-cyberattaque-des-liens-vers-les-dossiers-de-location-exposes/",
+      "idioma": "fr"
+    }
+  ],
+  "fr-20261123-lws": [
+    {
+      "titulo": "Cyberattaque.org",
+      "url": "https://www.cyberattaque.org/lws-victime-dune-cyberattaque-les-donnees-des-proprietaires-de-noms-de-domaine-exposees/",
+      "idioma": "fr"
+    }
+  ],
+  "fr-20261209-etoffe": [
+    {
+      "titulo": "Cyberattaque.org",
+      "url": "https://www.cyberattaque.org/les-mots-de-passe-des-clients-detoffe-com-compromis-apres-une-cyberattaque/",
+      "idioma": "fr"
+    }
+  ],
+  "fr-20261125-septeo": [
+    {
+      "titulo": "Cyberattaque.org",
+      "url": "https://www.cyberattaque.org/cyberattaque-chez-septeo-lediteur-francais-de-logiciels-professionnels-victime-dun-vol-de-donnees/",
+      "idioma": "fr"
+    }
+  ],
+  "fr-20261120-seazon": [
+    {
+      "titulo": "Cyberattaque.org",
+      "url": "https://www.cyberattaque.org/seazon-victime-dune-cyberattaque-les-donnees-personnelles-et-mots-de-passe-des-clients-de-foodcheri-exposes/",
+      "idioma": "fr"
+    }
+  ],
+  "fr-20261123-delubac": [
+    {
+      "titulo": "Cyberattaque.org",
+      "url": "https://www.cyberattaque.org/banque-delubac-des-pirates-echouent-a-voler-de-largent-mais-derobent-des-donnees-clients/",
+      "idioma": "fr"
+    }
+  ],
+  "fr-20261126-pages": [
+    {
+      "titulo": "Cyberattaque.org",
+      "url": "https://www.cyberattaque.org/pages-une-cyberattaque-expose-les-donnees-clients-et-menace-les-paiements-en-ligne/",
+      "idioma": "fr"
+    }
+  ],
+  "fr-20261118-snowleader": [
+    {
+      "titulo": "Cyberattaque.org",
+      "url": "https://www.cyberattaque.org/snowleader-confirme-avoir-ete-pirate-et-reinitialise-les-mots-de-passe-de-ses-clients/",
+      "idioma": "fr"
+    }
+  ],
+  "fr-20261116-ipsos": [
+    {
+      "titulo": "Cyberattaque.org",
+      "url": "https://www.cyberattaque.org/ipsos-victime-dune-cyberattaque-le-geant-francais-des-sondages-confirme-une-intrusion-dans-ses-systemes/",
+      "idioma": "fr"
+    }
+  ],
+  "fr-20261116-la-fabrique-a-filets": [
+    {
+      "titulo": "Cyberattaque.org",
+      "url": "https://www.cyberattaque.org/la-fabrique-a-filets-victime-dune-cyberattaque-les-donnees-personnelles-et-mots-de-passe-de-ses-clients-exposes/",
+      "idioma": "fr"
+    }
+  ],
+  "fr-20261117-decoset": [
+    {
+      "titulo": "Cyberattaque.org",
+      "url": "https://www.cyberattaque.org/decoset-les-adresses-email-des-usagers-des-decheteries-de-toulouse-exposees-apres-une-cyberattaque/",
+      "idioma": "fr"
+    }
+  ],
+  "fr-20261210-dedoles": [
+    {
+      "titulo": "Cyberattaque.org",
+      "url": "https://www.cyberattaque.org/cyberattaque-chez-dedoles-pres-de-cinq-ans-de-donnees-clients-derobees/",
+      "idioma": "fr"
+    }
+  ],
+  "fr-20261214-ordre-de-malte": [
+    {
+      "titulo": "Cyberattaque.org",
+      "url": "https://www.cyberattaque.org/ordre-de-malte-les-dossiers-de-recrutement-en-fuite-apres-une-cyberattaque/",
+      "idioma": "fr"
+    }
+  ],
+  "fr-20261220-maison-thiriet": [
+    {
+      "titulo": "Cyberattaque.org",
+      "url": "https://www.cyberattaque.org/maison-thiriet-des-donnees-rh-exposees-apres-une-cyberattaque/",
+      "idioma": "fr"
+    }
+  ],
+  "fr-20261114-securitest": [
+    {
+      "titulo": "Cyberattaque.org",
+      "url": "https://www.cyberattaque.org/securitest-fuite-donnees-acces-internes-centres/",
+      "idioma": "fr"
+    }
+  ],
+  "fr-20261113-eber": [
+    {
+      "titulo": "Cyberattaque.org",
+      "url": "https://www.cyberattaque.org/entre-bievre-et-rhone-les-serveurs-de-lintercommunalite-pilles-par-des-hackers-apres-une-cyberattaque/",
+      "idioma": "fr"
+    },
+    {
+      "titulo": "ZATAZ",
+      "url": "https://www.zataz.com/entre-bievre-et-rhone-visee-par-une-revendication-cyber/",
+      "idioma": "fr"
+    }
+  ],
+  "fr-20261112-i3r": [
+    {
+      "titulo": "Cyberattaque.org",
+      "url": "https://www.cyberattaque.org/limagerie-des-3-rivieres-a-montauban-des-donnees-de-patients-volees-apres-une-cyberattaque/",
+      "idioma": "fr"
+    }
+  ],
+  "fr-20261112-macif": [
+    {
+      "titulo": "Cyberattaque.org",
+      "url": "https://www.cyberattaque.org/macif-avantages-une-cyberattaque-chez-qwertys-expose-les-donnees-personnelles-de-clients-de-lassureur/",
+      "idioma": "fr"
+    }
+  ],
+  "fr-20261114-ninkasi": [
+    {
+      "titulo": "Cyberattaque.org",
+      "url": "https://www.cyberattaque.org/ninkasi-confirme-une-cyberattaque-les-donnees-personnelles-et-mots-de-passe-de-ses-clients-exposes/",
+      "idioma": "fr"
+    }
+  ],
+  "fr-20261111-effy": [
+    {
+      "titulo": "Cyberattaque.org",
+      "url": "https://www.cyberattaque.org/effy-une-cyberattaque-expose-les-donnees-et-les-projets-de-renovation-de-clients/",
+      "idioma": "fr"
+    }
+  ],
+  "fr-20261111-notion": [
+    {
+      "titulo": "Cyberattaque.org",
+      "url": "https://www.cyberattaque.org/notion-ai-des-conversations-dutilisateurs-exposees-apres-une-double-cyberattaque-chez-fireworks-ai/",
+      "idioma": "fr"
+    }
+  ],
+  "fr-20261117-fishipedia": [
+    {
+      "titulo": "Cyberattaque.org",
+      "url": "https://www.cyberattaque.org/fishipedia-victime-dune-cyberattaque-les-comptes-utilisateurs-et-mots-de-passe-exposes/",
+      "idioma": "fr"
+    }
+  ],
+  "fr-20261110-bricodepot": [
+    {
+      "titulo": "Cyberattaque.org",
+      "url": "https://www.cyberattaque.org/cyberattaque-brico-depotlocation/",
+      "idioma": "fr"
+    }
+  ],
+  "fr-20261110-grim": [
+    {
+      "titulo": "Cyberattaque.org",
+      "url": "https://www.cyberattaque.org/les-donnees-de-patients-de-plusieurs-centres-de-radiologie-du-groupe-grim-exposees-par-une-cyberattaque/",
+      "idioma": "fr"
+    }
+  ],
+  "fr-20261109-federation-francaise-de-tennis-de-table": [
+    {
+      "titulo": "Cyberattaque.org",
+      "url": "https://www.cyberattaque.org/fftt-cyberattaque-federation-francaise-de-tennis-de-table/",
+      "idioma": "fr"
+    }
+  ],
+  "fr-20261117-nord-chauffage-services": [
+    {
+      "titulo": "Cyberattaque.org",
+      "url": "https://www.cyberattaque.org/cyberattaque-chez-nord-chauffage-services-les-donnees-personnelles-des-clients-de-ce-chauffagiste-exposees/",
+      "idioma": "fr"
+    }
+  ],
+  "fr-20261108-chu-reims": [
+    {
+      "titulo": "Cyberattaque.org",
+      "url": "https://www.cyberattaque.org/chu-de-reims-des-donnees-de-patients-exposees-apres-la-cyberattaque-dun-logiciel/",
+      "idioma": "fr"
+    }
+  ],
+  "fr-20261118-chargemap": [
+    {
+      "titulo": "Cyberattaque.org",
+      "url": "https://www.cyberattaque.org/chargemap-informe-ses-clients-dune-cyberattaque-des-donnees-personnelles-et-des-mots-de-passe-exposes/",
+      "idioma": "fr"
+    }
+  ],
+  "fr-20261107-burda-style": [
+    {
+      "titulo": "Cyberattaque.org",
+      "url": "https://www.cyberattaque.org/burda-style-les-donnees-personnelles-de-ses-clients-exposees-apres-une-cyberattaque/",
+      "idioma": "fr"
+    }
+  ],
+  "fr-20261115-codingame": [
+    {
+      "titulo": "Cyberattaque.org",
+      "url": "https://www.cyberattaque.org/codingame-victime-dune-cyberattaque-des-messages-prives-exposes/",
+      "idioma": "fr"
+    }
+  ],
+  "fr-20261106-delcampe": [
+    {
+      "titulo": "Cyberattaque.org",
+      "url": "https://www.cyberattaque.org/delcampe-les-adresses-et-les-achats-de-collectionneurs-derobes-lors-dune-cyberattaque/",
+      "idioma": "fr"
+    }
+  ],
+  "fr-20261105-bureau-vallee": [
+    {
+      "titulo": "Cyberattaque.org",
+      "url": "https://www.cyberattaque.org/bureau-vallee-confirme-deux-cyberattaques-48-millions-de-clients-revendiques-par-les-hackers/",
+      "idioma": "fr"
+    }
+  ],
+  "fr-20261105-grand-paris-grand-est": [
+    {
+      "titulo": "Cyberattaque.org",
+      "url": "https://www.cyberattaque.org/grand-paris-grand-est-une-cyberattaque-expose-les-donnees-personnelles-des-habitants/",
+      "idioma": "fr"
+    }
+  ],
+  "fr-20261106-rassemblement-national": [
+    {
+      "titulo": "Cyberattaque.org",
+      "url": "https://www.cyberattaque.org/cyberattaque-rassemblement-national-adherents-en-fuite/",
+      "idioma": "fr"
+    }
+  ],
+  "fr-20261107-smartbox": [
+    {
+      "titulo": "INCIBE-CERT",
+      "url": "https://www.incibe.es/incibe-cert/publicaciones/bitacora-de-seguridad/acceso-no-autorizado-una-plataforma-de-smartbox-con-posible-afectacion",
+      "idioma": "es"
+    },
+    {
+      "titulo": "Cyberattaque.org",
+      "url": "https://www.cyberattaque.org/smartbox-a-lapproche-de-noel-un-hacker-sintroduit-dans-dans-le-geant-des-coffrets-cadeaux/",
+      "idioma": "fr"
+    }
+  ],
+  "fr-20261116-flande-opale-habitat": [
+    {
+      "titulo": "Cyberattaque.org",
+      "url": "https://www.cyberattaque.org/flandre-opale-habitat-des-donnees-de-locataires-sur-dix-ans-exposees-apres-une-cyberattaque/",
+      "idioma": "fr"
+    }
+  ],
+  "fr-20261112-qare": [
+    {
+      "titulo": "Cyberattaque.org",
+      "url": "https://www.cyberattaque.org/qare-une-cyberattaque-expose-les-donnees-de-patients-du-geant-francais-de-la-teleconsultation/",
+      "idioma": "fr"
+    }
+  ],
+  "fr-20261209-la-bonne-app": [
+    {
+      "titulo": "Cyberattaque.org",
+      "url": "https://www.cyberattaque.org/cyberattaque-la-bonne-app-piratee-les-donnees-des-clients-dau-bureau-hippopotamus-et-leon-exposees/",
+      "idioma": "fr"
+    }
+  ],
+  "fr-20261215-hippopotamus": [
+    {
+      "titulo": "Cyberattaque.org",
+      "url": "https://www.cyberattaque.org/cyberattaque-la-bonne-app-piratee-les-donnees-des-clients-dau-bureau-hippopotamus-et-leon-exposees/",
+      "idioma": "fr"
+    }
+  ],
+  "fr-20261028-cts": [
+    {
+      "titulo": "Cyberattaque.org",
+      "url": "https://www.cyberattaque.org/cts-strasbourg-les-donnees-de-230-000-comptes-clients-derobees-lors-dune-cyberattaque/",
+      "idioma": "fr"
+    }
+  ],
+  "fr-20261030-bourse-direct": [
+    {
+      "titulo": "Cyberattaque.org",
+      "url": "https://www.cyberattaque.org/bourse-direct-victime-dune-cyberattaque-les-iban-de-ses-clients-exposes/",
+      "idioma": "fr"
+    }
+  ],
+  "fr-20261024-alliance-police-nationale": [
+    {
+      "titulo": "Cyberattaque.org",
+      "url": "https://www.cyberattaque.org/alliance-police-nationale-les-donnees-de-ses-adherents-exposees-apres-une-cyberattaque/",
+      "idioma": "fr"
+    }
+  ],
+  "fr-20261023-engie": [
+    {
+      "titulo": "Cyberattaque.org",
+      "url": "https://www.cyberattaque.org/engie-confirme-une-cyberattaque-des-donnees-de-ses-clients-en-fuite/",
+      "idioma": "fr"
+    }
+  ],
+  "fr-20261023-point-vision": [
+    {
+      "titulo": "ZATAZ",
+      "url": "https://www.zataz.com/point-vision-des-donnees-de-patients-derobees/",
+      "idioma": "fr"
+    }
+  ],
+  "fr-20261022-printerpix": [
+    {
+      "titulo": "Cyberattaque.org",
+      "url": "https://www.cyberattaque.org/printerpix-les-mots-de-passe-clients-compromis-apres-une-cyberattaque/",
+      "idioma": "fr"
+    }
+  ],
+  "fr-20261023-i-cad": [
+    {
+      "titulo": "Cyberattaque.org",
+      "url": "https://www.cyberattaque.org/cyberattaque-i-cad-29-millions-danimaux-exposes-avec-les-noms-de-leurs-proprietaires/",
+      "idioma": "fr"
+    }
+  ],
+  "fr-20261102-love-and-vibes": [
+    {
+      "titulo": "Cyberattaque.org",
+      "url": "https://www.cyberattaque.org/love-and-vibes-les-achats-intimes-de-ce-sex-shop-derobes-apres-une-cyberattaque/",
+      "idioma": "fr"
+    }
+  ],
+  "fr-20261102-norisko": [
+    {
+      "titulo": "Cyberattaque.org",
+      "url": "https://www.cyberattaque.org/dekra-norisko-les-donnees-personnelles-dautomobilistes-compromises-apres-une-cyberattaque/",
+      "idioma": "fr"
+    }
+  ],
+  "fr-20261015-climb-up": [
+    {
+      "titulo": "Cyberattaque.org",
+      "url": "https://www.cyberattaque.org/climb-up-pres-de-151-000-profils-en-vente-sur-le-darkweb-apres-une-cyberattaque/",
+      "idioma": "fr"
+    }
+  ],
+  "fr-20261028-o-tacos": [
+    {
+      "titulo": "Cyberattaque.org",
+      "url": "https://www.cyberattaque.org/cyberattaque-dotacos-334-474-adresses-de-livraison-avec-codes-dacces-en-fuite/",
+      "idioma": "fr"
+    }
+  ],
+  "fr-20261010-42": [
+    {
+      "titulo": "Cyberattaque.org",
+      "url": "https://www.cyberattaque.org/cyberattaque-ecole-42-140-080-profils-en-fuite-apres-scraping/",
+      "idioma": "fr"
+    }
+  ],
+  "fr-20261009-asos": [
+    {
+      "titulo": "Cyberattaque.org",
+      "url": "https://www.cyberattaque.org/asos-confirme-la-cyberattaque-les-hackers-menacent-de-faire-fuiter-les-donnees-clients/",
+      "idioma": "fr"
+    },
+    {
+      "titulo": "ZATAZ",
+      "url": "https://www.zataz.com/asos-une-menace-de-fuite-envoyee-aux-clients/",
+      "idioma": "fr"
+    }
+  ],
+  "fr-20261009-distinxion": [
+    {
+      "titulo": "Cyberattaque.org",
+      "url": "https://www.cyberattaque.org/distinxion-autos-fr-pres-de-500-000-prospects-exposes-apres-une-cyberattaque/",
+      "idioma": "fr"
+    }
+  ],
+  "fr-20261009-eau-coeur-d-essonne": [
+    {
+      "titulo": "Cyberattaque.org",
+      "url": "https://www.cyberattaque.org/eau-coeur-dessonne-55-000-contrats-deau-en-fuite-apres-une-cyberattaque/",
+      "idioma": "fr"
+    }
+  ],
+  "fr-20261009-quick": [
+    {
+      "titulo": "Cyberattaque.org",
+      "url": "https://www.cyberattaque.org/quick-les-donnees-des-membres-du-programme-fidelite-exposees-apres-une-intrusion/",
+      "idioma": "fr"
+    }
+  ],
+  "fr-20261008-trainme": [
+    {
+      "titulo": "Cyberattaque.org",
+      "url": "https://www.cyberattaque.org/trainme-la-filiale-de-decathlon-touchee-par-une-fuite-de-donnees-des-informations-de-sante-exposees/",
+      "idioma": "fr"
+    }
+  ],
+  "fr-20261007-cnam": [
+    {
+      "titulo": "Cyberattaque.org",
+      "url": "https://www.cyberattaque.org/cyberattaque-cnam-pres-de-16-000-profils-denseignants-exposes-dans-une-fuite-de-donnees/",
+      "idioma": "fr"
+    }
+  ],
+  "fr-20261014-swedish-fit": [
+    {
+      "titulo": "Cyberattaque.org",
+      "url": "https://www.cyberattaque.org/swedish-fit-253-000-profils-clients-et-autant-de-photos-revendiques-apres-une-cyberattaque/",
+      "idioma": "fr"
+    }
+  ],
+  "fr-20261022-cybertek": [
+    {
+      "titulo": "Cyberattaque.org",
+      "url": "https://www.cyberattaque.org/cybertek-cyberattaque/",
+      "idioma": "fr"
+    }
+  ],
+  "fr-20261006-hesperide": [
+    {
+      "titulo": "Cyberattaque.org",
+      "url": "https://www.cyberattaque.org/hesperide-7-700-clients-touches-par-une-cyberattaque-chez-un-prestataire/",
+      "idioma": "fr"
+    }
+  ],
+  "fr-20261006-maileva": [
+    {
+      "titulo": "ZATAZ",
+      "url": "https://www.zataz.com/cyberattaque-maileva-22-millions-de-personnes-touchees/",
+      "idioma": "fr"
+    }
+  ],
+  "es-ldlc-2026-10-02": [
+    {
+      "titulo": "Cyberattaque.org",
+      "url": "https://www.cyberattaque.org/ldlc-victime-dune-cyberattaque-les-donnees-personnelles-de-clients-exposees/",
+      "idioma": "fr"
+    }
+  ],
+  "fr-20261002-ldlc": [
+    {
+      "titulo": "Cyberattaque.org",
+      "url": "https://www.cyberattaque.org/ldlc-victime-dune-cyberattaque-les-donnees-personnelles-de-clients-exposees/",
+      "idioma": "fr"
+    }
+  ],
+  "fr-20261002-region-hauts-de-france": [
+    {
+      "titulo": "Cyberattaque.org",
+      "url": "https://www.cyberattaque.org/region-hauts-de-france-des-donnees-personnelles-exposees-suite-a-une-cyberattaque-chez-atexo/",
+      "idioma": "fr"
+    }
+  ],
+  "fr-20261001-orkyn": [
+    {
+      "titulo": "Cyberattaque.org",
+      "url": "https://www.cyberattaque.org/orkyn-les-donnees-de-sante-de-patients-voles-apres-une-cyberattaque/",
+      "idioma": "fr"
+    }
+  ],
+  "fr-20260930-cookson": [
+    {
+      "titulo": "Cyberattaque.org",
+      "url": "https://www.cyberattaque.org/cookson-clal-confirme-une-cyberattaque-les-numeros-de-carte-bancaire-voles/",
+      "idioma": "fr"
+    }
+  ],
+  "fr-20260930-decoclim": [
+    {
+      "titulo": "Cyberattaque.org",
+      "url": "https://www.cyberattaque.org/decoclim-confirme-une-cyberattaque-les-commandes-sont-exposees/",
+      "idioma": "fr"
+    }
+  ],
+  "fr-20260930-scribd": [
+    {
+      "titulo": "Cyberattaque.org",
+      "url": "https://www.cyberattaque.org/scribd-confirme-une-cyberattaque-ayant-expose-les-donnees-de-certains-utilisateurs/",
+      "idioma": "fr"
+    }
+  ],
+  "fr-20261008-aqua-store": [
+    {
+      "titulo": "Cyberattaque.org",
+      "url": "https://www.cyberattaque.org/aqua-store-les-donnees-clients-et-historiques-de-commandes-voles-apres-une-cyberattaque/",
+      "idioma": "fr"
+    }
+  ],
+  "fr-20260928-plurelya": [
+    {
+      "titulo": "Cyberattaque.org",
+      "url": "https://www.cyberattaque.org/cyberattaque-plurelya-les-donnees-de-150-114-agents-publics-et-enfants-mises-en-vente-sur-le-dark-web/",
+      "idioma": "fr"
+    }
+  ],
+  "fr-20260925-arntreal": [
+    {
+      "titulo": "Cyberattaque.org",
+      "url": "https://www.cyberattaque.org/cyberattaque-arntreal-101-000-utilisateurs-et-leurs-reseaux-sociaux-revendiques-dans-une-fuite-massive/",
+      "idioma": "fr"
+    }
+  ],
+  "fr-20260924-celinni": [
+    {
+      "titulo": "Cyberattaque.org",
+      "url": "https://www.cyberattaque.org/celinni-les-proprietaires-de-bijoux-exposes-apres-une-cyberattaque/",
+      "idioma": "fr"
+    }
+  ],
+  "fr-20260924-legalstart": [
+    {
+      "titulo": "Cyberattaque.org",
+      "url": "https://www.cyberattaque.org/legalstart-une-cyberattaque-expose-les-donnees-personnelles-de-ses-clients/",
+      "idioma": "fr"
+    }
+  ],
+  "fr-20261002-century-21": [
+    {
+      "titulo": "Cyberattaque.org",
+      "url": "https://www.cyberattaque.org/century-21-les-donnees-de-pres-de-131-000-personnes-mises-en-vente-apres-une-cyberattaque/",
+      "idioma": "fr"
+    }
+  ],
+  "fr-20260922-paymium": [
+    {
+      "titulo": "Cyberattaque.org",
+      "url": "https://www.cyberattaque.org/paymium-des-donnees-personnelles-de-clients-exposees-apres-une-cyberattaque/",
+      "idioma": "fr"
+    }
+  ],
+  "fr-20260919-oceania-hotels": [
+    {
+      "titulo": "Cyberattaque.org",
+      "url": "https://www.cyberattaque.org/oceania-hotels-les-reservations-clients-exposees-apres-une-cyberattaque/",
+      "idioma": "fr"
+    }
+  ],
+  "fr-20260916-place-des-salaries": [
+    {
+      "titulo": "Cyberattaque.org",
+      "url": "https://www.cyberattaque.org/cyberattaque-chez-place-des-salaries-des-donnees-familiales-et-administratives-compromises/",
+      "idioma": "fr"
+    }
+  ],
+  "fr-20260915-point-vision": [
+    {
+      "titulo": "Cyberattaque.org",
+      "url": "https://www.cyberattaque.org/point-vision-une-cyberattaque-expose-des-numeros-de-securite-sociale-et-des-donnees-de-patients/",
+      "idioma": "fr"
+    }
+  ],
+  "fr-20260914-bouteilles-et-bocaux": [
+    {
+      "titulo": "Cyberattaque.org",
+      "url": "https://www.cyberattaque.org/bouteilles-et-bocaux-une-cyberattaque-compromet-la-boutique-en-ligne-et-expose-des-donnees-clients/",
+      "idioma": "fr"
+    }
+  ],
+  "fr-20260913-naturabuy": [
+    {
+      "titulo": "Cyberattaque.org",
+      "url": "https://www.cyberattaque.org/naturabuy-victime-dune-cyberattaque-un-risque-pour-les-detenteurs-darmes/",
+      "idioma": "fr"
+    }
+  ],
+  "fr-20260912-revolut": [
+    {
+      "titulo": "INCIBE-CERT",
+      "url": "https://www.incibe.es/incibe-cert/publicaciones/bitacora-de-seguridad/brecha-de-datos-en-revolut-tras-solicitudes-gubernamentales-fraudulentas",
+      "idioma": "es"
+    }
+  ],
+  "fr-20260911-pass-pass": [
+    {
+      "titulo": "Cyberattaque.org",
+      "url": "https://www.cyberattaque.org/pass-pass-pres-de-19-000-usagers-exposes-commandes-et-factures-diffusees-apres-une-cyberattaque/",
+      "idioma": "fr"
+    }
+  ],
+  "fr-20260921-ecofone": [
+    {
+      "titulo": "Cyberattaque.org",
+      "url": "https://www.cyberattaque.org/ecofone-une-faille-zero-day-de-magento-ouvre-lacces-aux-donnees-de-ses-clients/",
+      "idioma": "fr"
+    }
+  ],
+  "fr-20260908-association-des-maires-de-france": [
+    {
+      "titulo": "Cyberattaque.org",
+      "url": "https://www.cyberattaque.org/association-des-maires-de-france-114-000-lignes-en-fuite-apres-une-cyberattaque/",
+      "idioma": "fr"
+    }
+  ],
+  "fr-20260908-repar-stores": [
+    {
+      "titulo": "Cyberattaque.org",
+      "url": "https://www.cyberattaque.org/reparstores-les-donnees-clients-exposees-apres-une-cyberattaque/",
+      "idioma": "fr"
+    }
+  ],
+  "fr-20260904-tisseo": [
+    {
+      "titulo": "Cyberattaque.org",
+      "url": "https://www.cyberattaque.org/cyberattaque-tisseo-toulouse/",
+      "idioma": "fr"
+    }
+  ],
+  "fr-20260903-livetrail": [
+    {
+      "titulo": "Cyberattaque.org",
+      "url": "https://www.cyberattaque.org/livetrail-une-cyberattaque-expose-les-coordonnees-des-utilisateurs/",
+      "idioma": "fr"
+    }
+  ],
+  "fr-20260902-la-boutique-du-volet": [
+    {
+      "titulo": "Cyberattaque.org",
+      "url": "https://www.cyberattaque.org/la-boutique-du-volet-une-cyberattaque-expose-les-donnees-et-lhistorique-de-commandes-de-clients/",
+      "idioma": "fr"
+    }
+  ],
+  "fr-20260902-snexi": [
+    {
+      "titulo": "Cyberattaque.org",
+      "url": "https://www.cyberattaque.org/citya-snexi-fuite-de-donnees-cyberattaque/",
+      "idioma": "fr"
+    }
+  ],
+  "fr-20260901-agiris": [
+    {
+      "titulo": "Cyberattaque.org",
+      "url": "https://www.cyberattaque.org/cyberattaque-welyb-agiris-une-faille-expose-les-donnees-de-clients-de-cabinets-comptables/",
+      "idioma": "fr"
+    }
+  ],
+  "fr-20260901-carrefour": [
+    {
+      "titulo": "Cyberattaque.org",
+      "url": "https://www.cyberattaque.org/carrefour-des-donnees-clients-exposees-apres-la-cyberattaque-de-son-prestataire/",
+      "idioma": "fr"
+    }
+  ],
+  "fr-20260828-freres-toque": [
+    {
+      "titulo": "Cyberattaque.org",
+      "url": "https://www.cyberattaque.org/freres-toque-donnees-clients-et-historiques-de-commandes-exposes-apres-une-cyberattaque/",
+      "idioma": "fr"
+    }
+  ],
+  "fr-20260826-easypara": [
+    {
+      "titulo": "Cyberattaque.org",
+      "url": "https://www.cyberattaque.org/easypara-une-faille-metabase-chez-son-prestataire-expose-les-coordonnees-de-certains-clients/",
+      "idioma": "fr"
+    }
+  ],
+  "fr-20260824-ultra-premium-direct": [
+    {
+      "titulo": "Cyberattaque.org",
+      "url": "https://www.cyberattaque.org/ultra-premium-direct-les-donnees-clients-extraites-apres-le-piratage-dun-prestataire/",
+      "idioma": "fr"
+    }
+  ],
+  "fr-20260823-solimut": [
+    {
+      "titulo": "Cyberattaque.org",
+      "url": "https://www.cyberattaque.org/solimut-mutuelle-pres-de-125-million-dassures-dans-une-fuite-massive-de-donnees/",
+      "idioma": "fr"
+    }
+  ],
+  "fr-20260820-alaxione": [
+    {
+      "titulo": "Cyberattaque.org",
+      "url": "https://www.cyberattaque.org/alaxione-68-millions-de-patients-et-plus-de-10-millions-de-rendez-vous-revendiques-dans-une-fuite-massive/",
+      "idioma": "fr"
+    }
+  ],
+  "fr-20260820-suez": [
+    {
+      "titulo": "Cyberattaque.org",
+      "url": "https://www.cyberattaque.org/suez-les-donnees-clients-en-fuite-apres-une-cyberattaque-chez-un-prestataire/",
+      "idioma": "fr"
+    }
+  ],
+  "fr-20260820-telecoop": [
+    {
+      "titulo": "Cyberattaque.org",
+      "url": "https://www.cyberattaque.org/telecoop-pirate-des-donnees-clients-exposees-via-une-faille-metabase/",
+      "idioma": "fr"
+    }
+  ],
+  "fr-20260818-education-nationale": [
+    {
+      "titulo": "Cyberattaque.org",
+      "url": "https://www.cyberattaque.org/education-nationale-zerobytes-cyberatatque/",
+      "idioma": "fr"
+    },
+    {
+      "titulo": "ZATAZ",
+      "url": "https://www.zataz.com/le-ministere-de-leducation-confirme-son-piratage/",
+      "idioma": "fr"
+    }
+  ],
+  "fr-20260818-mutuelle-generale-de-prevoyance": [
+    {
+      "titulo": "Cyberattaque.org",
+      "url": "https://www.cyberattaque.org/mutuelle-generale-de-prevoyance-133-018-iban-et-pres-de-200-000-identites-dans-une-fuite-massive/",
+      "idioma": "fr"
+    }
+  ],
+  "fr-20260816-samboat": [
+    {
+      "titulo": "Cyberattaque.org",
+      "url": "https://www.cyberattaque.org/samboat-la-plateforme-de-location-de-bateaux-frappee-par-une-cyberattaque-majeure/",
+      "idioma": "fr"
+    }
+  ],
+  "fr-20260814-kpark": [
+    {
+      "titulo": "Cyberattaque.org",
+      "url": "https://www.cyberattaque.org/kpark-ses-fichiers-de-prospection-touches-par-le-piratage-de-bloctel/",
+      "idioma": "fr"
+    }
+  ],
+  "fr-20260813-france-vae": [
+    {
+      "titulo": "Cyberattaque.org",
+      "url": "https://www.cyberattaque.org/france-vae-identites-parcours-professionnels-et-donnees-de-financement-exposes-apres-un-incident-de-securite/",
+      "idioma": "fr"
+    }
+  ],
+  "fr-20260813-sante-publique-france": [
+    {
+      "titulo": "Cyberattaque.org",
+      "url": "https://www.cyberattaque.org/sante-publique-france-pres-de-80-000-personnes-exposees-apres-une-faille/",
+      "idioma": "fr"
+    },
+    {
+      "titulo": "ZATAZ",
+      "url": "https://www.zataz.com/sante-publique-france-visee-par-une-cyberattaque/",
+      "idioma": "fr"
+    }
+  ],
+  "fr-20260812-actis-location": [
+    {
+      "titulo": "Cyberattaque.org",
+      "url": "https://www.cyberattaque.org/actis-location-factures-devis-et-rib-de-clients-exposes-apres-une-cyberattaque/",
+      "idioma": "fr"
+    }
+  ],
+  "fr-20260812-clenet": [
+    {
+      "titulo": "Cyberattaque.org",
+      "url": "https://www.cyberattaque.org/clenet-des-pirates-exploitent-une-faille-de-son-extranet-et-accedent-aux-donnees-clients-et-fournisseurs/",
+      "idioma": "fr"
+    }
+  ],
+  "fr-20260811-gedimat": [
+    {
+      "titulo": "Cyberattaque.org",
+      "url": "https://www.cyberattaque.org/gedimat-pirate-les-coordonnees-de-clients-web-exposees-apres-une-cyberattaque/",
+      "idioma": "fr"
+    }
+  ],
+  "es-steam-2026-08-10": [
+    {
+      "titulo": "Cyberattaque.org",
+      "url": "https://www.cyberattaque.org/steam-noms-adresses-et-commandes-de-clients-europeens-exposes-apres-une-cyberattaque/",
+      "idioma": "fr"
+    },
+    {
+      "titulo": "ZATAZ",
+      "url": "https://www.zataz.com/steam-une-fuite-chez-ceva-expose-des-clients-europeens/",
+      "idioma": "fr"
+    }
+  ],
+  "fr-20260810-intermarche": [
+    {
+      "titulo": "Cyberattaque.org",
+      "url": "https://www.cyberattaque.org/intermarche-victime-dune-cyberattaque-les-donnees-de-clients-drive-exposees/",
+      "idioma": "fr"
+    }
+  ],
+  "fr-20260810-scalingo": [
+    {
+      "titulo": "Cyberattaque.org",
+      "url": "https://www.cyberattaque.org/scalingo-les-donnees-de-90-000-personnes-volees-via-une-faille-critique-de-metabase/",
+      "idioma": "fr"
+    }
+  ],
+  "fr-20260810-steam": [
+    {
+      "titulo": "Cyberattaque.org",
+      "url": "https://www.cyberattaque.org/steam-noms-adresses-et-commandes-de-clients-europeens-exposes-apres-une-cyberattaque/",
+      "idioma": "fr"
+    },
+    {
+      "titulo": "ZATAZ",
+      "url": "https://www.zataz.com/steam-une-fuite-chez-ceva-expose-des-clients-europeens/",
+      "idioma": "fr"
+    }
+  ],
+  "fr-20260809-greengo": [
+    {
+      "titulo": "Cyberattaque.org",
+      "url": "https://www.cyberattaque.org/greengo-victime-dune-cyberattaque-donnees-de-comptes-reservations-et-messages-potentiellement-consultes/",
+      "idioma": "fr"
+    }
+  ],
+  "fr-20260807-bloctel": [
+    {
+      "titulo": "Cyberattaque.org",
+      "url": "https://www.cyberattaque.org/bloctel-3-millions-de-numeros-en-fuite/",
+      "idioma": "fr"
+    }
+  ],
+  "fr-20260801-resamania": [
+    {
+      "titulo": "Cyberattaque.org",
+      "url": "https://www.cyberattaque.org/xplor-resamania-527-millions-de-dossiers-dadherents-de-salles-de-sport-revendiques/",
+      "idioma": "fr"
+    }
+  ],
+  "fr-20260731-education-nationale": [
+    {
+      "titulo": "Cyberattaque.org",
+      "url": "https://www.cyberattaque.org/education-nationale-25-ans-de-donnees-dagents-potentiellement-exposees-apres-une-cyberattaque/",
+      "idioma": "fr"
+    }
+  ],
+  "fr-20260730-lasante-net": [
+    {
+      "titulo": "Cyberattaque.org",
+      "url": "https://www.cyberattaque.org/lasante-net-noms-adresses-et-e-mails-de-clients-consultes-apres-une-cyberattaque/",
+      "idioma": "fr"
+    }
+  ],
+  "fr-20260729-mistertemp-group-mistertemp-aquila-rh-lynx-rh-vitalis-medical": [
+    {
+      "titulo": "Cyberattaque.org",
+      "url": "https://www.cyberattaque.org/mistertemp-group-pirate-une-fuite-de-donnees-touche-le-groupe-derriere-aquila-rh-lynx-rh-et-vitalis-medical/",
+      "idioma": "fr"
+    }
+  ],
+  "fr-20260729-vitalis-medical": [
+    {
+      "titulo": "Cyberattaque.org",
+      "url": "https://www.cyberattaque.org/mistertemp-group-pirate-une-fuite-de-donnees-touche-le-groupe-derriere-aquila-rh-lynx-rh-et-vitalis-medical/",
+      "idioma": "fr"
+    }
+  ],
+  "fr-20260722-france-casse": [
+    {
+      "titulo": "Cyberattaque.org",
+      "url": "https://www.cyberattaque.org/france-casse-33-millions-de-comptes-en-fuite-avec-des-mots-de-passe-en-clair/",
+      "idioma": "fr"
+    }
+  ],
+  "es-23andme-2026-07-16": [
+    {
+      "titulo": "ZATAZ",
+      "url": "https://www.zataz.com/sanction-de-23andme-apres-une-fuite-de-donnees/",
+      "idioma": "fr"
+    }
+  ],
+  "fr-20260716-croq-vacances": [
+    {
+      "titulo": "Cyberattaque.org",
+      "url": "https://www.cyberattaque.org/croqvacances-72-916-personnes-et-24-go-de-documents-dans-une-fuite-massive/",
+      "idioma": "fr"
+    }
+  ],
+  "fr-20260711-federation-francaise-d-equitation": [
+    {
+      "titulo": "Cyberattaque.org",
+      "url": "https://www.cyberattaque.org/federation-francaise-dequitation-960-000-contacts-revendiques-apres-une-compromission-totale-des-bases/",
+      "idioma": "fr"
+    }
+  ],
+  "fr-20260709-atout-france": [
+    {
+      "titulo": "Cyberattaque.org",
+      "url": "https://www.cyberattaque.org/atout-france-plus-de-400-000-comptes-et-plusieurs-acces-administrateurs-revendiques-apres-une-faille-idor/",
+      "idioma": "fr"
+    }
+  ],
+  "fr-20260703-trenitalia": [
+    {
+      "titulo": "Cyberattaque.org",
+      "url": "https://www.cyberattaque.org/trenitalia-les-donnees-de-voyageurs-exposees-apres-une-cyberattaque/",
+      "idioma": "fr"
+    }
+  ],
+  "fr-20260702-spiko": [
+    {
+      "titulo": "Cyberattaque.org",
+      "url": "https://www.cyberattaque.org/spiko-pieces-didentite-et-selfies-de-clients-exposes-apres-une-cyberattaque-chez-onfido/",
+      "idioma": "fr"
+    }
+  ],
+  "fr-20260701-armurerie-lavaux": [
+    {
+      "titulo": "Cyberattaque.org",
+      "url": "https://www.cyberattaque.org/detenteurs-darmes-a-nouveau-dans-le-viseur-larmurerie-lavaux-confirme-une-cyberattaque/",
+      "idioma": "fr"
+    }
+  ],
+  "fr-20260626-insee": [
+    {
+      "titulo": "Cyberattaque.org",
+      "url": "https://www.cyberattaque.org/insee-12-800-agents-de-linsee-dans-une-fuite-de-donnees-internes/",
+      "idioma": "fr"
+    }
+  ],
+  "fr-20260622-federation-sportive-de-la-police-nationale": [
+    {
+      "titulo": "Cyberattaque.org",
+      "url": "https://www.cyberattaque.org/federation-sportive-de-la-police-nationale-les-donnees-de-plus-de-70-000-policiers-en-fuite/",
+      "idioma": "fr"
+    }
+  ],
+  "fr-20260619-academie-de-lyon": [
+    {
+      "titulo": "Cyberattaque.org",
+      "url": "https://www.cyberattaque.org/academie-de-lyon-plus-de-61-000-dossiers-affelnet-diffuses-sur-un-forum-cybercriminel/",
+      "idioma": "fr"
+    }
+  ],
+  "fr-20260612-nantes-metropole-naonantes": [
+    {
+      "titulo": "Cyberattaque.org",
+      "url": "https://www.cyberattaque.org/nantes-metropole-les-coordonnees-de-plus-de-5-000-agents-municipaux-en-fuite/",
+      "idioma": "fr"
+    }
+  ],
+  "fr-20260608-au-vieux-campeur": [
+    {
+      "titulo": "Cyberattaque.org",
+      "url": "https://www.cyberattaque.org/au-vieux-campeur-victime-dune-cyberattaque-une-enquete-est-en-cours/",
+      "idioma": "fr"
+    }
+  ],
+  "fr-20260604-goodvest": [
+    {
+      "titulo": "Cyberattaque.org",
+      "url": "https://www.cyberattaque.org/goodvest-victime-dune-cyberattaque-des-donnees-patrimoniales-de-clients-exposees/",
+      "idioma": "fr"
+    }
+  ],
+  "fr-20260603-jimmy-fairly": [
+    {
+      "titulo": "Cyberattaque.org",
+      "url": "https://www.cyberattaque.org/jimmy-fairly-fuite-massive-de-357-000-clients-apres-une-cyberattaque/",
+      "idioma": "fr"
+    }
+  ],
+  "fr-20260601-carvivo": [
+    {
+      "titulo": "Cyberattaque.org",
+      "url": "https://www.cyberattaque.org/carvivo-15-millions-dautomobilistes-revendiques-dans-une-fuite-massive/",
+      "idioma": "fr"
+    }
+  ],
+  "fr-20260601-poulpiquet-immobilier": [
+    {
+      "titulo": "Cyberattaque.org",
+      "url": "https://www.cyberattaque.org/poulpiquet-immobilier-alerte-ses-clients-apres-une-fuite-de-donnees-chez-un-prestataire/",
+      "idioma": "fr"
+    }
+  ],
+  "fr-20260601-rolland-girot-immobilier": [
+    {
+      "titulo": "Cyberattaque.org",
+      "url": "https://www.cyberattaque.org/rolland-girot-immobilier-touche-par-une-cyberattaque/",
+      "idioma": "fr"
+    }
+  ],
+  "fr-20260527-bymycar": [
+    {
+      "titulo": "Cyberattaque.org",
+      "url": "https://www.cyberattaque.org/bymycar-un-prestataire-victime-dune-cyberattaque-les-donnees-de-clients-exposees/",
+      "idioma": "fr"
+    }
+  ],
+  "fr-20260523-krys": [
+    {
+      "titulo": "Cyberattaque.org",
+      "url": "https://www.cyberattaque.org/krys-200-000-clients-exposes-dans-une-fuite-de-donnees/",
+      "idioma": "fr"
+    }
+  ],
+  "fr-20260522-camping-car-plus": [
+    {
+      "titulo": "Cyberattaque.org",
+      "url": "https://www.cyberattaque.org/camping-car-plus-victime-dune-fuite-de-donnees-les-mots-de-passe-exposes/",
+      "idioma": "fr"
+    }
+  ],
+  "fr-20260521-mcdonald-s-france": [
+    {
+      "titulo": "ZATAZ",
+      "url": "https://www.zataz.com/mcdonalds-france-face-au-risque-fidelite-a-la-suite-dune-fuite-de-donnees/",
+      "idioma": "fr"
+    }
+  ],
+  "fr-20260518-gites-de-france": [
+    {
+      "titulo": "Cyberattaque.org",
+      "url": "https://www.cyberattaque.org/gites-de-france-les-reservations-de-389-000-clients-dans-une-fuite-de-donnees/",
+      "idioma": "fr"
+    }
+  ],
+  "fr-20260518-largo": [
+    {
+      "titulo": "Cyberattaque.org",
+      "url": "https://www.cyberattaque.org/largo-victime-dune-cyberattaque-les-donnees-clients-et-commandes-en-fuite/",
+      "idioma": "fr"
+    }
+  ],
+  "fr-20260517-gites-de-france": [
+    {
+      "titulo": "Cyberattaque.org",
+      "url": "https://www.cyberattaque.org/gites-de-france-les-reservations-de-389-000-clients-dans-une-fuite-de-donnees/",
+      "idioma": "fr"
+    }
+  ],
+  "fr-20260509-la-france-insoumise": [
+    {
+      "titulo": "Cyberattaque.org",
+      "url": "https://www.cyberattaque.org/action-populaire-les-donnees-liees-aux-militants-de-la-france-insoumise-dans-une-fuite/",
+      "idioma": "fr"
+    }
+  ],
+  "fr-20260508-arsene-valentin": [
+    {
+      "titulo": "Cyberattaque.org",
+      "url": "https://www.cyberattaque.org/arsene-valentin-des-donnees-clients-exposees-apres-linjection-dun-code-malveillant-sur-le-site/",
+      "idioma": "fr"
+    }
+  ],
+  "fr-20260508-bouygues-telecom": [
+    {
+      "titulo": "Cyberattaque.org",
+      "url": "https://www.cyberattaque.org/bouygues-telecom-41-millions-de-clients-fibre-exposes-dans-une-fuite-massive/",
+      "idioma": "fr"
+    }
+  ],
+  "fr-20260504-west-pharmaceutical": [
+    {
+      "titulo": "Cyberattaque.org",
+      "url": "https://www.cyberattaque.org/west-pharmaceutical-lusine-de-nouvion-en-thierache-paralysee-par-une-cyberattaque/",
+      "idioma": "fr"
+    }
+  ],
+  "fr-20260430-ankama": [
+    {
+      "titulo": "Cyberattaque.org",
+      "url": "https://www.cyberattaque.org/ankama-les-coordonnees-de-ses-clients-exposees-apres-une-cyberattaque/",
+      "idioma": "fr"
+    }
+  ],
+  "fr-20260430-umanens": [
+    {
+      "titulo": "Cyberattaque.org",
+      "url": "https://www.cyberattaque.org/umanens-mutuelle-familiale-les-documents-didentite-et-rib-exposes-apres-un-incident-de-securite/",
+      "idioma": "fr"
+    }
+  ],
+  "fr-20260428-acrimed": [
+    {
+      "titulo": "Cyberattaque.org",
+      "url": "https://www.cyberattaque.org/acrimed-la-boutique-en-ligne-victime-dune-cyberattaque/",
+      "idioma": "fr"
+    }
+  ],
+  "fr-20260427-agence-de-services-et-de-paiement": [
+    {
+      "titulo": "Cyberattaque.org",
+      "url": "https://www.cyberattaque.org/agence-de-services-et-de-paiement-asp-fuite-de-donnees-sensibles-nir-et-iban-exposes/",
+      "idioma": "fr"
+    }
+  ],
+  "fr-20260422-best-western": [
+    {
+      "titulo": "Cyberattaque.org",
+      "url": "https://www.cyberattaque.org/best-western-des-donnees-de-reservation-clients-exposees-apres-une-cyberattaque/",
+      "idioma": "fr"
+    }
+  ],
+  "fr-20260422-rituals": [
+    {
+      "titulo": "INCIBE-CERT",
+      "url": "https://www.incibe.es/incibe-cert/publicaciones/bitacora-de-seguridad/rituals-detecta-un-incidente-de-seguridad-que-afecta-la-base-de-datos-de",
+      "idioma": "es"
+    },
+    {
+      "titulo": "Cyberattaque.org",
+      "url": "https://www.cyberattaque.org/rituals-les-donnees-personnelles-des-clients-en-fuite-apres-une-cyberattaque/",
+      "idioma": "fr"
+    }
+  ],
+  "fr-20260422-wazari": [
+    {
+      "titulo": "Cyberattaque.org",
+      "url": "https://www.cyberattaque.org/wazari-les-donnees-clients-en-fuite-apres-la-cyberattaque-dassurea/",
+      "idioma": "fr"
+    }
+  ],
+  "fr-20260417-bazar-du-manga": [
+    {
+      "titulo": "Cyberattaque.org",
+      "url": "https://www.cyberattaque.org/bazar-du-manga-fuite-de-donnees-confirmee-apres-les-demarchage-des-clients/",
+      "idioma": "fr"
+    }
+  ],
+  "fr-20260417-brit-hotel": [
+    {
+      "titulo": "Cyberattaque.org",
+      "url": "https://www.cyberattaque.org/brit-hotel-682-000-membres-du-programme-fidelite-dans-une-fuite-de-donnees/",
+      "idioma": "fr"
+    }
+  ],
+  "fr-20260417-moulin-roty": [
+    {
+      "titulo": "Cyberattaque.org",
+      "url": "https://www.cyberattaque.org/moulin-roty-les-donnees-clients-exposes-apres-cyberattaque/",
+      "idioma": "fr"
+    }
+  ],
+  "fr-20260416-police-nationale": [
+    {
+      "titulo": "Cyberattaque.org",
+      "url": "https://www.cyberattaque.org/police-nationale-cyberattaque-contre-la-plateforme-e-campus/",
+      "idioma": "fr"
+    }
+  ],
+  "es-basicfit-2026-04-13": [
+    {
+      "titulo": "Cyberattaque.org",
+      "url": "https://www.cyberattaque.org/basic-fit-1-million-de-clients-touches-des-coordonnees-bancaires-exposees-apres-une-cyberattaque/",
+      "idioma": "fr"
+    }
+  ],
+  "fr-20260413-basic-fit": [
+    {
+      "titulo": "Cyberattaque.org",
+      "url": "https://www.cyberattaque.org/basic-fit-1-million-de-clients-touches-des-coordonnees-bancaires-exposees-apres-une-cyberattaque/",
+      "idioma": "fr"
+    }
+  ],
+  "fr-20260413-immojeune": [
+    {
+      "titulo": "Cyberattaque.org",
+      "url": "https://www.cyberattaque.org/immojeune-fuite-de-donnees-confirmee-apres-un-acces-frauduleux/",
+      "idioma": "fr"
+    }
+  ],
+  "fr-20260412-booking": [
+    {
+      "titulo": "INCIBE-CERT",
+      "url": "https://www.incibe.es/incibe-cert/publicaciones/bitacora-de-seguridad/deteccion-de-un-acceso-no-autorizado-datos-de-usuarios-de-booking",
+      "idioma": "es"
+    },
+    {
+      "titulo": "Cyberattaque.org",
+      "url": "https://www.cyberattaque.org/booking-com-les-donnees-de-reservation-de-ses-clients-exposees/",
+      "idioma": "fr"
+    }
+  ],
+  "fr-20260410-son-video-com": [
+    {
+      "titulo": "Cyberattaque.org",
+      "url": "https://www.cyberattaque.org/son-video-com-easylounge-fuite-de-donnees-clients-apres-une-cyberattaque/",
+      "idioma": "fr"
+    }
+  ],
+  "fr-20260407-kfc": [
+    {
+      "titulo": "Cyberattaque.org",
+      "url": "https://www.cyberattaque.org/kfc-fuite-de-donnees-sur-le-programme-fidelite-colonel-club/",
+      "idioma": "fr"
+    },
+    {
+      "titulo": "ZATAZ",
+      "url": "https://www.zataz.com/kfc-france-alerte-sur-une-fuite-de-donnees/",
+      "idioma": "fr"
+    }
+  ],
+  "fr-20260406-ymed": [
+    {
+      "titulo": "Cyberattaque.org",
+      "url": "https://www.cyberattaque.org/ymed-sooncare-253-000-patients-exposes-132-go-de-donnees-medicales-exfiltres/",
+      "idioma": "fr"
+    }
+  ],
+  "fr-20260404-contrat-d-integration-republicaine": [
+    {
+      "titulo": "Cyberattaque.org",
+      "url": "https://www.cyberattaque.org/office-francais-de-limmigration-fuite-de-donnees-massive-sur-le-contrat-dintegration-republicaine/",
+      "idioma": "fr"
+    }
+  ],
+  "fr-20260404-federation-francaise-de-rugby": [
+    {
+      "titulo": "Cyberattaque.org",
+      "url": "https://www.cyberattaque.org/federation-francaise-de-rugby-plus-de-500-000-licencies-exposes/",
+      "idioma": "fr"
+    }
+  ],
+  "fr-20260403-or-en-cash": [
+    {
+      "titulo": "Cyberattaque.org",
+      "url": "https://www.cyberattaque.org/or-en-cash-nouvelle-fuite-de-donnees-confirmee-dans-lachat-revente-dor/",
+      "idioma": "fr"
+    }
+  ],
+  "fr-20260402-gold-union": [
+    {
+      "titulo": "Cyberattaque.org",
+      "url": "https://www.cyberattaque.org/gold-union-fuite-critique-avec-documents-didentite-et-donnees-bancaires-exposes/",
+      "idioma": "fr"
+    }
+  ],
+  "fr-20260402-under-armour": [
+    {
+      "titulo": "Cyberattaque.org",
+      "url": "https://www.cyberattaque.org/under-armour-marque-avertit-clients-francais-fuite-72-millions-comptes/",
+      "idioma": "fr"
+    },
+    {
+      "titulo": "Have I Been Pwned",
+      "url": "https://haveibeenpwned.com/Breach/UnderArmour",
+      "idioma": "en"
+    }
+  ],
+  "fr-20260401-force-ouvriere": [
+    {
+      "titulo": "Cyberattaque.org",
+      "url": "https://www.cyberattaque.org/fo-plus-de-160-000-profils-exposes-dans-une-fuite-de-donnees/",
+      "idioma": "fr"
+    }
+  ],
+  "fr-20260331-homair": [
+    {
+      "titulo": "Cyberattaque.org",
+      "url": "https://www.cyberattaque.org/homair-les-donnees-clients-exposees-apres-une-cyberattaque/",
+      "idioma": "fr"
+    }
+  ],
+  "fr-20260331-vaucluse-provence-attractivite": [
+    {
+      "titulo": "Cyberattaque.org",
+      "url": "https://www.cyberattaque.org/vaucluse-provence-attractivite-des-clients-cibles-apres-une-cyberattaque/",
+      "idioma": "fr"
+    }
+  ],
+  "fr-20260330-belambra": [
+    {
+      "titulo": "Cyberattaque.org",
+      "url": "https://www.cyberattaque.org/belambra-les-coordonnees-clients-exposees-apres-une-cyberattaque/",
+      "idioma": "fr"
+    }
+  ],
+  "fr-20260330-le-petit-vapoteur": [
+    {
+      "titulo": "Cyberattaque.org",
+      "url": "https://www.cyberattaque.org/le-petit-vapoteur-33-millions-de-clients-exposes/",
+      "idioma": "fr"
+    }
+  ],
+  "fr-20260325-cerballiance": [
+    {
+      "titulo": "Cyberattaque.org",
+      "url": "https://www.cyberattaque.org/cerballiance-des-donnees-medicales-exposees-apres-une-cyberattaque/",
+      "idioma": "fr"
+    }
+  ],
+  "fr-20260324-crous": [
+    {
+      "titulo": "Cyberattaque.org",
+      "url": "https://www.cyberattaque.org/crous-770-000-etudiants-touches-par-une-fuite-massive/",
+      "idioma": "fr"
+    }
+  ],
+  "fr-20260324-crunchyroll": [
+    {
+      "titulo": "ZATAZ",
+      "url": "https://www.zataz.com/crunchyroll-confirme-une-fuite-via-un-sous-traitant/",
+      "idioma": "fr"
+    },
+    {
+      "titulo": "Have I Been Pwned",
+      "url": "https://haveibeenpwned.com/Breach/Crunchyroll",
+      "idioma": "en"
+    }
+  ],
+  "fr-20260324-education-nationale": [
+    {
+      "titulo": "Cyberattaque.org",
+      "url": "https://www.cyberattaque.org/education-nationale-243-000-agents-victimes-dun-piratage-massif/",
+      "idioma": "fr"
+    }
+  ],
+  "fr-20260324-europa-commission-europeenne": [
+    {
+      "titulo": "Cyberattaque.org",
+      "url": "https://www.cyberattaque.org/union-europeenne-cyberattaque-sur-la-plateforme-europa/",
+      "idioma": "fr"
+    }
+  ],
+  "fr-20260321-enseignement-catholique": [
+    {
+      "titulo": "Cyberattaque.org",
+      "url": "https://www.cyberattaque.org/enseignement-catholique-une-cyberattaque-expose-15-million-de-donnees/",
+      "idioma": "fr"
+    }
+  ],
+  "fr-20260221-paypal": [
+    {
+      "titulo": "ZATAZ",
+      "url": "https://www.zataz.com/paypal-admet-une-exposition-de-donnees-via-un-de-ses-services/",
+      "idioma": "fr"
+    }
+  ],
+  "fr-20260221-reglo-mobile": [
+    {
+      "titulo": "ZATAZ",
+      "url": "https://www.zataz.com/fuite-de-donnees-chez-reglo-mobile/",
+      "idioma": "fr"
+    }
+  ],
+  "fr-20260213-voyage-prive": [
+    {
+      "titulo": "ZATAZ",
+      "url": "https://www.zataz.com/voyage-prive-confirme-un-acces-non-autorise-via-un-partenaire/",
+      "idioma": "fr"
+    },
+    {
+      "titulo": "ZATAZ",
+      "url": "https://www.zataz.com/cyberattaque-faux-whatsapp-apres-une-reservation-voyage-prive/",
+      "idioma": "fr"
+    }
+  ],
+  "fr-20260205-choisir-le-service-public": [
+    {
+      "titulo": "ZATAZ",
+      "url": "https://www.zataz.com/choisir-le-service-public-frappe-par-une-fuite-massive/",
+      "idioma": "fr"
+    }
+  ],
+  "fr-20260205-substack": [
+    {
+      "titulo": "Have I Been Pwned",
+      "url": "https://haveibeenpwned.com/Breach/Substack",
+      "idioma": "en"
+    }
+  ],
+  "fr-20260112-instagram": [
+    {
+      "titulo": "INCIBE-CERT",
+      "url": "https://www.incibe.es/incibe-cert/publicaciones/bitacora-de-seguridad/gestion-y-contencion-de-un-incidente-de-seguridad-en-instagram",
+      "idioma": "es"
+    },
+    {
+      "titulo": "ZATAZ",
+      "url": "https://www.zataz.com/fuite-massive-de-donnees-instagram-exposees-dans-le-darkweb/",
+      "idioma": "fr"
+    },
+    {
+      "titulo": "Have I Been Pwned",
+      "url": "https://haveibeenpwned.com/Breach/Instagram",
+      "idioma": "en"
+    }
+  ],
+  "fr-20251224-adecco": [
+    {
+      "titulo": "ZATAZ",
+      "url": "https://www.zataz.com/nouvelle-fuite-de-donnees-chez-adecco/",
+      "idioma": "fr"
+    }
+  ],
+  "fr-20251217-sfr": [
+    {
+      "titulo": "ZATAZ",
+      "url": "https://www.zataz.com/piratage-chez-sfr-encore-un-acces-non-autorise/",
+      "idioma": "fr"
+    }
+  ],
+  "fr-20251216-pornhub": [
+    {
+      "titulo": "INCIBE-CERT",
+      "url": "https://www.incibe.es/incibe-cert/publicaciones/bitacora-de-seguridad/medidas-de-seguridad-reforzadas-en-pornhub-tras-intentos-de-extorsion-de",
+      "idioma": "es"
+    }
+  ],
+  "fr-20251216-soundcloud": [
+    {
+      "titulo": "Have I Been Pwned",
+      "url": "https://haveibeenpwned.com/Breach/SoundCloud",
+      "idioma": "en"
+    }
+  ],
+  "fr-20251205-schmidt": [
+    {
+      "titulo": "ZATAZ",
+      "url": "https://www.zataz.com/fuite-de-donnees-chez-le-groupe-schmidt/",
+      "idioma": "fr"
+    }
+  ],
+  "fr-20251117-eurofiber": [
+    {
+      "titulo": "Have I Been Pwned",
+      "url": "https://haveibeenpwned.com/Breach/Eurofiber",
+      "idioma": "en"
+    }
+  ],
+  "fr-20251029-france-travail": [
+    {
+      "titulo": "ZATAZ",
+      "url": "https://www.zataz.com/france-travail-revendication-dexfiltration-par-credential-stuffing/",
+      "idioma": "fr"
+    }
+  ],
+  "fr-20251027-poltronesofa": [
+    {
+      "titulo": "ZATAZ",
+      "url": "https://www.zataz.com/poltronesofa-ransomware-et-donnees-clients-oubliees-et-voila/",
+      "idioma": "fr"
+    }
+  ],
+  "fr-20251015-mango": [
+    {
+      "titulo": "ZATAZ",
+      "url": "https://www.zataz.com/fuite-de-donnees-chez-mango-un-prestataire-marketing-vise/",
+      "idioma": "fr"
+    }
+  ],
+  "fr-20250918-clarins": [
+    {
+      "titulo": "INCIBE-CERT",
+      "url": "https://www.incibe.es/incibe-cert/publicaciones/bitacora-de-seguridad/brecha-de-datos-clarins-afecta-mas-de-600000-clientes",
+      "idioma": "es"
+    }
+  ],
+  "fr-20250821-auchan": [
+    {
+      "titulo": "ZATAZ",
+      "url": "https://www.zataz.com/nouveau-piratage-auchan-cartes-fidelite-exposees/",
+      "idioma": "fr"
+    }
+  ],
+  "fr-20250806-air-france": [
+    {
+      "titulo": "ZATAZ",
+      "url": "https://www.zataz.com/air-france-violation-de-donnees-vigilance-et-coulisses-dune-cyberattaque/",
+      "idioma": "fr"
+    }
+  ],
+  "es-pandora-2025-08-05": [
+    {
+      "titulo": "ZATAZ",
+      "url": "https://www.zataz.com/pandora-cyberattaque-enjeux-cybersecurite-luxe/",
+      "idioma": "fr"
+    }
+  ],
+  "fr-20250805-pandora": [
+    {
+      "titulo": "ZATAZ",
+      "url": "https://www.zataz.com/pandora-cyberattaque-enjeux-cybersecurite-luxe/",
+      "idioma": "fr"
+    }
+  ],
+  "fr-20250725-orange": [
+    {
+      "titulo": "ZATAZ",
+      "url": "https://www.zataz.com/orange-neutralise-une-cyberattaque-visant-ses-systemes-it/",
+      "idioma": "fr"
+    }
+  ],
+  "fr-20250603-cartier": [
+    {
+      "titulo": "ZATAZ",
+      "url": "https://www.zataz.com/cartier-victime-dune-cyberattaque-les-donnees-clients-ciblees/",
+      "idioma": "fr"
+    }
+  ],
+  "es-adidas-2025-05-28": [
+    {
+      "titulo": "ZATAZ",
+      "url": "https://www.zataz.com/fuite-de-donnees-chez-adidas-le-geant-allemand-de-nouveau-pris-dans-la-tourmente-numerique/",
+      "idioma": "fr"
+    }
+  ],
+  "fr-20250424-carrefour-mobile": [
+    {
+      "titulo": "ZATAZ",
+      "url": "https://www.zataz.com/fuite-massive-chez-carrefour-mobile-des-milliers-de-donnees-personnelles-en-danger/",
+      "idioma": "fr"
+    }
+  ],
+  "fr-20250418-indigo": [
+    {
+      "titulo": "ZATAZ",
+      "url": "https://www.zataz.com/faille-chez-indigo-des-donnees-personnelles-exposees-la-cybersecurite-en-alerte/",
+      "idioma": "fr"
+    }
+  ],
+  "fr-20250415-afflelou": [
+    {
+      "titulo": "ZATAZ",
+      "url": "https://www.zataz.com/faille-de-securite-chez-afflelou-les-donnees-personnelles-de-milliers-de-clients-compromises/",
+      "idioma": "fr"
+    }
+  ],
+  "fr-20250415-hertz": [
+    {
+      "titulo": "ZATAZ",
+      "url": "https://www.zataz.com/fuite-de-donnees-chez-hertz-des-milliers-de-clients-exposes/",
+      "idioma": "fr"
+    }
+  ],
+  "fr-20250320-intersport": [
+    {
+      "titulo": "ZATAZ",
+      "url": "https://www.zataz.com/fuite-de-donnees-chez-intersport-ce-que-les-clients-doivent-savoir/",
+      "idioma": "fr"
+    }
+  ],
+  "fr-20250304-la-poste": [
+    {
+      "titulo": "ZATAZ",
+      "url": "https://www.zataz.com/fuite-de-donnees-a-la-poste-lentreprise-alerte-les-clients-impactes/",
+      "idioma": "fr"
+    }
+  ],
+  "fr-20250228-edf-dpih": [
+    {
+      "titulo": "ZATAZ",
+      "url": "https://www.zataz.com/un-pirate-sattaque-a-edf-dpih/",
+      "idioma": "fr"
+    }
+  ],
+  "fr-20250213-mutuelle-des-motards": [
+    {
+      "titulo": "ZATAZ",
+      "url": "https://www.zataz.com/fuite-de-donnees-chez-mutuelle-des-motards-plus-d13-million-dutilisateurs-impactes/",
+      "idioma": "fr"
+    }
+  ],
+  "fr-20250211-king-jouet": [
+    {
+      "titulo": "ZATAZ",
+      "url": "https://www.zataz.com/un-piratage-dampleur-frappe-king-jouet-plus-de-4-millions-de-donnees-compromises/",
+      "idioma": "fr"
+    }
+  ],
+  "es-defensa-2025-01-24": [
+    {
+      "titulo": "INCIBE-CERT",
+      "url": "https://www.incibe.es/incibe-cert/publicaciones/bitacora-de-seguridad/detectados-datos-de-personales-supuestamente-de-la-guardia-civil-y-del",
+      "idioma": "es"
+    }
+  ],
+  "fr-20250120-federation-francaise-de-tir-a-l-arc": [
+    {
+      "titulo": "ZATAZ",
+      "url": "https://www.zataz.com/fuite-de-donnees-a-la-federation-francaise-de-tir-a-larc/",
+      "idioma": "fr"
+    }
+  ],
+  "fr-20241226-peugeot": [
+    {
+      "titulo": "ZATAZ",
+      "url": "https://www.zataz.com/les-pirates-du-groupe-cicada-3301-revendiquent-une-attaque-contre-les-concessions-peugeot/",
+      "idioma": "fr"
+    }
+  ],
+  "fr-20241203-guy-demarle": [
+    {
+      "titulo": "ZATAZ",
+      "url": "https://www.zataz.com/cyberattaque-chez-guy-demarle-des-donnees-personnelles-compromises/",
+      "idioma": "fr"
+    }
+  ],
+  "fr-20241119-auchan": [
+    {
+      "titulo": "ZATAZ",
+      "url": "https://www.zataz.com/fuite-de-donnees-chez-auchan-les-cagnottes-de-fidelite-un-juteux-business-pirate/",
+      "idioma": "fr"
+    }
+  ],
+  "fr-20241118-le-point": [
+    {
+      "titulo": "ZATAZ",
+      "url": "https://www.zataz.com/piratage-du-journal-le-point-un-hacker-revendique-la-fuite-de-pres-dun-million-de-donnees-utilisateurs/",
+      "idioma": "fr"
+    }
+  ],
+  "fr-20240913-assurance-retraite": [
+    {
+      "titulo": "ZATAZ",
+      "url": "https://www.zataz.com/fuite-de-donnees-chez-lassurance-retraite-des-chinois-dans-le-boulier/",
+      "idioma": "fr"
+    }
+  ],
+  "es-lookiero-2024-08-30": [
+    {
+      "titulo": "Have I Been Pwned",
+      "url": "https://haveibeenpwned.com/Breach/Lookiero",
+      "idioma": "en"
+    }
+  ],
+  "es-sas-2024-07-12": [
+    {
+      "titulo": "INCIBE-CERT",
+      "url": "https://www.incibe.es/incibe-cert/publicaciones/bitacora-de-seguridad/ciberataque-contra-el-servicio-andaluz-de-salud",
+      "idioma": "es"
+    }
+  ],
+  "fr-20240415-le-slip-francais": [
+    {
+      "titulo": "Have I Been Pwned",
+      "url": "https://haveibeenpwned.com/Breach/LeSlipFrancais",
+      "idioma": "en"
+    }
+  ],
+  "fr-20240301-ldlc": [
+    {
+      "titulo": "ZATAZ",
+      "url": "https://www.zataz.com/fuite-de-donnees-chez-ldlc/",
+      "idioma": "fr"
     }
   ]
 }
