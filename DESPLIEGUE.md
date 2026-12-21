@@ -1,0 +1,78 @@
+# Despliegue en RunCloud (OpenLiteSpeed) con Cloudflare delante
+
+La web es estática: el servidor solo entrega archivos de `dist/`. Con 24 idiomas son unos 37.000 archivos
+(unos 1,5 GB), así que se aloja en un servidor propio, no en Cloudflare Pages/Workers, que en el plan
+gratuito admite 20.000 archivos.
+
+```
+GitHub (rama main) ──webhook──▶ RunCloud: despliegue atómico
+                                 1. clona la versión en releases/<n>
+                                 2. scripts/runcloud-desplegar.sh → pnpm install + pnpm build
+                                 3. si todo va bien, activa la versión (enlace simbólico)
+Cloudflare (proxy, CDN) ──▶ OpenLiteSpeed ──▶ <versión activa>/dist
+```
+
+Si la importación o la compilación fallan, RunCloud no activa la versión nueva y la web sigue como estaba.
+
+## 1. Servidor
+
+1. **Node 22.12 o posterior** para el usuario de sistema de la web, con [nvm](https://github.com/nvm-sh/nvm):
+   entra por SSH como ese usuario, instala nvm siguiendo su README y ejecuta
+   `nvm install 22 && nvm alias default 22`. pnpm no hace falta: el script lo activa con corepack.
+2. **Memoria:** la compilación genera decenas de miles de páginas. Mejor 2 GB de RAM libres como mínimo.
+3. **Disco:** cada versión ocupa unos 1,5 GB entre `node_modules` y `dist`. En RunCloud, deja que guarde
+   pocas versiones antiguas (2 o 3).
+
+## 2. Aplicación web en RunCloud
+
+1. Crea la aplicación web (cualquier versión de PHP; la web no lo usa).
+2. **Git:** conecta el repositorio de GitHub, rama `main`, método **Atomic Deployment**.
+3. **Public path:** `/dist`.
+4. **Deployment Script**, en el hueco anterior a *Activating the latest release*:
+
+   ```bash
+   bash {RELEASEPATH}/scripts/runcloud-desplegar.sh {RELEASEPATH}
+   ```
+
+5. **Composer:** desactívalo; no hay dependencias PHP.
+6. **Página 404:** en la configuración de OpenLiteSpeed de la web (*Customized Error Pages*), 404 → `/404.html`.
+7. **Registro de accesos:** desactívalo o anonimiza las IP. La web promete no guardar datos de nadie, y
+   ese registro guarda la IP de cada visita. El registro de errores puede quedarse.
+8. Copia la URL del webhook y añádela en GitHub (*Settings → Webhooks*).
+
+`pnpm build` hace todo el trabajo: importa brechas.es y Have I Been Pwned (`scripts/importar.mjs`), el ICO
+(`scripts/importar-ico.mjs`), comprueba los datos (`scripts/comprobar-publicacion.mjs`) y compila.
+La comprobación frena el despliegue si entran datos de Bonjour la fuite, que aún no ha dado permiso, o si
+la importación ha traído muy pocas brechas.
+
+## 3. Cloudflare
+
+1. **DNS:** registro del dominio apuntando al servidor, con el proxy activado (nube naranja).
+2. **SSL/TLS:** modo *Full (strict)*, con el certificado de RunCloud en el servidor.
+3. **Cabeceras de seguridad.** OpenLiteSpeed no lee `Header set` de `.htaccess`, y `public/_headers` solo
+   sirve en Cloudflare Pages. Se ponen en *Rules → Transform Rules → Modify Response Header*, una regla
+   para todo el dominio que fije:
+
+   | Cabecera | Valor |
+   | --- | --- |
+   | `Content-Security-Policy` | `default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'none'; frame-ancestors 'none'; form-action 'none'` |
+   | `Referrer-Policy` | `no-referrer` |
+   | `Permissions-Policy` | `camera=(), microphone=(), geolocation=(), payment=()` |
+   | `X-Content-Type-Options` | `nosniff` |
+   | `X-Frame-Options` | `DENY` |
+
+   HSTS se activa en *SSL/TLS → Edge Certificates*.
+   Si se cambia la CSP, hay que cambiarla también en `public/_headers`, que es la referencia.
+4. **Caché** (*Rules → Cache Rules*):
+   - `/_astro/*`: los nombres llevan un hash, así que caché de navegador y de Cloudflare de 1 año.
+   - El resto (HTML y `indice.json`): apto para caché con una vida corta en Cloudflare, por ejemplo 2 horas,
+     para que un despliegue se vea pronto. Tras desplegar, *Purge Everything* si hay prisa.
+5. **Analítica y cookies:** no actives Web Analytics ni nada que añada scripts o cookies. La CSP los
+   bloquearía igualmente.
+
+## Comprobar después de desplegar
+
+```bash
+curl -sI https://<dominio>/es/ | grep -iE "content-security|x-frame|referrer|cf-cache"
+curl -s -o /dev/null -w "%{http_code}\n" https://<dominio>/es/no-existe/   # 404
+```

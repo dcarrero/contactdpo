@@ -1,0 +1,29 @@
+#!/usr/bin/env bash
+# Compila la web dentro de la versión nueva que acaba de clonar el despliegue atómico de RunCloud.
+# En RunCloud > Atomic Deployment > Deployment Script, antes de «Activating the latest release»:
+#   bash {RELEASEPATH}/scripts/runcloud-desplegar.sh {RELEASEPATH}
+# Si algo falla, el script sale con error, RunCloud no activa la versión y la web sigue como estaba.
+set -euo pipefail
+
+cd "${1:?Falta la ruta de la versión (RELEASEPATH)}"
+
+# Node instalado con nvm para el usuario de la web (ver DESPLIEGUE.md).
+export NVM_DIR="${NVM_DIR:-$HOME/.nvm}"
+if [ -s "$NVM_DIR/nvm.sh" ]; then
+  # shellcheck disable=SC1091
+  . "$NVM_DIR/nvm.sh"
+  nvm use --silent default >/dev/null || true
+fi
+command -v node >/dev/null || { echo "✗ No encuentro Node. Instálalo con nvm (ver DESPLIEGUE.md)."; exit 1; }
+echo "Node $(node -v)"
+
+# pnpm, en la versión que fija package.json, vía corepack (viene con Node).
+export COREPACK_ENABLE_DOWNLOAD_PROMPT=0
+command -v pnpm >/dev/null || corepack enable --install-directory "$HOME/.local/bin"
+export PATH="$HOME/.local/bin:$PATH"
+
+pnpm install --frozen-lockfile
+pnpm build
+
+test -f dist/index.html || { echo "✗ La compilación no ha generado dist/index.html"; exit 1; }
+echo "✓ $(find dist -type f | wc -l | tr -d ' ') archivos en dist/"

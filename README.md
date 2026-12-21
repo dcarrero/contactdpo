@@ -66,7 +66,7 @@ pnpm dev
 pnpm build      # importa y compila en dist/
 ```
 
-Se publica como archivos estáticos en Cloudflare (`wrangler.jsonc`). `public/_headers` fija una CSP sin scripts de terceros y `form-action 'none'`.
+Se publica como archivos estáticos en un servidor propio (RunCloud con OpenLiteSpeed y despliegue atómico), con Cloudflare delante como CDN: los pasos están en [DESPLIEGUE.md](DESPLIEGUE.md). `public/_headers` es la referencia de las cabeceras de seguridad (una CSP sin scripts de terceros y `form-action 'none'`), que en producción pone Cloudflare.
 
 ## Licencia
 
