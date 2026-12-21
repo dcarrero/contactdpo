@@ -111,7 +111,7 @@ const paginas: Paginas = {
         id: 'traducir',
         h2: 'Přeložte nebo zkontrolujte jazyk',
         parrafos: [
-          'Kromě španělštiny byl web přeložen pomocí AI. Především dopisy potřebují kontrolu rodilými mluvčími se znalostí ochrany osobních údajů: lidé je posílají firmám a úřadům. Každý jazyk má v kódu svou složku a průvodce TRADUCIR.md vysvětluje, jak ho zkontrolovat nebo přidat nový.',
+          'Kromě španělštiny byl web přeložen pomocí AI. Především dopisy potřebují kontrolu rodilými mluvčími se znalostí ochrany osobních údajů: lidé je posílají firmám a úřadům. Každý jazyk má v kódu svou složku a průvodce TRANSLATING.md vysvětluje, jak ho zkontrolovat nebo přidat nový.',
         ],
       },
       {

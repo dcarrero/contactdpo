@@ -109,7 +109,7 @@ const paginas: Paginas = {
         id: 'traducir',
         h2: 'Translate or review a language',
         parrafos: [
-          'Except for Spanish, the site was translated with AI. Above all, the letters need review by native speakers with data protection knowledge: people send them to organisations and authorities. Each language is a folder in the code, and the TRADUCIR.md guide explains how to review it or add one.',
+          'Except for Spanish, the site was translated with AI. Above all, the letters need review by native speakers with data protection knowledge: people send them to organisations and authorities. Each language is a folder in the code, and the TRANSLATING.md guide explains how to review it or add one.',
         ],
       },
       {

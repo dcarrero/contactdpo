@@ -111,7 +111,7 @@ const paginas: Paginas = {
         id: 'traducir',
         h2: 'Traduci o revisiona una lingua',
         parrafos: [
-          'Tranne lo spagnolo, il sito è stato tradotto con l’IA. Le lettere hanno bisogno soprattutto della revisione di madrelingua con conoscenze in materia di protezione dei dati: sono testi che le persone inviano ad aziende e autorità. Ogni lingua si trova in una cartella del codice, e la guida TRADUCIR.md spiega come revisionarla o aggiungerne una.',
+          'Tranne lo spagnolo, il sito è stato tradotto con l’IA. Le lettere hanno bisogno soprattutto della revisione di madrelingua con conoscenze in materia di protezione dei dati: sono testi che le persone inviano ad aziende e autorità. Ogni lingua si trova in una cartella del codice, e la guida TRANSLATING.md spiega come revisionarla o aggiungerne una.',
         ],
       },
       {

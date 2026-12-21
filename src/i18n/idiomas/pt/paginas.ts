@@ -111,7 +111,7 @@ const paginas: Paginas = {
         id: 'traducir',
         h2: 'Traduza ou reveja um idioma',
         parrafos: [
-          'Exceto o castelhano, o site foi traduzido com IA. As cartas precisam sobretudo da revisão de falantes nativos com conhecimentos de proteção de dados: são textos que as pessoas enviam a empresas e autoridades. Cada idioma está numa pasta do código, e o guia TRADUCIR.md explica como revê-lo ou acrescentar um novo.',
+          'Exceto o castelhano, o site foi traduzido com IA. As cartas precisam sobretudo da revisão de falantes nativos com conhecimentos de proteção de dados: são textos que as pessoas enviam a empresas e autoridades. Cada idioma está numa pasta do código, e o guia TRANSLATING.md explica como revê-lo ou acrescentar um novo.',
         ],
       },
       {

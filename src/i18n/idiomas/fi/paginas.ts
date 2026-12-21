@@ -109,7 +109,7 @@ const paginas: Paginas = {
         id: 'traducir',
         h2: 'Käännä tai tarkista kieli',
         parrafos: [
-          'Espanjaa lukuun ottamatta sivusto on käännetty tekoälyllä. Ennen kaikkea kirjeet kaipaavat tarkistusta äidinkielisiltä puhujilta, joilla on tietosuojaosaamista: ihmiset lähettävät niitä organisaatioille ja viranomaisille. Jokainen kieli on oma kansionsa koodissa, ja TRADUCIR.md-ohje kertoo, miten kielen voi tarkistaa tai lisätä.',
+          'Espanjaa lukuun ottamatta sivusto on käännetty tekoälyllä. Ennen kaikkea kirjeet kaipaavat tarkistusta äidinkielisiltä puhujilta, joilla on tietosuojaosaamista: ihmiset lähettävät niitä organisaatioille ja viranomaisille. Jokainen kieli on oma kansionsa koodissa, ja TRANSLATING.md-ohje kertoo, miten kielen voi tarkistaa tai lisätä.',
         ],
       },
       {

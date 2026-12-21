@@ -1,37 +1,37 @@
-name: Revisar una traducción / Review a translation
-description: Correcciones a un idioma de la web o de las cartas / Corrections to a language of the site or the letters
+name: Review a translation / Revisar una traducción
+description: Corrections to a language of the site or the letters / Correcciones a un idioma de la web o de las cartas
 labels: [traducción]
 body:
   - type: input
     id: idioma
     attributes:
-      label: Idioma / Language
+      label: Language / Idioma
       placeholder: pt, it, pl…
     validations:
       required: true
   - type: dropdown
     id: que
     attributes:
-      label: ¿Qué revisas? / What are you reviewing?
+      label: What are you reviewing? / ¿Qué revisas?
       multiple: true
       options:
-        - Cartas (plantillas.ts) / Letters
-        - Interfaz (interfaz.ts) / Interface
-        - Páginas (paginas.ts) / Pages
-        - Todo el idioma / The whole language
+        - Letters (plantillas.ts) / Cartas
+        - Interface (interfaz.ts) / Interfaz
+        - Pages (paginas.ts) / Páginas
+        - The whole language / Todo el idioma
     validations:
       required: true
   - type: textarea
     id: cambios
     attributes:
-      label: Correcciones / Corrections
-      description: Texto actual → texto propuesto, o una descripción de lo que está mal. / Current text → proposed text, or a description of what is wrong.
+      label: Corrections / Correcciones
+      description: Current text → proposed text, or a description of what is wrong. / Texto actual → texto propuesto, o una descripción de lo que está mal.
     validations:
       required: true
   - type: checkboxes
     id: perfil
     attributes:
-      label: Sobre ti / About you
+      label: About you / Sobre ti
       options:
-        - label: Es mi lengua materna / It is my native language
-        - label: Tengo formación o experiencia en protección de datos / I have data protection training or experience
+        - label: It is my native language / Es mi lengua materna
+        - label: I have data protection training or experience / Tengo formación o experiencia en protección de datos

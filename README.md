@@ -1,84 +1,91 @@
 # ContactDPO — [contactdpo.com](https://contactdpo.com)
 
-Web gratuita para pedir explicaciones al Delegado de Protección de Datos (DPD) de una entidad que ha sufrido una brecha. Eliges la entidad, rellenas tus datos y la web prepara el correo con la ley citada. Lo envías tú desde tu correo.
+**English** · [Español](README-es.md)
 
-## Principios
+A free website for asking the Data Protection Officer (DPO) of an organisation that has suffered a data breach for an explanation. You pick the organisation, fill in your details and the site prepares the email, with the law cited. You send it yourself, from your own email.
 
-- **No guarda nada.** Sitio estático: sin servidor que reciba datos, sin cookies, sin analítica, sin almacenamiento en el navegador. El texto solo sale del equipo cuando la persona lo envía desde su correo.
-- **Fuentes abiertas y citadas.** Cada ficha enlaza a la fuente de la brecha.
-- **Toda Europa.** El RGPD es común; cambian el idioma y la autoridad de control de cada país.
+## Principles
 
-## Idiomas
+- **It stores nothing.** Static site: no server receiving data, no cookies, no analytics, no browser storage. The text only leaves the device when the person sends it from their email.
+- **Open, cited sources.** Every breach page links to its source.
+- **All of Europe.** The GDPR is common; the language and the supervisory authority change with each country.
 
-Las 24 lenguas oficiales de la UE, cada una con sus rutas (el inglés en la raíz; el resto en `/es/`, `/pt/`…). Cada idioma es una carpeta en `src/i18n/idiomas/<código>/` que se registra sola; en el navegador solo se descarga el idioma que se usa. Los textos de las brechas se muestran en el idioma de la fuente, sin traducir, indicando cuál es. La portada `/` deja elegir idioma.
+## Languages
 
-Salvo el castellano, los idiomas están traducidos con IA y muestran un aviso hasta que los revise una persona nativa. Cómo traducir, revisar o añadir un idioma: [TRADUCIR.md](TRADUCIR.md). `pnpm idiomas` comprueba que cada idioma está completo y que sus reglas legales encajan con sus plantillas.
+The 24 official languages of the EU, each with its own paths (English at the root; the rest under `/es/`, `/pt/`…, all listed at `/languages/`). Each language is a folder in `src/i18n/idiomas/<code>/` that registers itself; the browser only downloads the language in use. Breach texts are shown in the language of their source, untranslated, and the page says which one it is.
 
-## Plantillas
+Except for Spanish, the languages were translated with AI and show a notice until a native speaker reviews them. How to translate, review or add a language: [TRANSLATING.md](TRANSLATING.md). `pnpm idiomas` checks that every language is complete and that its legal rules match its letter templates.
 
-En `src/i18n/idiomas/<idioma>/plantillas.ts`:
+The code, its comments and the command names are in Spanish.
 
-- Reclamación por una brecha (arts. 15, 33, 34 y 82 RGPD)
-- Derecho de acceso (art. 15)
-- Derecho de supresión (art. 17)
-- Recordatorio si no responden en un mes (art. 12.3)
-- Reclamación ante la autoridad de control (art. 77), para pegar en su sede electrónica
+## Letters
 
-Son orientativas y no sustituyen el asesoramiento legal. Una traducción debe revisarla una persona nativa con conocimientos de protección de datos antes de publicarse.
+In `src/i18n/idiomas/<code>/plantillas.ts`:
 
-Qué ley cita cada escrito (`src/lib/marcos.ts`), separando dos preguntas que no deben mezclarse:
+- Request about a breach (Arts. 15, 33, 34 and 82 GDPR)
+- Right of access (Art. 15)
+- Right to erasure (Art. 17)
+- Reminder if they do not reply within a month (Art. 12(3))
+- Complaint to the supervisory authority (Art. 77), to paste into its online form
 
-- **¿Dónde está la entidad?** decide la ley de la carta al DPD. Por defecto solo el RGPD; la LOPDGDD solo si la entidad está en España; el UK GDPR y la Data Protection Act 2018 si está en el Reino Unido (y, si la persona vive en el EEE, una frase sobre el art. 3.2 RGPD y su representante); si está fuera de Europa, una frase sobre el art. 3.2 y el art. 27.
-- **¿Dónde vives?** decide la autoridad ante la que reclamar (art. 77: la de la residencia habitual) y la ley que cita esa reclamación. Las autoridades comprobadas están en `src/data/autoridades.json`; si falta la de un país, se enlaza la lista del CEPD. Si la entidad es británica y la persona vive fuera del Reino Unido, se ofrece también el ICO.
+They are for guidance and do not replace legal advice. A translation should be reviewed by a native speaker with data protection knowledge before it is published.
 
-Los artículos citados conservan su número en el UK GDPR. Pendiente de revisión jurídica.
+Which law each letter cites (`src/lib/marcos.ts`) depends on two questions that must be kept apart:
 
+- **Where is the organisation?** decides the law cited in the letter to the DPO. By default, only the GDPR; the Spanish LOPDGDD only if the organisation is in Spain; the UK GDPR and the Data Protection Act 2018 if it is in the United Kingdom (and, if the person lives in the EEA, a sentence on Art. 3(2) GDPR and its representative); if it is outside Europe, a sentence on Art. 3(2) and Art. 27.
+- **Where do you live?** decides the authority to complain to (Art. 77: that of the habitual residence) and the law cited in that complaint. The authorities we have checked are in `src/data/autoridades.json`; if a country is missing, the EDPB list is linked. If the organisation is British and the person lives outside the United Kingdom, the ICO is offered as well.
 
-## Fuentes de brechas
+The articles cited keep their numbers in the UK GDPR. Legal review pending.
 
-`pnpm importar` descarga las fuentes y genera `src/data/brechas.json` (no se versiona):
+## Breach sources
 
-- [brechas.es](https://brechas.es/): registro de brechas en España. El índice sale de `/datos/registro.json` y la ficha completa (qué pasó, datos, respuesta, consejo y fuentes), de su MCP público (`search_breaches`), con pausas para respetar su límite de 30 consultas por minuto. Se guarda en `src/data/brechas-es-detalle.json`; `pnpm importar --rapido` reutiliza esa copia. Sus datos no tienen licencia publicada: **pedir permiso antes de publicar la web**.
-- [Have I Been Pwned](https://haveibeenpwned.com/): lista pública de brechas, licencia CC BY 4.0 con atribución. Se omiten las brechas sensibles, de spam, inventadas o retiradas.
-- [Bonjour la fuite](https://bonjourlafuite.eu.org/) (Francia): brechas que afectan a personas en Francia, en `leaks/*.yml` de su [repositorio](https://framagit.org/aeris/bonjour-la-fuite). **Sus datos no tienen licencia**: se ha pedido permiso a su autor. Solo se importan a mano, para verlas en local: `BD=local node scripts/importar.mjs --rapido --con-bonjourlafuite`. `pnpm build` no las incluye. No se usan las fichas `untrusted` ni sus imágenes.
-- [ICO](https://ico.org.uk/action-weve-taken/complaints-and-concerns-data-sets/self-reported-personal-data-breach-cases/) (Reino Unido): casos de brechas notificados a la autoridad británica, CSV trimestral con licencia Open Government Licence v3.0. Se leen de cy.ico.org.uk (ico.org.uk rechaza a los clientes automáticos). Solo los incidentes de ciberseguridad, agrupados por entidad, en `src/data/ico.json` (`scripts/importar-ico.mjs`). No tienen ficha propia: se sirven en trozos en `/datos/ico/<letra>.json` y se muestran en la página de escribir.
+`pnpm importar` downloads the sources and generates `src/data/brechas.json` (not versioned):
 
-## Base de datos privada
+- [brechas.es](https://brechas.es/): register of breaches in Spain. The index comes from `/datos/registro.json` and the full entry (what happened, data, response, advice and sources) from its public MCP (`search_breaches`), with pauses to respect its limit of 30 queries per minute. It is saved in `src/data/brechas-es-detalle.json`; `pnpm importar --rapido` reuses that copy. Its data have no published licence: **ask for permission before publishing the site**.
+- [Have I Been Pwned](https://haveibeenpwned.com/): public list of breaches, CC BY 4.0 licence with attribution. Sensitive, spam, fabricated and retired breaches are left out.
+- [Bonjour la fuite](https://bonjourlafuite.eu.org/) (France): breaches affecting people in France, in `leaks/*.yml` of its [repository](https://framagit.org/aeris/bonjour-la-fuite). **Its data have no licence**: its author has been asked for permission. They are only imported by hand, to view them locally: `BD=local node scripts/importar.mjs --rapido --con-bonjourlafuite`. `pnpm build` does not include them. Entries marked `untrusted` and its images are not used.
+- [ICO](https://ico.org.uk/action-weve-taken/complaints-and-concerns-data-sets/self-reported-personal-data-breach-cases/) (United Kingdom): breach cases reported to the British authority, quarterly CSV under the Open Government Licence v3.0. They are read from cy.ico.org.uk (ico.org.uk rejects automated clients). Only cyber security incidents, grouped by organisation, in `src/data/ico.json` (`scripts/importar-ico.mjs`). They have no page of their own: they are served in chunks at `/datos/ico/<letter>.json` and shown on the writing page.
 
-Las brechas importadas, nuestras correcciones, el directorio de correos de DPD, las autoridades y los tipos de mensaje están en una base privada: la central, en Cloudflare D1, a la que se llega por un Worker (`bd/worker/`), y una local en SQLite, en `.datos/` (sin versionar). Con `BD=local` delante, las órdenes usan la local. Las tablas están en `bd/migraciones/`. **Nunca se guarda nada de quien visita la web.**
+## Private database
 
-La web sigue siendo estática: `pnpm importar` actualiza la base y genera los JSON de `src/data/` con los que compila Astro.
+The imported breaches, our corrections, the directory of DPO emails, the authorities and the message types are in a private database: the central one, on Cloudflare D1, reached through a Worker (`bd/worker/`), and a local one in SQLite, in `.datos/` (not versioned). With `BD=local` in front, commands use the local one. The tables are in `bd/migraciones/`. **Nothing about visitors is ever stored.**
+
+The site is still static: `pnpm importar` updates the database and generates the JSON files in `src/data/` that Astro builds from.
 
 ```bash
-pnpm bd estado                 # filas de cada tabla
-pnpm bd sql "SELECT …"         # consultar o editar
-pnpm bd exportar               # pasar los cambios a src/data
-pnpm bd volcar [archivo]       # copia completa en JSON
-pnpm bd cargar <archivo>       # cargarla en otra base
+pnpm bd estado                 # rows in each table
+pnpm bd sql "SELECT …"         # query or edit
+pnpm bd exportar               # write the changes to src/data
+pnpm bd volcar [file]          # full copy as JSON
+pnpm bd cargar <file>          # load it into another database
 ```
 
-- **`dpd`**: cada correo cita la página de la propia entidad donde se ha comprobado (`fuente`) y la fecha (`revisado`). Solo se publican los de estado `comprobado`; `notas` es interno. Se enlaza con las brechas por `brechas_es`, `hibp` o `dominio`.
-- **`correcciones`**: cambios nuestros sobre una ficha (`campo`, `valor` en JSON y `motivo`), que la importación no pisa. `oculta` con valor `true` la quita de la web.
-- **`autoridades`** y **`tipos_mensaje`**: se exportan a `autoridades.json` y `tipos.json`, que sí se versionan. Solo se añade una autoridad cuando se ha comprobado su web de reclamaciones.
+- **`dpd`**: each email cites the page of the organisation itself where it was checked (`fuente`) and the date (`revisado`). Only those with status `comprobado` are published; `notas` is internal. It is linked to breaches through `brechas_es`, `hibp` or `dominio`.
+- **`correcciones`**: our changes to an entry (`campo`, `valor` as JSON and `motivo`), which imports do not overwrite. `oculta` set to `true` removes it from the site.
+- **`autoridades`** and **`tipos_mensaje`**: exported to `autoridades.json` and `tipos.json`, which are versioned. An authority is only added once its complaints page has been checked.
 
-**Las credenciales de la base nunca van en el repositorio**: solo en `~/.contactdpo/env`. Un control previo a cada commit (`.githooks/pre-commit`, que activa `pnpm install`) rechaza secretos, archivos `.env` y copias de la base.
+**Database credentials never go in the repository**: only in `~/.contactdpo/env`. A check before every commit (`.githooks/pre-commit`, enabled by `pnpm install`) rejects secrets, `.env` files and copies of the database.
 
-**Sin acceso a la base** también se puede compilar: `pnpm importar` usa las fuentes públicas y deja vacío el directorio de DPD. Las cartas y traducciones están en `src/i18n`, no en la base.
+**You can also build without access to the database**: `pnpm importar` uses the public sources and leaves the DPO directory empty. Letters and translations are in `src/i18n`, not in the database.
 
-## Desarrollo
+## Development
 
-Con Node 22.13 o posterior y pnpm:
+With Node 22.13 or later and pnpm:
 
 ```bash
 pnpm install
-pnpm importar   # descarga las brechas
+pnpm importar      # download the breaches
 pnpm dev
-pnpm build:local   # compila en dist/
-pnpm build         # importa, comprueba y compila para publicar (necesita la base)
+pnpm build:local   # build into dist/
+pnpm build         # import, check and build for publication (needs the database)
 ```
 
-Se publica como archivos estáticos en un servidor propio (RunCloud con OpenLiteSpeed y despliegue atómico), con Cloudflare delante como CDN: los pasos están en [DESPLIEGUE.md](DESPLIEGUE.md). `public/_headers` es la referencia de las cabeceras de seguridad (una CSP sin scripts de terceros y `form-action 'none'`), que en producción pone Cloudflare.
+It is published as static files on our own server (RunCloud with OpenLiteSpeed and atomic deployment), with Cloudflare in front as CDN: see [DEPLOYMENT.md](DEPLOYMENT.md). `public/_headers` is the reference for the security headers (a CSP with no third-party scripts and `form-action 'none'`), which Cloudflare sets in production.
 
-## Licencia
+## Contributing and security
 
-Código bajo [licencia MIT](LICENSE). Los datos de cada fuente conservan su licencia.
+The repository is private for now. We give access to qualified people who want to help with translations, legal texts or code, once we have checked that the contact is genuine: write to hello@contactdpo.com. To report a vulnerability, see [SECURITY.md](SECURITY.md).
+
+## Licence
+
+Code under the [MIT licence](LICENSE). The data from each source keep their own licence.

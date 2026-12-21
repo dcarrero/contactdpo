@@ -111,7 +111,7 @@ const paginas: Paginas = {
         id: 'traducir',
         h2: 'Prevedite ali preglejte jezik',
         parrafos: [
-          'Razen španščine je spletno mesto prevedeno z umetno inteligenco. Dopisi predvsem potrebujejo pregled rojenih govorcev z znanjem varstva podatkov: to so besedila, ki jih ljudje pošiljajo podjetjem in organom. Vsak jezik je v svoji mapi v kodi, vodnik TRADUCIR.md pa pojasnjuje, kako ga pregledati ali dodati novega.',
+          'Razen španščine je spletno mesto prevedeno z umetno inteligenco. Dopisi predvsem potrebujejo pregled rojenih govorcev z znanjem varstva podatkov: to so besedila, ki jih ljudje pošiljajo podjetjem in organom. Vsak jezik je v svoji mapi v kodi, vodnik TRANSLATING.md pa pojasnjuje, kako ga pregledati ali dodati novega.',
         ],
       },
       {

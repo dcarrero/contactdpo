@@ -111,7 +111,7 @@ const paginas: Paginas = {
         id: 'traducir',
         h2: 'Vertaal of controleer een taal',
         parrafos: [
-          'Behalve het Spaans is de website met AI vertaald. Vooral de brieven moeten worden nagekeken door moedertaalsprekers met kennis van gegevensbescherming: mensen sturen ze naar organisaties en autoriteiten. Elke taal staat in een eigen map in de code, en de handleiding TRADUCIR.md legt uit hoe je een taal controleert of toevoegt.',
+          'Behalve het Spaans is de website met AI vertaald. Vooral de brieven moeten worden nagekeken door moedertaalsprekers met kennis van gegevensbescherming: mensen sturen ze naar organisaties en autoriteiten. Elke taal staat in een eigen map in de code, en de handleiding TRANSLATING.md legt uit hoe je een taal controleert of toevoegt.',
         ],
       },
       {

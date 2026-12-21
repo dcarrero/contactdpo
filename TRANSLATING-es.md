@@ -1,9 +1,6 @@
 # Traducir y revisar idiomas
 
-> **English:** every language lives in its own folder, `src/i18n/idiomas/<code>/`. To review a language, open
-> its files, fix what reads wrong and send a pull request (or open an issue with the corrections). To add a
-> new one, copy `src/i18n/idiomas/en/`, translate it and run `pnpm idiomas <code>`. Details below, in Spanish;
-> feel free to write to us in English.
+[English](TRANSLATING.md) · **Español**
 
 La web está en las 24 lenguas oficiales de la UE. Salvo el castellano, todas se tradujeron con IA y esperan la
 revisión de personas nativas. Mientras un idioma no esté revisado, sus páginas muestran un aviso que lo dice.
@@ -57,7 +54,8 @@ correcciones.
   entidad está en España).
 - **Registro formal** y claro, como el de una carta a un departamento jurídico.
 - **Huecos sin rellenar** entre corchetes y en tu idioma: `[nombre y apellidos]`, `[full name]`…
-- **Fechas y números** con el formato de tu idioma: lo hace `locale` en `plantillas.ts`.
+- **Fechas y números** con el formato de tu idioma: lo hace `locale` en `plantillas.ts`. Si en tu idioma la fecha cambia
+  de forma dentro de la frase, ajusta `fecha` en ese mismo archivo.
 
 ## Si cambias una plantilla, revisa `legal.ts`
 

@@ -111,7 +111,7 @@ const paginas: Paginas = {
         id: 'traducir',
         h2: 'Fordítson vagy nézzen át egy nyelvet',
         parrafos: [
-          'A spanyol kivételével a weboldalt mesterséges intelligenciával fordítottuk. A leveleket mindenekelőtt adatvédelemben jártas anyanyelvi beszélőknek kellene átnézniük: ezeket a szövegeket az emberek cégeknek és hatóságoknak küldik el. Minden nyelv a kód egy-egy mappájában található, a TRADUCIR.md útmutató pedig elmagyarázza, hogyan lehet átnézni vagy újat hozzáadni.',
+          'A spanyol kivételével a weboldalt mesterséges intelligenciával fordítottuk. A leveleket mindenekelőtt adatvédelemben jártas anyanyelvi beszélőknek kellene átnézniük: ezeket a szövegeket az emberek cégeknek és hatóságoknak küldik el. Minden nyelv a kód egy-egy mappájában található, a TRANSLATING.md útmutató pedig elmagyarázza, hogyan lehet átnézni vagy újat hozzáadni.',
         ],
       },
       {

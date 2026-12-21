@@ -109,7 +109,7 @@ const paginas: Paginas = {
         id: 'traducir',
         h2: 'Tõlgi või vaata keel üle',
         parrafos: [
-          'Peale hispaania keele on sait tõlgitud tehisintellekti abil. Eelkõige vajavad kirjad ülevaatamist emakeelekõnelejatelt, kellel on andmekaitsealased teadmised: inimesed saadavad neid organisatsioonidele ja asutustele. Iga keel on koodis eraldi kaustas ning juhend TRADUCIR.md selgitab, kuidas keelt üle vaadata või uus lisada.',
+          'Peale hispaania keele on sait tõlgitud tehisintellekti abil. Eelkõige vajavad kirjad ülevaatamist emakeelekõnelejatelt, kellel on andmekaitsealased teadmised: inimesed saadavad neid organisatsioonidele ja asutustele. Iga keel on koodis eraldi kaustas ning juhend TRANSLATING.md selgitab, kuidas keelt üle vaadata või uus lisada.',
         ],
       },
       {

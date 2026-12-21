@@ -7,14 +7,14 @@ set -euo pipefail
 
 cd "${1:?Falta la ruta de la versión (RELEASEPATH)}"
 
-# Node instalado con nvm para el usuario de la web (ver DESPLIEGUE.md).
+# Node instalado con nvm para el usuario de la web (ver DEPLOYMENT.md).
 export NVM_DIR="${NVM_DIR:-$HOME/.nvm}"
 if [ -s "$NVM_DIR/nvm.sh" ]; then
   # shellcheck disable=SC1091
   . "$NVM_DIR/nvm.sh"
   nvm use --silent default >/dev/null || true
 fi
-command -v node >/dev/null || { echo "✗ No encuentro Node. Instálalo con nvm (ver DESPLIEGUE.md)."; exit 1; }
+command -v node >/dev/null || { echo "✗ No encuentro Node. Instálalo con nvm (ver DEPLOYMENT.md)."; exit 1; }
 echo "Node $(node -v)"
 
 # pnpm, en la versión que fija package.json («packageManager»).

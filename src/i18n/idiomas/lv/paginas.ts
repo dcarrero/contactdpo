@@ -112,7 +112,7 @@ const paginas: Paginas = {
         id: 'traducir',
         h2: 'Tulko vai pārskati valodu',
         parrafos: [
-          'Izņemot spāņu valodu, vietne ir tulkota ar mākslīgo intelektu. Vispirms vēstulēm vajadzīga pārskatīšana, ko veic dzimtās valodas runātāji ar zināšanām datu aizsardzībā: cilvēki tās sūta organizācijām un iestādēm. Katra valoda ir atsevišķa mape kodā, un rokasgrāmata TRADUCIR.md paskaidro, kā to pārskatīt vai pievienot jaunu.',
+          'Izņemot spāņu valodu, vietne ir tulkota ar mākslīgo intelektu. Vispirms vēstulēm vajadzīga pārskatīšana, ko veic dzimtās valodas runātāji ar zināšanām datu aizsardzībā: cilvēki tās sūta organizācijām un iestādēm. Katra valoda ir atsevišķa mape kodā, un rokasgrāmata TRANSLATING.md paskaidro, kā to pārskatīt vai pievienot jaunu.',
         ],
       },
       {

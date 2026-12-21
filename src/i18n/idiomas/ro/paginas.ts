@@ -111,7 +111,7 @@ const paginas: Paginas = {
         id: 'traducir',
         h2: 'Tradu sau revizuiește o limbă',
         parrafos: [
-          'Cu excepția spaniolei, site-ul a fost tradus cu IA. Scrisorile au nevoie mai ales de revizuirea unor vorbitori nativi cu cunoștințe de protecția datelor: sunt texte pe care oamenii le trimit companiilor și autorităților. Fiecare limbă se află într-un dosar din cod, iar ghidul TRADUCIR.md explică cum o poți revizui sau cum poți adăuga una nouă.',
+          'Cu excepția spaniolei, site-ul a fost tradus cu IA. Scrisorile au nevoie mai ales de revizuirea unor vorbitori nativi cu cunoștințe de protecția datelor: sunt texte pe care oamenii le trimit companiilor și autorităților. Fiecare limbă se află într-un dosar din cod, iar ghidul TRANSLATING.md explică cum o poți revizui sau cum poți adăuga una nouă.',
         ],
       },
       {

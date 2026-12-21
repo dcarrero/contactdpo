@@ -103,7 +103,7 @@ const paginas: Paginas = {
         id: 'traducir',
         h2: 'Eine Sprache übersetzen oder prüfen',
         parrafos: [
-          'Außer Spanisch wurde die Website mit KI übersetzt. Vor allem die Schreiben müssen von Muttersprachlerinnen und Muttersprachlern mit Datenschutzkenntnissen geprüft werden: Sie werden an Organisationen und Behörden geschickt. Jede Sprache ist ein Ordner im Code; die Anleitung TRADUCIR.md erklärt, wie man sie prüft oder eine neue hinzufügt.',
+          'Außer Spanisch wurde die Website mit KI übersetzt. Vor allem die Schreiben müssen von Muttersprachlerinnen und Muttersprachlern mit Datenschutzkenntnissen geprüft werden: Sie werden an Organisationen und Behörden geschickt. Jede Sprache ist ein Ordner im Code; die Anleitung TRANSLATING.md erklärt, wie man sie prüft oder eine neue hinzufügt.',
         ],
       },
       {

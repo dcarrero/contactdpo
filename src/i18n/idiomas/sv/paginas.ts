@@ -111,7 +111,7 @@ const paginas: Paginas = {
         id: 'traducir',
         h2: 'Översätt eller granska ett språk',
         parrafos: [
-          'Förutom spanskan är webbplatsen översatt med AI. Framför allt breven behöver granskas av personer med språket som modersmål och kunskap om dataskydd: människor skickar dem till organisationer och myndigheter. Varje språk ligger i en egen mapp i koden, och guiden TRADUCIR.md förklarar hur man granskar ett språk eller lägger till ett nytt.',
+          'Förutom spanskan är webbplatsen översatt med AI. Framför allt breven behöver granskas av personer med språket som modersmål och kunskap om dataskydd: människor skickar dem till organisationer och myndigheter. Varje språk ligger i en egen mapp i koden, och guiden TRANSLATING.md förklarar hur man granskar ett språk eller lägger till ett nytt.',
         ],
       },
       {

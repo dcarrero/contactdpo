@@ -111,7 +111,7 @@ const paginas: Paginas = {
         id: 'traducir',
         h2: 'Išverskite arba peržiūrėkite kalbą',
         parrafos: [
-          'Išskyrus ispanų kalbą, svetainė išversta naudojant DI. Labiausiai laiškus turi peržiūrėti gimtakalbiai, išmanantys duomenų apsaugą: tai tekstai, kuriuos žmonės siunčia įmonėms ir institucijoms. Kiekviena kalba yra atskirame kodo aplanke, o vadovas TRADUCIR.md paaiškina, kaip ją peržiūrėti ar pridėti naują.',
+          'Išskyrus ispanų kalbą, svetainė išversta naudojant DI. Labiausiai laiškus turi peržiūrėti gimtakalbiai, išmanantys duomenų apsaugą: tai tekstai, kuriuos žmonės siunčia įmonėms ir institucijoms. Kiekviena kalba yra atskirame kodo aplanke, o vadovas TRANSLATING.md paaiškina, kaip ją peržiūrėti ar pridėti naują.',
         ],
       },
       {

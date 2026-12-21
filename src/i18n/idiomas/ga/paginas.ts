@@ -111,7 +111,7 @@ const paginas: Paginas = {
         id: 'traducir',
         h2: 'Aistrigh nó athbhreithnigh teanga',
         parrafos: [
-          'Seachas an Spáinnis, aistríodh an suíomh le hintleacht shaorga. Thar aon rud eile, ní mór do chainteoirí dúchais a bhfuil eolas acu ar chosaint sonraí na litreacha a athbhreithniú: is téacsanna iad a sheolann daoine chuig eagraíochtaí agus chuig údaráis. Tá gach teanga i bhfillteán dá cuid féin sa chód, agus míníonn an treoir TRADUCIR.md conas í a athbhreithniú nó teanga nua a chur leis.',
+          'Seachas an Spáinnis, aistríodh an suíomh le hintleacht shaorga. Thar aon rud eile, ní mór do chainteoirí dúchais a bhfuil eolas acu ar chosaint sonraí na litreacha a athbhreithniú: is téacsanna iad a sheolann daoine chuig eagraíochtaí agus chuig údaráis. Tá gach teanga i bhfillteán dá cuid féin sa chód, agus míníonn an treoir TRANSLATING.md conas í a athbhreithniú nó teanga nua a chur leis.',
         ],
       },
       {

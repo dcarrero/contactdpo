@@ -1,24 +1,24 @@
-name: Proponer el correo de un DPD / Suggest a DPO email
-description: Correo del delegado de protección de datos de una entidad, con la página donde aparece / A DPO email with the page where it is published
+name: Suggest a DPO email / Proponer el correo de un DPD
+description: A DPO email with the page where it is published / Correo del delegado de protección de datos de una entidad, con la página donde aparece
 labels: [directorio-dpd]
 body:
   - type: input
     id: entidad
     attributes:
-      label: Entidad / Organisation
+      label: Organisation / Entidad
     validations:
       required: true
   - type: input
     id: correo
     attributes:
-      label: Correo del DPD / DPO email
+      label: DPO email / Correo del DPD
     validations:
       required: true
   - type: input
     id: fuente
     attributes:
-      label: Página de la propia entidad donde aparece / Page of the organisation where it appears
-      description: Normalmente su política de privacidad. Sin esta página no podemos marcarlo como comprobado. / Usually its privacy policy.
+      label: Page of the organisation where it appears / Página de la propia entidad donde aparece
+      description: Usually its privacy policy. / Normalmente su política de privacidad. Sin esta página no podemos marcarlo como comprobado.
       placeholder: https://
     validations:
       required: true

@@ -1,6 +1,6 @@
 /**
  * Registro de idiomas para las páginas (se ejecuta al compilar). Cada carpeta de src/i18n/idiomas/ es un
- * idioma y se registra sola: para añadir uno basta con crear su carpeta (ver TRADUCIR.md).
+ * idioma y se registra sola: para añadir uno basta con crear su carpeta (ver TRANSLATING.md).
  * Los scripts del navegador no deben importar este archivo: usan cliente.ts, que carga solo el idioma necesario.
  */
 import type { DefinicionIdioma, Pagina, Textos } from './tipos'

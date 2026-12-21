@@ -111,7 +111,7 @@ const paginas: Paginas = {
         id: 'traducir',
         h2: 'Przetłumacz lub sprawdź język',
         parrafos: [
-          'Poza hiszpańskim strona została przetłumaczona przy użyciu SI. Przede wszystkim pisma wymagają sprawdzenia przez rodzimych użytkowników języka znających przepisy o ochronie danych: ludzie wysyłają je do firm i organów. Każdy język ma w kodzie swój folder, a przewodnik TRADUCIR.md wyjaśnia, jak go sprawdzić lub dodać nowy.',
+          'Poza hiszpańskim strona została przetłumaczona przy użyciu SI. Przede wszystkim pisma wymagają sprawdzenia przez rodzimych użytkowników języka znających przepisy o ochronie danych: ludzie wysyłają je do firm i organów. Każdy język ma w kodzie swój folder, a przewodnik TRANSLATING.md wyjaśnia, jak go sprawdzić lub dodać nowy.',
         ],
       },
       {

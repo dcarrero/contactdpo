@@ -1,6 +1,6 @@
 // Puerta de la base privada: un Worker unido solo a esta base de D1. Un token de la API de Cloudflare
 // valdría para todas las bases de la cuenta; estas claves, solo para esta.
-// Se despliega con una configuración que no está en el repositorio (ver DESPLIEGUE.md).
+// Se despliega con una configuración que no está en el repositorio (ver DEPLOYMENT.md).
 const huella = (t) => crypto.subtle.digest('SHA-256', new TextEncoder().encode(t))
 
 async function autorizado(request, env) {

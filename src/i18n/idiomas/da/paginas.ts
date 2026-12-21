@@ -111,7 +111,7 @@ const paginas: Paginas = {
         id: 'traducir',
         h2: 'Oversæt eller gennemlæs et sprog',
         parrafos: [
-          'Bortset fra spansk er hjemmesiden oversat med AI. Især brevene har brug for at blive gennemlæst af personer med sproget som modersmål og kendskab til databeskyttelse: folk sender dem til organisationer og myndigheder. Hvert sprog ligger i sin egen mappe i koden, og vejledningen TRADUCIR.md forklarer, hvordan man gennemlæser et sprog eller tilføjer et nyt.',
+          'Bortset fra spansk er hjemmesiden oversat med AI. Især brevene har brug for at blive gennemlæst af personer med sproget som modersmål og kendskab til databeskyttelse: folk sender dem til organisationer og myndigheder. Hvert sprog ligger i sin egen mappe i koden, og vejledningen TRANSLATING.md forklarer, hvordan man gennemlæser et sprog eller tilføjer et nyt.',
         ],
       },
       {

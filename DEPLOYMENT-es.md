@@ -1,7 +1,9 @@
 # Despliegue en RunCloud (OpenLiteSpeed) con Cloudflare delante
 
+[English](DEPLOYMENT.md) · **Español**
+
 La web es estática: el servidor solo entrega archivos de `dist/`. Con 24 idiomas son unos 37.000 archivos
-(unos 1,5 GB), así que se aloja en un servidor propio, no en Cloudflare Pages/Workers, que en el plan
+(alrededor de 1 GB), así que se aloja en un servidor propio, no en Cloudflare Pages/Workers, que en el plan
 gratuito admite 20.000 archivos.
 
 ```
@@ -20,9 +22,8 @@ Si la importación o la compilación fallan, RunCloud no activa la versión nuev
    entra por SSH como ese usuario, instala nvm siguiendo su README y ejecuta
    `nvm install 22 && nvm alias default 22`. pnpm no hace falta: el script instala la versión que fija `package.json`.
 2. **Memoria:** la compilación genera decenas de miles de páginas. Mejor 2 GB de RAM libres como mínimo.
-3. **Disco:** cada versión ocupa unos 1,5 GB entre `node_modules` y `dist`. En RunCloud, deja que guarde
+3. **Disco:** cada versión ocupa unos 1,3 GB entre `node_modules` y `dist`. En RunCloud, deja que guarde
    pocas versiones antiguas (2 o 3).
-
 4. **Base de datos (Cloudflare D1).** El servidor solo la usa al compilar; las visitas no la tocan. No se conecta con
    un token de Cloudflare, que valdría para todas las bases de la cuenta, sino con una clave de un Worker
    (`bd/worker/`) unido solo a esta. En el servidor, como el usuario de la web:
@@ -96,7 +97,7 @@ de verdad, se ajustan los mínimos en `scripts/comprobar-publicacion.mjs`.
    *Bot Fight Mode*.
 6. **Redirecciones** (*Rules → Redirect Rules*), 301 y conservando la ruta: `contactdpo.eu`, `www.contactdpo.eu` y
    `www.contactdpo.com` → `https://contactdpo.com`.
-7. **Correo** (*Email → Email Routing*): crea `hello@contactdpo.com` (contacto y colaboración) y
+7. **Correo** (*Email → Email Routing*): crea `hello@contactdpo.com` (contacto, colaboración y seguridad) y
    `privacy@contactdpo.com` (derechos sobre datos), reenviados a tu buzón, y manda una prueba a cada una antes de
    publicar. Email Routing solo recibe: para contestar desde esas direcciones hace falta un servicio de envío.
 

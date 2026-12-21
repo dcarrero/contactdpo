@@ -111,7 +111,7 @@ const paginas: Paginas = {
         id: 'traducir',
         h2: 'Prevedite ili pregledajte jezik',
         parrafos: [
-          'Osim španjolskog, stranica je prevedena umjetnom inteligencijom. Dopisima je prije svega potreban pregled izvornih govornika sa znanjem o zaštiti podataka: to su tekstovi koje ljudi šalju tvrtkama i tijelima. Svaki je jezik u svojoj mapi u kodu, a vodič TRADUCIR.md objašnjava kako ga pregledati ili dodati novi.',
+          'Osim španjolskog, stranica je prevedena umjetnom inteligencijom. Dopisima je prije svega potreban pregled izvornih govornika sa znanjem o zaštiti podataka: to su tekstovi koje ljudi šalju tvrtkama i tijelima. Svaki je jezik u svojoj mapi u kodu, a vodič TRANSLATING.md objašnjava kako ga pregledati ili dodati novi.',
         ],
       },
       {

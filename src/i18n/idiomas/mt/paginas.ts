@@ -111,7 +111,7 @@ const paginas: Paginas = {
         id: 'traducir',
         h2: 'Ittraduċi jew irrevedi lingwa',
         parrafos: [
-          'Ħlief għall-Ispanjol, il-websajt ġiet tradotta bl-IA. L-ittri jeħtieġu fuq kollox ir-reviżjoni ta’ kelliema nattivi b’għarfien tal-protezzjoni tad-data: huma testi li n-nies jibagħtu lil kumpaniji u awtoritajiet. Kull lingwa tinsab f’folder tal-kodiċi, u l-gwida TRADUCIR.md tispjega kif tirrevediha jew iżżid waħda ġdida.',
+          'Ħlief għall-Ispanjol, il-websajt ġiet tradotta bl-IA. L-ittri jeħtieġu fuq kollox ir-reviżjoni ta’ kelliema nattivi b’għarfien tal-protezzjoni tad-data: huma testi li n-nies jibagħtu lil kumpaniji u awtoritajiet. Kull lingwa tinsab f’folder tal-kodiċi, u l-gwida TRANSLATING.md tispjega kif tirrevediha jew iżżid waħda ġdida.',
         ],
       },
       {
