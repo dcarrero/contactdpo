@@ -187,6 +187,7 @@ const mt: Interfaz = {
       'Il-bażi ġuridika hija l-interess leġittimu li nipprovdu s-sit u nżommuh sigur (l-Artikolu 6(1)(f) tal-GDPR). Cloudflare hija kumpanija tal-Istati Uniti, għalhekk din id-data tista’ tiġi pproċessata barra ż-Żona Ekonomika Ewropea, bis-salvagwardji li jeħtieġ il-GDPR.',
       'Tista’ teżerċita d-drittijiet ta’ aċċess, tħassir, oġġezzjoni u d-drittijiet l-oħra tal-GDPR billi tikteb lill-kontrollur, u tista’ wkoll tressaq ilment quddiem l-awtorità tal-protezzjoni tad-data tiegħek. Peress li ma naħżnux dak li tikteb, normalment ma jkollniex data li tidentifikak.',
       'Il-paġni tal-ksur fihom informazzjoni pubblika dwar entitajiet. Jekk f’xi waħda tidher data personali tiegħek, iktbilna u neżaminawha.',
+      'Jekk tiktbilna, nużaw l-indirizz tal-email tiegħek u dak li tgħidilna biss biex nirrispondulek u nittrattaw it-talba tiegħek.',
     ],
   },
 

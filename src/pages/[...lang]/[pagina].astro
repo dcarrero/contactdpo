@@ -62,7 +62,7 @@ const aepd = autoridadDe('ES')!
       <p>{d.privacidad.parrafos[0]} <a href={sitio.privacidadCdn} rel="noopener noreferrer">cloudflare.com</a></p>
       {d.privacidad.parrafos.slice(1).map((p) => <p>{p}</p>)}
       <h2 id="responsable">{d.privacidad.h2c}</h2>
-      <p>{d.privacidad.responsable} <a href={sitio.webAutor} rel="author noopener">{sitio.autor}</a></p>
+      <p>{d.privacidad.responsable} <a href={sitio.webAutor} rel="author noopener">{sitio.autor}</a> · <a href={`mailto:${sitio.correoPrivacidad}`}>{sitio.correoPrivacidad}</a></p>
       {d.privacidad.derechos.map((p) => <p>{p}</p>)}
       <h2 id="cookies">{d.piePagina.cookiesTitulo}</h2>
       <p>{d.piePagina.cookiesTexto}</p>
@@ -132,13 +132,14 @@ const aepd = autoridadDe('ES')!
             {tipo === 'colaborar' && x.id === 'codigo' && !sitio.repositorio && <p class="aviso-pendiente">{d.colaborar.acceso}</p>}
             {tipo === 'criterios' && x.id === 'fuentes' && <p>{d.ico.criterio}</p>}
             {tipo === 'criterios' && x.id === 'responsable' && (
-              <p><a href={sitio.webAutor} rel="author noopener">{sitio.autor}</a></p>
+              <p><a href={sitio.webAutor} rel="author noopener">{sitio.autor}</a> · <a href={`mailto:${sitio.correo}`}>{sitio.correo}</a></p>
             )}
           </section>
         ))}
         {tipo === 'colaborar' && (
           <p class="acciones-texto">
-            <a class="boton" href={sitio.webAutor} rel="author noopener">{d.colaborar.contacto}</a>
+            <a class="boton" href={`mailto:${sitio.correo}`}>{d.colaborar.contacto}</a>
+            <span class="correo-contacto">{sitio.correo}</span>
             {sitio.repositorio && <a class="boton secundario" href={sitio.repositorio} rel="noopener">{d.colaborar.repositorio}</a>}
           </p>
         )}

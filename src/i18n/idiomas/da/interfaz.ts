@@ -187,6 +187,7 @@ const da: Interfaz = {
       'Retsgrundlaget er den legitime interesse i at levere hjemmesiden og holde den sikker (artikel 6, stk. 1, litra f, i databeskyttelsesforordningen). Cloudflare er en virksomhed fra USA, så disse data kan blive behandlet uden for Det Europæiske Økonomiske Samarbejdsområde med de garantier, som forordningen kræver.',
       'Du kan udøve din ret til indsigt, sletning, indsigelse og de øvrige rettigheder efter databeskyttelsesforordningen ved at skrive til den dataansvarlige, og du kan også klage til din databeskyttelsesmyndighed. Da vi ikke gemmer det, du skriver, har vi normalt ingen data, der identificerer dig.',
       'Siderne om sikkerhedsbrud indeholder offentlige oplysninger om organisationer. Hvis der står en personoplysning om dig, så skriv til os, og vi ser på det.',
+      'Hvis du skriver til os, bruger vi kun din e-mailadresse og det, du fortæller os, til at svare dig og behandle din henvendelse.',
     ],
   },
 

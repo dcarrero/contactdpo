@@ -193,6 +193,7 @@ const pl: Interfaz = {
       'Podstawą prawną jest prawnie uzasadniony interes polegający na udostępnianiu strony i dbaniu o jej bezpieczeństwo (art. 6 ust. 1 lit. f RODO). Cloudflare to firma ze Stanów Zjednoczonych, dlatego dane te mogą być przetwarzane poza Europejskim Obszarem Gospodarczym, z zachowaniem gwarancji wymaganych przez RODO.',
       'Możesz skorzystać z prawa dostępu, usunięcia, sprzeciwu i pozostałych praw wynikających z RODO, pisząc do administratora, a także złożyć skargę do swojego organu ochrony danych. Ponieważ nie zapisujemy tego, co wpisujesz, zwykle nie mamy danych, które Cię identyfikują.',
       'Karty naruszeń zawierają publiczne informacje o podmiotach. Jeśli znajdziesz w nich swoje dane osobowe, napisz do nas, a to sprawdzimy.',
+      'Jeśli do nas napiszesz, użyjemy Twojego adresu e-mail i podanych informacji tylko po to, by odpowiedzieć i zająć się Twoją sprawą.',
     ],
   },
 

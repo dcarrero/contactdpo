@@ -189,6 +189,7 @@ const lv: Interfaz = {
       'Juridiskais pamats ir leģitīmās intereses nodrošināt vietni un tās drošību (VDAR 6. panta 1. punkta f) apakšpunkts). Cloudflare ir ASV uzņēmums, tāpēc šos datus var apstrādāt ārpus Eiropas Ekonomikas zonas ar VDAR prasītajām garantijām.',
       'Tiesības piekļūt datiem, tos dzēst, iebilst un citas VDAR paredzētās tiesības vari īstenot, rakstot pārzinim, kā arī vari iesniegt sūdzību savai datu aizsardzības iestādei. Tā kā mēs neglabājam to, ko raksti, mums parasti nav datu, kas tevi identificētu.',
       'Pārkāpumu lapās ir publiska informācija par organizācijām. Ja kādā no tām ir tavi personas dati, uzraksti mums, un mēs to pārbaudīsim.',
+      'Ja mums raksti, tavu e-pasta adresi un sniegto informāciju izmantojam tikai, lai tev atbildētu un izskatītu tavu lūgumu.',
     ],
   },
 

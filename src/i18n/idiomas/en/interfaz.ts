@@ -187,6 +187,7 @@ const en: Interfaz = {
       'The legal basis is our legitimate interest in serving the website and keeping it secure (Article 6(1)(f) GDPR). Cloudflare is a United States company, so those data may be processed outside the European Economic Area, with the safeguards the GDPR requires.',
       'You can exercise your rights of access, erasure, objection and the others recognised by the GDPR by writing to the controller, and you can also complain to your data protection authority. As we do not store what you type, we will normally hold no data that identify you.',
       'The breach pages contain public information about organisations. If one of them shows personal data about you, write to us and we will review it.',
+      'If you write to us, we use your email address and what you tell us only to reply and deal with your request.',
     ],
   },
 

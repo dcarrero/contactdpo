@@ -187,6 +187,7 @@ const pt: Interfaz = {
       'A base jurídica é o interesse legítimo em disponibilizar o site e mantê-lo seguro (artigo 6.º, n.º 1, alínea f), do RGPD). A Cloudflare é uma empresa dos Estados Unidos, pelo que esses dados podem ser tratados fora do Espaço Económico Europeu, com as garantias exigidas pelo RGPD.',
       'Pode exercer os seus direitos de acesso, apagamento, oposição e os restantes direitos previstos no RGPD escrevendo ao responsável, e também reclamar junto da sua autoridade de proteção de dados. Como não guardamos o que escreve, normalmente não temos dados que o identifiquem.',
       'As fichas contêm informação pública sobre entidades. Se alguma mostrar um dado pessoal seu, escreva-nos e analisaremos o caso.',
+      'Se nos escrever, usamos o seu e-mail e o que nos contar apenas para lhe responder e tratar do seu pedido.',
     ],
   },
 

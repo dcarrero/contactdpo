@@ -187,6 +187,7 @@ const ro: Interfaz = {
       'Temeiul juridic este interesul legitim de a furniza site-ul și de a-l menține în siguranță (articolul 6 alineatul (1) litera (f) din RGPD). Cloudflare este o companie din Statele Unite, așa că aceste date pot fi prelucrate în afara Spațiului Economic European, cu garanțiile cerute de RGPD.',
       'Îți poți exercita drepturile de acces, ștergere, opoziție și celelalte drepturi prevăzute de RGPD scriind operatorului și poți depune o plângere la autoritatea ta de protecție a datelor. Deoarece nu păstrăm ce scrii, în mod normal nu avem date care să te identifice.',
       'Fișele conțin informații publice despre entități. Dacă în vreuna apare o dată personală a ta, scrie-ne și o verificăm.',
+      'Dacă ne scrii, folosim adresa ta de e-mail și ceea ce ne spui doar pentru a-ți răspunde și a-ți rezolva cererea.',
     ],
   },
 

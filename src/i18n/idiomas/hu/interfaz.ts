@@ -186,6 +186,7 @@ const hu: Interfaz = {
       'A jogalap a weboldal működtetéséhez és biztonságához fűződő jogos érdek (a GDPR 6. cikke (1) bekezdésének f) pontja). A Cloudflare egyesült államokbeli vállalat, ezért ezeket az adatokat az Európai Gazdasági Térségen kívül is kezelhetik, a GDPR által megkövetelt garanciák mellett.',
       'A hozzáféréshez, törléshez, tiltakozáshoz való jogát és a GDPR szerinti többi jogát úgy gyakorolhatja, hogy ír az adatkezelőnek, és panaszt is tehet az adatvédelmi hatóságánál. Mivel nem tároljuk, amit beír, általában nincs olyan adatunk, amely Önt azonosítaná.',
       'Az incidensek oldalai szervezetekről szóló nyilvános információkat tartalmaznak. Ha valamelyiken az Ön személyes adata szerepel, írjon nekünk, és megvizsgáljuk.',
+      'Ha ír nekünk, az e-mail-címét és a közölt információkat csak arra használjuk, hogy válaszoljunk és intézzük a kérését.',
     ],
   },
 

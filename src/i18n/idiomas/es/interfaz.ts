@@ -188,6 +188,7 @@ const es = {
       'La base jurídica es el interés legítimo en servir la web y mantenerla segura (artículo 6.1.f del RGPD). Cloudflare es una empresa de Estados Unidos, así que esos datos pueden tratarse fuera del Espacio Económico Europeo, con las garantías que exige el RGPD.',
       'Puedes ejercer tus derechos de acceso, supresión, oposición y los demás que reconoce el RGPD escribiendo al responsable, y también reclamar ante tu autoridad de protección de datos. Como no guardamos lo que escribes, lo normal es que no tengamos datos que te identifiquen.',
       'Las fichas recogen información pública sobre entidades. Si en alguna aparece un dato personal tuyo, escríbenos y lo revisamos.',
+      'Si nos escribes, usamos tu correo y lo que nos cuentes solo para contestarte y atender lo que pidas.',
     ],
   },
 

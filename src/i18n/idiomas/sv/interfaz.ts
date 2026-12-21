@@ -187,6 +187,7 @@ const sv: Interfaz = {
       'Den rättsliga grunden är det berättigade intresset av att tillhandahålla webbplatsen och hålla den säker (artikel 6.1 f i dataskyddsförordningen). Cloudflare är ett företag i USA, så uppgifterna kan behandlas utanför Europeiska ekonomiska samarbetsområdet med de skyddsåtgärder som förordningen kräver.',
       'Du kan utöva din rätt till tillgång, radering, invändning och övriga rättigheter enligt dataskyddsförordningen genom att skriva till den personuppgiftsansvariga, och du kan även klaga hos din dataskyddsmyndighet. Eftersom vi inte sparar det du skriver har vi normalt inga uppgifter som identifierar dig.',
       'Sidorna om incidenter innehåller offentlig information om organisationer. Om någon av dem visar en personuppgift om dig, skriv till oss så ser vi över det.',
+      'Om du skriver till oss använder vi din e-postadress och det du berättar endast för att svara dig och hantera ditt ärende.',
     ],
   },
 

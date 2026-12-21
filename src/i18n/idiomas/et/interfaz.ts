@@ -186,6 +186,7 @@ const et: Interfaz = {
       'Õiguslik alus on õigustatud huvi veebisaiti pakkuda ja turvalisena hoida (IKÜM artikli 6 lõike 1 punkt f). Cloudflare on Ameerika Ühendriikide ettevõte, seega võidakse neid andmeid töödelda väljaspool Euroopa Majanduspiirkonda IKÜM-i nõutavate kaitsemeetmetega.',
       'Oma õigust andmetega tutvuda, neid kustutada lasta, töötlemisele vastu vaielda ja muid IKÜM-i kohaseid õigusi saad kasutada, kirjutades vastutavale töötlejale. Samuti võid esitada kaebuse oma andmekaitseasutusele. Kuna me ei salvesta seda, mida kirjutad, ei ole meil tavaliselt andmeid, mis sind tuvastaksid.',
       'Rikkumiste lehed sisaldavad avalikku teavet organisatsioonide kohta. Kui mõnel neist on sinu isikuandmeid, kirjuta meile ja me vaatame selle üle.',
+      'Kui meile kirjutad, kasutame sinu e-posti aadressi ja edastatud teavet ainult sulle vastamiseks ja sinu pöördumise lahendamiseks.',
     ],
   },
 

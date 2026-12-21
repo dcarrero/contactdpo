@@ -187,6 +187,7 @@ const lt: Interfaz = {
       'Teisinis pagrindas yra teisėtas interesas teikti svetainę ir užtikrinti jos saugumą (BDAR 6 straipsnio 1 dalies f punktas). „Cloudflare“ yra Jungtinių Valstijų įmonė, todėl šie duomenys gali būti tvarkomi už Europos ekonominės erdvės ribų, taikant BDAR reikalaujamas garantijas.',
       'Teisę susipažinti su duomenimis, juos ištrinti, nesutikti ir kitas BDAR numatytas teises galite įgyvendinti parašę duomenų valdytojui, taip pat galite pateikti skundą savo duomenų apsaugos institucijai. Kadangi nesaugome to, ką rašote, paprastai neturime duomenų, pagal kuriuos būtų galima nustatyti jūsų tapatybę.',
       'Pažeidimų puslapiuose pateikiama vieša informacija apie organizacijas. Jei kuriame nors yra jūsų asmens duomenų, parašykite mums ir tai peržiūrėsime.',
+      'Jei mums parašysite, jūsų el. pašto adresą ir pateiktą informaciją naudosime tik tam, kad atsakytume ir išspręstume jūsų prašymą.',
     ],
   },
 

@@ -187,6 +187,7 @@ const ga: Interfaz = {
       'Is é an bunús dlí ná an leas dlisteanach atá ann an suíomh a sholáthar agus a choinneáil slán (Airteagal 6(1)(f) den RGCS). Cuideachta de chuid na Stát Aontaithe is ea Cloudflare, mar sin féadfar na sonraí sin a phróiseáil lasmuigh den Limistéar Eorpach Eacnamaíoch, leis na coimircí a éilíonn an RGCS.',
       'Is féidir leat do chearta rochtana, léirscriosta, agóide agus na cearta eile faoin RGCS a fheidhmiú trí scríobh chuig an rialaitheoir, agus gearán a dhéanamh le d’údarás cosanta sonraí freisin. Ós rud é nach stórálaimid an méid a scríobhann tú, de ghnáth ní bhíonn sonraí againn a aithníonn tú.',
       'Tá faisnéis phoiblí faoi eagraíochtaí ar na leathanaigh sáruithe. Má tá sonraí pearsanta fút ar cheann acu, scríobh chugainn agus déanfaimid athbhreithniú air.',
+      'Má scríobhann tú chugainn, ní úsáidimid do sheoladh ríomhphoist agus an méid a insíonn tú dúinn ach chun freagra a thabhairt ort agus déileáil le d’iarratas.',
     ],
   },
 

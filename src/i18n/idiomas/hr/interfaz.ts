@@ -192,6 +192,7 @@ const hr: Interfaz = {
       'Pravna je osnova legitimni interes za pružanje stranice i njezinu sigurnost (članak 6. stavak 1. točka (f) GDPR-a). Cloudflare je tvrtka iz Sjedinjenih Država, pa se ti podaci mogu obrađivati izvan Europskoga gospodarskog prostora uz jamstva koja zahtijeva GDPR.',
       'Prava na pristup, brisanje, prigovor i ostala prava iz GDPR-a možete ostvariti tako da pišete voditelju obrade, a možete podnijeti i pritužbu svojem tijelu za zaštitu podataka. Budući da ne spremamo ono što pišete, u pravilu nemamo podatke koji vas identificiraju.',
       'Stranice o povredama sadržavaju javne informacije o organizacijama. Ako se na nekoj pojavi vaš osobni podatak, pišite nam i provjerit ćemo ga.',
+      'Ako nam pišete, vašu adresu e-pošte i ono što nam navedete koristimo samo za odgovor i rješavanje vašeg upita.',
     ],
   },
 

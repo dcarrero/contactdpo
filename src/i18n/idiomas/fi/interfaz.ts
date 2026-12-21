@@ -186,6 +186,7 @@ const fi: Interfaz = {
       'Käsittelyn oikeusperuste on oikeutettu etu tarjota sivusto ja pitää se turvallisena (tietosuoja-asetuksen 6 artiklan 1 kohdan f alakohta). Cloudflare on yhdysvaltalainen yritys, joten tietoja voidaan käsitellä Euroopan talousalueen ulkopuolella tietosuoja-asetuksen edellyttämin suojatoimin.',
       'Voit käyttää oikeuttasi saada pääsy tietoihin, poistaa ne tai vastustaa käsittelyä sekä muita tietosuoja-asetuksen mukaisia oikeuksiasi kirjoittamalla rekisterinpitäjälle. Voit myös tehdä valituksen tietosuojaviranomaiselle. Koska emme tallenna kirjoittamaasi, meillä ei yleensä ole tietoja, joista sinut voisi tunnistaa.',
       'Tietovuotosivut sisältävät julkista tietoa organisaatioista. Jos jollakin sivulla on sinun henkilötietojasi, kirjoita meille, niin tarkistamme asian.',
+      'Jos kirjoitat meille, käytämme sähköpostiosoitettasi ja kertomiasi tietoja vain vastataksemme sinulle ja käsitelläksemme pyyntösi.',
     ],
   },
 

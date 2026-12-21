@@ -187,6 +187,7 @@ const nl: Interfaz = {
       'De rechtsgrond is het gerechtvaardigd belang om de website aan te bieden en te beveiligen (artikel 6, lid 1, onder f, AVG). Cloudflare is een bedrijf uit de Verenigde Staten; die gegevens kunnen dus buiten de Europese Economische Ruimte worden verwerkt, met de waarborgen die de AVG vereist.',
       'Je kunt je rechten op inzage, wissing, bezwaar en de andere rechten uit de AVG uitoefenen door de verantwoordelijke te schrijven, en ook een klacht indienen bij je gegevensbeschermingsautoriteit. Omdat we niet bewaren wat je typt, hebben we normaal gesproken geen gegevens die jou identificeren.',
       'De pagina’s over datalekken bevatten openbare informatie over organisaties. Staat er een persoonsgegeven van jou in, schrijf ons dan en we bekijken het.',
+      'Als je ons schrijft, gebruiken we je e-mailadres en wat je ons vertelt alleen om je te antwoorden en je verzoek te behandelen.',
     ],
   },
 

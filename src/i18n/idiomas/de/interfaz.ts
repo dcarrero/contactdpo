@@ -187,6 +187,7 @@ const de: Interfaz = {
       'Rechtsgrundlage ist das berechtigte Interesse, die Website bereitzustellen und zu sichern (Art. 6 Abs. 1 Buchst. f DSGVO). Cloudflare ist ein Unternehmen aus den USA; diese Daten können daher mit den von der DSGVO geforderten Garantien außerhalb des Europäischen Wirtschaftsraums verarbeitet werden.',
       'Sie können Ihre Rechte auf Auskunft, Löschung, Widerspruch und die weiteren Rechte nach der DSGVO ausüben, indem Sie dem Verantwortlichen schreiben, und sich auch bei Ihrer Datenschutzbehörde beschweren. Da wir Ihre Eingaben nicht speichern, haben wir in der Regel keine Daten, die Sie identifizieren.',
       'Die Seiten zu den Datenpannen enthalten öffentliche Informationen über Organisationen. Falls dort personenbezogene Daten über Sie stehen, schreiben Sie uns, und wir prüfen es.',
+      'Wenn Sie uns schreiben, verwenden wir Ihre E-Mail-Adresse und Ihre Angaben nur, um Ihnen zu antworten und Ihr Anliegen zu bearbeiten.',
     ],
   },
 

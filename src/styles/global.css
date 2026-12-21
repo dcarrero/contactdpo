@@ -436,3 +436,5 @@ html { scroll-padding-top: 5.5rem; }
 /* La lista de idiomas mezcla alfabetos: con la fuente del sistema no se descargan griego y cirílico */
 .campo #idioma-carta { font-family: system-ui, sans-serif; }
 a.boton-mini { text-decoration: none; }
+.acciones-texto { align-items: center; }
+.correo-contacto { user-select: all; overflow-wrap: anywhere; }

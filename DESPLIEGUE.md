@@ -75,6 +75,9 @@ de verdad, se ajustan los mínimos en `scripts/comprobar-publicacion.mjs`.
    *Bot Fight Mode*.
 6. **Redirecciones** (*Rules → Redirect Rules*), 301 y conservando la ruta: `contactdpo.eu`, `www.contactdpo.eu` y
    `www.contactdpo.com` → `https://contactdpo.com`.
+7. **Correo** (*Email → Email Routing*): crea `hello@contactdpo.com` (contacto y colaboración) y
+   `privacy@contactdpo.com` (derechos sobre datos), reenviados a tu buzón, y manda una prueba a cada una antes de
+   publicar. Email Routing solo recibe: para contestar desde esas direcciones hace falta un servicio de envío.
 
 ## Comprobar después de desplegar
 

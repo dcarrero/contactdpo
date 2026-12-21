@@ -192,6 +192,7 @@ const sl: Interfaz = {
       'Pravna podlaga je zakoniti interes za zagotavljanje spletnega mesta in njegove varnosti (člen 6(1)(f) GDPR). Cloudflare je podjetje iz Združenih držav, zato se ti podatki lahko obdelujejo zunaj Evropskega gospodarskega prostora z zaščitnimi ukrepi, ki jih zahteva GDPR.',
       'Pravice do dostopa, izbrisa, ugovora in druge pravice iz GDPR lahko uveljavljate tako, da pišete upravljavcu, pritožite pa se lahko tudi pri svojem organu za varstvo podatkov. Ker ne shranjujemo tega, kar pišete, praviloma nimamo podatkov, ki bi vas identificirali.',
       'Strani o kršitvah vsebujejo javne informacije o organizacijah. Če je na kateri vaš osebni podatek, nam pišite in ga bomo preverili.',
+      'Če nam pišete, vaš e-poštni naslov in to, kar nam sporočite, uporabimo samo za odgovor in obravnavo vaše prošnje.',
     ],
   },
 

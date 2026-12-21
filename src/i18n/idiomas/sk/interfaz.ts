@@ -186,6 +186,7 @@ const sk: Interfaz = {
       'Právnym základom je oprávnený záujem na poskytovaní webu a jeho zabezpečení (čl. 6 ods. 1 písm. f) GDPR). Cloudflare je spoločnosť zo Spojených štátov, takže tieto údaje sa môžu spracúvať mimo Európskeho hospodárskeho priestoru so zárukami, ktoré GDPR vyžaduje.',
       'Svoje práva na prístup, vymazanie, námietku a ďalšie práva podľa GDPR môžete uplatniť tak, že napíšete prevádzkovateľovi, a môžete tiež podať sťažnosť na svojom úrade na ochranu osobných údajov. Keďže neukladáme, čo píšete, spravidla nemáme údaje, ktoré by vás identifikovali.',
       'Stránky o únikoch obsahujú verejné informácie o subjektoch. Ak sa v niektorej objaví váš osobný údaj, napíšte nám a preveríme to.',
+      'Ak nám napíšete, použijeme vašu e-mailovú adresu a to, čo nám oznámite, iba na odpoveď a vybavenie vašej žiadosti.',
     ],
   },
 
