@@ -5,5 +5,6 @@
   { "nombre": "Maileva", "ficha": "maileva-2026-11" },
   { "nombre": "Opper", "ids": ["fr-20261221-alternatives-economiques"] },
   { "nombre": "Softway Medical", "alias": ["Softway Madical"] },
-  { "nombre": "Yotpo", "ids": ["ikea-2026-12", "fr-20261216-quad-lock", "es-patagonia-2026-12-19", "es-yepoda-2026-12-21"] }
+  { "nombre": "Yotpo", "ids": ["ikea-2026-12", "fr-20261216-quad-lock", "es-patagonia-2026-12-19", "es-yepoda-2026-12-21"] },
+  { "nombre": "Bazaarvoice", "ids": ["c-and-a-2026-12", "dm-2026-11"] }
 ]

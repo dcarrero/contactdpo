@@ -7,6 +7,10 @@ follow [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+### Added
+
+- C&A and dm among the organisations affected through Bazaarvoice.
+
 ### Changed
 
 - Home page: the links to the other pages, after the list of breaches, are now cards, and the notes on risk and status are
