@@ -11,6 +11,8 @@ follow [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 - A breach no longer appears twice when another source adds it after our own page is published: both are linked on export
   if the organisation matches and the dates are at most five days apart.
+- Data protection contacts that brechas.es gives in the organisation's response, and not only in the advice, are now read.
+  Our own pages without a contact use the one from the brechas.es page they replace.
 
 ## [1.2.0] - 2026-12-22
 

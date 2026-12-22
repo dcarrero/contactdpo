@@ -24,9 +24,16 @@ const espera = (ms) => new Promise((r) => setTimeout(r, ms))
 // Los enlaces a las noticias y el correo de protección de datos salen del MCP público de brechas.es, que admite
 // 30 búsquedas por minuto: 20 fichas por llamada y una pausa entre llamadas. Sus textos no se guardan.
 const CORREO = /[\w.+-]+@[\w-]+(?:\.[\w-]+)+/g
-const PISTA_DPD = /dpd|dpo|lopd|rgpd|gdpr|privac|proteccion|protecciondatos|datos|delegado|privacy/i
+const PISTA_DPD = /dpd|dpo|lopd|rgpd|gdpr|privac|proteccion|protecciondatos|datos|delegado|privacy|data.?protection|proteccio|dades|^dsb$/i
 const correoEn = (texto) =>
   (texto?.match(CORREO) ?? []).map((c) => c.replace(/\.$/, '')).find((c) => PISTA_DPD.test(c.split('@')[0])) ?? null
+// brechas.es lo da en los consejos o en la respuesta de la entidad. Un buzón general solo vale si la frase dice que es
+// el de protección de datos.
+const FRASE_DPD = /protección de datos|privacidad|delegad[oa]/i
+const correoDeFicha = (n) =>
+  correoEn(n.advice) ?? correoEn(n.response) ??
+  [n.response, n.advice].flatMap((t) => (t ?? '').split(/(?<=\.)\s+/)).filter((f) => FRASE_DPD.test(f))
+    .map((f) => f.match(CORREO)?.[0].replace(/\.$/, '')).find(Boolean) ?? null
 /** De cada enlace, solo el nombre del medio. */
 const enlacesDe = (l) =>
   (l ?? []).filter((f) => esWeb(f.url)).map((f) => ({ titulo: (f.title ?? '').split(' · ')[0].trim() || sitioDe(f.url), url: f.url }))
@@ -65,7 +72,7 @@ async function detallesBrechasEs() {
       if (!r.ok) throw new Error(`MCP de brechas.es respondió ${r.status}`)
       const { result } = await r.json()
       for (const n of result.structuredContent.notices)
-        detalle[n.url] = { fuentes: enlacesDe(n.sources), correoIndicado: correoEn(n.advice) }
+        detalle[n.url] = { fuentes: enlacesDe(n.sources), correoIndicado: correoDeFicha(n) }
       offset = result.structuredContent.nextOffset
       process.stdout.write(`\r  fichas de brechas.es: ${Object.keys(detalle).length}`)
       if (offset !== null) await espera(2500)

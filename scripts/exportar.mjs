@@ -32,9 +32,10 @@ function correoDpd(brecha, directorio) {
 export function escribirBrechas(lista, directorio = [], postales = []) {
   const brechas = lista
     .map((b) => {
-      const dpd = correoDpd(b, directorio)
+      const dpd = correoDpd(b, directorio) ?? (b.sustituida ? dpdDeBrechasEs(b.sustituida) : null)
       const p = !dpd && b.dominio && postales.find((p) => p.dominio === b.dominio)
-      return { ...b, dpd, postal: p ? { direccion: p.direccion, comprobado: p.fuente } : null }
+      const { sustituida, ...resto } = b
+      return { ...resto, dpd, postal: p ? { direccion: p.direccion, comprobado: p.fuente } : null }
     })
     .sort((a, b) => b.fecha.localeCompare(a.fecha) || a.id.localeCompare(b.id))
   // El identificador es la ruta de la ficha: ni caracteres raros ni repetidos.
@@ -123,8 +124,14 @@ export async function exportarBrechas(bd) {
       return b
     })
     .filter((b) => b.oculta !== true)
+  // Sin correo propio, una ficha nuestra usa el que cite brechas.es en la que sustituye.
+  const conCorreo = new Map(lista.filter((b) => b.correoIndicado).map((b) => [b.id, b]))
+  const enlazadas = enlazar(lista).map((b) => {
+    const sustituida = b.fuente === 'contactdpo' && b.repite?.map((id) => conCorreo.get(id)).find(Boolean)
+    return sustituida ? { ...b, sustituida } : b
+  })
   escribirBrechas(
-    conRuta(enlazar(lista)),
+    conRuta(enlazadas),
     await bd.consultar("SELECT * FROM dpd WHERE estado = 'comprobado' ORDER BY id"),
     await bd.consultar('SELECT * FROM dpd_postal ORDER BY id'),
   )
