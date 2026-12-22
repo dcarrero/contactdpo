@@ -1,5 +1,6 @@
 [
   { "nombre": "Almerys", "ficha": "almerys-2026-05" },
+  { "nombre": "APEXX", "ids": ["ryanair-2026-12", "jet2-2026-12"] },
   { "nombre": "Canvas (Instructure)", "ids": ["es-universidadeuropea-2026-05-06", "es-uoc-2026-05-06"] },
   { "nombre": "Maileva", "ficha": "maileva-2026-11" },
   { "nombre": "Opper", "ids": ["fr-20261221-alternatives-economiques"] },
