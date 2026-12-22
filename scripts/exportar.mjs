@@ -57,6 +57,44 @@ export function escribirIco(entidades) {
   console.log(`✓ ico: ${entidades.length} entidades`)
 }
 
+const DIAS_MISMO_CASO = 5
+const palabras = (s) =>
+  s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/\(.*?\)/g, ' ').replace(/\.(com|es|fr|net|org)\b/g, ' ')
+    .split(/[^a-z0-9]+/).filter((p) => p && !/^(a|de|del|la|el|los|las|y|the|of)$/.test(p))
+
+/**
+ * Una fuente puede recoger un caso después de publicada nuestra ficha: se enlazan solas para que no salga dos veces.
+ * Solo con fechas cercanas y el mismo nombre (o la misma noticia citada y un nombre contenido en el otro), y si la ficha
+ * propia no sustituye ya a otra de esa fuente. Con varias candidatas no se elige: se avisa.
+ */
+export function enlazar(lista) {
+  const ocupadas = new Set(lista.flatMap((b) => b.repite ?? []))
+  const fuenteDe = new Map(lista.map((b) => [b.id, b.fuente]))
+  const automaticas = lista.filter((b) => b.fuente !== 'contactdpo' && !ocupadas.has(b.id))
+  return lista.map((b) => {
+    if (b.fuente !== 'contactdpo') return b
+    const nombrePropio = palabras(b.entidad)
+    const enlaces = new Set((b.fuentes ?? []).map((f) => f.url))
+    const yaDe = new Set((b.repite ?? []).map((id) => fuenteDe.get(id)))
+    const iguales = automaticas.filter((a) => {
+      if (yaDe.has(a.fuente) || Math.abs(new Date(a.fecha) - new Date(b.fecha)) > DIAS_MISMO_CASO * 864e5) return false
+      const otro = palabras(a.entidad)
+      if (!otro.length) return false
+      return otro.join(' ') === nombrePropio.join(' ') ||
+        (otro.every((p) => nombrePropio.includes(p)) && (a.fuentes ?? []).some((f) => enlaces.has(f.url)))
+    })
+    const nuevas = []
+    for (const [fuente, l] of Object.entries(Object.groupBy(iguales, (a) => a.fuente))) {
+      if (l.length === 1 && !ocupadas.has(l[0].id)) {
+        nuevas.push(l[0].id)
+        ocupadas.add(l[0].id)
+        console.log(`  Mismo caso: ${l[0].id} → ${b.id}`)
+      } else console.log(`  Posible duplicado sin enlazar: ${b.id} y ${l.map((a) => a.id).join(', ')} (${fuente})`)
+    }
+    return nuevas.length ? { ...b, repite: [...(b.repite ?? []), ...nuevas] } : b
+  })
+}
+
 /** Una ficha propia con «ruta» ocupa la dirección de la automática a la que sustituye. */
 export function conRuta(lista) {
   const ocupadas = new Set()
@@ -86,7 +124,7 @@ export async function exportarBrechas(bd) {
     })
     .filter((b) => b.oculta !== true)
   escribirBrechas(
-    conRuta(lista),
+    conRuta(enlazar(lista)),
     await bd.consultar("SELECT * FROM dpd WHERE estado = 'comprobado' ORDER BY id"),
     await bd.consultar('SELECT * FROM dpd_postal ORDER BY id'),
   )

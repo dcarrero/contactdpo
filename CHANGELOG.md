@@ -7,6 +7,11 @@ follow [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+### Fixed
+
+- A breach no longer appears twice when another source adds it after our own page is published: both are linked on export
+  if the organisation matches and the dates are at most five days apart.
+
 ## [1.2.0] - 2026-12-22
 
 ### Added
