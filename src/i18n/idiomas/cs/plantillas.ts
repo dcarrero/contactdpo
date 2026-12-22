@@ -1,3 +1,4 @@
+import { formatoFecha } from '../../comun'
 import { numerar, type Datos, type Plantilla } from '../../../lib/plantillas'
 
 export const locale = 'cs-CZ'
@@ -13,7 +14,8 @@ const formato = (iso: string, mesic: 'long' | 'numeric') => {
     new Date(Date.UTC(a, m - 1, d)),
   )
 }
-export const fecha = (iso: string) => formato(iso, 'long')
+/** Si solo consta el mes (AAAA-MM), se escribe sin día. */
+export const fecha = (iso: string) => (iso.length === 7 ? formatoFecha(locale, iso) : formato(iso, 'long'))
 export const fechaCorta = (iso: string) => formato(iso, 'numeric')
 const o = (valor: string, hueco: string) => valor.trim() || `[${hueco}]`
 

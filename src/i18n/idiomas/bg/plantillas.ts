@@ -1,8 +1,11 @@
+import { formatoFecha } from '../../comun'
 import { numerar, type Datos, type Plantilla } from '../../../lib/plantillas'
 
 export const locale = 'bg-BG'
 /** Дата в български формат („1 декември 2026 г.“), с точката на съкращението „г.“. */
 export const fecha = (iso: string) => {
+  // Solo consta el mes (AAAA-MM).
+  if (iso.length === 7) return formatoFecha(locale, iso)
   const [a, m, d] = iso.split('-').map(Number)
   if (!a || !m || !d) return ''
   return new Intl.DateTimeFormat(locale, { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' }).format(

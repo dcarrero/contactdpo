@@ -1,8 +1,11 @@
+import { formatoFecha } from '../../comun'
 import { numerar, type Datos, type Plantilla } from '../../../lib/plantillas'
 
 export const locale = 'lv-LV'
 /** Vēstulēs datums ir skaitliskā formā (01.12.2026): teikumā tas nav jālocī. */
 export const fecha = (iso: string) => {
+  // Solo consta el mes (AAAA-MM).
+  if (iso.length === 7) return formatoFecha(locale, iso)
   const [a, m, d] = iso.split('-')
   return a && m && d ? `${d.padStart(2, '0')}.${m.padStart(2, '0')}.${a}` : ''
 }

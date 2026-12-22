@@ -1,5 +1,6 @@
 import type { DefinicionIdioma } from '../../tipos'
 import casos from './casos'
+import cifras from './cifras'
 import interfaz from './interfaz'
 import legal from './legal'
 import paginas from './paginas'
@@ -23,8 +24,10 @@ const idioma: DefinicionIdioma = {
     proveedores: 'dienstleister',
     queHacer: 'was-tun',
     avisar: 'wo-melden',
+    estadisticas: 'statistik',
+    empresas: 'organisationen',
   },
-  textos: { ...interfaz, ...paginas, ...casos },
+  textos: { ...interfaz, ...paginas, ...casos, ...cifras },
   legal,
 }
 

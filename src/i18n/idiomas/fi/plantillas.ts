@@ -1,8 +1,11 @@
+import { formatoFecha } from '../../comun'
 import { numerar, type Datos, type Plantilla } from '../../../lib/plantillas'
 
 export const locale = 'fi-FI'
 /** Suomessa kirjeissä käytetään numeerista päivämäärää (1.12.2026): se ei vaadi taivutusta lauseessa. */
 export const fecha = (iso: string) => {
+  // Solo consta el mes (AAAA-MM).
+  if (iso.length === 7) return formatoFecha(locale, iso)
   const [a, m, d] = iso.split('-').map(Number)
   return a && m && d ? `${d}.${m}.${a}` : ''
 }

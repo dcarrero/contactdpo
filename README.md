@@ -50,6 +50,10 @@ From brechas.es and Bonjour la fuite only facts and links are used. Their titles
 - **Never used:** Ransomware.live and any other list of victims announced by criminal groups. They are unverified accusations.
 - [ICO](https://ico.org.uk/action-weve-taken/complaints-and-concerns-data-sets/self-reported-personal-data-breach-cases/) (United Kingdom): breach cases reported to the British authority, quarterly CSV under the Open Government Licence v3.0. They are read from cy.ico.org.uk (ico.org.uk rejects automated clients). Only cyber security incidents, grouped by organisation, in `src/data/ico.json` (`scripts/importar-ico.mjs`). They have no page of their own: they are served in chunks at `/datos/ico/<letter>.json` and shown on the writing page.
 
+## Statistics, report and RSS
+
+`src/lib/estadisticas.ts` works out the figures when the site is built, from the JSON files generated from the database, and `src/lib/informe.ts` writes the PDF, the CSV and the monthly image (`/datos/cifras/`). **Only the code is in the repository:** neither the breaches nor the generated files are versioned. The CSV carries totals, not entries, because the permission of some sources covers this site only.
+
 ## Private database
 
 The imported breaches, our corrections, the directory of DPO emails, the authorities and the message types are in a private database: the central one, on Cloudflare D1, reached through a Worker (`bd/worker/`), and a local one in SQLite, in `.datos/` (not versioned). With `BD=local` in front, commands use the local one. The tables are in `bd/migraciones/`. **Nothing about visitors is ever stored.**

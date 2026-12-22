@@ -1,0 +1,44 @@
+---
+import Base from '../../../layouts/Base.astro'
+import FilaBrecha from '../../../components/FilaBrecha.astro'
+import { idiomas, ruta, rutas, t, idiomaDeParam, paramIdioma } from '../../../i18n'
+import { empresas, nombrePais, type Empresa } from '../../../lib/estadisticas'
+import { rutaCanal } from '../../../lib/canales'
+
+export const getStaticPaths = () =>
+  idiomas.flatMap((lang) =>
+    empresas.map((x) => ({ params: { lang: paramIdioma(lang), empresas: rutas[lang].empresas, empresa: x.id }, props: { x } })),
+  )
+const { x } = Astro.props as { x: Empresa }
+const lang = idiomaDeParam(Astro.params.lang)
+const d = t(lang)
+const p = d.empresas
+const titulo = p.de.replace('{x}', x.nombre)
+const dpd = x.fichas.find((b) => b.dpd?.tipo === 'dpd')?.dpd
+---
+
+<Base {titulo} descripcion={p.texto} {lang} pagina="empresas" id={x.id}>
+  <header class="ficha-cabecera">
+    <a class="volver" href={ruta(lang, 'empresas')}><span class="ic ic-atras" aria-hidden="true"></span> {p.titulo}</a>
+    <h1>{titulo}</h1>
+    <p class="entradilla">{p.texto}</p>
+    <p class="apagado">{nombrePais(lang, x.pais)} · {p.fichas}: {d.numero(x.fichas.length)} · {p.ultima}: {d.fecha(x.fichas[0].fecha)}</p>
+  </header>
+  {x.grupos.map((g) => (
+    <section class="historial">
+      <h2>{d.fecha(g[0].fecha.slice(0, 7))}</h2>
+      {g.length > 1 && <p class="ayuda">{p.juntas}</p>}
+      <ul class="filas">{g.map((b) => <FilaBrecha {b} {lang} />)}</ul>
+    </section>
+  ))}
+  <section class="cifras-panel historial-escribir">
+    <h2>{d.generador.titulo}</h2>
+    <p>{p.escribir}</p>
+    {dpd && <p>{d.generador.correoDpd}: <strong>{dpd.correo}</strong></p>}
+    <div class="cifras-acciones">
+      <a class="boton" href={`${ruta(lang, 'escribir')}#${new URLSearchParams({ entidad: x.nombre })}`}>{d.nav.escribir}</a>
+      <a class="boton secundario" href={rutaCanal(lang, `empresa-${x.id}`)}>{p.seguir}</a>
+    </div>
+  </section>
+  <p class="ayuda">{p.nombre} {d.estados.nota}</p>
+</Base>

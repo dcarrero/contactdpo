@@ -625,3 +625,39 @@ body { overflow-wrap: break-word; }
 .avisar-tarjeta { border: 1px solid var(--linea-fuerte); border-radius: 14px; padding: 1.1rem 1.4rem; margin-bottom: 1rem; max-width: 46rem; }
 .avisar-tarjeta p { margin: 0.3rem 0; }
 .avisar-nombre { font-size: 1.2rem; font-weight: 600; }
+
+/* Estadísticas e historial de cada entidad. */
+.cifras-clave { display: grid; gap: 0.9rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr)); margin: 2rem 0 0; }
+.cifras-clave > div { padding: 1rem 1.2rem; border-radius: 14px; background: var(--fondo-suave); }
+.cifras-clave dt { font-size: 0.9rem; color: var(--apagado); }
+.cifras-clave dd { margin: 0; }
+.cifras-clave strong { display: block; font-size: 2rem; line-height: 1.25; font-weight: 600; }
+.cifras-clave span { font-size: 0.82rem; color: var(--apagado); }
+.cifras-panel { margin-top: 1.5rem; padding: 1.25rem 1.4rem; border: 1px solid var(--linea); border-radius: 14px; min-width: 0; }
+.cifras-panel h2 { margin: 0 0 1rem; font-size: 1.3rem; }
+.cifras-acciones { display: flex; flex-wrap: wrap; gap: 0.6rem; margin-top: 1rem; }
+.cifras-rejilla { columns: 2 26rem; column-gap: 1.5rem; margin-top: 1.5rem; }
+.cifras-rejilla .cifras-panel { margin: 0 0 1.5rem; break-inside: avoid; }
+.barras { margin: 0; display: grid; gap: 0.6rem; }
+.barras > div { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); align-items: center; gap: 0.75rem; font-size: 0.92rem; line-height: 1.3; }
+.barras dt { overflow-wrap: anywhere; }
+.barras dd { display: grid; grid-template-columns: minmax(0, 1fr) 3rem; align-items: center; gap: 0.5rem; margin: 0; }
+.barras svg { display: block; width: 100%; height: 0.8rem; fill: var(--acento); }
+.barras strong, .meses strong { font-weight: 600; font-variant-numeric: tabular-nums; }
+.meses { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); }
+.meses > div { display: flex; flex-direction: column; align-items: center; justify-content: flex-end; min-width: 0; font-size: 0.82rem; }
+.meses svg { max-width: 80%; fill: var(--acento); }
+.meses .en-curso { fill: #8fa0d8; }
+.meses span { min-height: 3.4rem; width: 100%; padding-top: 0.25rem; border-top: 1px solid var(--linea-fuerte); text-align: center; color: var(--apagado); }
+.meses small { display: block; }
+.cifras-tabla { width: 100%; border-collapse: collapse; font-size: 0.92rem; }
+.cifras-tabla th, .cifras-tabla td { padding: 0.5rem 0.25rem; border-bottom: 1px solid var(--linea); text-align: right; font-variant-numeric: tabular-nums; }
+.cifras-tabla th:first-child { text-align: left; font-weight: 500; }
+.cifras-tabla thead th { color: var(--apagado); font-weight: 600; vertical-align: bottom; }
+.canales dt { font-weight: 600; }
+.canales dd { display: flex; flex-wrap: wrap; gap: 0 1.25rem; margin: 0 0 0.75rem; }
+.canales a { display: inline-flex; align-items: center; min-height: 40px; }
+.historial h2 { margin: 2rem 0 0; font-size: 1.3rem; }
+.historial h2::first-letter { text-transform: uppercase; }
+.historial-escribir { margin-top: 2.5rem; }
+@media (max-width: 40rem) { .meses > div { font-size: 0.68rem; } }

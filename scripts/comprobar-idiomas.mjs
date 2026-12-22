@@ -42,7 +42,7 @@ try {
     if (new Set(slugs).size !== slugs.length) mal('hay dos páginas con la misma ruta')
     // El inglés vive en la raíz: sus rutas no pueden coincidir con un código de idioma ni con carpetas fijas.
     if (codigo === 'en') {
-      const reservadas = [...Object.keys(definiciones), 'languages', 'datos', '_astro', 'indice.json']
+      const reservadas = [...Object.keys(definiciones), 'languages', 'datos', '_astro', 'rss', 'indice.json']
       for (const s of slugs) if (reservadas.includes(s)) mal(`la ruta «${s}» choca con /${s}/ en la raíz`)
     }
 

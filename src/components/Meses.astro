@@ -1,0 +1,23 @@
+---
+/** Columnas de los últimos doce meses. La tabla de al lado, para lectores de pantalla, lleva las mismas cifras. */
+import { t, type Idioma } from '../i18n'
+interface Props { lang: Idioma; titulo: string; meses: { mes: string; n: number }[] }
+const { lang, titulo, meses } = Astro.props
+const d = t(lang)
+const maximo = Math.max(1, ...meses.map((m) => m.n))
+const corto = (mes: string, con: Intl.DateTimeFormatOptions) => new Intl.DateTimeFormat(d.locale, { ...con, timeZone: 'UTC' }).format(new Date(`${mes}-01T00:00:00Z`))
+---
+
+<div class="meses" aria-hidden="true">
+  {meses.map((m, i) => (
+    <div title={`${d.fecha(m.mes)}: ${d.numero(m.n)}`}>
+      <strong>{d.numero(m.n)}</strong>
+      <svg width="24" height={Math.max(1, Math.round((m.n / maximo) * 160))} class={i === meses.length - 1 ? 'en-curso' : undefined}><rect width="24" height="100%" /></svg>
+      <span>{corto(m.mes, { month: 'short' })}{(i === 0 || m.mes.endsWith('-01')) && <small>{m.mes.slice(0, 4)}</small>}</span>
+    </div>
+  ))}
+</div>
+<table class="visualmente-oculto">
+  <caption>{titulo}</caption>
+  <tbody>{meses.map((m) => <tr><th scope="row">{d.fecha(m.mes)}</th><td>{d.numero(m.n)}</td></tr>)}</tbody>
+</table>

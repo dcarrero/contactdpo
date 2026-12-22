@@ -48,6 +48,10 @@ De brechas.es y Bonjour la fuite solo se usan hechos y enlaces. Sus títulos, re
 - **No se usan nunca:** Ransomware.live ni otras listas de víctimas anunciadas por grupos criminales. Son acusaciones sin verificar.
 - [ICO](https://ico.org.uk/action-weve-taken/complaints-and-concerns-data-sets/self-reported-personal-data-breach-cases/) (Reino Unido): casos de brechas notificados a la autoridad británica, CSV trimestral con licencia Open Government Licence v3.0. Se leen de cy.ico.org.uk (ico.org.uk rechaza a los clientes automáticos). Solo los incidentes de ciberseguridad, agrupados por entidad, en `src/data/ico.json` (`scripts/importar-ico.mjs`). No tienen ficha propia: se sirven en trozos en `/datos/ico/<letra>.json` y se muestran en la página de escribir.
 
+## Estadísticas, informe y RSS
+
+`src/lib/estadisticas.ts` calcula las cifras al compilar, a partir de los JSON que se generan desde la base, y `src/lib/informe.ts` escribe el PDF, el CSV y la imagen del mes (`/datos/cifras/`). **En el repositorio solo está el código:** ni las brechas ni los archivos generados se versionan. El CSV lleva totales, no fichas, porque el permiso de alguna fuente vale solo para esta web.
+
 ## Base de datos privada
 
 Las brechas importadas, nuestras correcciones, el directorio de correos de DPD, las autoridades y los tipos de mensaje están en una base privada: la central, en Cloudflare D1, a la que se llega por un Worker (`bd/worker/`), y una local en SQLite, en `.datos/` (sin versionar). Con `BD=local` delante, las órdenes usan la local. Las tablas están en `bd/migraciones/`. **Nunca se guarda nada de quien visita la web.**

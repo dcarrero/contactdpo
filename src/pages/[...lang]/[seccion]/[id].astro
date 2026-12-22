@@ -5,6 +5,7 @@ import Baja from '../../../components/Baja.astro'
 import Generador from '../../../components/Generador.astro'
 import { idiomas, nombreIdioma, ruta, rutas, t, idiomaDeParam, paramIdioma } from '../../../i18n'
 import { brechas, estadoDe, nombresFuente, type Brecha } from '../../../lib/datos'
+import { empresaDe } from '../../../lib/estadisticas'
 import { conRef } from '../../../lib/enlaces'
 import { proveedorAtacado, proveedorDe } from '../../../lib/proveedores'
 
@@ -35,6 +36,7 @@ const sinConfirmar = b.pendiente && b.fuente !== 'hibp'
 const estado = estadoDe(b)
 const proveedor = proveedorDe(b)
 const atacado = proveedorAtacado(b)
+const empresa = empresaDe(b)
 const riesgo = b.riesgo ? f.riesgos[b.riesgo] : null
 ---
 
@@ -105,6 +107,7 @@ const riesgo = b.riesgo ? f.riesgos[b.riesgo] : null
       {estado && <p class="nota-riesgo">{d.estados.nota}</p>}
 
       {atacado && <p><a href={ruta(lang, 'proveedores', atacado.id)}>{d.proveedores.de.replace('{x}', atacado.nombre)}</a></p>}
+      {empresa && <p><a href={ruta(lang, 'empresas', empresa.id)}>{d.empresas.ver.replace('{x}', d.numero(empresa.fichas.length))}</a></p>}
       <p><a href={ruta(lang, 'como') + '#aviso'}>{d.avisoCompleto.enlace}</a> · <a href={ruta(lang, 'queHacer')}>{d.queHacer.titulo}</a></p>
 
       {b.pendiente && (

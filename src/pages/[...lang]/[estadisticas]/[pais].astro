@@ -1,0 +1,12 @@
+---
+import Cifras from '../../../components/Cifras.astro'
+import { idiomas, rutas, idiomaDeParam, paramIdioma } from '../../../i18n'
+import { paisesConPagina } from '../../../lib/estadisticas'
+
+export const getStaticPaths = () =>
+  idiomas.flatMap((lang) =>
+    paisesConPagina.map((pais) => ({ params: { lang: paramIdioma(lang), estadisticas: rutas[lang].estadisticas, pais: pais.toLowerCase() }, props: { pais } })),
+  )
+---
+
+<Cifras lang={idiomaDeParam(Astro.params.lang)} pais={Astro.props.pais} />

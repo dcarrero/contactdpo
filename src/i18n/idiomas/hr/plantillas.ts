@@ -1,8 +1,11 @@
+import { formatoFecha } from '../../comun'
 import { numerar, type Datos, type Plantilla } from '../../../lib/plantillas'
 
 export const locale = 'hr-HR'
 /** Datum u hrvatskom obliku (»1. prosinca 2026.«), s točkom iza godine. U predlošcima nikad ne stoji na kraju rečenice. */
 export const fecha = (iso: string) => {
+  // Solo consta el mes (AAAA-MM).
+  if (iso.length === 7) return formatoFecha(locale, iso)
   const [a, m, d] = iso.split('-').map(Number)
   if (!a || !m || !d) return ''
   return new Intl.DateTimeFormat(locale, { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' })

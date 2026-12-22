@@ -2,18 +2,38 @@
 
 All notable changes to this project are documented in this file.
 
-The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Once the site is published, versions
-will follow [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
+The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versions
+follow [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
-## [Unreleased]
+## [1.1.0] - 2026-12-22
 
-First version of the site, not published yet.
+### Added
+
+- Statistics page with the breaches of the last twelve months: per month, types of data leaked, risk level and country.
+  Countries with at least 100 entries (France and Spain for now) have their own page, with the most affected sectors when
+  the sources give them. Each block says how many cases it is based on and is left out when the data covers less than half.
+- Report in PDF, generated when the site is built, for all countries and for each country page, in the 24 languages. The
+  same figures can be downloaded as CSV: totals only, never the entries.
+- Image with the figures of the last complete month, also used when a statistics page is shared.
+- Breach history of organisations with entries on more than one date. Entries less than 45 days apart are shown together,
+  with a note that they may be the same case, and no number of breaches is claimed.
+- RSS feeds: all breaches, by country, by sector and by organisation with a history. Unconfirmed cases say so in the title.
+- Links to the sources of each breach carry `?ref=contactdpo.com`, so outlets can see the visit in their statistics. Public
+  bodies, archived copies and addresses with parameters are left as they are. The privacy page explains it.
+- APEXX and Yotpo among the attacked suppliers.
+
+### Fixed
+
+- Timeline dates with only month and year were blank in Bulgarian, Croatian, Czech, Estonian, Finnish, Hungarian, Latvian
+  and Slovak.
+
+## [1.0.0] - 2026-12-21
+
+First published version of the site.
 
 ### Added
 
 - “Where to report a breach” page: the official body for each country (help line or reporting form), plus independent breach registers where they exist.
-- Links to the sources of each breach carry `?ref=contactdpo.com`, so outlets can see the visit in their statistics. Public
-  bodies, archived copies and addresses with parameters are left as they are. The privacy page explains it.
 - Footer and Contribute link to the source code repository.
 - Breach pages: “No longer a customer?” box to ask for erasure, linking the official template or authority website of the reader’s country.
 - Breach pages: how corrections work (we update from the organisation’s statements, leak trackers and the media).

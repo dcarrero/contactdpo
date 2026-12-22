@@ -1,0 +1,17 @@
+---
+/** Barras horizontales. Van en SVG porque la CSP no admite estilos en línea. El valor se lee al lado de cada una. */
+interface Props { filas: { texto: string; valor: string; parte: number }[] }
+const { filas } = Astro.props
+---
+
+<dl class="barras">
+  {filas.map((f) => (
+    <div>
+      <dt>{f.texto}</dt>
+      <dd>
+        <svg aria-hidden="true" viewBox="0 0 100 10" preserveAspectRatio="none"><rect width={Math.max(0.6, f.parte * 100).toFixed(1)} height="10" /></svg>
+        <strong>{f.valor}</strong>
+      </dd>
+    </div>
+  ))}
+</dl>

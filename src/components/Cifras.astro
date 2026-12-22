@@ -1,0 +1,108 @@
+---
+/** Página de estadísticas de todos los países ('') o de uno. */
+import Base from '../layouts/Base.astro'
+import Barras from './Barras.astro'
+import Meses from './Meses.astro'
+import { ruta, t, type Idioma } from '../i18n'
+import { actualizado, medidas, nombrePais, paisesConPagina, rutaArchivo, rutaCifras, sectores, tablaPaises, type Fila } from '../lib/estadisticas'
+import { rutaCanal } from '../lib/canales'
+
+interface Props { lang: Idioma; pais: string }
+const { lang, pais } = Astro.props
+const d = t(lang)
+const e = d.estadisticas
+const m = medidas.get(pais)!
+const con = (texto: string, x: string | number) => texto.replace('{x}', typeof x === 'number' ? d.numero(x) : x)
+const titulo = pais ? con(e.dePais, nombrePais(lang, pais)) : e.titulo
+const tanto = new Intl.NumberFormat(d.locale, { style: 'percent', maximumFractionDigits: 0 })
+const barras = (filas: Fila<string>[], nombres: Record<string, string>, base: number, enTanto = false) => {
+  const maximo = Math.max(...filas.map((f) => f.n))
+  return filas.map((f) => ({ texto: nombres[f.clave], valor: enTanto ? tanto.format(f.n / base) : d.numero(f.n), parte: enTanto ? f.n / base : f.n / maximo }))
+}
+const claves = [
+  { titulo: e.doce, valor: m.doce, nota: con(e.hasta, d.fecha(actualizado)) },
+  { titulo: e.total, valor: m.total, nota: con(e.desde, m.desde) },
+  { titulo: e.altos, valor: m.altos, nota: e.en12 },
+  { titulo: d.portada.conDpd, valor: m.dpd, nota: e.en12 },
+  { titulo: d.estados.pendiente, valor: m.pendientes, nota: e.en12 },
+]
+---
+
+<Base {titulo} descripcion={e.lema} {lang} pagina="estadisticas" id={pais.toLowerCase() || undefined} imagen={rutaArchivo('png', lang, pais)}>
+  <header class="ficha-cabecera">
+    <a class="volver" href={pais ? ruta(lang, 'estadisticas') : ruta(lang, 'inicio')}><span class="ic ic-atras" aria-hidden="true"></span> {pais ? e.todas : d.ficha.volver}</a>
+    <h1>{titulo}</h1>
+    <p class="entradilla">{e.lema}</p>
+  </header>
+  <div class="cifras-acciones">
+    <a class="boton" href={rutaArchivo('pdf', lang, pais)} download>{e.pdf}</a>
+    <a class="boton secundario" href={rutaArchivo('csv', lang, pais)} download>{e.csv}</a>
+  </div>
+
+  <dl class="cifras-clave">
+    {claves.map((c) => <div><dt>{c.titulo}</dt><dd><strong>{d.numero(c.valor)}</strong><span>{c.nota}</span></dd></div>)}
+  </dl>
+
+  <section class="cifras-panel">
+    <h2>{e.porMes}</h2>
+    <Meses {lang} titulo={e.porMes} meses={m.meses} />
+    <p class="ayuda">{e.notaMes}</p>
+  </section>
+
+  <div class="cifras-rejilla">
+    {m.sectores && (
+      <section class="cifras-panel">
+        <h2>{e.sectores}</h2>
+        <Barras filas={barras(m.sectores.filas.slice(0, 8), e.sector, m.sectores.base)} />
+        <p class="ayuda">{con(e.notaBase, m.sectores.base)}</p>
+      </section>
+    )}
+    {m.datos && (
+      <section class="cifras-panel">
+        <h2>{e.datos}</h2>
+        <Barras filas={barras(m.datos.filas, e.tipos, m.datos.base, true)} />
+        <p class="ayuda">{con(e.notaBase, m.datos.base)}</p>
+      </section>
+    )}
+    {m.riesgos && (
+      <section class="cifras-panel">
+        <h2>{e.riesgos}</h2>
+        <Barras filas={barras(m.riesgos.filas, d.ficha.riesgos, m.riesgos.base)} />
+        <p class="ayuda">{con(e.notaBase, m.riesgos.base)}</p>
+      </section>
+    )}
+    {!pais && (
+      <section class="cifras-panel">
+        <h2>{e.porPais}</h2>
+        <table class="cifras-tabla">
+          <thead><tr><th scope="col">{e.pais}</th><th scope="col">{e.doce}</th><th scope="col">{e.total}</th></tr></thead>
+          <tbody>
+            {tablaPaises.filas.map((f) => (
+              <tr>
+                <th scope="row">{paisesConPagina.includes(f.pais) ? <a href={rutaCifras(lang, f.pais)}>{nombrePais(lang, f.pais)}</a> : nombrePais(lang, f.pais)}</th>
+                <td>{d.numero(f.doce)}</td><td>{d.numero(f.total)}</td>
+              </tr>
+            ))}
+            {[[e.otros, tablaPaises.otros] as const, [e.sinPais, tablaPaises.sinPais] as const].map(([n, x]) => <tr><th scope="row">{n}</th><td>{d.numero(x.doce)}</td><td>{d.numero(x.total)}</td></tr>)}
+          </tbody>
+        </table>
+        <p class="ayuda">{e.notaPais}</p>
+      </section>
+    )}
+  </div>
+
+  <section>
+    <h2>{e.metodo}</h2>
+    <p>{e.metodoTexto}</p>
+    <p><a href={ruta(lang, 'criterios')}>{d.criterios.titulo}</a> · <a href={ruta(lang, 'empresas')}>{d.empresas.titulo}</a> · <a href={ruta(lang, 'proveedores')}>{d.proveedores.titulo}</a> · <a href={rutaArchivo('png', lang, pais)} download>{e.imagen}</a></p>
+  </section>
+
+  <section id="rss">
+    <h2>{d.rss.titulo}</h2>
+    <p>{d.rss.texto}</p>
+    <dl class="canales">
+      <div><dt>{e.porPais}</dt><dd><a href={rutaCanal(lang, 'todas')}>{d.rss.todas}</a>{paisesConPagina.map((p) => <a href={rutaCanal(lang, p.toLowerCase())}>{nombrePais(lang, p)}</a>)}</dd></div>
+      <div><dt>{d.rss.sectores}</dt><dd>{sectores.map((s) => <a href={rutaCanal(lang, `sector-${s}`)}>{e.sector[s]}</a>)}</dd></div>
+    </dl>
+  </section>
+</Base>
