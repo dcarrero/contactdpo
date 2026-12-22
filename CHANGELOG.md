@@ -10,6 +10,7 @@ follow [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 ### Added
 
 - C&A and dm among the organisations affected through Bazaarvoice.
+- When one of our own pages replaces an automatic one, the old address now redirects to the new one.
 
 ### Changed
 
