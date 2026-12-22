@@ -37,14 +37,18 @@ export async function guardarFichas(bd, { fichas = [], dpd = [], postal = [] }) 
   const mal = fichas.flatMap((f) => errores(f).map((e) => `${f.id ?? f.entidad}: ${e}`))
   if (mal.length) throw new Error(`No se guarda nada:\n  ${mal.join('\n  ')}`)
   const ahora = new Date().toISOString()
-  const altas = new Map((await bd.consultar('SELECT id, fuente, alta FROM brechas WHERE id IN (SELECT value FROM json_each(?))', JSON.stringify(fichas.map((f) => f.id)))).map((x) => [x.id, x]))
+  const altas = new Map((await bd.consultar('SELECT id, fuente, alta, datos FROM brechas WHERE id IN (SELECT value FROM json_each(?))', JSON.stringify(fichas.map((f) => f.id)))).map((x) => [x.id, x]))
   const ajena = fichas.find((f) => altas.has(f.id) && altas.get(f.id).fuente !== 'contactdpo')
   if (ajena) throw new Error(`El id «${ajena.id}» ya es de otra fuente`)
+  // Si la ficha es nueva y sustituye a una automática, hereda su dirección: la página ya publicada no cambia de sitio.
+  // Las que ya existían conservan la que tuvieran.
+  const publicadas = new Set((await bd.consultar("SELECT id FROM brechas WHERE fuente <> 'contactdpo' AND retirada IS NULL AND id IN (SELECT value FROM json_each(?))", JSON.stringify(fichas.flatMap((f) => f.repite ?? [])))).map((x) => x.id))
+  const rutaDe = (f) => (altas.has(f.id) ? JSON.parse(altas.get(f.id).datos).ruta : f.repite?.find((id) => publicadas.has(id)))
   await guardar(bd, 'brechas', fichas.map((f) => {
     const fuentes = [...f.fuentes].sort((a, b) => orden(a) - orden(b)).map(({ titulo, url }) => ({ titulo, url }))
     const datos = {
       sector: null, idioma: 'es', riesgo: null, pendiente: false, datos: [], afectados: null, ...f,
-      fuente: 'contactdpo', clave: f.id, url: fuentes[0].url, fuentes,
+      fuente: 'contactdpo', clave: f.id, url: fuentes[0].url, fuentes, ruta: rutaDe(f),
     }
     return { id: f.id, fuente: 'contactdpo', clave: f.id, entidad: f.entidad, dominio: f.dominio, pais: f.pais, fecha: f.fecha, datos: JSON.stringify(datos), alta: altas.get(f.id)?.alta ?? ahora, actualizada: ahora, retirada: null }
   }))

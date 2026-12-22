@@ -57,6 +57,18 @@ export function escribirIco(entidades) {
   console.log(`✓ ico: ${entidades.length} entidades`)
 }
 
+/** Una ficha propia con «ruta» ocupa la dirección de la automática a la que sustituye. */
+export function conRuta(lista) {
+  const ocupadas = new Set()
+  const propias = lista.map((b) => {
+    if (b.fuente !== 'contactdpo' || !b.ruta || ocupadas.has(b.ruta)) return b
+    ocupadas.add(b.ruta)
+    const { ruta, ...resto } = b
+    return { ...resto, id: ruta, repite: (b.repite ?? []).filter((id) => id !== ruta) }
+  })
+  return propias.filter((b) => b.fuente === 'contactdpo' || !ocupadas.has(b.id))
+}
+
 export async function exportarBrechas(bd) {
   const fuentes = fuentesActivas()
   const filas = await leer(
@@ -74,7 +86,7 @@ export async function exportarBrechas(bd) {
     })
     .filter((b) => b.oculta !== true)
   escribirBrechas(
-    lista,
+    conRuta(lista),
     await bd.consultar("SELECT * FROM dpd WHERE estado = 'comprobado' ORDER BY id"),
     await bd.consultar('SELECT * FROM dpd_postal ORDER BY id'),
   )

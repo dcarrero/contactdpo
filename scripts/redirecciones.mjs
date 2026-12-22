@@ -1,5 +1,5 @@
-// Una ficha propia sustituye a la automática del mismo caso («repite»), y la dirección de esta deja de existir.
-// Al compilar se escribe dist/_redirects para que lleve a la nueva.
+// Las fichas propias heredan la dirección de la automática a la que sustituyen («ruta», en fichas.mjs). Las anteriores a
+// ese cambio, y las que sustituyen a varias, dejan direcciones sin página: dist/_redirects las lleva a la ficha.
 // Límites de Cloudflare: 2.000 reglas fijas y 100 con comodines
 // (https://developers.cloudflare.com/workers/static-assets/redirects/).
 import { readFileSync, writeFileSync } from 'node:fs'
