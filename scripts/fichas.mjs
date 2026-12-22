@@ -16,6 +16,10 @@ function errores(f) {
   const hoy = new Date().toISOString().slice(0, 10)
   if (!/^[a-z0-9-]+$/.test(f.id ?? '')) e.push('id no válido')
   for (const c of ['entidad', 'dominio', 'pais', ...TEXTOS]) if (!f[c]?.trim()) e.push(`falta «${c}»`)
+  if (!/^[A-Z]{2}$/.test(f.pais ?? '')) e.push('«pais» no es un código de dos letras')
+  if (!/^([a-z0-9-]+\.)+[a-z0-9-]{2,}$/.test(f.dominio ?? '')) e.push('«dominio» no es un nombre de dominio')
+  // Van a la dirección de la página y a dist/_redirects.
+  if ((f.repite ?? []).some((id) => !/^[a-z0-9][a-z0-9._-]*$/i.test(id))) e.push('«repite» tiene un id no válido')
   for (const c of ['fecha', 'revisado']) if (!FECHA.test(f[c] ?? '') || f[c] > hoy) e.push(`«${c}» no es una fecha pasada`)
   if (f.fechaIncidente && (!FECHA.test(f.fechaIncidente) || f.fechaIncidente > f.fecha)) e.push('«fechaIncidente» es posterior al aviso')
   if (f.cronologia) {
@@ -35,6 +39,7 @@ function errores(f) {
 
 export async function guardarFichas(bd, { fichas = [], dpd = [], postal = [] }) {
   const mal = fichas.flatMap((f) => errores(f).map((e) => `${f.id ?? f.entidad}: ${e}`))
+  for (const d of dpd) if (!/^[^\s@<>"']+@([a-z0-9-]+\.)+[a-z]{2,}$/i.test(d.correo ?? '')) mal.push(`${d.entidad}: el correo no es válido`)
   if (mal.length) throw new Error(`No se guarda nada:\n  ${mal.join('\n  ')}`)
   const ahora = new Date().toISOString()
   const altas = new Map((await bd.consultar('SELECT id, fuente, alta, datos FROM brechas WHERE id IN (SELECT value FROM json_each(?))', JSON.stringify(fichas.map((f) => f.id)))).map((x) => [x.id, x]))

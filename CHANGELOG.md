@@ -7,6 +7,8 @@ follow [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+## [1.2.0] - 2026-12-22
+
 ### Added
 
 - C&A and dm among the organisations affected through Bazaarvoice.
@@ -17,6 +19,12 @@ follow [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 - Home page: the links to the other pages, after the list of breaches, are now cards, and the notes on risk and status are
   set in two columns.
+
+### Security
+
+- `Strict-Transport-Security` header: browsers that have visited the site only use HTTPS from then on.
+- Our own entries are rejected when the country, the domain, the contact address or the replaced entries are not well
+  formed, so they cannot add rules to the redirects file.
 
 ## [1.1.0] - 2026-12-22
 

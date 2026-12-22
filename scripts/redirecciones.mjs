@@ -21,7 +21,7 @@ export function reglas(brechas, rutas) {
   for (const b of [...brechas].sort((x, y) => y.fecha.localeCompare(x.fecha))) {
     const nuevas = porId.get(b.id) ?? []
     for (const vieja of b.repite ?? []) {
-      if (!nuevas.length || porId.has(vieja)) continue
+      if (!/^[a-z0-9][a-z0-9._-]*$/i.test(vieja) || !nuevas.length || porId.has(vieja)) continue
       const cambio = (r) => `${r.slice(0, -b.id.length - 1)}${vieja}/ ${r} 301`
       // /idioma/sección/ficha/: una sola regla vale para todos los idiomas. El inglés va sin prefijo.
       const conIdioma = nuevas.filter((r) => r.split('/').length === 5)
