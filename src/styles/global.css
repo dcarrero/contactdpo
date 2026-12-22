@@ -128,7 +128,19 @@ p { margin: 0 0 1rem; }
 .listado details .filas { margin: 0 0 0.75rem 1rem; padding-left: 0.5rem; border-left: 3px solid var(--acento-fondo); }
 .listado details .filas li:last-child { border-bottom: 0; }
 .listado-mas { display: block; margin: 1.25rem auto 0; }
-.listado-nota { margin: 1rem 0 0; font-size: 0.82rem; color: var(--apagado); }
+.listado-notas { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); gap: 0.75rem 2.5rem; margin-top: 1.75rem; font-size: 0.85rem; line-height: 1.55; color: var(--apagado); }
+.listado-notas p { margin: 0; text-wrap: pretty; }
+/* Portada: accesos a las demás páginas. Toda la tarjeta lleva al enlace. */
+.accesos { list-style: none; margin: 2.5rem 0 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }
+.accesos li { position: relative; padding: 1.25rem 1.4rem; border: 1px solid var(--linea); border-radius: 14px; background: var(--fondo-suave); }
+.accesos li:hover { border-color: var(--acento); }
+.accesos li:focus-within { outline: 3px solid var(--acento); outline-offset: 2px; }
+.accesos a { font-family: var(--serif); font-size: 1.2rem; font-weight: 600; line-height: 1.3; text-decoration: none; overflow-wrap: anywhere; }
+.accesos a::after { content: ''; position: absolute; inset: 0; border-radius: 14px; }
+.accesos a:focus-visible { outline: none; }
+.accesos li:hover a { text-decoration: underline; text-underline-offset: 3px; }
+.accesos p { margin: 0.4rem 0 0; font-size: 0.95rem; color: #3b3d44; }
+@media (max-width: 40rem) { .listado-notas, .accesos { grid-template-columns: minmax(0, 1fr); } }
 .filtro details { position: relative; }
 .filtro summary::-webkit-details-marker { display: none; }
 .filtro details[open] .ic-chevron { transform: rotate(180deg); }

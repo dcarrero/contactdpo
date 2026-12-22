@@ -5,6 +5,13 @@ All notable changes to this project are documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versions
 follow [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [Unreleased]
+
+### Changed
+
+- Home page: the links to the other pages, after the list of breaches, are now cards, and the notes on risk and status are
+  set in two columns.
+
 ## [1.1.0] - 2026-12-22
 
 ### Added

@@ -11,6 +11,7 @@ export const getStaticPaths = () => idiomas.map((lang) => ({ params: { lang: par
 const lang = idiomaDeParam(Astro.params.lang)
 const d = t(lang)
 const pais = paisInicial(lang)
+const accesos = [['queHacer', d.queHacer], ['avisar', d.avisar], ['estadisticas', d.estadisticas], ['proveedores', d.proveedores]] as const
 const ayuda = d.portada.buscarAyuda(d.numero(brechas.length + entidadesIco.length), conBrechasEs, conBonjour)
 // En castellano, el nombre de brechas.es lleva a su web.
 const [antes, despues] = lang === 'es' && conBrechasEs ? ayuda.split('brechas.es') : [ayuda]
@@ -47,10 +48,14 @@ const [antes, despues] = lang === 'es' && conBrechasEs ? ayuda.split('brechas.es
       <a href={ruta(lang, 'escribir')}>{d.portada.noEsta}</a>
     </div>
     <Listado {lang} {pais} n={1} />
-    <p><a href={ruta(lang, 'queHacer')}>{d.queHacer.titulo} →</a> <span class="apagado">{d.queHacer.lema}</span></p>
-    <p><a href={ruta(lang, 'avisar')}>{d.avisar.titulo} →</a> <span class="apagado">{d.avisar.lema}</span></p>
-    <p><a href={ruta(lang, 'estadisticas')}>{d.estadisticas.titulo} →</a> <span class="apagado">{d.estadisticas.lema}</span></p>
-    <p><a href={ruta(lang, 'proveedores')}>{d.proveedores.titulo} →</a> <span class="apagado">{d.proveedores.lema}</span></p>
+    <ul class="accesos">
+      {accesos.map(([pagina, { titulo, lema }]) => (
+        <li>
+          <a href={ruta(lang, pagina)}>{titulo} <span aria-hidden="true">→</span></a>
+          <p>{lema}</p>
+        </li>
+      ))}
+    </ul>
   </section>
 </Base>
 

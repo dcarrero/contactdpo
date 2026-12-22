@@ -56,8 +56,10 @@ const d = t(lang)
     <p class="vacio" data-nada hidden>{d.filtro.nada}</p>
     <button type="button" class="boton secundario listado-mas" data-mas hidden>{d.filtro.mas}</button>
   </div>
-  <p class="listado-nota">{d.filtro.notaRiesgo} {d.filtro.nota}</p>
-  <p class="listado-nota">{d.estados.nota}</p>
+  <div class="listado-notas">
+    <p>{d.filtro.notaRiesgo} {d.filtro.nota}</p>
+    <p>{d.estados.nota}</p>
+  </div>
 </div>
 
 <script>
