@@ -7,7 +7,7 @@ import { join } from 'node:path'
 import { parse as leerYaml } from 'yaml'
 import { abrirParaCompilar, leer, sincronizar } from './bd.mjs'
 import { fuentesActivas, VETADAS } from './fuentes.mjs'
-import { limpiarDatos, limpiarVolumen, redactar, riesgoDeTipos, tiposBrechasEs, tiposFrances } from './redactar.mjs'
+import { letrasNuevas, limpiarDatos, limpiarVolumen, redactar, riesgoDeTipos, tiposBrechasEs, tiposFrances } from './redactar.mjs'
 import { escribirBrechas, exportarBrechas, exportarFijos } from './exportar.mjs'
 
 const AGENTE = 'ContactDPO (importador de brechas públicas)'
@@ -97,6 +97,13 @@ async function leerJson(url) {
 // No incluye el correo del DPD: ese dato sale de nuestro directorio, en la base.
 async function brechasEs() {
   const { e, b } = await leerJson('https://brechas.es/datos/registro.json')
+  // Con letras desconocidas se perderían datos y riesgos sin avisar: si son muchas, valen las fichas de la base.
+  const raras = b.filter((x) => letrasNuevas(x[6]).length)
+  if (raras.length) {
+    const aviso = `brechas.es usa letras nuevas (${[...new Set(raras.flatMap((x) => letrasNuevas(x[6])))].join(', ')}) en ${raras.length} fichas`
+    if (raras.length > b.length * 0.03) throw new Error(`${aviso}: revisa LETRAS en redactar.mjs`)
+    console.error(`! ${aviso}`)
+  }
   const detalle = await detallesBrechasEs()
   return b.map(([indice, fecha, , , , revisar, letras]) => {
     const [empresa, nombre, , , , , sector] = e[indice]

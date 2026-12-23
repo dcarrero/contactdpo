@@ -5,8 +5,15 @@
 /** Tipos de dato, del más delicado al menos. */
 const TIPOS = ['salud', 'tarjeta', 'documento', 'segsocial', 'banco', 'clave', 'nacimiento', 'contacto']
 const RIESGO = { salud: 'muy-alto', tarjeta: 'muy-alto', documento: 'alto', segsocial: 'alto', banco: 'alto', clave: 'alto', nacimiento: 'medio', contacto: 'medio' }
-/** Letras con las que brechas.es marca los datos de cada caso. */
-const LETRAS = { s: 'salud', t: 'tarjeta', d: 'documento', i: 'banco', c: 'clave', m: 'contacto' }
+/** Letras con las que brechas.es marca los datos de cada caso (src/data/cruce.ts de su repositorio). */
+const LETRAS = {
+  s: 'salud', t: 'tarjeta', d: 'documento', q: 'segsocial', i: 'banco', c: 'clave', f: 'nacimiento',
+  o: 'contacto', e: 'contacto', a: 'contacto', m: 'contacto',
+  // La «g» es foto o copia del DNI, pero también la llevan simples fotos: si es del DNI, va con la «d».
+  g: null,
+  // Sin tipo propio: nombre, sexo o nacionalidad, trabajo, contratos, compras, viajes y vehículo.
+  n: null, x: null, l: null, k: null, p: null, r: null, v: null,
+}
 const FRANCES = {
   salud: /données? (de santé|médicale)|médica(l|ux)\b|dossiers? (médica|patient)|handicap|pathologie|diagnostic|ordonnance/,
   tarjeta: /cartes? (bancaires?|bleues?)|numéros? de cb\b|\bcvv\b/,
@@ -19,6 +26,8 @@ const FRANCES = {
 }
 const ordenar = (tipos) => TIPOS.filter((t) => tipos.includes(t))
 export const tiposBrechasEs = (letras) => ordenar([...(letras ?? '')].map((l) => LETRAS[l]))
+/** Letras que no conocemos: si aparecen muchas, su registro ha cambiado de formato. */
+export const letrasNuevas = (letras) => [...(letras ?? '')].filter((l) => !(l in LETRAS))
 export const tiposFrances = (datos) => ordenar(TIPOS.filter((t) => datos.some((d) => FRANCES[t].test(d.toLowerCase()))))
 export const riesgoDeTipos = (tipos) => (tipos.length ? RIESGO[tipos[0]] : null)
 
@@ -57,6 +66,7 @@ const IDIOMAS = {
       salud: 'Desconfía de quien mencione tu salud para pedirte dinero o más datos, aunque conozca detalles reales.',
       tarjeta: 'Revisa los cargos de tu tarjeta y pregunta a tu banco si conviene cambiarla.',
       documento: 'Estate atento a contratos o créditos a tu nombre que no hayas pedido. Si aparece alguno, denúncialo.',
+      segsocial: 'Desconfía de mensajes que citen tu número de la Seguridad Social en nombre de un organismo público o de tu mutua.',
       banco: 'Revisa los recibos de tu cuenta y reclama a tu banco los que no hayas autorizado.',
       clave: 'Cambia la contraseña en ese servicio y en todos los demás donde la uses, y activa la verificación en dos pasos.',
       contacto: 'Desconfía de llamadas, mensajes o correos que citen este caso o datos tuyos para pedirte claves o pagos.',
