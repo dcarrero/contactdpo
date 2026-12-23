@@ -17,6 +17,7 @@ const casos: Casos = {
     anunciada: 'Påstådd av angriparen',
     todos: 'Alla statusar',
     nota: '”Bekräftad” betyder att organisationen, en myndighet, pressen eller det ursprungliga registret uppger det. ”Påstådd av angriparen” betyder att organisationen inte har bekräftat det.',
+    otroPais: 'Det här fallet i ett annat land: {x}',
   },
   consulta: {
     titulo: 'Är det läge att skriva redan nu?',

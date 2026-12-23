@@ -17,6 +17,7 @@ const casos: Casos = {
     anunciada: 'Prema tvrdnji napadača',
     todos: 'Svi statusi',
     nota: '„Potvrđeno” znači da o tome izvještava organizacija, nadležno tijelo, tisak ili izvorni registar. „Prema tvrdnji napadača” znači da organizacija to nije potvrdila.',
+    otroPais: 'Ovaj slučaj u drugoj zemlji: {x}',
   },
   consulta: {
     titulo: 'Ima li smisla već sada pisati?',

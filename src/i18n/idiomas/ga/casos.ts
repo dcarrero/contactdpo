@@ -17,6 +17,7 @@ const casos: Casos = {
     anunciada: 'Maíte ag an ionsaitheoir',
     todos: 'Gach stádas',
     nota: 'Ciallaíonn “Deimhnithe” go dtuairiscíonn an eagraíocht, údarás, an preas nó an clár bunaidh é. Ciallaíonn “Maíte ag an ionsaitheoir” nár dheimhnigh an eagraíocht é.',
+    otroPais: 'An cás seo i dtír eile: {x}',
   },
   consulta: {
     titulo: 'An fiú scríobh cheana féin?',

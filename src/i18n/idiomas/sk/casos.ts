@@ -17,6 +17,7 @@ const casos: Casos = {
     anunciada: 'Oznámené útočníkom',
     todos: 'Všetky stavy',
     nota: '„Potvrdené“ znamená, že o tom informuje subjekt, úrad, tlač alebo pôvodný register. „Oznámené útočníkom“ znamená, že to subjekt nepotvrdil.',
+    otroPais: 'Tento prípad v inej krajine: {x}',
   },
   consulta: {
     titulo: 'Má zmysel písať už teraz?',

@@ -17,6 +17,7 @@ const casos: Casos = {
     anunciada: 'Uzbrucēja apgalvojums',
     todos: 'Visi statusi',
     nota: '“Apstiprināts” nozīmē, ka par to ziņo organizācija, iestāde, prese vai sākotnējais reģistrs. “Uzbrucēja apgalvojums” nozīmē, ka organizācija to nav apstiprinājusi.',
+    otroPais: 'Šis gadījums citā valstī: {x}',
   },
   consulta: {
     titulo: 'Vai ir jēga rakstīt jau tagad?',

@@ -17,6 +17,7 @@ const casos: Casos = {
     anunciada: 'Imħabbar mill-attakkant',
     todos: 'L-istati kollha',
     nota: '“Ikkonfermat” ifisser li ssemmih l-entità, awtorità, l-istampa jew ir-reġistru oriġinali. “Imħabbar mill-attakkant” ifisser li l-entità ma kkonfermatux.',
+    otroPais: 'Dan il-każ f’pajjiż ieħor: {x}',
   },
   consulta: {
     titulo: 'Jagħmel sens li tikteb minn issa?',

@@ -17,6 +17,7 @@ const casos: Casos = {
     anunciada: 'Annunciata dall’autore dell’attacco',
     todos: 'Tutti gli stati',
     nota: '«Confermata» significa che ne danno notizia l’organizzazione, un’autorità, la stampa o il registro di origine. «Annunciata dall’autore dell’attacco», che l’organizzazione non l’ha confermata.',
+    otroPais: 'Questo caso in un altro paese: {x}',
   },
   consulta: {
     titulo: 'Ha senso scrivere già ora?',

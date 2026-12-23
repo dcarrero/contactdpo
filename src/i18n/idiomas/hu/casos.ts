@@ -17,6 +17,7 @@ const casos: Casos = {
     anunciada: 'A támadó állítása',
     todos: 'Minden állapot',
     nota: 'A „Megerősítve” azt jelenti, hogy a szervezet, egy hatóság, a sajtó vagy az eredeti nyilvántartás beszámol róla. „A támadó állítása” azt jelenti, hogy a szervezet nem erősítette meg.',
+    otroPais: 'Ez az eset egy másik országban: {x}',
   },
   consulta: {
     titulo: 'Érdemes már most írni?',

@@ -17,6 +17,7 @@ const casos: Casos = {
     anunciada: 'Ründaja väide',
     todos: 'Kõik olekud',
     nota: '„Kinnitatud“ tähendab, et sellest teatab organisatsioon, ametiasutus, ajakirjandus või algne register. „Ründaja väide“ tähendab, et organisatsioon ei ole seda kinnitanud.',
+    otroPais: 'See juhtum teises riigis: {x}',
   },
   consulta: {
     titulo: 'Kas on mõtet juba kirjutada?',

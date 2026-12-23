@@ -17,6 +17,7 @@ const casos: Casos = {
     anunciada: 'Po navedbah napadalca',
     todos: 'Vsa stanja',
     nota: '»Potrjeno« pomeni, da o tem poroča organizacija, organ, tisk ali izvorni register. »Po navedbah napadalca« pomeni, da organizacija tega ni potrdila.',
+    otroPais: 'Ta primer v drugi državi: {x}',
   },
   consulta: {
     titulo: 'Ali je smiselno pisati že zdaj?',

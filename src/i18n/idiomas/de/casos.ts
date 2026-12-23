@@ -17,6 +17,7 @@ const casos: Casos = {
     anunciada: 'Vom Angreifer behauptet',
     todos: 'Alle Status',
     nota: '„Bestätigt“ heißt, dass die Organisation, eine Behörde, die Presse oder das ursprüngliche Verzeichnis darüber berichtet. „Vom Angreifer behauptet“ heißt, dass die Organisation es nicht bestätigt hat.',
+    otroPais: 'Dieser Fall in einem anderen Land: {x}',
   },
   consulta: {
     titulo: 'Ist es sinnvoll, jetzt schon zu schreiben?',

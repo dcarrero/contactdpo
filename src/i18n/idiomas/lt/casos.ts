@@ -17,6 +17,7 @@ const casos: Casos = {
     anunciada: 'Paskelbta užpuoliko',
     todos: 'Visos būsenos',
     nota: '„Patvirtinta“ reiškia, kad apie tai praneša organizacija, institucija, spauda arba pirminis registras. „Paskelbta užpuoliko“ reiškia, kad organizacija to nepatvirtino.',
+    otroPais: 'Šis atvejis kitoje šalyje: {x}',
   },
   consulta: {
     titulo: 'Ar verta rašyti jau dabar?',

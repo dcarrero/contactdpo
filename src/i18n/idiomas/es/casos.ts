@@ -16,6 +16,7 @@ const casos = {
     anunciada: 'Anunciada por el atacante',
     todos: 'Todos los estados',
     nota: '«Confirmada» significa que lo recoge la entidad, una autoridad, la prensa o el registro de origen. «Anunciada por el atacante», que la entidad no la ha confirmado.',
+    otroPais: 'Este caso en otro país: {x}',
   },
   consulta: {
     titulo: '¿Tiene sentido escribir ya?',

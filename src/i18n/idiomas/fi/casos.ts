@@ -17,6 +17,7 @@ const casos: Casos = {
     anunciada: 'Hyökkääjän väittämä',
     todos: 'Kaikki tilat',
     nota: '”Vahvistettu” tarkoittaa, että asiasta kertoo organisaatio, viranomainen, lehdistö tai alkuperäinen rekisteri. ”Hyökkääjän väittämä” tarkoittaa, ettei organisaatio ole vahvistanut sitä.',
+    otroPais: 'Tämä tapaus toisessa maassa: {x}',
   },
   consulta: {
     titulo: 'Kannattaako jo kirjoittaa?',

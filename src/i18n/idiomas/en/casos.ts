@@ -17,6 +17,7 @@ const casos: Casos = {
     anunciada: 'Claimed by the attacker',
     todos: 'All statuses',
     nota: '“Confirmed” means it is reported by the organisation, an authority, the press or the original register. “Claimed by the attacker” means the organisation has not confirmed it.',
+    otroPais: 'This case in another country: {x}',
   },
   consulta: {
     titulo: 'Does it make sense to write now?',

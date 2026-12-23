@@ -17,6 +17,7 @@ const casos: Casos = {
     anunciada: 'Anunțată de atacator',
     todos: 'Toate stările',
     nota: '„Confirmată” înseamnă că este semnalată de entitate, de o autoritate, de presă sau de registrul de origine. „Anunțată de atacator” înseamnă că entitatea nu a confirmat-o.',
+    otroPais: 'Acest caz în altă țară: {x}',
   },
   consulta: {
     titulo: 'Are sens să scrii deja?',
