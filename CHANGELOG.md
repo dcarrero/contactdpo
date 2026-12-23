@@ -7,6 +7,10 @@ follow [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+### Added
+
+- Breaches from Have I Been Pwned now appear under a country when its description names one (for example, Miljödata in Sweden). It is only used for filters and statistics, never to decide which law a letter cites.
+
 ### Fixed
 
 - A breach no longer appears twice when another source adds it after our own page is published: both are linked on export

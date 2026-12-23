@@ -10,6 +10,8 @@ export interface Brecha {
   dominio?: string | null
   sector: string | null
   pais: string | null
+  /** Have I Been Pwned: país que nombra su descripción. Solo para filtrar, no para decidir la ley. */
+  paisCitado?: string | null
   fecha: string
   fechaIncidente?: string
   resumen: string

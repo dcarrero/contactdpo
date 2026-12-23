@@ -15,7 +15,7 @@ export function paisDe(b: Brecha) {
   if (b.pais) return b.pais
   // Bonjour la fuite recoge brechas que afectan a personas en Francia.
   if (b.fuente === 'bonjourlafuite') return 'FR'
-  return DOMINIOS[b.dominio?.split('.').pop()?.toLowerCase() ?? ''] ?? ''
+  return b.paisCitado || (DOMINIOS[b.dominio?.split('.').pop()?.toLowerCase() ?? ''] ?? '')
 }
 
 const porPais = new Map<string, Brecha[]>()

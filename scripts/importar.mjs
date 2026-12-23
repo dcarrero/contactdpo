@@ -140,6 +140,25 @@ const quitarHtml = (texto) =>
     .replace(/\s+/g, ' ')
     .trim()
 
+// Have I Been Pwned no da el país, pero su descripción suele decirlo («the Dutch telco…»). Va aparte de «pais», que
+// decide la ley de la carta: esto solo sirve para filtrar. Si la primera frase nombra varios países, no se pone ninguno.
+const GENTILICIOS = {
+  AT: /\bAustrian?\b/, BE: /\bBelgi(an|um)\b/, BG: /\bBulgarian?\b/, CH: /\bSwiss\b|\bSwitzerland\b/, CY: /\bCypr(us|iot)\b/, CZ: /\bCzech\b/,
+  DE: /\bGerman(y|)\b/, DK: /\bDanish\b|\bDenmark\b/, EE: /\bEstonian?\b/, ES: /\bSpanish\b|\bSpain\b/, FI: /\bFinnish\b|\bFinland\b/,
+  FR: /\bFrench\b|\bFrance\b/, GB: /\bUK\b|\bBritish\b|\bUnited Kingdom\b/, GR: /\bGreek\b|\bGreece\b/, HR: /\bCroatian?\b/, HU: /\bHungar(y|ian)\b/,
+  IE: /\bIrish\b|\bIreland\b/, IS: /\bIceland(ic)?\b/, IT: /\bItal(y|ian)\b/, LT: /\bLithuanian?\b/, LU: /\bLuxembourg\b/, LV: /\bLatvian?\b/,
+  MT: /\bMalt(a|ese)\b/, NL: /\bDutch\b|\bNetherlands\b/, NO: /\bNorw(ay|egian)\b/, PL: /\bPolish\b|\bPoland\b/, PT: /\bPortug(al|uese)\b/,
+  RO: /\bRomanian?\b/, SE: /\bSwed(en|ish)\b/, SI: /\bSlovenian?\b/, SK: /\bSlovak(ia|ian)?\b/,
+}
+/** Nombran un país que no es el suyo: una marca, un idioma u otra empresa. */
+const SIN_PAIS = new Set(['GermanDonerKebab', 'LegendasTV', 'ThisHabboForum'])
+const paisCitado = (nombre, texto) => {
+  if (SIN_PAIS.has(nombre)) return null
+  const frase = texto.split(/(?<=\.)\s/)[0]
+  const citados = Object.keys(GENTILICIOS).filter((p) => GENTILICIOS[p].test(frase))
+  return citados.length === 1 ? citados[0] : null
+}
+
 // Have I Been Pwned: los datos de su API tienen licencia CC BY 4.0 y hay que citarlo.
 // Se omiten las listas de spam, las brechas inventadas o retiradas y las marcadas como sensibles.
 async function hibp() {
@@ -154,6 +173,7 @@ async function hibp() {
       dominio: x.Domain || null,
       sector: null,
       pais: null,
+      paisCitado: paisCitado(x.Name, quitarHtml(x.Description)),
       fecha: x.AddedDate.slice(0, 10),
       fechaIncidente: x.BreachDate,
       resumen: quitarHtml(x.Description),
