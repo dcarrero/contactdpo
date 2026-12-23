@@ -50,7 +50,7 @@ const paginas: Paginas = {
         h2: 'Odakle dolaze povrede',
         parrafos: [
           'ContactDPO: vlastiti zapisi o slučajevima, uglavnom iz Španjolske i Francuske, koje pišemo na temelju službenih priopćenja i medija, s poveznicom na svaki izvor. Nikad ne koristimo popise žrtava koje objavljuju kriminalci. Kad postoje, na prvom su mjestu članci s portala opensecurity.es, revistacloud.com i cloudnews.tech, medija istog vlasnika kao i ova stranica.',
-          'brechas.es: urednički registar povreda koje pogađaju osobe u Španjolskoj. Preuzimamo samo činjenice (organizacija, datum i vrste podataka) i poveznice; tekst je naš i uvijek navodimo izvorni zapis.',
+          'brechas.es: urednički registar povreda koje pogađaju osobe u Španjolskoj. Preuzimamo samo činjenice (organizacija, datum, vrste podataka i e-adresa za zaštitu podataka) i poveznice; tekst je naš i uvijek navodimo izvorni zapis.',
           'Bonjour la fuite: zajednički registar povreda koje pogađaju osobe u Francuskoj, s licencijom MIT. Preuzimamo njegove podatke i poveznice; tekst je naš i uvijek navodimo izvorni zapis.',
           'Have I Been Pwned: javni popis curenja podataka iz cijelog svijeta, s licencijom CC BY 4.0. Isključujemo one koje označava kao osjetljive, popise za neželjenu poštu, izmišljene i povučene.',
           'Izvori se ažuriraju pri svakoj objavi nove verzije stranice.',

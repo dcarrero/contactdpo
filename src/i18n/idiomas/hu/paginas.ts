@@ -50,7 +50,7 @@ const paginas: Paginas = {
         h2: 'Honnan származnak az incidensek',
         parrafos: [
           'ContactDPO: saját leírások esetekről, főként Spanyolországból és Franciaországból, amelyeket hivatalos közlemények és sajtóhírek alapján írunk, minden forrásra mutató hivatkozással. A bűnözők által közzétett áldozatlistákat soha nem használjuk. Ha vannak ilyenek, elsőként a következő oldalak cikkei szerepelnek: opensecurity.es, revistacloud.com és cloudnews.tech. Ezeket ugyanaz működteti, mint ezt a weboldalt.',
-          'brechas.es: a Spanyolországban élőket érintő incidensek szerkesztett nyilvántartása. Csak tényeket (szervezet, dátum és adattípusok) és hivatkozásokat veszünk át; a szöveg a miénk, és mindig megjelöljük az eredeti adatlapot.',
+          'brechas.es: a Spanyolországban élőket érintő incidensek szerkesztett nyilvántartása. Csak tényeket (szervezet, dátum, adattípusok és adatvédelmi e-mail-cím) és hivatkozásokat veszünk át; a szöveg a miénk, és mindig megjelöljük az eredeti adatlapot.',
           'Bonjour la fuite: a Franciaországban élőket érintő incidensek közösségi nyilvántartása, MIT-licenccel. Az adatait és a hivatkozásait vesszük át; a szöveg a miénk, és mindig megjelöljük az eredeti adatlapot.',
           'Have I Been Pwned: a világ adatszivárgásainak nyilvános listája, CC BY 4.0 licenccel. Kihagyjuk azokat, amelyeket érzékenynek jelöl, valamint a spamlistákat, a kitalált és a visszavont eseteket.',
           'A források a weboldal minden új verziójának közzétételekor frissülnek.',

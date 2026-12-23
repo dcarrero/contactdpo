@@ -50,7 +50,7 @@ const paginas: Paginas = {
         h2: 'Woher die Datenpannen stammen',
         parrafos: [
           'ContactDPO: eigene Einträge zu Fällen, vor allem aus Spanien und Frankreich, von uns anhand offizieller Mitteilungen und der Presse verfasst, mit Link zu jeder Quelle. Von Kriminellen veröffentlichte Opferlisten verwenden wir nie. Sofern vorhanden, stehen Artikel von opensecurity.es, revistacloud.com und cloudnews.tech an erster Stelle; diese Medien haben denselben Betreiber wie diese Website.',
-          'brechas.es: ein redaktionelles Register von Datenpannen, die Menschen in Spanien betreffen. Wir übernehmen nur Fakten (Organisation, Datum und Datenarten) und Links; der Text ist von uns, und wir nennen immer den Originaleintrag.',
+          'brechas.es: ein redaktionelles Register von Datenpannen, die Menschen in Spanien betreffen. Wir übernehmen nur Fakten (Organisation, Datum, Datenarten und Datenschutz-E-Mail) und Links; der Text ist von uns, und wir nennen immer den Originaleintrag.',
           'Bonjour la fuite: ein gemeinschaftliches Register von Datenpannen, die Menschen in Frankreich betreffen, unter MIT-Lizenz. Wir übernehmen Daten und Links; der Text ist von uns, und wir nennen immer den Originaleintrag.',
           'Have I Been Pwned: eine öffentliche Liste von Datenpannen weltweit unter der Lizenz CC BY 4.0. Wir lassen als sensibel markierte Einträge, Spam-Listen sowie erfundene und zurückgezogene Datenpannen weg.',
           'Die Quellen werden bei jeder neuen Version der Website aktualisiert.',

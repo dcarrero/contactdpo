@@ -100,4 +100,4 @@ Changes are listed in [CHANGELOG.md](CHANGELOG.md).
 
 ## Licence
 
-Code under the [MIT licence](LICENSE). The MIT licence does not cover the data: those from each source keep their own licence. Those of Bonjour la fuite are under the MIT licence. brechas.es does not publish one for its data: if you run your own copy, decide whether to use it and ask its author.
+Code under the [MIT licence](LICENSE). The MIT licence does not cover the data: those from each source keep their own licence. Those of Bonjour la fuite are under the MIT licence. brechas.es does not publish one for its data, and [its author points](https://github.com/midudev/brechas.es/issues/35) other tools to its public MCP: if you run your own copy, decide whether to use it and ask its author.

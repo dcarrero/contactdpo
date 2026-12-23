@@ -50,7 +50,7 @@ const paginas: Paginas = {
         h2: 'Kust rikkumised pärinevad',
         parrafos: [
           'ContactDPO: meie enda kirjeldused juhtumitest, peamiselt Hispaaniast ja Prantsusmaalt, mis on kirjutatud ametlike teadete ja ajakirjanduse põhjal, lingiga igale allikale. Me ei kasuta kunagi kurjategijate avaldatud ohvrite loendeid. Kui need on olemas, on esikohal artiklid väljaannetest opensecurity.es, revistacloud.com ja cloudnews.tech, mille eest vastutab sama isik kui selle veebisaidi eest.',
-          'brechas.es: toimetatud register rikkumistest, mis puudutavad Hispaanias elavaid inimesi. Kasutame sellest ainult fakte (asutus, kuupäev ja andmeliigid) ja linke; tekst on meie oma ja viitame alati algsele teatele.',
+          'brechas.es: toimetatud register rikkumistest, mis puudutavad Hispaanias elavaid inimesi. Kasutame sellest ainult fakte (asutus, kuupäev, andmeliigid ja andmekaitse e-post) ja linke; tekst on meie oma ja viitame alati algsele teatele.',
           'Bonjour la fuite: ühiselt täiendatav register rikkumistest, mis puudutavad Prantsusmaal elavaid inimesi, MIT-litsentsiga. Kasutame selle andmeid ja linke; tekst on meie oma ja viitame alati algsele teatele.',
           'Have I Been Pwned: avalik loetelu andmeleketest kogu maailmas, litsentsiga CC BY 4.0. Jätame välja need, mille see märgib tundlikuks, rämpspostiloendid ning väljamõeldud ja tagasivõetud lekked.',
           'Allikaid uuendatakse iga kord, kui veebisaidist avaldatakse uus versioon.',

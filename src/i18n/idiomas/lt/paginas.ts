@@ -50,7 +50,7 @@ const paginas: Paginas = {
         h2: 'Iš kur gaunami pažeidimai',
         parrafos: [
           'ContactDPO: mūsų pačių aprašymai apie atvejus, daugiausia iš Ispanijos ir Prancūzijos, parengti pagal oficialius pranešimus ir spaudą, su nuoroda į kiekvieną šaltinį. Niekada nenaudojame nusikaltėlių skelbiamų aukų sąrašų. Jei yra, pirmiausia pateikiami opensecurity.es, revistacloud.com ir cloudnews.tech straipsniai; už šias žiniasklaidos priemones atsako tas pats asmuo kaip ir už šią svetainę.',
-          'brechas.es: redakcinis pažeidimų, paveikusių žmones Ispanijoje, registras. Naudojame tik faktus (organizacija, data ir duomenų rūšys) ir nuorodas; tekstas yra mūsų, ir visada nurodome pirminį įrašą.',
+          'brechas.es: redakcinis pažeidimų, paveikusių žmones Ispanijoje, registras. Naudojame tik faktus (organizacija, data, duomenų rūšys ir duomenų apsaugos el. paštas) ir nuorodas; tekstas yra mūsų, ir visada nurodome pirminį įrašą.',
           'Bonjour la fuite: bendrai pildomas pažeidimų, paveikusių žmones Prancūzijoje, registras su MIT licencija. Naudojame jo duomenis ir nuorodas; tekstas yra mūsų, ir visada nurodome pirminį įrašą.',
           'Have I Been Pwned: viešas viso pasaulio duomenų nutekėjimų sąrašas, licencijuotas pagal CC BY 4.0. Neįtraukiame tų, kuriuos jis pažymi kaip jautrius, šlamšto sąrašų, išgalvotų ir pašalintų pažeidimų.',
           'Šaltiniai atnaujinami kaskart, kai paskelbiama nauja svetainės versija.',

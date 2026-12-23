@@ -97,4 +97,4 @@ Los cambios están en [CHANGELOG.md](CHANGELOG.md), solo en inglés.
 
 ## Licencia
 
-Código bajo [licencia MIT](LICENSE). La licencia MIT no cubre los datos: los de cada fuente conservan la suya. Los de Bonjour la fuite tienen licencia MIT. brechas.es no publica una para los suyos: si montas tu copia, decide si usarlo y consulta a su autor.
+Código bajo [licencia MIT](LICENSE). La licencia MIT no cubre los datos: los de cada fuente conservan la suya. Los de Bonjour la fuite tienen licencia MIT. brechas.es no publica una para los suyos y [su autor remite](https://github.com/midudev/brechas.es/issues/35) a su MCP público para usarlos desde otras herramientas: si montas tu copia, decide si usarlo y consulta a su autor.

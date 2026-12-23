@@ -50,7 +50,7 @@ const paginas: Paginas = {
         h2: 'Odkud pocházejí úniky',
         parrafos: [
           'ContactDPO: vlastní záznamy o případech, hlavně ze Španělska a Francie, které píšeme podle oficiálních prohlášení a tisku, s odkazem na každý zdroj. Seznamy obětí zveřejňované zločinci nikdy nepoužíváme. Pokud existují, uvádíme na prvním místě články z opensecurity.es, revistacloud.com a cloudnews.tech, médií stejného provozovatele jako tento web.',
-          'brechas.es: redakční přehled úniků, které se týkají lidí ve Španělsku. Přebíráme jen fakta (organizace, datum a druhy údajů) a odkazy; text je náš a vždy uvádíme původní záznam.',
+          'brechas.es: redakční přehled úniků, které se týkají lidí ve Španělsku. Přebíráme jen fakta (organizace, datum, druhy údajů a e-mail pro ochranu údajů) a odkazy; text je náš a vždy uvádíme původní záznam.',
           'Bonjour la fuite: společně vytvářený přehled úniků, které se týkají lidí ve Francii, pod licencí MIT. Přebíráme jeho údaje a odkazy; text je náš a vždy uvádíme původní záznam.',
           'Have I Been Pwned: veřejný seznam úniků z celého světa s licencí CC BY 4.0. Vynecháváme ty, které označuje jako citlivé, spamové seznamy, vymyšlené a stažené úniky.',
           'Zdroje se aktualizují při každém zveřejnění nové verze webu.',

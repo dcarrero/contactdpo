@@ -50,7 +50,7 @@ const paginas: Paginas = {
         h2: 'Hvor databruddene kommer fra',
         parrafos: [
           'ContactDPO: vores egne beskrivelser af sager, især fra Spanien og Frankrig, skrevet ud fra officielle meddelelser og pressen, med link til hver kilde. Vi bruger aldrig de lister over ofre, som kriminelle offentliggør. Når de findes, viser vi først artikler fra opensecurity.es, revistacloud.com og cloudnews.tech, som er medier med samme ansvarlige som dette websted.',
-          'brechas.es: en redaktionel oversigt over databrud, der rammer personer i Spanien. Vi bruger kun fakta (organisation, dato og datatyper) og links; teksten er vores egen, og vi henviser altid til den oprindelige meddelelse.',
+          'brechas.es: en redaktionel oversigt over databrud, der rammer personer i Spanien. Vi bruger kun fakta (organisation, dato, datatyper og e-mail for databeskyttelse) og links; teksten er vores egen, og vi henviser altid til den oprindelige meddelelse.',
           'Bonjour la fuite: en fælles oversigt over databrud, der rammer personer i Frankrig, under MIT-licens. Vi bruger dens data og links; teksten er vores egen, og vi henviser altid til den oprindelige meddelelse.',
           'Have I Been Pwned: en offentlig liste over databrud fra hele verden med licensen CC BY 4.0. Vi udelader dem, den markerer som følsomme, spamlister samt opdigtede og tilbagetrukne brud.',
           'Kilderne opdateres, hver gang en ny version af hjemmesiden offentliggøres.',

@@ -50,7 +50,7 @@ const paginas: Paginas = {
         h2: 'Da dove provengono le violazioni',
         parrafos: [
           'ContactDPO: schede nostre su casi, soprattutto in Spagna e in Francia, scritte a partire da comunicati ufficiali e dalla stampa, con il link a ogni fonte. Non usiamo mai gli elenchi di vittime pubblicati dai criminali. Quando ci sono, compaiono per primi gli articoli di opensecurity.es, revistacloud.com e cloudnews.tech, testate dello stesso responsabile di questo sito.',
-          'brechas.es: registro editoriale delle violazioni che riguardano persone in Spagna. Prendiamo solo fatti (ente, data e tipi di dati) e link; il testo è nostro e citiamo sempre la scheda originale.',
+          'brechas.es: registro editoriale delle violazioni che riguardano persone in Spagna. Prendiamo solo fatti (ente, data, tipi di dati ed e-mail per la protezione dei dati) e link; il testo è nostro e citiamo sempre la scheda originale.',
           'Bonjour la fuite: registro collaborativo delle violazioni che riguardano persone in Francia, con licenza MIT. Prendiamo i suoi dati e link; il testo è nostro e citiamo sempre la scheda originale.',
           'Have I Been Pwned: elenco pubblico di fughe di dati di tutto il mondo, con licenza CC BY 4.0. Escludiamo quelle che segnala come sensibili, gli elenchi di spam, quelle inventate e quelle ritirate.',
           'Le fonti vengono aggiornate ogni volta che si pubblica una nuova versione del sito.',

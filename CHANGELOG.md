@@ -13,6 +13,7 @@ follow [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
   if the organisation matches and the dates are at most five days apart.
 - Data protection contacts that brechas.es gives in the organisation's response, and not only in the advice, are now read.
   Our own pages without a contact use the one from the brechas.es page they replace.
+- The page about our sources now says that the data protection email is also taken from brechas.es, in all 24 languages.
 
 ## [1.2.0] - 2026-12-22
 
