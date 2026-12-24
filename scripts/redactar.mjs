@@ -9,10 +9,10 @@ const RIESGO = { salud: 'muy-alto', tarjeta: 'muy-alto', documento: 'alto', segs
 const LETRAS = {
   s: 'salud', t: 'tarjeta', d: 'documento', q: 'segsocial', i: 'banco', c: 'clave', f: 'nacimiento',
   o: 'contacto', e: 'contacto', a: 'contacto', m: 'contacto',
-  // La «g» es foto o copia del DNI, pero también la llevan simples fotos: si es del DNI, va con la «d».
+  // La «g» es la copia del DNI. En fichas antiguas marcaba también simples fotos: si es del DNI, va con la «d».
   g: null,
-  // Sin tipo propio: nombre, sexo o nacionalidad, trabajo, contratos, compras, viajes y vehículo.
-  n: null, x: null, l: null, k: null, p: null, r: null, v: null,
+  // Sin tipo propio: nombre, fotografía, sexo o nacionalidad, trabajo, contratos, compras, viajes y vehículo.
+  n: null, h: null, x: null, l: null, k: null, p: null, r: null, v: null,
 }
 const FRANCES = {
   salud: /données? (de santé|médicale)|médica(l|ux)\b|dossiers? (médica|patient)|handicap|pathologie|diagnostic|ordonnance/,

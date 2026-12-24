@@ -24,9 +24,13 @@ follow [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
   if the organisation matches and the dates are at most five days apart.
 - Data protection contacts that brechas.es gives in the organisation's response, and not only in the advice, are now read.
   Our own pages without a contact use the one from the brechas.es page they replace.
-- The new, more detailed data types in the brechas.es register are read (email, phone, address, date of birth and social
-  security number). If it adds many unknown types, the stored entries are kept instead of losing data and risk levels.
+- The new, more detailed data types in the brechas.es register are read (email, phone, address, date of birth, social
+  security number and photograph). If it adds many unknown types, the stored entries are kept instead of losing data and risk levels.
 - The page about our sources now says that the data protection email is also taken from brechas.es, in all 24 languages.
+
+### Security
+
+- `domutils`, used by Astro to optimise SVG files at build time, is updated to a version without known vulnerabilities.
 
 ## [1.2.0] - 2026-12-22
 
