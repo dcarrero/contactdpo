@@ -1,21 +1,41 @@
 ---
-import { t, type Idioma } from '../i18n'
+import { ruta, t, type Idioma } from '../i18n'
 
 interface Props {
   lang: Idioma
+  /** Solo iconos y títulos, en una fila. La explicación completa está en «Cómo funciona». */
+  compacto?: boolean
 }
-const d = t(Astro.props.lang)
+const { lang, compacto = false } = Astro.props
+const d = t(lang)
+const iconos = ['lupa', 'lapiz', 'sobre']
 ---
 
-<section class="pasos" aria-labelledby="pasos-titulo">
-  <h2 id="pasos-titulo" class="visualmente-oculto">{d.pasos.titulo}</h2>
-  <ol>
-    {d.pasos.lista.map((p, i) => (
-      <li>
-        <span class="pasos-numero" aria-hidden="true">{i + 1}</span>
-        <h3>{p.t}</h3>
-        <p>{p.d}</p>
-      </li>
-    ))}
-  </ol>
-</section>
+{compacto ? (
+  <section class="recorrido" aria-labelledby="pasos-titulo">
+    <h2 id="pasos-titulo" class="visualmente-oculto">{d.pasos.titulo}</h2>
+    {/* role: Safari deja de anunciar como lista las que no llevan viñetas. */}
+    <ol role="list">
+      {d.pasos.lista.map((p, i) => (
+        <li>
+          <span class="recorrido-icono" aria-hidden="true"><span class={`ic ic-${iconos[i]}`}></span></span>
+          <span class="recorrido-titulo"><span class="recorrido-numero">{i + 1}.</span> {p.t}</span>
+        </li>
+      ))}
+    </ol>
+    <a href={ruta(lang, 'como')}>{d.pasos.titulo} <span aria-hidden="true">→</span></a>
+  </section>
+) : (
+  <section class="pasos" aria-labelledby="pasos-titulo">
+    <h2 id="pasos-titulo" class="visualmente-oculto">{d.pasos.titulo}</h2>
+    <ol>
+      {d.pasos.lista.map((p, i) => (
+        <li>
+          <span class="pasos-numero" aria-hidden="true">{i + 1}</span>
+          <h3>{p.t}</h3>
+          <p>{p.d}</p>
+        </li>
+      ))}
+    </ol>
+  </section>
+)}
