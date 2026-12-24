@@ -17,7 +17,7 @@ const es = {
   saltar: 'Saltar al contenido',
   inicio: 'inicio',
   idioma: 'Idioma',
-  nav: { menu: 'Menú', escribir: 'Escribir a un DPD', como: 'Cómo funciona', avisar: 'Dónde avisar', privacidad: 'Privacidad' },
+  nav: { menu: 'Menú', ayuda: 'Ayuda', escribir: 'Escribir a un DPD', como: 'Cómo funciona', avisar: 'Dónde avisar', privacidad: 'Privacidad' },
   pie: {
     lema: 'Gratis, sin registro y sin guardar lo que escribes.',
     fuentes: 'Fuentes de las brechas',

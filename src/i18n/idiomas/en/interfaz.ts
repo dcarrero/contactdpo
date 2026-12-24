@@ -17,7 +17,7 @@ const en: Interfaz = {
   saltar: 'Skip to content',
   inicio: 'home',
   idioma: 'Language',
-  nav: { menu: 'Menu', escribir: 'Write to a DPO', como: 'How it works', avisar: 'Report a breach', privacidad: 'Privacy' },
+  nav: { menu: 'Menu', ayuda: 'Help', escribir: 'Write to a DPO', como: 'How it works', avisar: 'Report a breach', privacidad: 'Privacy' },
   pie: {
     lema: 'Free, no sign-up, and nothing you type is stored.',
     fuentes: 'Breach sources',

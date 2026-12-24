@@ -16,7 +16,7 @@ const et: Interfaz = {
   saltar: 'Liigu sisu juurde',
   inicio: 'avaleht',
   idioma: 'Keel',
-  nav: { menu: 'Menüü', escribir: 'Kirjuta andmekaitseametnikule', como: 'Kuidas see toimib', avisar: 'Kuhu teatada', privacidad: 'Privaatsus' },
+  nav: { menu: 'Menüü', ayuda: 'Abi', escribir: 'Kirjuta andmekaitseametnikule', como: 'Kuidas see toimib', avisar: 'Kuhu teatada', privacidad: 'Privaatsus' },
   pie: {
     lema: 'Tasuta, registreerimata ja ilma sinu kirjutatut salvestamata.',
     fuentes: 'Rikkumiste allikad',

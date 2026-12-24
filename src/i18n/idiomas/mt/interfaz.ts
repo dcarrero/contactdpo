@@ -17,7 +17,7 @@ const mt: Interfaz = {
   saltar: 'Aqbeż għall-kontenut',
   inicio: 'paġna ewlenija',
   idioma: 'Lingwa',
-  nav: { menu: 'Menu', escribir: 'Ikteb lil DPO', como: 'Kif jaħdem', avisar: 'Fejn tirrapporta', privacidad: 'Privatezza' },
+  nav: { menu: 'Menu', ayuda: 'Għajnuna', escribir: 'Ikteb lil DPO', como: 'Kif jaħdem', avisar: 'Fejn tirrapporta', privacidad: 'Privatezza' },
   pie: {
     lema: 'B’xejn, mingħajr reġistrazzjoni u mingħajr ma nżommu dak li tikteb.',
     fuentes: 'Sorsi tal-ksur',

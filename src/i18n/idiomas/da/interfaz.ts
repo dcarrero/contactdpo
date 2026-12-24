@@ -17,7 +17,7 @@ const da: Interfaz = {
   saltar: 'Gå til indhold',
   inicio: 'forside',
   idioma: 'Sprog',
-  nav: { menu: 'Menu', escribir: 'Skriv til en DPO', como: 'Sådan virker det', avisar: 'Hvor anmelde', privacidad: 'Privatliv' },
+  nav: { menu: 'Menu', ayuda: 'Hjælp', escribir: 'Skriv til en DPO', como: 'Sådan virker det', avisar: 'Hvor anmelde', privacidad: 'Privatliv' },
   pie: {
     lema: 'Gratis, uden oprettelse og uden at gemme det, du skriver.',
     fuentes: 'Kilder til databruddene',

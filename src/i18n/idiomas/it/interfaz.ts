@@ -17,7 +17,7 @@ const it: Interfaz = {
   saltar: 'Vai al contenuto',
   inicio: 'home',
   idioma: 'Lingua',
-  nav: { menu: 'Menu', escribir: 'Scrivi a un RPD', como: 'Come funziona', avisar: 'Dove segnalare', privacidad: 'Privacy' },
+  nav: { menu: 'Menu', ayuda: 'Aiuto', escribir: 'Scrivi a un RPD', como: 'Come funziona', avisar: 'Dove segnalare', privacidad: 'Privacy' },
   pie: {
     lema: 'Gratis, senza registrazione e senza conservare ciò che scrivi.',
     fuentes: 'Fonti delle violazioni',

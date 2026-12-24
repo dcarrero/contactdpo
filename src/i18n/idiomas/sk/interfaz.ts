@@ -16,7 +16,7 @@ const sk: Interfaz = {
   saltar: 'Prejsť na obsah',
   inicio: 'úvod',
   idioma: 'Jazyk',
-  nav: { menu: 'Ponuka', escribir: 'Napísať zodpovednej osobe', como: 'Ako to funguje', avisar: 'Kde nahlásiť', privacidad: 'Súkromie' },
+  nav: { menu: 'Ponuka', ayuda: 'Pomoc', escribir: 'Napísať zodpovednej osobe', como: 'Ako to funguje', avisar: 'Kde nahlásiť', privacidad: 'Súkromie' },
   pie: {
     lema: 'Zadarmo, bez registrácie a bez ukladania toho, čo napíšete.',
     fuentes: 'Zdroje údajov o únikoch',

@@ -17,7 +17,7 @@ const sv: Interfaz = {
   saltar: 'Hoppa till innehållet',
   inicio: 'start',
   idioma: 'Språk',
-  nav: { menu: 'Meny', escribir: 'Skriv till ett dataskyddsombud', como: 'Så fungerar det', avisar: 'Var anmäla', privacidad: 'Integritet' },
+  nav: { menu: 'Meny', ayuda: 'Hjälp', escribir: 'Skriv till ett dataskyddsombud', como: 'Så fungerar det', avisar: 'Var anmäla', privacidad: 'Integritet' },
   pie: {
     lema: 'Gratis, utan registrering och utan att spara det du skriver.',
     fuentes: 'Källor till dataläckorna',

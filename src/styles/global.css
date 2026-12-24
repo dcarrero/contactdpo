@@ -71,7 +71,7 @@ p { margin: 0 0 1rem; }
 .cabecera ul { display: flex; gap: 0.25rem; list-style: none; margin: 0; padding: 0; }
 .cabecera nav a { white-space: nowrap; display: inline-flex; align-items: center; gap: 0.4rem; min-height: 44px; padding: 0 0.75rem; border-radius: 8px; color: #3b3d44; text-decoration: none; font-size: 0.92rem; font-weight: 500; }
 .cabecera nav a:hover { background: var(--fondo-suave); }
-.cabecera nav a[aria-current='page'] { color: var(--acento); background: var(--acento-fondo); }
+.cabecera nav a[aria-current], .submenu summary.actual { color: var(--acento); background: var(--acento-fondo); }
 
 /* Portada */
 .portada { text-align: center; padding: clamp(2.5rem, 8vw, 5rem) 0 1.5rem; max-width: 48rem; margin-inline: auto; }
@@ -333,9 +333,24 @@ mark { background: #fff1b8; color: inherit; border-radius: 3px; padding: 0 0.15e
 .menu-movil summary { display: inline-flex; align-items: center; justify-content: center; gap: 0.4rem; min-height: 44px; min-width: 44px; padding: 0 0.6rem; border: 1px solid var(--linea); border-radius: 8px; cursor: pointer; list-style: none; font-size: 0.9rem; font-weight: 600; color: #3b3d44; }
 .menu-movil summary::-webkit-details-marker { display: none; }
 .menu-movil[open] summary { background: var(--fondo-suave); }
-.cabecera .menu-movil ul { position: absolute; right: 0; top: calc(100% + 0.4rem); z-index: 20; display: block; width: min(18rem, calc(100vw - 2rem)); margin: 0; padding: 0.35rem; list-style: none; background: #fff; border: 1px solid var(--linea); border-radius: 12px; box-shadow: var(--sombra); }
-.cabecera .menu-movil a { display: flex; align-items: center; gap: 0.6rem; min-height: 48px; padding: 0 0.75rem; border-radius: 8px; color: var(--tinta); text-decoration: none; font-size: 1rem; }
-.cabecera .menu-movil a[aria-current='page'] { background: var(--acento-fondo); color: var(--acento); font-weight: 600; }
+.menu-panel { position: absolute; right: 0; top: calc(100% + 0.4rem); z-index: 20; width: min(18rem, calc(100vw - 2rem)); max-height: calc(100dvh - 5.5rem); overflow-y: auto; overscroll-behavior: contain; padding: 0.35rem; background: #fff; border: 1px solid var(--linea); border-radius: 12px; box-shadow: var(--sombra); }
+.cabecera .menu-panel ul { display: block; }
+.menu-panel p { margin: 0.35rem 0 0; padding: 0.75rem 0.75rem 0.2rem; border-top: 1px solid var(--linea); font-size: 0.8rem; font-weight: 700; color: var(--apagado); }
+.menu-panel a { display: flex; align-items: center; gap: 0.6rem; min-height: 44px; padding: 0.25rem 0.75rem; border-radius: 8px; color: var(--tinta); text-decoration: none; font-size: 1rem; line-height: 1.3; }
+.menu-panel a:hover { background: var(--fondo-suave); }
+.menu-panel a[aria-current] { background: var(--acento-fondo); color: var(--acento); font-weight: 600; }
+/* Submenús del menú superior */
+.submenu { position: relative; }
+.submenu summary { display: inline-flex; align-items: center; gap: 0.25rem; min-height: 44px; padding: 0 0.75rem; border-radius: 8px; cursor: pointer; list-style: none; white-space: nowrap; font-size: 0.92rem; font-weight: 500; color: #3b3d44; }
+.submenu summary::-webkit-details-marker { display: none; }
+.submenu summary:hover, .submenu[open] summary { background: var(--fondo-suave); }
+.submenu summary .ic { width: 16px; height: 16px; }
+.submenu[open] .ic-chevron { transform: rotate(180deg); }
+.cabecera .submenu ul { position: absolute; left: 0; top: calc(100% + 0.4rem); z-index: 20; display: block; width: max-content; min-width: 100%; max-width: 18rem; padding: 0.35rem; background: #fff; border: 1px solid var(--linea); border-radius: 12px; box-shadow: var(--sombra); }
+/* Los dos últimos se abren hacia la izquierda para no salirse de la pantalla. */
+.cabecera li:nth-child(n + 3) > .submenu ul { left: auto; right: 0; }
+.cabecera .submenu a { display: flex; padding: 0.25rem 0.75rem; white-space: normal; line-height: 1.3; color: var(--tinta); font-size: 0.95rem; }
+.cabecera .submenu a[aria-current] { color: var(--acento); font-weight: 600; }
 .idiomas summary { display: inline-flex; align-items: center; gap: 0.35rem; min-height: 44px; padding: 0 0.6rem; border: 1px solid var(--linea); border-radius: 8px; cursor: pointer; list-style: none; font-size: 0.85rem; font-weight: 600; letter-spacing: 0.03em; color: #3b3d44; }
 .idiomas summary::-webkit-details-marker { display: none; }
 .idiomas summary:hover { background: var(--fondo-suave); }
@@ -435,10 +450,8 @@ mark { background: #fff1b8; color: inherit; border-radius: 3px; padding: 0 0.15e
 .ic-alerta { --i: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round'%3E%3Ccircle cx='12' cy='12' r='9'/%3E%3Cpath d='M12 7v6M12 16.5v.01'/%3E%3C/svg%3E"); width: 16px; height: 16px; }
 .ic-calendario { --i: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='3' y='5' width='18' height='16' rx='2'/%3E%3Cpath d='M3 10h18M8 3v4M16 3v4'/%3E%3C/svg%3E"); }
 
-/* Cabecera con cuatro enlaces: sin descriptor cuando falta sitio y, en tableta, el menú en su propia fila. */
+/* En tableta, el menú va en su propia fila. */
 @media (max-width: 64rem) {
-  .cabecera nav .ic { display: none; }
-  .cabecera nav a { padding: 0 0.5rem; }
   .cabecera-fila > nav { order: 3; width: 100%; margin-left: 0; }
   .cabecera-fila > .idiomas { margin-left: auto; }
 }
@@ -447,13 +460,17 @@ mark { background: #fff1b8; color: inherit; border-radius: 3px; padding: 0 0.15e
 .menu-texto { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 @media (max-width: 22.5rem) { .cabecera .idiomas .ic-chevron { display: none; } }
 
+/* Móvil y tableta pequeña: menú plegable */
+@media (max-width: 48rem) {
+  .cabecera-fila { position: relative; flex-wrap: nowrap; min-height: 0; gap: 0.25rem; padding-block: 0.5rem; }
+  .cabecera .menu-principal { display: none; }
+  .cabecera .menu-movil { display: block; position: static; margin-left: auto; }
+  .menu-panel { left: 0; right: 0; width: auto; top: calc(100% + 0.1rem); }
+  .cabecera-fila > .idiomas { margin-left: 0; }
+}
+
 /* Móvil */
 @media (max-width: 40rem) {
-  .cabecera-fila { padding-block: 0.5rem; }
-  .cabecera nav ul { width: 100%; margin-inline: -0.5rem; }
-  .cabecera ul { gap: 0; justify-content: space-between; flex-wrap: wrap; }
-  .cabecera nav a { padding: 0 0.4rem; font-size: 0.85rem; }
-  .cabecera nav .ic { display: none; }
   .fila { grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: 'entidad flecha' 'fecha flecha' 'resumen flecha' 'etiquetas flecha'; gap: 0.1rem 0.75rem; padding: 0.85rem 0.25rem; }
   .fila-entidad { grid-area: entidad; }
   .fila-fecha { grid-area: fecha; }
@@ -464,14 +481,6 @@ mark { background: #fff1b8; color: inherit; border-radius: 3px; padding: 0 0.15e
   .pasos li { display: grid; grid-template-columns: auto 1fr; column-gap: 0.85rem; padding: 1rem; }
   .pasos-numero { grid-row: span 2; margin: 0; }
   .pasos h3 { margin: 0.2rem 0 0.15rem; }
-  .cabecera-fila { min-height: 0; gap: 0.25rem; }
-  .cabecera-fila { flex-wrap: nowrap; }
-  .cabecera .menu-principal { display: none; }
-  .cabecera .menu-movil { display: block; margin-left: auto; }
-  .cabecera-fila { position: relative; }
-  .cabecera .menu-movil { position: static; }
-  .cabecera .menu-movil ul { left: 0; right: 0; width: auto; top: calc(100% + 0.1rem); }
-  .cabecera-fila > .idiomas { margin-left: 0; }
   .buscador .ayuda { text-align: left; }
 }
 
@@ -495,7 +504,7 @@ mark { background: #fff1b8; color: inherit; border-radius: 3px; padding: 0 0.15e
 /* Etiquetas de fuente y DPD en los listados */
 .fila-etiquetas { display: grid; grid-template-columns: 6.4rem 9.4rem; align-items: center; gap: 0.5rem; }
 .fila-etiquetas .etiqueta-dpd { grid-column: 2; justify-self: start; white-space: normal; }
-@media (max-width: 40rem) { .fila-etiquetas { display: flex; flex-wrap: wrap; gap: 0.3rem 0.5rem; } }
+@media (max-width: 48rem) { .fila-etiquetas { display: flex; flex-wrap: wrap; gap: 0.3rem 0.5rem; } }
 /* Paginación */
 .paginacion { display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 0.75rem; margin-top: 1.5rem; }
 .paginacion ol { display: flex; justify-content: center; flex-wrap: wrap; gap: 0.25rem; list-style: none; margin: 0; padding: 0; }
@@ -543,7 +552,8 @@ mark { background: #fff1b8; color: inherit; border-radius: 3px; padding: 0 0.15e
 
 /* Las anclas no quedan bajo la cabecera fija */
 html { scroll-padding-top: 5.5rem; }
-@media (max-width: 720px) { html { scroll-padding-top: 8.5rem; } }
+/* El menú ocupa una segunda fila */
+@media (min-width: 48.01rem) and (max-width: 64rem) { html { scroll-padding-top: 8.5rem; } }
 /* Pantallas muy bajas o zoom del 400 %: nada fijo, para que quede sitio donde leer */
 @media (max-height: 30rem) {
   html { scroll-padding-top: 1rem; }

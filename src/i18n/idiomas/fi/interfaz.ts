@@ -16,7 +16,7 @@ const fi: Interfaz = {
   saltar: 'Siirry sisältöön',
   inicio: 'etusivu',
   idioma: 'Kieli',
-  nav: { menu: 'Valikko', escribir: 'Kirjoita tietosuojavastaavalle', como: 'Näin se toimii', avisar: 'Mihin ilmoittaa', privacidad: 'Tietosuoja' },
+  nav: { menu: 'Valikko', ayuda: 'Apua', escribir: 'Kirjoita tietosuojavastaavalle', como: 'Näin se toimii', avisar: 'Mihin ilmoittaa', privacidad: 'Tietosuoja' },
   pie: {
     lema: 'Maksuton, ei rekisteröitymistä, eikä kirjoittamaasi tallenneta.',
     fuentes: 'Tietoturvaloukkausten lähteet',

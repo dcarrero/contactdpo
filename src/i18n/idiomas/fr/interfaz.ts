@@ -17,7 +17,7 @@ const fr: Interfaz = {
   saltar: 'Aller au contenu',
   inicio: 'accueil',
   idioma: 'Langue',
-  nav: { menu: 'Menu', escribir: 'Écrire à un DPD', como: 'Comment ça marche', avisar: 'Où signaler', privacidad: 'Confidentialité' },
+  nav: { menu: 'Menu', ayuda: 'Aide', escribir: 'Écrire à un DPD', como: 'Comment ça marche', avisar: 'Où signaler', privacidad: 'Confidentialité' },
   pie: {
     lema: 'Gratuit, sans inscription, et rien de ce que vous écrivez n’est conservé.',
     fuentes: 'Sources des fuites',

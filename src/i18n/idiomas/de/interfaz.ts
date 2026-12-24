@@ -17,7 +17,7 @@ const de: Interfaz = {
   saltar: 'Zum Inhalt springen',
   inicio: 'Startseite',
   idioma: 'Sprache',
-  nav: { menu: 'Menü', escribir: 'An einen DSB schreiben', como: 'So funktioniert es', avisar: 'Wo melden', privacidad: 'Datenschutz' },
+  nav: { menu: 'Menü', ayuda: 'Hilfe', escribir: 'An einen DSB schreiben', como: 'So funktioniert es', avisar: 'Wo melden', privacidad: 'Datenschutz' },
   pie: {
     lema: 'Kostenlos, ohne Anmeldung, und nichts von dem, was Sie eingeben, wird gespeichert.',
     fuentes: 'Quellen der Datenpannen',

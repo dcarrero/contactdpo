@@ -65,12 +65,28 @@ const columnasPie: { titulo: string; enlaces: { texto: string; href: string; ext
     ],
   },
 ]
-const enlaces = (['escribir', 'avisar', 'como', 'privacidad'] as const).map((p) => ({
-  href: ruta(lang, p),
-  texto: d.nav[p],
-  icono: { escribir: 'sobre', avisar: 'campana', como: 'ayuda', privacidad: 'candado' }[p],
-  actual: pagina === p,
-}))
+type Enlace = { texto: string; href: string; pagina?: Pagina }
+const a = (p: Pagina, texto: string): Enlace => ({ texto, href: ruta(lang, p), pagina: p })
+const escribir = a('escribir', d.nav.escribir)
+/** Menú superior: las tareas más buscadas y, en cada grupo, sus páginas. */
+const grupos: { titulo: string; enlaces: Enlace[] }[] = [
+  {
+    titulo: d.filtro.brechas,
+    enlaces: [
+      { texto: d.portada.recientes, href: ruta(lang, 'inicio') + '#recientes' },
+      a('empresas', d.empresas.titulo),
+      a('proveedores', d.proveedores.titulo),
+      a('estadisticas', d.estadisticas.nav),
+      { texto: 'RSS', href: ruta(lang, 'estadisticas') + '#rss' },
+    ],
+  },
+  { titulo: d.nav.ayuda, enlaces: [a('queHacer', d.queHacer.titulo), a('avisar', d.avisar.titulo), a('guias', d.guias.titulo), a('como', d.nav.como)] },
+  {
+    titulo: pp.proyecto,
+    enlaces: [a('manifiesto', d.manifiesto.titulo), a('criterios', d.criterios.titulo), a('colaborar', d.colaborar.titulo), a('privacidad', d.nav.privacidad)],
+  },
+]
+const actual = (e: Enlace) => (e.pagina === pagina ? (id ? 'true' : 'page') : undefined)
 ---
 
 <!doctype html>
@@ -113,12 +129,18 @@ const enlaces = (['escribir', 'avisar', 'como', 'privacidad'] as const).map((p) 
         </a>
         <nav class="menu-principal" aria-label={sitio.marca}>
           <ul>
-            {enlaces.map((e) => (
+            <li>
+              <a href={escribir.href} aria-current={actual(escribir)}><span class="ic ic-sobre" aria-hidden="true"></span>{escribir.texto}</a>
+            </li>
+            {/* Cada grupo es un <details>: se abre con ratón, dedo o teclado, y sin JavaScript. */}
+            {grupos.map((g) => (
               <li>
-                <a href={e.href} aria-current={e.actual ? 'page' : undefined}>
-                  <span class={`ic ic-${e.icono}`} aria-hidden="true"></span>
-                  {e.texto}
-                </a>
+                <details class="submenu" name="menu-principal" data-menu>
+                  <summary class:list={{ actual: g.enlaces.some(actual) }}>{g.titulo}<span class="ic ic-chevron" aria-hidden="true"></span></summary>
+                  <ul>
+                    {g.enlaces.map((e) => <li><a href={e.href} aria-current={actual(e)}>{e.texto}</a></li>)}
+                  </ul>
+                </details>
               </li>
             ))}
           </ul>
@@ -129,16 +151,19 @@ const enlaces = (['escribir', 'avisar', 'como', 'privacidad'] as const).map((p) 
             <span class="ic ic-hamburguesa" aria-hidden="true"></span>
             <span class="menu-texto">{d.nav.menu}</span>
           </summary>
-          <ul>
-            {enlaces.map((e) => (
-              <li>
-                <a href={e.href} aria-current={e.actual ? 'page' : undefined}>
-                  <span class={`ic ic-${e.icono}`} aria-hidden="true"></span>
-                  {e.texto}
-                </a>
-              </li>
+          <div class="menu-panel">
+            <ul>
+              <li><a href={escribir.href} aria-current={actual(escribir)}><span class="ic ic-sobre" aria-hidden="true"></span>{escribir.texto}</a></li>
+            </ul>
+            {grupos.map((g, i) => (
+              <>
+                <p id={`menu-${i}`}>{g.titulo}</p>
+                <ul aria-labelledby={`menu-${i}`}>
+                  {g.enlaces.map((e) => <li><a href={e.href} aria-current={actual(e)}>{e.texto}</a></li>)}
+                </ul>
+              </>
             ))}
-          </ul>
+          </div>
         </details>
         <details class="idiomas" data-menu data-menu-idiomas>
           <summary aria-label={`${d.idioma}: ${d.nombre}`}>
