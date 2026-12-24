@@ -1,5 +1,5 @@
 ---
-import { ruta, t, type Idioma } from '../i18n'
+import { t, type Idioma } from '../i18n'
 
 interface Props {
   lang: Idioma
@@ -23,7 +23,6 @@ const iconos = ['lupa', 'lapiz', 'sobre']
         </li>
       ))}
     </ol>
-    <a href={ruta(lang, 'como')}>{d.pasos.titulo} <span aria-hidden="true">→</span></a>
   </section>
 ) : (
   <section class="pasos" aria-labelledby="pasos-titulo">
