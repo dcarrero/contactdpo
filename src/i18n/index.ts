@@ -40,5 +40,7 @@ export const idiomaDeParam = (p: string | undefined): Idioma => p ?? IDIOMA_RAIZ
 
 export function ruta(lang: Idioma, pagina: Pagina, id?: string) {
   if (pagina === 'inicio') return `${prefijo(lang)}/`
-  return `${prefijo(lang)}/${rutas[lang][pagina]}/${id ? id + '/' : ''}`
+  // Las guías tienen dirección propia en cada idioma.
+  const final = pagina === 'guias' && id ? t(lang).guias.lista[id as keyof Textos['guias']['lista']].ruta : id
+  return `${prefijo(lang)}/${rutas[lang][pagina]}/${final ? final + '/' : ''}`
 }

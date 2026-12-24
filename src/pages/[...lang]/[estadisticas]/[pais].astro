@@ -1,12 +1,21 @@
 ---
 import Cifras from '../../../components/Cifras.astro'
+import Mes from '../../../components/Mes.astro'
 import { idiomas, rutas, idiomaDeParam, paramIdioma } from '../../../i18n'
 import { paisesConPagina } from '../../../lib/estadisticas'
+import { mesesConResumen } from '../../../lib/meses'
 
+/** /estadisticas/es/ son las cifras de un país, y /estadisticas/2026-11/, las de un mes. */
 export const getStaticPaths = () =>
-  idiomas.flatMap((lang) =>
-    paisesConPagina.map((pais) => ({ params: { lang: paramIdioma(lang), estadisticas: rutas[lang].estadisticas, pais: pais.toLowerCase() }, props: { pais } })),
-  )
+  idiomas.flatMap((lang) => {
+    const params = (pais: string) => ({ lang: paramIdioma(lang), estadisticas: rutas[lang].estadisticas, pais })
+    return [
+      ...paisesConPagina.map((pais) => ({ params: params(pais.toLowerCase()), props: { pais, mes: '' } })),
+      ...mesesConResumen.map((mes) => ({ params: params(mes), props: { pais: '', mes } })),
+    ]
+  })
+const { pais, mes } = Astro.props
+const lang = idiomaDeParam(Astro.params.lang)
 ---
 
-<Cifras lang={idiomaDeParam(Astro.params.lang)} pais={Astro.props.pais} />
+{mes ? <Mes {lang} {mes} /> : <Cifras {lang} {pais} />}

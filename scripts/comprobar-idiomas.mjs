@@ -40,6 +40,14 @@ try {
     const slugs = Object.values(def.rutas)
     for (const s of slugs) if (!/^[a-z0-9]+(-[a-z0-9]+)*$/.test(s)) mal(`ruta no válida «${s}»: solo a-z, 0-9 y guiones`)
     if (new Set(slugs).size !== slugs.length) mal('hay dos páginas con la misma ruta')
+    const guias = Object.entries(def.textos.guias?.lista ?? {})
+    for (const [k, g] of guias) {
+      if (!/^[a-z0-9]+(-[a-z0-9]+)*$/.test(g.ruta)) mal(`guía ${k}: ruta no válida «${g.ruta}»`)
+      const partes = (x) => x.partes.map((s) => s.p.length).join(',')
+      const modelo = base.textos.guias.lista[k]
+      if (modelo && partes(g) !== partes(modelo)) mal(`guía ${k}: no tiene los mismos apartados que en es`)
+    }
+    if (new Set(guias.map(([, g]) => g.ruta)).size !== guias.length) mal('hay dos guías con la misma ruta')
     // El inglés vive en la raíz: sus rutas no pueden coincidir con un código de idioma ni con carpetas fijas.
     if (codigo === 'en') {
       const reservadas = [...Object.keys(definiciones), 'languages', 'datos', '_astro', 'rss', 'indice.json']

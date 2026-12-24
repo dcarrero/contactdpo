@@ -1,6 +1,7 @@
 import type { DefinicionIdioma } from '../../tipos'
 import casos from './casos'
 import cifras from './cifras'
+import guias from './guias'
 import interfaz from './interfaz'
 import legal from './legal'
 import paginas from './paginas'
@@ -26,8 +27,9 @@ const idioma: DefinicionIdioma = {
     avisar: 'kam-prijaviti',
     estadisticas: 'statistika',
     empresas: 'organizacije',
+    guias: 'vodniki',
   },
-  textos: { ...interfaz, ...paginas, ...casos, ...cifras },
+  textos: { ...interfaz, ...paginas, ...casos, ...cifras, ...guias },
   legal,
 }
 

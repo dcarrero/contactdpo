@@ -1,0 +1,36 @@
+---
+import Base from '../../layouts/Base.astro'
+import { idiomas, ruta, rutas, t, idiomaDeParam, paramIdioma } from '../../i18n'
+import { guias } from '../../lib/guias'
+import { mesesConResumen, nombreMes, resumenDelMes } from '../../lib/meses'
+
+export const getStaticPaths = () => idiomas.map((lang) => ({ params: { lang: paramIdioma(lang), guias: rutas[lang].guias } }))
+const lang = idiomaDeParam(Astro.params.lang)
+const d = t(lang)
+const g = d.guias
+---
+
+<Base titulo={`${g.titulo} · ContactDPO`} descripcion={g.lema} {lang} pagina="guias">
+  <header class="ficha-cabecera">
+    <a class="volver" href={ruta(lang, 'inicio')}><span class="ic ic-atras" aria-hidden="true"></span> {d.ficha.volver}</a>
+    <h1>{g.titulo}</h1>
+    <p class="entradilla">{g.lema}</p>
+  </header>
+  <ul class="accesos guias">
+    {guias.map((id) => (
+      <li>
+        <h2><a href={ruta(lang, 'guias', id)}>{g.lista[id].titulo} <span aria-hidden="true">→</span></a></h2>
+        <p>{g.lista[id].lema}</p>
+      </li>
+    ))}
+  </ul>
+  <section aria-labelledby="meses">
+    <h2 id="meses">{d.meses.titulo}</h2>
+    <p class="apagado">{d.meses.lema}</p>
+    <ul class="lista-meses">
+      {mesesConResumen.map((mes) => (
+        <li><a href={ruta(lang, 'estadisticas', mes)}>{nombreMes(d.locale, mes)}</a> <span class="apagado">{d.meses.casos}: {d.numero(resumenDelMes(mes).n)}</span></li>
+      ))}
+    </ul>
+  </section>
+</Base>

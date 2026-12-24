@@ -19,6 +19,8 @@ follow [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 - The home page list has a tab for attacked suppliers, and its title, description and first line name the countries of each language.
 - “Where to report a breach” now links each country's data protection authority and, for Spain, the Andalusian, Catalan and
   Basque ones, in all 24 languages.
+- Six short guides (leaked ID document, bank account, password, fake messages, asking a company about your data, and demands for
+  money or offers of compensation) and a summary page for each month since January 2026, in all 24 languages.
 - News links found for a case can be stored in the private database and are added to the ones its source gives.
 
 ### Changed

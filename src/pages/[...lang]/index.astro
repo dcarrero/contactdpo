@@ -12,7 +12,7 @@ export const getStaticPaths = () => idiomas.map((lang) => ({ params: { lang: par
 const lang = idiomaDeParam(Astro.params.lang)
 const d = t(lang)
 const pais = paisInicial(lang)
-const accesos = [['queHacer', d.queHacer], ['avisar', d.avisar], ['estadisticas', d.estadisticas]] as const
+const accesos = [['queHacer', d.queHacer], ['avisar', d.avisar], ['estadisticas', d.estadisticas], ['guias', d.guias]] as const
 const paises = paisesDe(lang)
 const ayuda = d.portada.buscarAyuda(d.numero(brechas.length + entidadesIco.length), conBrechasEs, conBonjour)
 // En castellano, el nombre de brechas.es lleva a su web.
