@@ -2,6 +2,7 @@
 import { ruta, t, type Idioma } from '../i18n'
 import { anios, cuenta, cuentaEntidades, paginaDe, paginasDe } from '../lib/listado'
 import { ESTADOS } from '../lib/datos'
+import { proveedores } from '../lib/proveedores'
 import { RIESGOS } from '../lib/riesgo'
 import FilaBrecha from './FilaBrecha.astro'
 import FiltroPais from './FiltroPais.astro'
@@ -22,8 +23,9 @@ const d = t(lang)
     <div class="listado-pestanas" role="group" aria-label={d.portada.recientes}>
       <button type="button" aria-pressed="true" data-vista="brechas" disabled>{d.filtro.brechas} <span data-cuenta="brechas">{d.numero(cuenta(pais))}</span></button>
       <button type="button" aria-pressed="false" data-vista="empresas" hidden>{d.filtro.empresas} <span data-cuenta="empresas">{d.numero(cuentaEntidades(pais))}</span></button>
+      <button type="button" aria-pressed="false" data-vista="proveedores" hidden>{d.proveedores.pestana} <span>{d.numero(proveedores.length)}</span></button>
     </div>
-    <div class="listado-filtros">
+    <div class="listado-filtros" data-filtros>
       <FiltroPais {lang} {pais} />
       <button type="button" class="listado-boton" aria-expanded="false" aria-controls="listado-panel" data-abrir data-con-js hidden>
         <span class="ic ic-filtros" aria-hidden="true"></span>{d.filtro.filtros}<span class="listado-activos" data-activos hidden></span>
@@ -56,7 +58,25 @@ const d = t(lang)
     <p class="vacio" data-nada hidden>{d.filtro.nada}</p>
     <button type="button" class="boton secundario listado-mas" data-mas hidden>{d.filtro.mas}</button>
   </div>
-  <div class="listado-notas">
+  {/* Un proveedor suele afectar a entidades de varios países, así que esta lista no depende de los filtros. */}
+  <div data-proveedores hidden>
+    <p class="apagado listado-lema">{d.proveedores.lema}</p>
+    <ul class="filas">
+      {proveedores.map((x) => (
+        <li>
+          <a class="fila" href={ruta(lang, 'proveedores', x.id)}>
+            <span class="fila-fecha">{d.fechaCorta(x.casos.map((b) => b.fecha).sort().at(-1)!)}</span>
+            <span class="fila-entidad">{x.nombre}</span>
+            <span class="fila-resumen">{x.casos.slice(0, 4).map((b) => b.entidad).join(', ')}{x.casos.length > 4 && '…'}</span>
+            <span class="fila-etiquetas"><span class="fila-cuenta">{d.filtro.empresas}: {d.numero(x.casos.length)}</span></span>
+            <span class="ic ic-flecha" aria-hidden="true"></span>
+          </a>
+        </li>
+      ))}
+    </ul>
+  </div>
+  <noscript><p><a href={ruta(lang, 'proveedores')}>{d.proveedores.todos}</a></p></noscript>
+  <div class="listado-notas" data-notas>
     <p>{d.filtro.notaRiesgo} {d.filtro.nota}</p>
     <p>{d.estados.nota}</p>
   </div>

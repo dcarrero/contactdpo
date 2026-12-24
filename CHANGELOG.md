@@ -13,6 +13,9 @@ follow [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 - When the Spanish and French registers both list the same case, each page links to the other, in all 24 languages.
 - When brechas.es cites a notice that the organisation sent to those affected and that has no public link, the page lists it
   as a source, in all 24 languages, and the case counts as confirmed.
+- Each case page now opens with what to do first, based on the data exposed, made-up examples of the scams that may follow and
+  a short FAQ, in all 24 languages.
+- The home page list has a tab for attacked suppliers, and its title, description and first line name the countries of each language.
 - “Where to report a breach” now links each country's data protection authority and, for Spain, the Andalusian, Catalan and
   Basque ones, in all 24 languages.
 - News links found for a case can be stored in the private database and are added to the ones its source gives.

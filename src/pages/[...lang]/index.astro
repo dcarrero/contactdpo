@@ -6,20 +6,22 @@ import { entidadesIco } from '../../lib/ico'
 import { idiomas, ruta, t, idiomaDeParam, paramIdioma } from '../../i18n'
 import { brechas, conBonjour, conBrechasEs } from '../../lib/datos'
 import { paisInicial } from '../../lib/listado'
+import { paisesDe } from '../../lib/paisesIdioma'
 
 export const getStaticPaths = () => idiomas.map((lang) => ({ params: { lang: paramIdioma(lang) } }))
 const lang = idiomaDeParam(Astro.params.lang)
 const d = t(lang)
 const pais = paisInicial(lang)
-const accesos = [['queHacer', d.queHacer], ['avisar', d.avisar], ['estadisticas', d.estadisticas], ['proveedores', d.proveedores]] as const
+const accesos = [['queHacer', d.queHacer], ['avisar', d.avisar], ['estadisticas', d.estadisticas]] as const
+const paises = paisesDe(lang)
 const ayuda = d.portada.buscarAyuda(d.numero(brechas.length + entidadesIco.length), conBrechasEs, conBonjour)
 // En castellano, el nombre de brechas.es lleva a su web.
 const [antes, despues] = lang === 'es' && conBrechasEs ? ayuda.split('brechas.es') : [ayuda]
 ---
 
-<Base titulo={d.portada.titulo} descripcion={d.portada.lema} {lang} pagina="inicio">
+<Base titulo={`${d.portada.titulo} | ${paises[0]}`} descripcion={`${d.portada.lema} ${paises.join(', ')}.`} {lang} pagina="inicio">
   <section class="portada">
-    <p class="antetitulo">{d.portada.antetitulo}</p>
+    <p class="antetitulo">{paises.join(', ')} · {d.portada.antetitulo}</p>
     <h1>{d.portada.lema}</h1>
     <p class="entradilla">{d.portada.entradilla}</p>
 

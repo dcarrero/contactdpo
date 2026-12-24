@@ -87,14 +87,36 @@ function iniciar(caja: HTMLElement) {
     return li
   }
 
+  /** Los proveedores ya vienen en la página: solo se cambia lo que se ve. */
+  function verProveedores() {
+    const si = vista === 'proveedores'
+    uno('[data-proveedores]').hidden = !si
+    uno('[data-filtros]').hidden = uno('[data-notas]').hidden = si
+    if (!si) return false
+    for (const b of botones) b.setAttribute('aria-pressed', String(b.dataset.vista === vista))
+    estatico.hidden = dinamico.hidden = uno('[data-panel]').hidden = true
+    uno('[data-abrir]').setAttribute('aria-expanded', 'false')
+    uno('[data-estado-listado]').textContent = botones.find((b) => b.dataset.vista === vista)!.textContent
+    return true
+  }
+
   async function pintar() {
+    if (verProveedores()) return
     const partida = vista === 'brechas' && pais === inicial && !anio.value && !riesgo.value && !situacion.value && !dpd.checked
     if (!datos) {
-      if (partida) return
+      if (partida) {
+        // Se vuelve de los proveedores sin haber filtrado nada.
+        for (const b of botones) b.setAttribute('aria-pressed', String(b.dataset.vista === vista))
+        estatico.hidden = false
+        dinamico.hidden = true
+        return
+      }
       const [definicion, respuesta] = await Promise.all([cargarIdioma(idioma), fetch('/datos/listado.json')])
       if (!respuesta.ok) return
       d = definicion.textos
       datos = await respuesta.json()
+      // Mientras cargaba se ha podido pasar a los proveedores.
+      if (verProveedores()) return
     }
     const filas = datos!.filter((f) => (!pais || f[5] === pais) && (!anio.value || f[2].startsWith(anio.value)) && (!riesgo.value || f[8] === riesgo.value) && (!situacion.value || f[9] === situacion.value) && (!dpd.checked || f[4]))
     const empresas = new Map<string, Fila[]>()

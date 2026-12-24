@@ -3,9 +3,11 @@ import Base from '../../../layouts/Base.astro'
 import Consulta from '../../../components/Consulta.astro'
 import Baja from '../../../components/Baja.astro'
 import Generador from '../../../components/Generador.astro'
+import PrimerosPasos from '../../../components/PrimerosPasos.astro'
 import { idiomas, nombreIdioma, ruta, rutas, t, idiomaDeParam, paramIdioma } from '../../../i18n'
 import { brechas, enOtroPais, estadoDe, nombresFuente, type Brecha } from '../../../lib/datos'
 import { empresaDe, nombrePais } from '../../../lib/estadisticas'
+import { tiposDe } from '../../../lib/tiposDato'
 import { conRef } from '../../../lib/enlaces'
 import { proveedorAtacado, proveedorDe } from '../../../lib/proveedores'
 
@@ -29,7 +31,8 @@ const bloques = [
   { id: 'que-paso', titulo: f.quePaso, texto: b.quePaso ?? b.resumen },
   { id: 'datos', titulo: f.datos, texto: b.datosTexto },
   { id: 'respuesta', titulo: f.respuesta, texto: b.respuesta },
-  { id: 'consejo', titulo: f.consejo, texto: b.consejo },
+  // El de las fichas generadas dice lo mismo que los primeros pasos.
+  { id: 'consejo', titulo: f.consejo, texto: b.generado && tiposDe(b).length ? undefined : b.consejo },
 ].filter((x) => x.texto)
 // La entidad aún no ha dicho qué datos hay afectados: ni se propone la carta por brecha ni conviene enviarla todavía.
 const sinConfirmar = b.pendiente && b.fuente !== 'hibp'
@@ -117,6 +120,8 @@ const riesgo = b.riesgo ? f.riesgos[b.riesgo] : null
       )}
       {b.sensible && <p class="aviso-pendiente">{d.blf.sensibles}</p>}
     </header>
+
+    <PrimerosPasos {lang} {b} {sinConfirmar} />
 
     <div class="ficha-cuerpo">
       <p class="idioma-texto"><span class="etiqueta-idioma" lang={b.idioma}>{b.idioma.toUpperCase()}</span> {propia && b.revisado ? f.textoPropio(idiomaTexto, d.fecha(b.revisado)) : b.generado ? f.textoGenerado(idiomaTexto, fuente.nombre) : f.textoEn(idiomaTexto)}</p>

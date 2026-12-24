@@ -1,0 +1,79 @@
+---
+import { t, type Idioma } from '../i18n'
+import { autoridadDe } from '../data/autoridades'
+import { estadoDe, type Brecha } from '../lib/datos'
+import { tiposDe } from '../lib/tiposDato'
+
+interface Props {
+  lang: Idioma
+  b: Brecha
+  /** La entidad aún no ha aclarado qué hay afectado: no se propone escribirle todavía. */
+  sinConfirmar: boolean
+}
+const { lang, b, sinConfirmar } = Astro.props
+const d = t(lang)
+const { primero, estafas, preguntas: p } = d
+const tipos = tiposDe(b)
+const conPlazo = b.pais && autoridadDe(b.pais)
+/** El banco y la tarjeta comparten ejemplo. */
+const ejemplos = [...new Set(tipos.map((x) => (x === 'tarjeta' ? 'banco' : x)))].slice(0, 3)
+const estado = estadoDe(b)
+const cifra = b.volumen ?? (b.afectados ? d.numero(b.afectados) : null)
+const confirmada = estado === 'confirmada' ? p.si : estado === 'pendiente' ? p.pendiente : estado === 'anunciada' ? p.anunciada : p.sinFuente
+---
+
+{(tipos.length > 0 || !sinConfirmar) && (
+  <section class="primeros-pasos" aria-labelledby="primero">
+    <h2 id="primero">{primero.titulo}</h2>
+    {tipos.length > 1 && <p class="apagado">{primero.lema}</p>}
+    <ol>
+      {tipos.map((x) => (
+        <li>
+          <h3>{d.queHacer.datos[x].nombre}</h3>
+          <p>{d.queHacer.datos[x].primero}</p>
+          <p class="apagado">{d.queHacer.datos[x].luego}</p>
+        </li>
+      ))}
+      {!sinConfirmar && (
+        <li>
+          <h3>{primero.preguntar}</h3>
+          <p><a href="#generador-titulo">{primero.carta}</a></p>
+          {conPlazo && <p class="apagado">{primero.plazo}</p>}
+        </li>
+      )}
+    </ol>
+  </section>
+)}
+
+{ejemplos.length > 0 && (
+  <section aria-labelledby="estafas">
+    <h2 id="estafas">{estafas.titulo}</h2>
+    <p class="apagado">{estafas.lema}</p>
+    <ul class="estafas">
+      {ejemplos.map((x) => (
+        <li>
+          <p class="estafas-aviso">{estafas.ejemplo}</p>
+          <blockquote>{estafas.tipos[x].mensaje}</blockquote>
+          <p><strong>{estafas.nota}:</strong> {estafas.tipos[x].nota}</p>
+        </li>
+      ))}
+    </ul>
+  </section>
+)}
+
+<section aria-labelledby="preguntas">
+  <h2 id="preguntas">{p.titulo}</h2>
+  <dl class="preguntas">
+    <dt>{p.afecta}</dt>
+    <dd>{p.afectaTexto}</dd>
+    <dt>{p.confirmada}</dt>
+    <dd>{confirmada}</dd>
+    {/* En las fichas propias la cifra, si la hay, va en el texto. */}
+    {(cifra || b.fuente !== 'contactdpo') && (
+      <Fragment>
+        <dt>{p.cuantas}</dt>
+        <dd>{cifra ? p.cifra.replace('{n}', cifra) : p.sinCifra}</dd>
+      </Fragment>
+    )}
+  </dl>
+</section>
