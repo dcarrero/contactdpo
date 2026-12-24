@@ -47,7 +47,7 @@ const [antes, despues] = lang === 'es' && conBrechasEs ? ayuda.split('brechas.es
   <section aria-labelledby="recientes">
     <div class="seccion-cabecera">
       <h2 id="recientes">{d.portada.recientes}</h2>
-      <a href={ruta(lang, 'escribir')}>{d.portada.noEsta}</a>
+      <a href={ruta(lang, 'escribir')}>{d.portada.noEsta.replace(' →', '\u00a0→')}</a>
     </div>
     <Listado {lang} {pais} n={1} />
     <ul class="accesos">

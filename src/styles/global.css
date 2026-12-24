@@ -158,7 +158,6 @@ p { margin: 0 0 1rem; }
 .filtro-panel p { margin: 0; padding: 0.3rem 0.7rem; font-size: 0.9rem; color: var(--apagado); }
 .filtro-panel p:empty { display: none; }
 @media (max-width: 40rem) {
-  .listado-pestanas { gap: 1rem; font-size: 0.92rem; }
   .listado-filtros { width: 100%; justify-content: space-between; }
   .listado-boton { margin-right: -0.7rem; }
   .filtro summary { margin-left: -0.7rem; }
@@ -459,6 +458,7 @@ mark { background: #fff1b8; color: inherit; border-radius: 3px; padding: 0 0.15e
 /* El botón del menú es solo el icono; el nombre queda para lectores de pantalla. En móviles muy estrechos, el idioma va sin flecha. */
 .menu-texto { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 @media (max-width: 22.5rem) { .cabecera .idiomas .ic-chevron { display: none; } }
+@media (max-width: 21.5rem) { .cabecera .marca-beta { display: none; } }
 
 /* Móvil y tableta pequeña: menú plegable */
 @media (max-width: 48rem) {
@@ -686,7 +686,14 @@ body { overflow-wrap: break-word; }
 @media (max-width: 40rem) { .meses > div { font-size: 0.68rem; } }
 
 /* Lista de proveedores en la portada */
-.listado-pestanas { flex-wrap: wrap; row-gap: 0; }
+/* En móvil, las tres pestañas en una fila, con la cifra debajo del nombre */
+@media (max-width: 40rem) {
+  .listado-pestanas { width: 100%; gap: 0.5rem; }
+  .listado-pestanas button:not([hidden]) { flex: 1 1 auto; display: flex; flex-direction: column; align-items: center; justify-content: space-between; gap: 0.1rem; padding: 0.4rem 0; font-size: clamp(0.76rem, 3.7vw, 0.92rem); line-height: 1.2; }
+  .listado-pestanas span { margin: 0; padding: 0; background: none; font-weight: 500; }
+  .fila-fecha small { display: inline; font-size: 0.8rem; }
+  .fila-fecha small::before { content: ' · '; }
+}
 .listado-lema { margin: 1rem 0 0.5rem; }
 .fila-cuenta { grid-column: 1 / -1; font-size: 0.88rem; font-weight: 600; }
 
@@ -717,9 +724,13 @@ body { overflow-wrap: break-word; }
 .recorrido-numero { color: var(--acento); }
 @media (max-width: 48rem) {
   .recorrido ol { padding: 1rem 0.25rem; border-radius: 14px; }
-  .recorrido li { flex-direction: column; justify-content: flex-start; gap: 0.45rem; padding: 0 0.5rem; text-align: center; }
+  .recorrido li { flex-direction: column; justify-content: flex-start; gap: 0.45rem; padding: 0 0.25rem; text-align: center; }
   .recorrido li + li::before { top: 1rem; }
-  .recorrido-titulo { font-size: 0.88rem; hyphens: auto; }
+  .recorrido-titulo { font-size: clamp(0.76rem, 3.6vw, 0.88rem); text-wrap: balance; }
+}
+@media (max-width: 21.5rem) {
+  .recorrido-titulo { width: 100%; hyphens: auto; }
+  .listado-pestanas button:not([hidden]) { min-width: 0; hyphens: auto; }
 }
 
 /* Guías y resumen mensual */
