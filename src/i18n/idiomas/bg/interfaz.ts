@@ -78,6 +78,7 @@ const bg: Interfaz = {
     consejo: 'Какво можете да направите',
     fuentes: 'Източници',
     fichaDe: 'Запис от',
+    avisoEntidad: 'Уведомление от организацията до засегнатите лица, без публична връзка, цитирано от',
     textoEn: (idioma: string) => `Текст на оригиналния език (${idioma}), както е публикуван от източника.`,
     /** Fichas escritas por nosotros. */
     textoPropio: (idioma: string, revisado: string) => `Текст на език: ${idioma}, написан от ContactDPO въз основа на посочените източници. Последна проверка: ${revisado}.`,

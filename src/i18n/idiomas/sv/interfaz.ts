@@ -78,6 +78,7 @@ const sv: Interfaz = {
     consejo: 'Vad du kan göra',
     fuentes: 'Källor',
     fichaDe: 'Meddelande från',
+    avisoEntidad: 'Meddelande från organisationen till de drabbade, utan offentlig länk, enligt',
     textoEn: (idioma: string) => `Text på ${idioma}, så som källan har publicerat den.`,
     /** Fichas escritas por nosotros. */
     textoPropio: (idioma: string, revisado: string) => `Text på ${idioma}, skriven av ContactDPO utifrån de angivna källorna. Senast granskad: ${revisado}.`,

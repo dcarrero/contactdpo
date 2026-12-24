@@ -77,6 +77,7 @@ const fi: Interfaz = {
     consejo: 'Mitä voit tehdä',
     fuentes: 'Lähteet',
     fichaDe: 'Ilmoituksen lähde',
+    avisoEntidad: 'Organisaation ilmoitus asianosaisille, ei julkista linkkiä, lähde:',
     textoEn: (idioma: string) => `Teksti on kielellä: ${idioma}, sellaisena kuin lähde sen julkaisi.`,
     /** Fichas escritas por nosotros. */
     textoPropio: (idioma: string, revisado: string) => `Teksti on kielellä: ${idioma}. ContactDPO on kirjoittanut sen mainittujen lähteiden perusteella. Viimeksi tarkistettu: ${revisado}.`,

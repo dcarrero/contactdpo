@@ -78,6 +78,7 @@ const da: Interfaz = {
     consejo: 'Hvad du kan gøre',
     fuentes: 'Kilder',
     fichaDe: 'Meddelelse fra',
+    avisoEntidad: 'Meddelelse fra organisationen til de berørte, uden offentligt link, ifølge',
     textoEn: (idioma: string) => `Tekst på ${idioma}, som offentliggjort af kilden.`,
     /** Fichas escritas por nosotros. */
     textoPropio: (idioma: string, revisado: string) => `Tekst på ${idioma}, skrevet af ContactDPO ud fra de angivne kilder. Senest gennemgået: ${revisado}.`,

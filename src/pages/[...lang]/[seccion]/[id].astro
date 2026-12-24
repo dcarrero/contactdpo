@@ -168,7 +168,7 @@ const riesgo = b.riesgo ? f.riesgos[b.riesgo] : null
         <details class="pliegue">
           <summary>
             <span class="pliegue-titulo">{f.fuentes}</span>
-            <span class="pliegue-resumen">{(b.fuentes ?? []).length + (propia ? 0 : 1)}</span>
+            <span class="pliegue-resumen">{(b.fuentes ?? []).length + (b.avisoEntidad ? 1 : 0) + (propia ? 0 : 1)}</span>
             <span class="ic ic-chevron" aria-hidden="true"></span>
           </summary>
           <div class="pliegue-cuerpo">
@@ -180,6 +180,7 @@ const riesgo = b.riesgo ? f.riesgos[b.riesgo] : null
                   <li lang={b.idioma}>{x.titulo}</li>
                 ),
               )}
+              {b.avisoEntidad && <li>{f.avisoEntidad} {fuente.nombre}</li>}
               {!propia && (
                 <li>
                   {f.fichaDe} <a href={conRef(b.url)} rel="noopener">{fuente.nombre}</a>{fuente.licencia && <span class="apagado"> ({fuente.avisoLicencia ? <a href={fuente.avisoLicencia}>{fuente.licencia}</a> : fuente.licencia})</span>}

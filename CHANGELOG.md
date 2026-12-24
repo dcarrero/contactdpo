@@ -11,6 +11,8 @@ follow [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 - Breaches from Have I Been Pwned now appear under a country when its description names one (for example, Miljödata in Sweden). It is only used for filters and statistics, never to decide which law a letter cites.
 - When the Spanish and French registers both list the same case, each page links to the other, in all 24 languages.
+- When brechas.es cites a notice that the organisation sent to those affected and that has no public link, the page lists it
+  as a source, in all 24 languages, and the case counts as confirmed.
 - News links found for a case can be stored in the private database and are added to the ones its source gives.
 
 ### Changed

@@ -83,6 +83,7 @@ const hr: Interfaz = {
     consejo: 'Što možete učiniti',
     fuentes: 'Izvori',
     fichaDe: 'Zapis iz izvora',
+    avisoEntidad: 'Obavijest organizacije pogođenim osobama, bez javne poveznice, izvor:',
     textoEn: (idioma: string) => `Tekst na izvornom jeziku (${idioma}), kako ga je objavio izvor.`,
     /** Fichas escritas por nosotros. */
     textoPropio: (idioma: string, revisado: string) => `Tekst na jeziku: ${idioma}, koji je ContactDPO napisao na temelju navedenih izvora. Zadnja provjera: ${revisado}.`,

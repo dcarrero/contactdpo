@@ -84,6 +84,7 @@ const pl: Interfaz = {
     consejo: 'Co możesz zrobić',
     fuentes: 'Źródła',
     fichaDe: 'Karta w serwisie',
+    avisoEntidad: 'Zawiadomienie organizacji skierowane do osób poszkodowanych, bez publicznego linku, przytoczone przez',
     textoEn: (idioma: string) => `Tekst w języku: ${idioma}, w brzmieniu opublikowanym przez źródło.`,
     /** Fichas escritas por nosotros. */
     textoPropio: (idioma: string, revisado: string) => `Tekst w języku: ${idioma}, napisany przez ContactDPO na podstawie podanych źródeł. Ostatnia weryfikacja: ${revisado}.`,

@@ -38,6 +38,9 @@ const correoDeFicha = (n) =>
 const enlacesDe = (l) =>
   (l ?? []).filter((f) => esWeb(f.url)).map((f) => ({ titulo: (f.title ?? '').split(' · ')[0].trim() || sitioDe(f.url), url: f.url }))
 
+/** La fuente es un aviso que la entidad envió a los afectados y que no se puede enlazar: solo se guarda que existe. */
+const citaAviso = (l) => (l ?? []).some((f) => !esWeb(f.url) && /^(correo|carta|sms|mensaje|aviso|notificación|comunicación)\b/i.test(f.title ?? ''))
+
 /** Consultas sueltas por importación: el MCP es para buscar casos concretos, no para copiar el registro entero. */
 const CONSULTAS = 10
 async function consultarBrechasEs({ nombre, fecha }) {
@@ -73,25 +76,29 @@ async function detallesBrechasEs(casos) {
   // En un servidor recién clonado no hay copia en disco: sirven los enlaces de la base.
   if (bd && !Object.keys(cache).length)
     for (const { datos } of await leer(bd, "SELECT datos FROM brechas WHERE fuente = 'brechas.es'", 'id')) {
-      const { fuentes, correoIndicado, url } = JSON.parse(datos)
-      if (fuentes) cache[url] = { fuentes, correoIndicado: correoIndicado ?? null }
+      const { fuentes, correoIndicado, avisoEntidad, url } = JSON.parse(datos)
+      if (fuentes) cache[url] = { fuentes, correoIndicado: correoIndicado ?? null, avisoEntidad }
     }
   if (process.argv.includes('--rapido')) return cache
-  const nuevos = casos.filter((c) => !cache[c.url]).sort((x, y) => y.fecha.localeCompare(x.fecha))
+  // También los que se leyeron sin enlaces antes de guardar si hay aviso de la entidad.
+  const falta = (d) => !d || (!d.fuentes.length && d.avisoEntidad === undefined)
+  const nuevos = casos.filter((c) => falta(cache[c.url])).sort((x, y) => y.fecha.localeCompare(x.fecha))
   let leidos = 0
   try {
     for (const c of nuevos.slice(0, CONSULTAS)) {
       if (leidos) await espera(2500)
       const n = (await consultarBrechasEs(c)).find((x) => x.url === c.url)
       // Sin coincidencia se guarda vacía, para no repetir la misma pregunta en cada importación.
-      cache[c.url] = { fuentes: enlacesDe(n?.sources), correoIndicado: n ? correoDeFicha(n) : null }
+      cache[c.url] = n
+        ? { fuentes: enlacesDe(n.sources), correoIndicado: correoDeFicha(n), avisoEntidad: citaAviso(n.sources) }
+        : { fuentes: [], correoIndicado: null, ...cache[c.url], avisoEntidad: false }
       leidos++
     }
   } catch (e) {
     console.error(`✗ MCP de brechas.es: ${e.message}. Se conservan los enlaces ya leídos.`)
   }
   if (leidos) writeFileSync(CACHE_DETALLE, JSON.stringify(cache))
-  console.log(`  brechas.es: ${leidos} casos nuevos consultados, ${nuevos.length - leidos} por consultar`)
+  console.log(`  brechas.es: ${leidos} casos consultados, ${nuevos.length - leidos} por consultar`)
   return cache
 }
 
@@ -118,12 +125,13 @@ async function brechasEs() {
   return b.map(([indice, fecha, , , , revisar, letras]) => {
     const [empresa, nombre, , , , , sector] = e[indice]
     const url = urlDe(empresa, fecha)
-    const { fuentes = [], correoIndicado = null } = detalle[url] ?? {}
+    const { fuentes = [], correoIndicado = null, avisoEntidad } = detalle[url] ?? {}
     const tipos = tiposBrechasEs(letras)
     return {
       ...redactar('es', { entidad: nombre, fecha, tipos, dudosa: revisar === 1, enlaces: cuantas(`es-${empresa}-${fecha}`, fuentes) }),
       fuentes,
       correoIndicado,
+      ...(avisoEntidad ? { avisoEntidad } : {}),
       id: `es-${empresa}-${fecha}`,
       fuente: 'brechas.es',
       clave: empresa,

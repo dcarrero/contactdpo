@@ -78,6 +78,7 @@ const lt: Interfaz = {
     consejo: 'Ką galite padaryti',
     fuentes: 'Šaltiniai',
     fichaDe: 'Šaltinio įrašas:',
+    avisoEntidad: 'Organizacijos pranešimas nukentėjusiems asmenims, be viešos nuorodos, šaltinis:',
     textoEn: (idioma: string) => `Tekstas pateiktas taip, kaip jį paskelbė šaltinis (kalba: ${idioma}).`,
     /** Fichas escritas por nosotros. */
     textoPropio: (idioma: string, revisado: string) => `Teksto kalba: ${idioma}. Jį parašė „ContactDPO“, remdamasi nurodytais šaltiniais. Paskutinį kartą tikrinta: ${revisado}.`,

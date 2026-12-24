@@ -78,6 +78,7 @@ const de: Interfaz = {
     consejo: 'Was Sie tun können',
     fuentes: 'Quellen',
     fichaDe: 'Eintrag von',
+    avisoEntidad: 'Mitteilung der Organisation an die Betroffenen, ohne öffentlichen Link, zitiert von',
     textoEn: (idioma: string) => `Text auf ${idioma}, wie von der Quelle veröffentlicht.`,
     /** Fichas escritas por nosotros. */
     textoPropio: (idioma: string, revisado: string) => `Text auf ${idioma}, von ContactDPO anhand der genannten Quellen verfasst. Zuletzt geprüft: ${revisado}.`,

@@ -78,6 +78,7 @@ const ga: Interfaz = {
     consejo: 'Cad is féidir leat a dhéanamh',
     fuentes: 'Foinsí',
     fichaDe: 'Fógra ó',
+    avisoEntidad: 'Fógra ón eagraíocht chuig na daoine lena mbaineann, gan nasc poiblí, arna lua ag',
     textoEn: (idioma: string) => `Téacs i dteanga eile (${idioma}), mar a d’fhoilsigh an fhoinse é.`,
     /** Fichas escritas por nosotros. */
     textoPropio: (idioma: string, revisado: string) => `Téacs i dteanga eile (${idioma}), scríofa ag ContactDPO bunaithe ar na foinsí a luaitear. Athbhreithnithe an uair dheireanach: ${revisado}.`,

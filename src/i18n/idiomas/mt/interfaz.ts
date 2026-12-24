@@ -78,6 +78,7 @@ const mt: Interfaz = {
     consejo: 'X’tista’ tagħmel',
     fuentes: 'Sorsi',
     fichaDe: 'Skeda minn',
+    avisoEntidad: 'Avviż mill-organizzazzjoni lill-persuni affettwati, mingħajr link pubbliku, iċċitat minn',
     textoEn: (idioma: string) => `Test bil-lingwa: ${idioma}, kif ippubblikat mis-sors.`,
     /** Fichas escritas por nosotros. */
     textoPropio: (idioma: string, revisado: string) => `Test bil-lingwa: ${idioma}, miktub minn ContactDPO abbażi tas-sorsi ċċitati. L-aħħar reviżjoni: ${revisado}.`,

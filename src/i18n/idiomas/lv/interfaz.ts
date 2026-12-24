@@ -80,6 +80,7 @@ const lv: Interfaz = {
     consejo: 'Ko tu vari darīt',
     fuentes: 'Avoti',
     fichaDe: 'Paziņojuma avots',
+    avisoEntidad: 'Organizācijas paziņojums skartajām personām, bez publiskas saites, avots:',
     textoEn: (idioma: string) => `Teksts valodā: ${idioma}, tāds, kādu to publicējis avots.`,
     /** Fichas escritas por nosotros. */
     textoPropio: (idioma: string, revisado: string) => `Teksts valodā: ${idioma}. To uzrakstīja ContactDPO, izmantojot norādītos avotus. Pēdējā pārbaude: ${revisado}.`,

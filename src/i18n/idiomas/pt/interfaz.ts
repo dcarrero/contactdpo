@@ -78,6 +78,7 @@ const pt: Interfaz = {
     consejo: 'O que pode fazer',
     fuentes: 'Fontes',
     fichaDe: 'Ficha de',
+    avisoEntidad: 'Aviso da entidade às pessoas afetadas, sem ligação pública, citado por',
     textoEn: (idioma: string) => `Texto em ${idioma}, tal como é publicado pela fonte.`,
     /** Fichas escritas por nosotros. */
     textoPropio: (idioma: string, revisado: string) => `Texto em ${idioma}, escrito pela ContactDPO a partir das fontes citadas. Última revisão: ${revisado}.`,

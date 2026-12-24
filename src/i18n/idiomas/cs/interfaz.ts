@@ -77,6 +77,7 @@ const cs: Interfaz = {
     consejo: 'Co můžete udělat',
     fuentes: 'Zdroje',
     fichaDe: 'Záznam na',
+    avisoEntidad: 'Oznámení organizace dotčeným osobám, bez veřejného odkazu, podle',
     textoEn: (idioma: string) => `Text v jazyce: ${idioma}, tak jak ho zveřejnil zdroj.`,
     /** Fichas escritas por nosotros. */
     textoPropio: (idioma: string, revisado: string) => `Text v jazyce: ${idioma}, napsaný ContactDPO podle uvedených zdrojů. Poslední kontrola: ${revisado}.`,

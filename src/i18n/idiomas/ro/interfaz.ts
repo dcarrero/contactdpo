@@ -78,6 +78,7 @@ const ro: Interfaz = {
     consejo: 'Ce poți face',
     fuentes: 'Surse',
     fichaDe: 'Fișă de la',
+    avisoEntidad: 'Notificarea organizației către persoanele afectate, fără link public, citată de',
     textoEn: (idioma: string) => `Text în ${idioma}, așa cum îl publică sursa.`,
     /** Fichas escritas por nosotros. */
     textoPropio: (idioma: string, revisado: string) => `Text în ${idioma}, scris de ContactDPO pe baza surselor citate. Ultima verificare: ${revisado}.`,

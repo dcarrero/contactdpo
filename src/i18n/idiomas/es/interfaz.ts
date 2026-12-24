@@ -78,6 +78,7 @@ const es = {
     consejo: 'Qué puedes hacer',
     fuentes: 'Fuentes',
     fichaDe: 'Ficha de',
+    avisoEntidad: 'Aviso de la entidad a los afectados, sin enlace público, citado por',
     /** Los datos de la brecha se muestran tal cual, en su idioma: solo se dice cuál es. */
     textoEn: (idioma: string): string => `Texto en ${idioma}, tal como lo publica la fuente.`,
     /** Fichas escritas por nosotros. */

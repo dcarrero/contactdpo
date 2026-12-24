@@ -86,6 +86,7 @@ const sl: Interfaz = {
     consejo: 'Kaj lahko storite',
     fuentes: 'Viri',
     fichaDe: 'Zapis vira',
+    avisoEntidad: 'Obvestilo organizacije prizadetim osebam, brez javne povezave, vir:',
     textoEn: (idioma: string) => `Besedilo v izvirnem jeziku (${idioma}), kot ga je objavil vir.`,
     /** Fichas escritas por nosotros. */
     textoPropio: (idioma: string, revisado: string) => `Besedilo v jeziku: ${idioma}, ki ga je ContactDPO napisal na podlagi navedenih virov. Zadnji pregled: ${revisado}.`,

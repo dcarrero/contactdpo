@@ -36,6 +36,8 @@ export interface Brecha {
   respuesta?: string
   consejo?: string
   fuentes?: { titulo: string; url: string | null; idioma?: string }[]
+  /** brechas.es cita un aviso de la entidad a los afectados que no tiene enlace público. */
+  avisoEntidad?: boolean
   /** Bonjour la fuite: volumen en texto libre, subcontratista y si hay datos sensibles (art. 9). */
   volumen?: string
   subcontratista?: string
@@ -103,7 +105,7 @@ export type Estado = 'confirmada' | 'pendiente' | 'anunciada'
 export const ESTADOS: Estado[] = ['confirmada', 'pendiente', 'anunciada']
 export const estadoDe = (b: Brecha): Estado | null => {
   if (b.pendiente) return b.fuente === 'bonjourlafuite' ? 'anunciada' : 'pendiente'
-  return b.fuente === 'brechas.es' && !b.fuentes?.length ? null : 'confirmada'
+  return b.fuente === 'brechas.es' && !b.fuentes?.length && !b.avisoEntidad ? null : 'confirmada'
 }
 
 export const nombresFuente: Record<Brecha['fuente'], { nombre: string; web: string; licencia?: string; avisoLicencia?: string }> = {
