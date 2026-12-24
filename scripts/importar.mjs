@@ -21,8 +21,8 @@ const cuantas = (id, enlaces) => enlaces.length + (ANADIDAS[id]?.length ?? 0)
 const esWeb = (u) => URL.canParse(u ?? '') && /^https?:$/.test(new URL(u).protocol) && !VETADAS.test(sitioDe(u))
 const espera = (ms) => new Promise((r) => setTimeout(r, ms))
 
-// Los enlaces a las noticias y el correo de protección de datos salen del MCP público de brechas.es, que admite
-// 30 búsquedas por minuto: 20 fichas por llamada y una pausa entre llamadas. Sus textos no se guardan.
+// Los enlaces a las noticias y el correo de protección de datos salen del MCP público de brechas.es, con una consulta por
+// cada caso nuevo y una pausa entre ellas. Sus textos no se guardan.
 const CORREO = /[\w.+-]+@[\w-]+(?:\.[\w-]+)+/g
 const PISTA_DPD = /dpd|dpo|lopd|rgpd|gdpr|privac|proteccion|protecciondatos|datos|delegado|privacy|data.?protection|proteccio|dades|^dsb$/i
 const correoEn = (texto) =>
@@ -38,7 +38,34 @@ const correoDeFicha = (n) =>
 const enlacesDe = (l) =>
   (l ?? []).filter((f) => esWeb(f.url)).map((f) => ({ titulo: (f.title ?? '').split(' · ')[0].trim() || sitioDe(f.url), url: f.url }))
 
-async function detallesBrechasEs() {
+/** Consultas sueltas por importación: el MCP es para buscar casos concretos, no para copiar el registro entero. */
+const CONSULTAS = 10
+async function consultarBrechasEs({ nombre, fecha }) {
+  const r = await fetch('https://brechas.es/mcp', {
+    method: 'POST',
+    headers: {
+      'Content-Type': 'application/json',
+      Accept: 'application/json, text/event-stream',
+      'MCP-Protocol-Version': '2025-06-18',
+      'User-Agent': AGENTE,
+    },
+    body: JSON.stringify({
+      jsonrpc: '2.0',
+      id: 1,
+      method: 'tools/call',
+      params: { name: 'search_breaches', arguments: { company: nombre.slice(0, 100), dateFrom: fecha, dateTo: fecha } },
+    }),
+    signal: AbortSignal.timeout(20_000),
+  })
+  if (!r.ok) throw new Error(`respondió ${r.status}`)
+  const { result, error } = await r.json()
+  const fichas = result?.structuredContent?.notices
+  if (!Array.isArray(fichas)) throw new Error(`respuesta inesperada: ${error?.message ?? result?.content?.[0]?.text?.slice(0, 200) ?? 'sin fichas'}`)
+  return fichas
+}
+
+/** Enlaces y correo de cada ficha. Los ya leídos se conservan; solo se preguntan los casos nuevos, del más reciente al más antiguo. */
+async function detallesBrechasEs(casos) {
   let cache = {}
   try {
     cache = JSON.parse(readFileSync(CACHE_DETALLE, 'utf8'))
@@ -50,40 +77,22 @@ async function detallesBrechasEs() {
       if (fuentes) cache[url] = { fuentes, correoIndicado: correoIndicado ?? null }
     }
   if (process.argv.includes('--rapido')) return cache
-  const detalle = {}
-  let offset = 0
+  const nuevos = casos.filter((c) => !cache[c.url]).sort((x, y) => y.fecha.localeCompare(x.fecha))
+  let leidos = 0
   try {
-    while (offset !== null) {
-      const r = await fetch('https://brechas.es/mcp', {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-          Accept: 'application/json, text/event-stream',
-          'MCP-Protocol-Version': '2025-06-18',
-          'User-Agent': AGENTE,
-        },
-        body: JSON.stringify({
-          jsonrpc: '2.0',
-          id: offset,
-          method: 'tools/call',
-          params: { name: 'search_breaches', arguments: { limit: 20, offset } },
-        }),
-      })
-      if (!r.ok) throw new Error(`MCP de brechas.es respondió ${r.status}`)
-      const { result } = await r.json()
-      for (const n of result.structuredContent.notices)
-        detalle[n.url] = { fuentes: enlacesDe(n.sources), correoIndicado: correoDeFicha(n) }
-      offset = result.structuredContent.nextOffset
-      process.stdout.write(`\r  fichas de brechas.es: ${Object.keys(detalle).length}`)
-      if (offset !== null) await espera(2500)
+    for (const c of nuevos.slice(0, CONSULTAS)) {
+      if (leidos) await espera(2500)
+      const n = (await consultarBrechasEs(c)).find((x) => x.url === c.url)
+      // Sin coincidencia se guarda vacía, para no repetir la misma pregunta en cada importación.
+      cache[c.url] = { fuentes: enlacesDe(n?.sources), correoIndicado: n ? correoDeFicha(n) : null }
+      leidos++
     }
-    process.stdout.write('\n')
-    writeFileSync(CACHE_DETALLE, JSON.stringify(detalle))
-    return detalle
   } catch (e) {
-    console.error(`\n✗ ${e.message}: se usa la copia anterior (${Object.keys(cache).length} fichas)`)
-    return cache
+    console.error(`✗ MCP de brechas.es: ${e.message}. Se conservan los enlaces ya leídos.`)
   }
+  if (leidos) writeFileSync(CACHE_DETALLE, JSON.stringify(cache))
+  console.log(`  brechas.es: ${leidos} casos nuevos consultados, ${nuevos.length - leidos} por consultar`)
+  return cache
 }
 
 async function leerJson(url) {
@@ -104,10 +113,11 @@ async function brechasEs() {
     if (raras.length > b.length * 0.03) throw new Error(`${aviso}: revisa LETRAS en redactar.mjs`)
     console.error(`! ${aviso}`)
   }
-  const detalle = await detallesBrechasEs()
+  const urlDe = (empresa, fecha) => `https://brechas.es/brecha/${empresa}-${fecha}/`
+  const detalle = await detallesBrechasEs(b.map(([i, fecha]) => ({ nombre: e[i][1], fecha, url: urlDe(e[i][0], fecha) })))
   return b.map(([indice, fecha, , , , revisar, letras]) => {
     const [empresa, nombre, , , , , sector] = e[indice]
-    const url = `https://brechas.es/brecha/${empresa}-${fecha}/`
+    const url = urlDe(empresa, fecha)
     const { fuentes = [], correoIndicado = null } = detalle[url] ?? {}
     const tipos = tiposBrechasEs(letras)
     return {

@@ -121,7 +121,11 @@ export async function exportarBrechas(bd) {
     .map((f) => {
       const b = JSON.parse(f.datos)
       for (const c of cambios[f.id] ?? []) b[c.campo] = JSON.parse(c.valor)
-      return b
+      // «medios»: noticias que hemos localizado nosotros. Se suman a las de la fuente, sin sustituirlas.
+      const { medios = [], ...resto } = b
+      if (!medios.length) return resto
+      const ya = new Set((b.fuentes ?? []).map((x) => x.url))
+      return { ...resto, fuentes: [...(b.fuentes ?? []), ...medios.filter((m) => !ya.has(m.url))] }
     })
     .filter((b) => b.oculta !== true)
   // Sin correo propio, una ficha nuestra usa el que cite brechas.es en la que sustituye.
