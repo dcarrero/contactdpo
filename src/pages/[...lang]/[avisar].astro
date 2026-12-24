@@ -3,6 +3,7 @@ import Base from '../../layouts/Base.astro'
 import SelectorPais from '../../components/SelectorPais.astro'
 import { definiciones, idiomas, ruta, rutas, t, idiomaDeParam, paramIdioma } from '../../i18n'
 import { canales, independientes } from '../../data/avisar'
+import { autoridadDe, enlacesAutonomicas } from '../../data/autoridades'
 import { sitio } from '../../data/sitio'
 import { PAISES_EEE, PAISES_UE } from '../../lib/marcos'
 
@@ -35,6 +36,9 @@ const [antes, despues] = a.nosotrosTexto.split('{correo}')
     {paises.map(({ p, n }) => {
       const c = canales[p]
       const i = independientes[p]
+      const dpa = autoridadDe(p)
+      // Su página en inglés, si la hay y no atiende en el idioma de quien lee.
+      const enIngles = dpa && !dpa.idiomas.includes(lang) && dpa.reclamarEn
       return (
         <section data-pais={p}>
           <h2>{n}</h2>
@@ -57,12 +61,21 @@ const [antes, despues] = a.nosotrosTexto.split('{correo}')
               <p>{a[i.clave]}</p>
             </div>
           )}
+          {dpa && (
+            <div class="avisar-tarjeta">
+              <p class="antetitulo">{a.reclamar}</p>
+              <p class="avisar-nombre"><a href={enIngles || dpa.reclamar} rel="noopener noreferrer">{dpa.nombre}{dpa.siglas && ` (${dpa.siglas})`}</a></p>
+              {dpa.aviso === 'suspendida' && <p class="apagado">{d.marco.avisoSuspendida}</p>}
+              {dpa.aviso === 'lander' && dpa.listaLander && <p><Fragment set:html={d.marco.avisoLander(`<a href="${dpa.listaLander}" rel="noopener noreferrer">${d.marco.listaLander}</a>`)} /></p>}
+              {p === 'ES' && <p><Fragment set:html={d.marco.autonomicas(enlacesAutonomicas)} /></p>}
+            </div>
+          )}
         </section>
       )
     })}
   </div>
 
-  <p>{a.urgencia} {a.autoridad}</p>
+  <p>{a.urgencia} {a.autoridad} <a href="https://www.edpb.europa.eu/about-edpb/about-edpb/members_en" hreflang="en" rel="noopener noreferrer">{d.generador.autoridadesUe}</a>.</p>
   <h2>{a.nosotrosTitulo}</h2>
   <p>{antes}<a href={`mailto:${sitio.correo}`}>{sitio.correo}</a>{despues}</p>
 </Base>

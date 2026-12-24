@@ -73,6 +73,7 @@ const casos: Casos = {
     policia: 'Selle riigi küberturbeasutus tegeleb ainult organisatsioonidega, seepärast viitame politseile.',
     encargo: 'Seda haldab avaliku ülesandega organisatsioon, mitte riigiasutus ise.',
     independiente: 'Sõltumatu register',
+    reclamar: 'Kaebuse esitamiseks: andmekaitseasutus',
     brechasEs: 'Kogub andmelekkeid Hispaanias ja võtab vastu anonüümseid teateid, mis krüpteeritakse brauseris.',
     bonjour: 'Kogub andmelekkeid Prantsusmaal. Teated saadetakse e-postiga ja neid saab krüpteerida.',
     sinDatos: 'Selle riigi kohta meil veel kontrollitud linki ei ole.',

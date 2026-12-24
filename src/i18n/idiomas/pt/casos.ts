@@ -73,6 +73,7 @@ const casos: Casos = {
     policia: 'O organismo de cibersegurança deste país só atende organizações, por isso indicamos a polícia.',
     encargo: 'Gerido por uma entidade com missão pública, não pela Administração.',
     independiente: 'Registo independente',
+    reclamar: 'Para apresentar queixa: autoridade de proteção de dados',
     brechasEs: 'Reúne violações em Espanha e aceita avisos anónimos, cifrados no navegador.',
     bonjour: 'Reúne fugas de dados em França. Os avisos são enviados por e-mail e podem ser cifrados.',
     sinDatos: 'Ainda não temos uma ligação verificada para este país.',

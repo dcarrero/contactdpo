@@ -73,6 +73,7 @@ const casos: Casos = {
     policia: 'Landets cybersikkerhedsmyndighed tager sig kun af organisationer, så vi linker til politiet.',
     encargo: 'Drives af en organisation med en offentlig opgave, ikke af myndighederne selv.',
     independiente: 'Uafhængigt register',
+    reclamar: 'Til klager: databeskyttelsesmyndighed',
     brechasEs: 'Samler datalæk i Spanien og modtager anonyme tip, krypteret i browseren.',
     bonjour: 'Samler datalæk i Frankrig. Tip sendes på e-mail og kan krypteres.',
     sinDatos: 'Vi har endnu ikke et kontrolleret link for dette land.',

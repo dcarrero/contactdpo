@@ -73,6 +73,7 @@ const casos: Casos = {
     policia: 'Šios šalies kibernetinio saugumo institucija dirba tik su organizacijomis, todėl nukreipiame į policiją.',
     encargo: 'Ją valdo organizacija, vykdanti viešąją užduotį, o ne pati valdžia.',
     independiente: 'Nepriklausomas registras',
+    reclamar: 'Skundui pateikti: duomenų apsaugos institucija',
     brechasEs: 'Renka duomenų nutekėjimus Ispanijoje ir priima anoniminius pranešimus, užšifruotus naršyklėje.',
     bonjour: 'Renka duomenų nutekėjimus Prancūzijoje. Pranešimai siunčiami el. paštu ir gali būti užšifruoti.',
     sinDatos: 'Šiai šaliai dar neturime patikrintos nuorodos.',

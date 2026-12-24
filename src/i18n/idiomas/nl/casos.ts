@@ -73,6 +73,7 @@ const casos: Casos = {
     policia: 'De cyberbeveiligingsinstantie van dit land helpt alleen organisaties, daarom verwijzen we naar de politie.',
     encargo: 'Beheerd door een organisatie met een publieke opdracht, niet door de overheid zelf.',
     independiente: 'Onafhankelijk register',
+    reclamar: 'Een klacht indienen: gegevensbeschermingsautoriteit',
     brechasEs: 'Houdt datalekken in Spanje bij en neemt anonieme meldingen aan, versleuteld in je browser.',
     bonjour: 'Houdt datalekken in Frankrijk bij. Meldingen gaan per e-mail en kunnen versleuteld worden.',
     sinDatos: 'We hebben nog geen gecontroleerde link voor dit land.',

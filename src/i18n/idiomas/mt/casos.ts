@@ -73,6 +73,7 @@ const casos: Casos = {
     policia: 'Il-korp taċ-ċibersigurtà ta’ dan il-pajjiż jieħu ħsieb l-organizzazzjonijiet biss, għalhekk nagħtu link għall-pulizija.',
     encargo: 'Immexxi minn entità b’inkarigu pubbliku, mhux mill-amministrazzjoni nnifisha.',
     independiente: 'Reġistru indipendenti',
+    reclamar: 'Biex tressaq ilment: awtorità għall-protezzjoni tad-data',
     brechasEs: 'Jiġbor tnixxijiet fi Spanja u jaċċetta rapporti anonimi, ikkriptati fil-browser.',
     bonjour: 'Jiġbor tnixxijiet fi Franza. Ir-rapporti jintbagħtu bl-email u jistgħu jiġu kkriptati.',
     sinDatos: 'Għad m’għandniex link ivverifikat għal dan il-pajjiż.',

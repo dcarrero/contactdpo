@@ -73,6 +73,7 @@ const casos: Casos = {
     policia: 'Instytucja cyberbezpieczeństwa w tym kraju zajmuje się tylko organizacjami, dlatego podajemy link do policji.',
     encargo: 'Prowadzony przez podmiot działający na zlecenie państwa, a nie przez administrację.',
     independiente: 'Niezależny rejestr',
+    reclamar: 'Aby złożyć skargę: organ ochrony danych',
     brechasEs: 'Zbiera wycieki w Hiszpanii i przyjmuje anonimowe zgłoszenia, szyfrowane w przeglądarce.',
     bonjour: 'Zbiera wycieki we Francji. Zgłoszenia wysyła się e-mailem i można je zaszyfrować.',
     sinDatos: 'Nie mamy jeszcze sprawdzonego linku dla tego kraju.',

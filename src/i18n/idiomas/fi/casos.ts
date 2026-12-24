@@ -73,6 +73,7 @@ const casos: Casos = {
     policia: 'Tämän maan kyberturvallisuusviranomainen palvelee vain organisaatioita, joten linkitämme poliisiin.',
     encargo: 'Ylläpitäjänä on julkisen tehtävän hoitava organisaatio, ei viranomainen itse.',
     independiente: 'Riippumaton rekisteri',
+    reclamar: 'Valitusta varten: tietosuojaviranomainen',
     brechasEs: 'Kerää tietovuotoja Espanjasta ja ottaa vastaan nimettömiä ilmoituksia, jotka salataan selaimessa.',
     bonjour: 'Kerää tietovuotoja Ranskasta. Ilmoitukset lähetetään sähköpostilla, ja ne voi salata.',
     sinDatos: 'Tälle maalle ei ole vielä tarkistettua linkkiä.',

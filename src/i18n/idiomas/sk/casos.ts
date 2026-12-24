@@ -73,6 +73,7 @@ const casos: Casos = {
     policia: 'Úrad pre kybernetickú bezpečnosť tejto krajiny sa venuje len organizáciám, preto odkazujeme na políciu.',
     encargo: 'Prevádzkuje ho subjekt poverený štátom, nie štátna správa.',
     independiente: 'Nezávislý register',
+    reclamar: 'Na podanie sťažnosti: úrad na ochranu osobných údajov',
     brechasEs: 'Zhromažďuje úniky údajov v Španielsku a prijíma anonymné oznámenia šifrované v prehliadači.',
     bonjour: 'Zhromažďuje úniky údajov vo Francúzsku. Oznámenia sa posielajú e-mailom a dajú sa šifrovať.',
     sinDatos: 'Pre túto krajinu zatiaľ nemáme overený odkaz.',

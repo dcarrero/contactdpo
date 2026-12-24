@@ -73,6 +73,7 @@ const casos: Casos = {
     policia: 'L’organisme de cybersécurité de ce pays ne traite qu’avec les organisations : nous renvoyons donc vers la police.',
     encargo: 'Géré par une structure investie d’une mission publique, pas par l’administration.',
     independiente: 'Registre indépendant',
+    reclamar: 'Pour déposer une réclamation : autorité de protection des données',
     brechasEs: 'Recense les fuites en Espagne et accepte des signalements anonymes, chiffrés dans le navigateur.',
     bonjour: 'Recense les fuites en France. Les signalements se font par e-mail et peuvent être chiffrés.',
     sinDatos: 'Nous n’avons pas encore de lien vérifié pour ce pays.',

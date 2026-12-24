@@ -73,6 +73,7 @@ const casos: Casos = {
     policia: 'Instituția de securitate cibernetică din această țară se ocupă doar de organizații, așa că trimitem la poliție.',
     encargo: 'Administrat de o entitate cu mandat public, nu de administrația însăși.',
     independiente: 'Registru independent',
+    reclamar: 'Pentru plângeri: autoritatea de protecție a datelor',
     brechasEs: 'Strânge scurgeri de date din Spania și primește sesizări anonime, criptate în browser.',
     bonjour: 'Strânge scurgeri de date din Franța. Sesizările se trimit prin e-mail și pot fi criptate.',
     sinDatos: 'Încă nu avem un link verificat pentru această țară.',

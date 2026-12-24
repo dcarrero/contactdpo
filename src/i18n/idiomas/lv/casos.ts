@@ -73,6 +73,7 @@ const casos: Casos = {
     policia: 'Šīs valsts kiberdrošības iestāde strādā tikai ar organizācijām, tāpēc norādām uz policiju.',
     encargo: 'To pārvalda organizācija ar valsts uzdevumu, nevis pati pārvalde.',
     independiente: 'Neatkarīgs reģistrs',
+    reclamar: 'Sūdzības iesniegšanai: datu aizsardzības iestāde',
     brechasEs: 'Apkopo datu noplūdes Spānijā un pieņem anonīmus ziņojumus, kas šifrēti pārlūkā.',
     bonjour: 'Apkopo datu noplūdes Francijā. Ziņojumus sūta pa e-pastu, un tos var šifrēt.',
     sinDatos: 'Šai valstij mums vēl nav pārbaudītas saites.',

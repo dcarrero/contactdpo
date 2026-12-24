@@ -73,6 +73,7 @@ const casos: Casos = {
     policia: 'Ennek az országnak a kiberbiztonsági szerve csak szervezetekkel foglalkozik, ezért a rendőrségre mutatunk.',
     encargo: 'Állami megbízásból működő szervezet üzemelteti, nem maga a közigazgatás.',
     independiente: 'Független nyilvántartás',
+    reclamar: 'Panasztételhez: adatvédelmi hatóság',
     brechasEs: 'Spanyolországi adatszivárgásokat gyűjt, és névtelen, a böngészőben titkosított bejelentéseket fogad.',
     bonjour: 'Franciaországi adatszivárgásokat gyűjt. A bejelentés e-mailben történik, és titkosítható.',
     sinDatos: 'Ehhez az országhoz még nincs ellenőrzött hivatkozásunk.',

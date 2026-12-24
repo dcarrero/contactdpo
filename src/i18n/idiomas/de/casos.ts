@@ -73,6 +73,7 @@ const casos: Casos = {
     policia: 'Die Cybersicherheitsbehörde dieses Landes ist nur für Organisationen zuständig, daher verlinken wir die Polizei.',
     encargo: 'Betrieben von einer Organisation im staatlichen Auftrag, nicht von der Verwaltung selbst.',
     independiente: 'Unabhängiges Register',
+    reclamar: 'Für eine Beschwerde: Datenschutzbehörde',
     brechasEs: 'Sammelt Datenlecks in Spanien und nimmt anonyme Hinweise an, im Browser verschlüsselt.',
     bonjour: 'Sammelt Datenlecks in Frankreich. Hinweise gehen per E-Mail und können verschlüsselt werden.',
     sinDatos: 'Für dieses Land haben wir noch keinen geprüften Link.',

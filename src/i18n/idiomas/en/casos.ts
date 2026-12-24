@@ -73,6 +73,7 @@ const casos: Casos = {
     policia: 'This country’s cybersecurity body only deals with organisations, so we link to the police.',
     encargo: 'Run by an organisation acting on behalf of the state, not by the government itself.',
     independiente: 'Independent register',
+    reclamar: 'To make a complaint: data protection authority',
     brechasEs: 'Tracks breaches in Spain and accepts anonymous reports, encrypted in your browser.',
     bonjour: 'Tracks leaks in France. Reports are sent by email and can be encrypted.',
     sinDatos: 'We do not have a checked link for this country yet.',

@@ -73,6 +73,7 @@ const casos: Casos = {
     policia: 'Tijelo za kibernetičku sigurnost u ovoj zemlji radi samo s organizacijama, pa upućujemo na policiju.',
     encargo: 'Vodi ga organizacija s javnim ovlastima, a ne sama uprava.',
     independiente: 'Neovisni registar',
+    reclamar: 'Za pritužbe: tijelo za zaštitu podataka',
     brechasEs: 'Prikuplja curenja podataka u Španjolskoj i prima anonimne prijave šifrirane u pregledniku.',
     bonjour: 'Prikuplja curenja podataka u Francuskoj. Prijave se šalju e-poštom i mogu se šifrirati.',
     sinDatos: 'Za ovu zemlju još nemamo provjerenu poveznicu.',

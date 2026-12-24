@@ -73,6 +73,7 @@ const casos: Casos = {
     policia: 'Ní dhéileálann comhlacht cibearshlándála na tíre seo ach le heagraíochtaí, mar sin tugaimid nasc chuig na póilíní.',
     encargo: 'Is eagraíocht a bhfuil cúram poiblí uirthi a reáchtálann é, ní an riarachán féin.',
     independiente: 'Clár neamhspleách',
+    reclamar: 'Chun gearán a dhéanamh: údarás cosanta sonraí',
     brechasEs: 'Bailíonn sé sáruithe sa Spáinn agus glacann sé le tuairiscí gan ainm, criptithe sa bhrabhsálaí.',
     bonjour: 'Bailíonn sé sceitheanna sa Fhrainc. Seoltar tuairiscí trí ríomhphost agus is féidir iad a chriptiú.',
     sinDatos: 'Níl nasc seiceáilte againn don tír seo fós.',
