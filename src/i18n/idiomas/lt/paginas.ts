@@ -31,7 +31,7 @@ const paginas: Paginas = {
     principios: [
       ['Klausti – tai teisė', 'Bendrasis duomenų apsaugos reglamentas įpareigoja atsakyti per mėnesį ir nemokamai. Tai ne malonė ir ne skundas: tai įstatymas.'],
       ['Be advokatų ir begalinių formų', 'Aiškūs šablonai su nuorodomis į straipsnius, kuriuos galite perskaityti ir pakeisti prieš siųsdami.'],
-      ['Jūsų duomenys – ne mūsų verslas', 'Be registracijos, be reklamos, be analitikos ir nieko nesaugant. Tai, ką rašote, neišeina už jūsų naršyklės ribų.'],
+      ['Jūsų duomenys – ne mūsų verslas', 'Be registracijos, be reklamos ir be profilių: skaičiuojame apsilankymus, ne žmones. Tai, ką rašote, neišeina už jūsų naršyklės ribų.'],
       ['Atviri ir nurodyti šaltiniai', 'Kiekvienas pažeidimas pateikiamas su nuoroda į pirminį šaltinį ir ta kalba, kuria buvo paskelbtas.'],
       ['Visa Europa', 'Tas pats reglamentas visose Sąjungos šalyse. Svetainė kalba keliomis kalbomis ir nori kalbėti dar daugiau.'],
       ['Atvirasis kodas', 'Bet kas gali patikrinti, kaip ji veikia, ją nukopijuoti ar patobulinti.'],

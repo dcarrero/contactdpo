@@ -31,7 +31,7 @@ const paginas: Paginas = {
     principios: [
       ['Kysyminen on oikeus', 'Yleinen tietosuoja-asetus edellyttää vastausta kuukauden kuluessa ja maksutta. Se ei ole palvelus eikä valitus: se on laki.'],
       ['Ei juristeja eikä loputtomia lomakkeita', 'Selkeät mallipohjat lainkohtineen, jotka voit lukea ja muuttaa ennen lähettämistä.'],
-      ['Tietosi eivät ole liiketoimintaamme', 'Ei rekisteröitymistä, ei mainoksia, ei analytiikkaa eikä mitään tallenneta. Kirjoittamasi teksti ei poistu selaimestasi.'],
+      ['Tietosi eivät ole liiketoimintaamme', 'Ei rekisteröitymistä, ei mainoksia eikä profiileja: laskemme käyntejä, emme ihmisiä. Kirjoittamasi teksti ei poistu selaimestasi.'],
       ['Avoimet ja mainitut lähteet', 'Jokaisesta tietoturvaloukkauksesta on linkki alkuperäiseen lähteeseen, ja se näytetään kielellä, jolla se julkaistiin.'],
       ['Koko Eurooppa', 'Sama asetus kaikissa EU-maissa. Sivusto puhuu useita kieliä ja haluaa puhua useampia.'],
       ['Avoin lähdekoodi', 'Kuka tahansa voi tarkistaa, miten se toimii, kopioida sen tai parantaa sitä.'],

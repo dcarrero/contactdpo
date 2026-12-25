@@ -31,7 +31,7 @@ const paginas: Paginas = {
     principios: [
       ['Küsimine on õigus', 'Isikuandmete kaitse üldmäärus nõuab vastust ühe kuu jooksul ja tasuta. See ei ole teene ega kaebus: see on seadus.'],
       ['Ilma juristide ja lõputute vormideta', 'Selged mallid koos viidetega artiklitele, mida saad enne saatmist lugeda ja muuta.'],
-      ['Sinu andmed ei ole meie äri', 'Registreerimata, ilma reklaami ja analüütikata ning midagi salvestamata. See, mida kirjutad, ei lahku sinu brauserist.'],
+      ['Sinu andmed ei ole meie äri', 'Registreerimata, ilma reklaami ja profiilideta: loendame külastusi, mitte inimesi. See, mida kirjutad, ei lahku sinu brauserist.'],
       ['Avatud ja viidatud allikad', 'Iga rikkumise juures on link algallikale ja see kuvatakse keeles, milles see avaldati.'],
       ['Kogu Euroopa', 'Sama määrus kõigis ELi riikides. Veebisait räägib mitut keelt ja tahab rääkida veel rohkemaid.'],
       ['Avatud lähtekood', 'Igaüks saab kontrollida, kuidas see toimib, seda kopeerida või parandada.'],

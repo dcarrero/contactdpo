@@ -34,7 +34,7 @@ const paginas: Paginas = {
     principios: [
       ['Jautāt ir tiesības', 'Vispārīgā datu aizsardzības regula prasa atbildēt viena mēneša laikā un bez maksas. Tā nav laipnība un nav sūdzība: tā ir likuma prasība.'],
       ['Bez juristiem un bezgalīgām veidlapām', 'Skaidras veidnes ar atsaucēm uz pantiem, ko vari izlasīt un mainīt pirms nosūtīšanas.'],
-      ['Tavi dati nav mūsu bizness', 'Bez reģistrācijas, bez reklāmām, bez analītikas un nekas netiek saglabāts. Tas, ko ieraksti, nepamet tavu pārlūku.'],
+      ['Tavi dati nav mūsu bizness', 'Bez reģistrācijas, bez reklāmām un bez profiliem: mēs skaitām apmeklējumus, nevis cilvēkus. Tas, ko ieraksti, nepamet tavu pārlūku.'],
       ['Atklāti un citēti avoti', 'Katram pārkāpumam ir saite uz sākotnējo avotu, un tas tiek parādīts valodā, kurā tika publicēts.'],
       ['Visa Eiropa', 'Viena un tā pati regula visās ES valstīs. Vietne runā vairākās valodās un vēlas runāt vēl vairākās.'],
       ['Atvērtais pirmkods', 'Ikviens var pārbaudīt, kā tā darbojas, to kopēt vai uzlabot.'],

@@ -30,7 +30,7 @@ const paginas = {
     principios: [
       ['Preguntar es un derecho', 'El Reglamento General de Protección de Datos obliga a responder en un mes y gratis. No es un favor ni una queja: es la ley.'],
       ['Sin abogados ni formularios eternos', 'Plantillas claras, con los artículos citados, que puedes leer y cambiar antes de enviar.'],
-      ['Tus datos no son nuestro negocio', 'Sin registro, sin publicidad, sin analítica y sin guardar nada. Lo que escribes no sale de tu navegador.'],
+      ['Tus datos no son nuestro negocio', 'Sin registro, sin publicidad y sin perfiles: contamos visitas, no personas. Lo que escribes no sale de tu navegador.'],
       ['Fuentes abiertas y citadas', 'Cada brecha enlaza a su fuente original y se muestra en el idioma en que se publicó.'],
       ['Toda Europa', 'El mismo reglamento en todos los países de la Unión. La web habla varios idiomas y quiere hablar más.'],
       ['Código abierto', 'Cualquiera puede revisar cómo funciona, copiarlo o mejorarlo.'],

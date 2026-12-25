@@ -31,7 +31,7 @@ const paginas: Paginas = {
     principios: [
       ['Is ceart é ceist a chur', 'Ceanglaíonn an Rialachán Ginearálta maidir le Cosaint Sonraí freagra a thabhairt laistigh de mhí agus saor in aisce. Ní gar ná gearán é: is é an dlí é.'],
       ['Gan dlíodóirí ná foirmeacha gan deireadh', 'Teimpléid shoiléire, agus na hairteagail luaite iontu, ar féidir leat iad a léamh agus a athrú sula seolann tú iad.'],
-      ['Ní gnó dúinn do shonraí', 'Gan chlárú, gan fógraíocht, gan anailísíocht agus gan aon rud a stóráil. Ní fhágann an méid a scríobhann tú do bhrabhsálaí.'],
+      ['Ní gnó dúinn do shonraí', 'Gan chlárú, gan fógraíocht agus gan próifílí: comhairimid cuairteanna, ní daoine. Ní fhágann an méid a scríobhann tú do bhrabhsálaí.'],
       ['Foinsí oscailte agus luaite', 'Tá nasc ó gach sárú chuig a bhunfhoinse agus taispeántar é sa teanga inar foilsíodh é.'],
       ['An Eoraip ar fad', 'An rialachán céanna i ngach tír den Aontas. Labhraíonn an suíomh roinnt teangacha agus ba mhaith leis tuilleadh a labhairt.'],
       ['Foinse oscailte', 'Is féidir le duine ar bith seiceáil conas a oibríonn sé, é a chóipeáil nó é a fheabhsú.'],

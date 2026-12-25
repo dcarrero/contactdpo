@@ -31,7 +31,7 @@ const paginas: Paginas = {
     principios: [
       ['Pitati je pravo', 'Opća uredba o zaštiti podataka nalaže odgovor u roku od mjesec dana i besplatno. To nije usluga ni žalba: to je zakon.'],
       ['Bez odvjetnika i beskrajnih obrazaca', 'Jasni predlošci s navedenim člancima koje možete pročitati i izmijeniti prije slanja.'],
-      ['Vaši podaci nisu naš posao', 'Bez registracije, bez oglasa, bez analitike i bez spremanja ičega. Ono što upišete ne napušta vaš preglednik.'],
+      ['Vaši podaci nisu naš posao', 'Bez registracije, bez oglasa i bez profila: brojimo posjete, a ne ljude. Ono što upišete ne napušta vaš preglednik.'],
       ['Otvoreni i navedeni izvori', 'Svaka povreda povezana je s izvornim izvorom i prikazana na jeziku na kojem je objavljena.'],
       ['Cijela Europa', 'Ista uredba u svim državama Unije. Stranica govori nekoliko jezika i želi govoriti još više.'],
       ['Otvoreni kod', 'Svatko može provjeriti kako funkcionira, kopirati je ili poboljšati.'],

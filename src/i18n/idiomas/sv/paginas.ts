@@ -31,7 +31,7 @@ const paginas: Paginas = {
     principios: [
       ['Att fråga är en rättighet', 'Dataskyddsförordningen kräver ett kostnadsfritt svar inom en månad. Det är ingen tjänst och inget klagomål: det är lag.'],
       ['Inga advokater, inga ändlösa formulär', 'Tydliga mallar med hänvisning till artiklarna, som du kan läsa och ändra innan du skickar dem.'],
-      ['Dina uppgifter är inte vår affär', 'Ingen registrering, ingen reklam, ingen statistik och ingenting sparas. Det du skriver lämnar inte din webbläsare.'],
+      ['Dina uppgifter är inte vår affär', 'Ingen registrering, ingen reklam och inga profiler: vi räknar besök, inte personer. Det du skriver lämnar inte din webbläsare.'],
       ['Öppna källor med källhänvisning', 'Varje dataläcka länkar till sin ursprungliga källa och visas på det språk den publicerades på.'],
       ['Hela Europa', 'Samma förordning i alla EU-länder. Webbplatsen talar flera språk och vill tala fler.'],
       ['Öppen källkod', 'Vem som helst kan granska hur den fungerar, kopiera den eller förbättra den.'],

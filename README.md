@@ -6,7 +6,7 @@ A free website for asking the Data Protection Officer (DPO) of an organisation t
 
 ## Principles
 
-- **It stores nothing.** Static site: no server receiving data, no cookies, no analytics, no browser storage. The text only leaves the device when the person sends it from their email.
+- **It stores nothing you type.** Static site: no server receiving data, no cookies, no browser storage. Visits are counted with Cloudflare Web Analytics, without cookies or profiles. The text only leaves the device when the person sends it from their email.
 - **Open, cited sources.** Every breach page links to its source.
 - **All of Europe.** The GDPR is common; the language and the supervisory authority change with each country.
 

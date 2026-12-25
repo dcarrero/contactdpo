@@ -31,7 +31,7 @@ const paginas: Paginas = {
     principios: [
       ['Fragen ist ein Recht', 'Die Datenschutz-Grundverordnung verlangt eine kostenlose Antwort innerhalb eines Monats. Das ist kein Gefallen und keine Beschwerde: Es ist Gesetz.'],
       ['Ohne Anwalt und endlose Formulare', 'Klare Vorlagen mit den passenden Artikeln, die Sie vor dem Versand lesen und ändern können.'],
-      ['Ihre Daten sind nicht unser Geschäft', 'Ohne Anmeldung, ohne Werbung, ohne Analyse und ohne Speicherung. Ihre Eingaben verlassen Ihren Browser nicht.'],
+      ['Ihre Daten sind nicht unser Geschäft', 'Ohne Anmeldung, ohne Werbung und ohne Profile: Wir zählen Besuche, nicht Personen. Ihre Eingaben verlassen Ihren Browser nicht.'],
       ['Offene, zitierte Quellen', 'Jede Datenpanne verweist auf ihre Originalquelle und wird in der Sprache angezeigt, in der sie veröffentlicht wurde.'],
       ['Ganz Europa', 'Dieselbe Verordnung in allen EU-Ländern. Die Website spricht mehrere Sprachen und soll noch mehr sprechen.'],
       ['Offener Quellcode', 'Alle können prüfen, wie sie funktioniert, sie kopieren oder verbessern.'],

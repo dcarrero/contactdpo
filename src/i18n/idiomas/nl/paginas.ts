@@ -31,7 +31,7 @@ const paginas: Paginas = {
     principios: [
       ['Vragen is een recht', 'De Algemene verordening gegevensbescherming verplicht tot een kosteloos antwoord binnen een maand. Het is geen gunst en geen klacht: het is de wet.'],
       ['Geen advocaten, geen eindeloze formulieren', 'Duidelijke voorbeeldbrieven met de artikelen erbij, die je kunt lezen en aanpassen voordat je ze verstuurt.'],
-      ['Jouw gegevens zijn niet ons verdienmodel', 'Geen account, geen advertenties, geen analyse en niets opgeslagen. Wat je typt, verlaat je browser niet.'],
+      ['Jouw gegevens zijn niet ons verdienmodel', 'Geen account, geen advertenties en geen profielen: we tellen bezoeken, geen mensen. Wat je typt, verlaat je browser niet.'],
       ['Open bronnen, met vermelding', 'Elk datalek verwijst naar de oorspronkelijke bron en wordt getoond in de taal waarin het is gepubliceerd.'],
       ['Heel Europa', 'Dezelfde verordening in alle landen van de Unie. De website spreekt meerdere talen en wil er meer spreken.'],
       ['Open source', 'Iedereen kan nagaan hoe het werkt, het kopiëren of verbeteren.'],

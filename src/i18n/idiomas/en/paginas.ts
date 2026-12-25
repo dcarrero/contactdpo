@@ -31,7 +31,7 @@ const paginas: Paginas = {
     principios: [
       ['Asking is a right', 'The General Data Protection Regulation requires a reply within one month, free of charge. It is not a favour or a complaint: it is the law.'],
       ['No lawyers, no endless forms', 'Clear templates citing the articles, which you can read and change before sending.'],
-      ['Your data is not our business', 'No sign-up, no ads, no analytics and nothing stored. What you type never leaves your browser.'],
+      ['Your data is not our business', 'No sign-up, no ads and no profiles: we count visits, not people. What you type never leaves your browser.'],
       ['Open, cited sources', 'Every breach links to its original source and is shown in the language it was published in.'],
       ['All of Europe', 'The same regulation in every EU country. The website speaks several languages and wants to speak more.'],
       ['Open source', 'Anyone can check how it works, copy it or improve it.'],

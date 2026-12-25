@@ -13,6 +13,8 @@ follow [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 - When the Spanish and French registers both list the same case, each page links to the other, in all 24 languages.
 - When brechas.es cites a notice that the organisation sent to those affected and that has no public link, the page lists it
   as a source, in all 24 languages, and the case counts as confirmed.
+- Visits are counted with Cloudflare Web Analytics, without cookies or profiles. The privacy page and the manifesto say so in
+  all 24 languages.
 - Case pages are easier to follow, in all 24 languages: the key facts come first, a single question (“Have they notified you?”)
   leads to the right letter, then what to do first based on the data exposed. The full account, made-up examples of the scams
   that may follow and the sources come next, in folding sections.

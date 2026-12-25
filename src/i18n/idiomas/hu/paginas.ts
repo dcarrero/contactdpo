@@ -31,7 +31,7 @@ const paginas: Paginas = {
     principios: [
       ['Kérdezni jog', 'Az általános adatvédelmi rendelet egy hónapon belüli, díjmentes választ ír elő. Ez nem szívesség és nem panaszkodás: ez a törvény.'],
       ['Ügyvédek és végtelen űrlapok nélkül', 'Világos minták, a cikkekre való hivatkozással, amelyeket elküldés előtt elolvashat és módosíthat.'],
-      ['Az Ön adatai nem a mi üzletünk', 'Regisztráció, reklámok, látogatottságmérés és adattárolás nélkül. Amit beír, nem hagyja el a böngészőjét.'],
+      ['Az Ön adatai nem a mi üzletünk', 'Regisztráció, reklámok és profilok nélkül: látogatásokat számolunk, nem embereket. Amit beír, nem hagyja el a böngészőjét.'],
       ['Nyílt, megjelölt források', 'Minden incidens az eredeti forrására hivatkozik, és azon a nyelven jelenik meg, amelyen közzétették.'],
       ['Egész Európa', 'Ugyanaz a rendelet az Unió minden országában. A weboldal több nyelven beszél, és még többen szeretne.'],
       ['Nyílt forráskód', 'Bárki megnézheti, hogyan működik, lemásolhatja vagy továbbfejlesztheti.'],

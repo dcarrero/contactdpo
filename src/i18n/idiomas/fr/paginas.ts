@@ -31,7 +31,7 @@ const paginas: Paginas = {
     principios: [
       ['Demander est un droit', 'Le règlement général sur la protection des données impose une réponse gratuite sous un mois. Ce n’est ni une faveur ni une plainte : c’est la loi.'],
       ['Sans avocat ni formulaire interminable', 'Des modèles clairs, avec les articles cités, que vous pouvez lire et modifier avant l’envoi.'],
-      ['Vos données ne sont pas notre affaire', 'Sans inscription, sans publicité, sans statistiques et sans rien conserver. Ce que vous écrivez ne quitte pas votre navigateur.'],
+      ['Vos données ne sont pas notre affaire', 'Sans inscription, sans publicité et sans profils : nous comptons des visites, pas des personnes. Ce que vous écrivez ne quitte pas votre navigateur.'],
       ['Des sources ouvertes et citées', 'Chaque fuite renvoie à sa source d’origine et s’affiche dans la langue de sa publication.'],
       ['Toute l’Europe', 'Le même règlement dans tous les pays de l’Union. Le site parle plusieurs langues et veut en parler davantage.'],
       ['Code ouvert', 'Chacun peut vérifier son fonctionnement, le copier ou l’améliorer.'],

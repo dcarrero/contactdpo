@@ -31,7 +31,7 @@ const paginas: Paginas = {
     principios: [
       ['Ptát se je právo', 'Obecné nařízení o ochraně osobních údajů ukládá povinnost odpovědět do měsíce a zdarma. Není to laskavost ani stížnost: je to zákon.'],
       ['Bez advokátů a nekonečných formulářů', 'Srozumitelné šablony s citovanými články, které si můžete přečíst a upravit před odesláním.'],
-      ['Vaše údaje nejsou náš byznys', 'Bez registrace, bez reklamy, bez analytiky a bez ukládání čehokoli. Co napíšete, neopustí váš prohlížeč.'],
+      ['Vaše údaje nejsou náš byznys', 'Bez registrace, bez reklamy a bez profilů: počítáme návštěvy, ne lidi. Co napíšete, neopustí váš prohlížeč.'],
       ['Otevřené a citované zdroje', 'Každý únik odkazuje na svůj původní zdroj a zobrazuje se v jazyce, ve kterém byl zveřejněn.'],
       ['Celá Evropa', 'Stejné nařízení ve všech zemích Unie. Web mluví několika jazyky a chce mluvit dalšími.'],
       ['Otevřený kód', 'Kdokoli si může ověřit, jak funguje, zkopírovat ho nebo vylepšit.'],

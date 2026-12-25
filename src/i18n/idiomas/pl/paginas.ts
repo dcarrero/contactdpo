@@ -31,7 +31,7 @@ const paginas: Paginas = {
     principios: [
       ['Pytanie to prawo', 'Ogólne rozporządzenie o ochronie danych nakłada obowiązek odpowiedzi w ciągu miesiąca i bezpłatnie. To nie przysługa ani reklamacja: tak stanowi prawo.'],
       ['Bez prawników i niekończących się formularzy', 'Jasne szablony z przywołanymi artykułami, które możesz przeczytać i zmienić przed wysłaniem.'],
-      ['Twoje dane to nie nasz biznes', 'Bez rejestracji, bez reklam, bez analityki i bez zapisywania czegokolwiek. To, co wpisujesz, nie opuszcza Twojej przeglądarki.'],
+      ['Twoje dane to nie nasz biznes', 'Bez rejestracji, bez reklam i bez profili: liczymy odwiedziny, nie osoby. To, co wpisujesz, nie opuszcza Twojej przeglądarki.'],
       ['Otwarte i podane źródła', 'Każde naruszenie zawiera odnośnik do oryginalnego źródła i jest wyświetlane w języku, w którym zostało opublikowane.'],
       ['Cała Europa', 'To samo rozporządzenie we wszystkich państwach Unii. Strona mówi w wielu językach i chce mówić w kolejnych.'],
       ['Otwarty kod', 'Każdy może sprawdzić, jak działa, skopiować go lub ulepszyć.'],

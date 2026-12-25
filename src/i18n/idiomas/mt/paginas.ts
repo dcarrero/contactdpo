@@ -31,7 +31,7 @@ const paginas: Paginas = {
     principios: [
       ['Li tistaqsi huwa dritt', 'Ir-Regolament Ġenerali dwar il-Protezzjoni tad-Data jobbliga tweġiba fi żmien xahar u b’xejn. Mhuwiex pjaċir u lanqas ilment: hija l-liġi.'],
       ['Mingħajr avukati jew formoli bla tmiem', 'Mudelli ċari, bl-artikoli kkwotati, li tista’ taqra u tbiddel qabel tibgħathom.'],
-      ['Id-data tiegħek mhix in-negozju tagħna', 'Mingħajr reġistrazzjoni, mingħajr reklami, mingħajr analitika u mingħajr ma nżommu xejn. Dak li tikteb ma joħroġx mill-browser tiegħek.'],
+      ['Id-data tiegħek mhix in-negozju tagħna', 'Mingħajr reġistrazzjoni, mingħajr reklami u mingħajr profili: ngħoddu ż-żjarat, mhux in-nies. Dak li tikteb ma joħroġx mill-browser tiegħek.'],
       ['Sorsi miftuħa u kkwotati', 'Kull ksur jorbot mas-sors oriġinali tiegħu u jintwera bil-lingwa li fiha ġie ppubblikat.'],
       ['L-Ewropa kollha', 'L-istess regolament fil-pajjiżi kollha tal-Unjoni. Il-websajt titkellem diversi lingwi u trid titkellem aktar.'],
       ['Kodiċi miftuħ', 'Kulħadd jista’ jiċċekkja kif taħdem, jikkopjaha jew itejjibha.'],

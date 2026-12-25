@@ -31,7 +31,7 @@ const paginas: Paginas = {
     principios: [
       ['Chiedere è un diritto', 'Il regolamento generale sulla protezione dei dati impone di rispondere entro un mese e gratuitamente. Non è un favore né una lamentela: è la legge.'],
       ['Niente avvocati né moduli infiniti', 'Modelli chiari, con gli articoli citati, che puoi leggere e modificare prima di inviarli.'],
-      ['I tuoi dati non sono il nostro business', 'Senza registrazione, senza pubblicità, senza strumenti di analisi e senza conservare nulla. Ciò che scrivi non esce dal tuo browser.'],
+      ['I tuoi dati non sono il nostro business', 'Senza registrazione, senza pubblicità e senza profili: contiamo le visite, non le persone. Ciò che scrivi non esce dal tuo browser.'],
       ['Fonti aperte e citate', 'Ogni violazione rimanda alla sua fonte originale ed è mostrata nella lingua in cui è stata pubblicata.'],
       ['Tutta l’Europa', 'Lo stesso regolamento in tutti i Paesi dell’Unione. Il sito parla diverse lingue e vuole parlarne di più.'],
       ['Codice aperto', 'Chiunque può verificare come funziona, copiarlo o migliorarlo.'],

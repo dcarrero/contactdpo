@@ -31,7 +31,7 @@ const paginas: Paginas = {
     principios: [
       ['A întreba este un drept', 'Regulamentul general privind protecția datelor obligă la un răspuns în termen de o lună, gratuit. Nu este o favoare și nici o nemulțumire: este legea.'],
       ['Fără avocați și fără formulare interminabile', 'Modele clare, cu articolele citate, pe care le poți citi și modifica înainte de a le trimite.'],
-      ['Datele tale nu sunt afacerea noastră', 'Fără cont, fără publicitate, fără analiză și fără să păstrăm nimic. Ce scrii nu iese din browserul tău.'],
+      ['Datele tale nu sunt afacerea noastră', 'Fără cont, fără publicitate și fără profiluri: numărăm vizite, nu persoane. Ce scrii nu iese din browserul tău.'],
       ['Surse deschise și citate', 'Fiecare încălcare de date are link către sursa originală și este afișată în limba în care a fost publicată.'],
       ['Toată Europa', 'Același regulament în toate țările Uniunii. Site-ul vorbește mai multe limbi și vrea să vorbească și mai multe.'],
       ['Cod deschis', 'Oricine poate verifica cum funcționează, îl poate copia sau îmbunătăți.'],
