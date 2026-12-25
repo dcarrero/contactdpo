@@ -1,45 +1,66 @@
 ---
 import { t, type Idioma } from '../i18n'
+import type { Brecha } from '../lib/datos'
 
 interface Props {
   lang: Idioma
+  b: Brecha
+  /** La entidad aún no ha aclarado qué hay afectado: se pide esperar en vez de proponer la carta por brecha. */
+  sinConfirmar: boolean
 }
-const { lang } = Astro.props
+const { lang, b, sinConfirmar } = Astro.props
 const d = t(lang)
 const c = d.consulta
-const preguntas = [
-  ['relacion', c.p1],
-  ['confirmado', c.p2],
-  ['escrito', c.p3],
-] as const
-const carta = (tipo: string) => d.plantillas.find((p) => p.tipo === tipo)!.titulo
+const f = d.ficha
+const carta = (tipo: string) => d.plantillas.find((p) => p.tipo === tipo)!
+const opciones = [
+  { id: 'si', texto: c.si, ayuda: '', tipo: 'brecha' },
+  { id: 'no', texto: c.no, ayuda: c.ajeno, tipo: 'acceso' },
+  { id: 'ya', texto: c.ya, ayuda: c.escrito, tipo: 'recordatorio' },
+]
 ---
 
-{/* Orienta sobre si conviene escribir ya. Todo ocurre en el navegador y no se guarda nada; sin JavaScript no aparece. */}
-<section class="consulta" data-consulta hidden aria-labelledby="consulta-titulo">
-  <h2 id="consulta-titulo">{c.titulo}</h2>
-  <p class="apagado">{c.ayuda}</p>
-  {preguntas.map(([id, texto]) => (
-    <fieldset class="consulta-pregunta">
-      <legend>{texto}</legend>
-      <div class="consulta-opciones">
-        <label><input type="radio" name={`consulta-${id}`} value="si" data-pregunta={id} autocomplete="off" /><span>{c.si}</span></label>
-        <label><input type="radio" name={`consulta-${id}`} value="no" data-pregunta={id} autocomplete="off" /><span>{c.no}</span></label>
+{/* Una pregunta que lleva a la carta que corresponde. Todo ocurre en el navegador y no se guarda nada. */}
+<section class="consulta" data-consulta aria-labelledby="consulta-titulo">
+  {sinConfirmar ? (
+    <Fragment>
+      <h2 id="consulta-titulo">{c.espera}</h2>
+      <p>{f.esperar}</p>
+      <a class="boton secundario" href="#generador-titulo" data-carta="acceso">{carta('acceso').titulo} <span class="ic ic-flecha" aria-hidden="true"></span></a>
+    </Fragment>
+  ) : (
+    <Fragment>
+      <h2 id="consulta-titulo">{c.pregunta}</h2>
+      {/* Sin JavaScript la carta tampoco se puede preparar. */}
+      <div data-preguntas hidden>
+        <div class="consulta-opciones" role="radiogroup" aria-labelledby="consulta-titulo">
+          {opciones.map((o) => (
+            <label><input type="radio" name="consulta" value={o.id} autocomplete="off" /><span>{o.texto}</span></label>
+          ))}
+        </div>
+        <div class="consulta-resultado" role="status">
+          <p class="apagado" data-resultado="inicio">{c.inicio}</p>
+          {opciones.map((o) => (
+            <div data-resultado={o.id} hidden>
+              {o.ayuda && <p>{o.ayuda}</p>}
+              <a class="boton" href="#generador-titulo" data-carta={o.tipo}>{carta(o.tipo).titulo} <span class="ic ic-flecha" aria-hidden="true"></span></a>
+              {o.id !== 'ya' && <p class="ayuda">{carta(o.tipo).descripcion}</p>}
+            </div>
+          ))}
+        </div>
       </div>
-    </fieldset>
-  ))}
-  <div class="consulta-resultado" role="status">
-    <div data-resultado="inicio"><span class="ic ic-ayuda" aria-hidden="true"></span><p>{c.inicio}</p></div>
-    <div data-resultado="ajeno" hidden><span class="ic ic-alerta" aria-hidden="true"></span><p>{c.ajeno}</p></div>
-    <div data-resultado="espera" class="es-espera" hidden><span class="ic ic-calendario" aria-hidden="true"></span><p>{d.ficha.esperar}</p></div>
-    <div data-resultado="puedes" class="es-adelante" hidden>
-      <span class="ic ic-sobre" aria-hidden="true"></span><p>{c.puedes}</p>
-      <a class="boton" href="#generador-titulo" data-carta="brecha">{carta('brecha')} <span class="ic ic-flecha" aria-hidden="true"></span></a>
-    </div>
-    <div data-resultado="escrito" class="es-adelante" hidden>
-      <span class="ic ic-calendario" aria-hidden="true"></span><p>{c.escrito}</p>
-      <a class="boton" href="#generador-titulo" data-carta="recordatorio">{carta('recordatorio')} <span class="ic ic-flecha" aria-hidden="true"></span></a>
-    </div>
+    </Fragment>
+  )}
+  <div class="consulta-destino">
+    {b.dpd ? (
+      <Fragment>
+        <p class="apagado">{c.envia}</p>
+        <p><strong>{b.dpd.correo}</strong></p>
+        <p class="ok">{b.dpd.tipo === 'derechos' ? f.dpdDerechos : b.dpd.origen === 'directorio' ? f.dpdOk : f.dpdFuente}</p>
+      </Fragment>
+    ) : (
+      <p class="apagado">{f.dpd}: {b.postal ? f.dpdPostal : f.dpdNo}</p>
+    )}
   </div>
 </section>
 

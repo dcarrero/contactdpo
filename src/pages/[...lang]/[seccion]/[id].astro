@@ -41,6 +41,10 @@ const proveedor = proveedorDe(b)
 const atacado = proveedorAtacado(b)
 const empresa = empresaDe(b)
 const gemela = enOtroPais(b)
+const tipos = tiposDe(b)
+/** El banco y la tarjeta comparten ejemplo. */
+const ejemplos = [...new Set(tipos.map((x) => (x === 'tarjeta' ? 'banco' : x)))].slice(0, 3)
+const cifra = b.volumen ?? (b.afectados ? d.numero(b.afectados) : null)
 const riesgo = b.riesgo ? f.riesgos[b.riesgo] : null
 ---
 
@@ -48,98 +52,100 @@ const riesgo = b.riesgo ? f.riesgos[b.riesgo] : null
   <a class="volver" href={ruta(lang, 'inicio')}><span class="ic ic-atras" aria-hidden="true"></span> {f.volver}</a>
 
   <div class="ficha">
-    <header class="ficha-cabecera">
-      <p class="antetitulo">{f.antetitulo}{b.sector && <> · {b.sector}</>}</p>
-      <h1>{b.entidad}</h1>
-      {b.titulo && <p class="ficha-titular" lang={b.idioma}>{b.titulo}</p>}
+    <div class="ficha-inicio">
+      <header class="ficha-cabecera">
+        <p class="ficha-tipo">{f.antetitulo}{b.sector && <> · <span lang={b.idioma}>{b.sector}</span></>}</p>
+        <h1>{b.entidad}</h1>
+        {b.generado ? (
+          <p class="ficha-titular">{d.consulta.conocido.replace('{fecha}', d.fecha(b.fecha))}</p>
+        ) : b.titulo && <p class="ficha-titular" lang={b.idioma}>{b.titulo}</p>}
 
-      <dl class="datos-clave">
-        <div>
-          <dt>{conAviso ? f.aviso : f.publicada}</dt>
-          <dd><time datetime={b.fecha}>{d.fecha(b.fecha)}</time></dd>
-        </div>
-        {b.fechaIncidente && (
-          <div>
-            <dt>{f.incidente}</dt>
-            <dd><time datetime={b.fechaIncidente}>{d.fecha(b.fechaIncidente)}</time></dd>
-          </div>
+        {(estado || riesgo) && (
+          <Fragment>
+            <ul class="ficha-etiquetas">
+              {estado && <li><span class={`estado estado-${estado}`}>{d.estados[estado]}</span></li>}
+              {riesgo && <li><span class={`riesgo riesgo-${b.riesgo}`}>{f.riesgo}: {riesgo}</span></li>}
+            </ul>
+            <details class="ficha-significado">
+              <summary>{d.consulta.etiquetas} <span class="ic ic-chevron" aria-hidden="true"></span></summary>
+              {estado && <p>{d.estados.nota}</p>}
+              {riesgo && <p>{d.filtro.notaRiesgo}</p>}
+            </details>
+          </Fragment>
         )}
-        {estado && (
-          <div>
-            <dt>{d.estados.estado}</dt>
-            <dd><span class={`estado estado-${estado}`}>{d.estados[estado]}</span></dd>
-          </div>
-        )}
-        {riesgo && (
-          <div>
-            <dt>{f.riesgo}</dt>
-            <dd><span class={`riesgo riesgo-${b.riesgo}`}>{riesgo}</span></dd>
-          </div>
-        )}
-        {b.volumen && (
-          <div>
-            <dt>{d.blf.volumen}</dt>
-            <dd lang={b.idioma}>{b.volumen}</dd>
-          </div>
-        )}
-        {(proveedor || b.subcontratista) && (
-          <div>
-            <dt>{d.blf.subcontratista}</dt>
-            <dd>{proveedor ? <a href={ruta(lang, 'proveedores', proveedor.id)}>{proveedor.nombre}</a> : b.subcontratista}</dd>
-          </div>
-        )}
-        {b.afectados && (
-          <div>
-            <dt>{f.cuentas}</dt>
-            <dd>{d.numero(b.afectados)}</dd>
-          </div>
-        )}
-        <div>
-          <dt>{f.dpd}</dt>
-          <dd>
-            {b.dpd ? (
-              <span class="ok">{b.dpd.tipo === 'derechos' ? f.dpdDerechos : b.dpd.origen === 'directorio' ? f.dpdOk : f.dpdFuente}</span>
-            ) : b.postal ? (
-              <span>{f.dpdPostal}</span>
-            ) : (
-              <span class="apagado">{f.dpdNo}</span>
-            )}
-          </dd>
-        </div>
-      </dl>
-      {riesgo && <p class="nota-riesgo">{d.filtro.notaRiesgo}</p>}
-      {estado && <p class="nota-riesgo">{d.estados.nota}</p>}
 
-      {atacado && <p><a href={ruta(lang, 'proveedores', atacado.id)}>{d.proveedores.de.replace('{x}', atacado.nombre)}</a></p>}
-      {empresa && <p><a href={ruta(lang, 'empresas', empresa.id)}>{d.empresas.ver.replace('{x}', d.numero(empresa.fichas.length))}</a></p>}
-      {gemela && <p><a href={ruta(lang, 'brecha', gemela.ficha.id)}>{d.estados.otroPais.replace('{x}', nombrePais(lang, gemela.pais))}</a></p>}
-      <p><a href={ruta(lang, 'como') + '#aviso'}>{d.avisoCompleto.enlace}</a> · <a href={ruta(lang, 'queHacer')}>{d.queHacer.titulo}</a></p>
+        {b.pendiente && (
+          <p class="aviso-pendiente">{b.fuente === 'hibp' ? f.noVerificada : b.fuente === 'bonjourlafuite' ? d.blf.reivindicada : f.pendiente}</p>
+        )}
+        {!estado && <p class="aviso-pendiente">{d.preguntas.sinFuente}</p>}
+        {b.sensible && <p class="aviso-pendiente">{d.blf.sensibles}</p>}
 
-      {b.pendiente && (
-        <p class="aviso-pendiente">{b.fuente === 'hibp' ? f.noVerificada : b.fuente === 'bonjourlafuite' ? d.blf.reivindicada : f.pendiente}{sinConfirmar && ` ${f.esperar}`}</p>
-      )}
-      {b.sensible && <p class="aviso-pendiente">{d.blf.sensibles}</p>}
-    </header>
+        <dl class="datos-clave">
+          {!b.generado && (
+            <div>
+              <dt>{conAviso ? f.aviso : f.publicada}</dt>
+              <dd><time datetime={b.fecha}>{d.fecha(b.fecha)}</time></dd>
+            </div>
+          )}
+          {b.fechaIncidente && (
+            <div>
+              <dt>{f.incidente}</dt>
+              <dd><time datetime={b.fechaIncidente}>{d.fecha(b.fechaIncidente)}</time></dd>
+            </div>
+          )}
+          {/* Sin confirmar no se da por afectado ningún dato: lo que se sabe está en el texto. */}
+          {tipos.length > 0 && !b.pendiente && (
+            <div>
+              <dt>{d.consulta.datos}</dt>
+              <dd>
+                <ul>{tipos.map((x) => <li>{d.queHacer.datos[x].nombre}</li>)}</ul>
+                {/* La lista reconoce los tipos con consejo propio; puede haber más en el detalle. */}
+                <a class="datos-detalle" href="#datos">{d.consulta.mas}<span class="visualmente-oculto">: {f.datos}</span></a>
+              </dd>
+            </div>
+          )}
+          {/* En las fichas propias la cifra, si la hay, va en el texto. */}
+          {(cifra || !propia) && (
+            <div>
+              <dt>{b.afectados && !b.volumen ? f.cuentas : d.blf.volumen}</dt>
+              <dd>{b.volumen ? <span lang={b.idioma}>{b.volumen}</span> : cifra ?? d.consulta.noConsta}</dd>
+            </div>
+          )}
+          {(proveedor || b.subcontratista) && (
+            <div>
+              <dt>{d.blf.subcontratista}</dt>
+              <dd>{proveedor ? <a href={ruta(lang, 'proveedores', proveedor.id)}>{proveedor.nombre}</a> : b.subcontratista}</dd>
+            </div>
+          )}
+          <div>
+            <dt>{d.preguntas.afecta}</dt>
+            <dd>{d.preguntas.afectaTexto}</dd>
+          </div>
+        </dl>
+      </header>
+
+      <Consulta {lang} {b} {sinConfirmar} />
+    </div>
 
     <PrimerosPasos {lang} {b} {sinConfirmar} />
 
-    <div class="ficha-cuerpo">
-      <p class="idioma-texto"><span class="etiqueta-idioma" lang={b.idioma}>{b.idioma.toUpperCase()}</span> {propia && b.revisado ? f.textoPropio(idiomaTexto, d.fecha(b.revisado)) : b.generado ? f.textoGenerado(idiomaTexto, fuente.nombre) : f.textoEn(idiomaTexto)}</p>
+    <section class="ficha-cuerpo" aria-labelledby="mas-informacion">
+      <h2 id="mas-informacion">{d.consulta.mas}</h2>
       <div class="acordeon">
         {bloques.map((x, i) => (
-          <details class="pliegue" open={bloques.length === 1}>
+          <details class="pliegue" open={i === 0}>
             <summary>
               <span class="pliegue-titulo">{x.titulo}</span>
               {i === 0 && b.resumen && b.resumen !== x.texto && <span class="pliegue-resumen" lang={b.idioma}>{b.resumen}</span>}
               <span class="ic ic-chevron" aria-hidden="true"></span>
             </summary>
-            <div class="pliegue-cuerpo">
+            <div class="pliegue-cuerpo" id={x.id}>
               <p class="serif" lang={b.idioma}>{x.texto}</p>
             </div>
           </details>
         ))}
         {b.cronologia && (
-          <details class="pliegue" open>
+          <details class="pliegue">
             <summary>
               <span class="pliegue-titulo">{f.cronologia}</span>
               <span class="ic ic-chevron" aria-hidden="true"></span>
@@ -157,15 +163,36 @@ const riesgo = b.riesgo ? f.riesgos[b.riesgo] : null
           </details>
         )}
         {b.datos.length > 0 && (
-          <details class="pliegue" open>
+          <details class="pliegue">
             <summary>
               <span class="pliegue-titulo">{f.datos}</span>
               <span class="pliegue-resumen">{b.datos.length}</span>
               <span class="ic ic-chevron" aria-hidden="true"></span>
             </summary>
-            <div class="pliegue-cuerpo">
+            <div class="pliegue-cuerpo" id={b.datosTexto ? undefined : 'datos'}>
               <ul class="chips">
                 {b.datos.map((x) => <li lang={b.idioma}>{x}</li>)}
+              </ul>
+            </div>
+          </details>
+        )}
+        {ejemplos.length > 0 && (
+          <details class="pliegue">
+            <summary>
+              <span class="pliegue-titulo">{d.estafas.titulo}</span>
+              <span class="pliegue-resumen">{d.estafas.ejemplo}</span>
+              <span class="ic ic-chevron" aria-hidden="true"></span>
+            </summary>
+            <div class="pliegue-cuerpo">
+              <p class="apagado">{d.estafas.lema}</p>
+              <ul class="estafas">
+                {ejemplos.map((x) => (
+                  <li>
+                    <p class="estafas-aviso">{d.estafas.ejemplo}</p>
+                    <blockquote>{d.estafas.tipos[x].mensaje}</blockquote>
+                    <p><strong>{d.estafas.nota}:</strong> {d.estafas.tipos[x].nota}</p>
+                  </li>
+                ))}
               </ul>
             </div>
           </details>
@@ -195,10 +222,17 @@ const riesgo = b.riesgo ? f.riesgos[b.riesgo] : null
           </div>
         </details>
       </div>
-    </div>
+      <p class="idioma-texto"><span class="etiqueta-idioma" lang={b.idioma}>{b.idioma.toUpperCase()}</span> {propia && b.revisado ? f.textoPropio(idiomaTexto, d.fecha(b.revisado)) : b.generado ? f.textoGenerado(idiomaTexto, fuente.nombre) : f.textoEn(idiomaTexto)}</p>
+      <ul class="ficha-enlaces">
+        {empresa && <li><a href={ruta(lang, 'empresas', empresa.id)}>{d.empresas.ver.replace('{x}', d.numero(empresa.fichas.length))}</a></li>}
+        {atacado && <li><a href={ruta(lang, 'proveedores', atacado.id)}>{d.proveedores.de.replace('{x}', atacado.nombre)}</a></li>}
+        {gemela && <li><a href={ruta(lang, 'brecha', gemela.ficha.id)}>{d.estados.otroPais.replace('{x}', nombrePais(lang, gemela.pais))}</a></li>}
+        <li><a href={ruta(lang, 'como') + '#aviso'}>{d.avisoCompleto.enlace}</a></li>
+        <li><a href={ruta(lang, 'queHacer')}>{d.queHacer.titulo}</a></li>
+      </ul>
+    </section>
   </div>
 
-  <Consulta {lang} />
   <Generador {lang} entidad={b.entidad} dpd={b.dpd?.correo} dpdFuente={b.dpd?.comprobado} dpdTipo={b.dpd?.tipo} dpdOrigen={b.dpd?.origen} postal={b.postal} fechaAviso={conAviso && !sinConfirmar ? b.fecha : undefined} pais={b.pais} {sinConfirmar} />
   <Baja {lang} entidad={b.entidad} />
 </Base>

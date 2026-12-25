@@ -7,7 +7,7 @@ export type TipoDato = (typeof TIPOS_DATO)[number]
 /** Los textos de las fichas están en español o en francés; las listas de datos, en francés o en inglés. */
 const PATRONES: Record<TipoDato, RegExp> = {
   clave: /contraseñ|mots? de passe|\bpasswords?\b/i,
-  tarjeta: /tarjetas? (bancari|de (crédito|débito|pago))|datos de (las? )?tarjetas?|cartes? bancaires?|numéros? de cb\b|^credit cards$|bank card numbers|\bcvv\b/i,
+  tarjeta: /tarjetas? (bancari|de (crédito|débito|pago))|datos de (las? )?tarjetas?|pago y de tarjetas|titular de la tarjeta|\bcvc\b|cartes? bancaires?|numéros? de cb\b|^credit cards$|bank card numbers|\bcvv\b/i,
   banco: /\biban\b|\brib\b|cuentas? bancari|(datos|información) bancari|coordonnées bancaires|comptes? bancaires?|bank account/i,
   documento: /documentos? (nacional(es)? )?de identidad|\b(dni|nif|nie|cnp|pesel)\b|pasaporte|(permisos?|carn[eé]s?) de conducir|seguridad social|registro nacional|(cartes?|pièces?|documents?|titres?) (nationales? )?d['’]identité|passeport|permis de conduire|sécurité sociale|government issued|passport numbers|social security|driver's licen/i,
   salud: /datos? (de salud|médicos?|sanitarios?)|histori(al|as?) (clínic|médic)|diagnóstic|informes? médic|información (médica|sanitaria|de salud)|données? (de santé|médicale)|dossiers? (médica|patient)|health/i,
