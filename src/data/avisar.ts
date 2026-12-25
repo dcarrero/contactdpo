@@ -1,3 +1,5 @@
+import type { Autoridad } from './autoridades'
+
 /**
  * Dónde puede avisar o pedir ayuda una persona tras un incidente o una filtración, por país. No son las
  * autoridades de protección de datos (esas están en autoridades.json). Enlaces abiertos uno a uno el 21-12-2026.
@@ -48,8 +50,24 @@ export const canales: Record<string, Canal> = {
   IS: { organismo: 'CERT-IS', url: 'https://island.is/tilkynna-oryggisatvik-til-cert-is', idioma: 'is' },
   LI: { organismo: 'CSIRT.LI', url: 'https://www.llv.li/de/landesverwaltung/stabsstelle-cybersicherheit/csirt/contact', idioma: 'de', telefono: '+423 236 63 11' },
   NO: { organismo: 'Nettvett.no', url: 'https://nettvett.no/id-tyveri/', idioma: 'no', encargo: true },
+  JP: { organismo: 'IPA: 情報セキュリティ安心相談窓口', url: 'https://www.ipa.go.jp/security/anshin/about.html', idioma: 'ja' },
   GB: { organismo: 'Report Fraud', url: 'https://www.reportfraud.police.uk/', idioma: 'en', telefono: '0300 123 2040', policia: true },
 }
+
+/**
+ * Autoridades de protección de datos de países sin RGPD. Van aparte de autoridades.json porque ni el plazo de un mes
+ * ni el artículo 77 rigen allí: solo salen en «Dónde avisar». Japón: su línea de consultas atiende por teléfono y en
+ * japonés (comprobado el 25-12-2026).
+ */
+export const autoridadesFuera: Record<string, Autoridad> = {
+  JP: {
+    pais: 'JP', nombre: 'Personal Information Protection Commission (個人情報保護委員会)', siglas: 'PPC', web: 'https://www.ppc.go.jp/',
+    reclamar: 'https://www.ppc.go.jp/personalinfo/pipldial/', reclamarEn: 'https://www.ppc.go.jp/en/contactus/piinquiry/', idiomas: ['ja'],
+  },
+}
+
+/** Teléfono de emergencias donde no es el 112. */
+export const emergencias: Record<string, string> = { JP: '110' }
 
 /** Registros independientes que recogen brechas y aceptan avisos de cualquiera. */
 export const independientes: Record<string, { nombre: string; url: string; idioma: string; clave: 'brechasEs' | 'bonjour' }> = {

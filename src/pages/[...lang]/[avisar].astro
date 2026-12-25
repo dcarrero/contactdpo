@@ -2,7 +2,7 @@
 import Base from '../../layouts/Base.astro'
 import SelectorPais from '../../components/SelectorPais.astro'
 import { definiciones, idiomas, ruta, rutas, t, idiomaDeParam, paramIdioma } from '../../i18n'
-import { canales, independientes } from '../../data/avisar'
+import { autoridadesFuera, canales, emergencias, independientes } from '../../data/avisar'
 import { autoridadDe, enlacesAutonomicas } from '../../data/autoridades'
 import { sitio } from '../../data/sitio'
 import { PAISES_EEE, PAISES_UE } from '../../lib/marcos'
@@ -14,7 +14,7 @@ const a = d.avisar
 const nombres = new Intl.DisplayNames([lang], { type: 'region' })
 const inicial = definiciones[lang].residencia
 // Todos los países, el del idioma primero; sin JavaScript se leen todos, con él solo el elegido.
-const paises = [...PAISES_UE, ...PAISES_EEE, 'GB']
+const paises = [...PAISES_UE, ...PAISES_EEE, 'GB', ...Object.keys(autoridadesFuera)]
   .map((p) => ({ p, n: nombres.of(p) ?? p }))
   .sort((x, y) => Number(y.p === inicial) - Number(x.p === inicial) || x.n.localeCompare(y.n, lang))
 const [antes, despues] = a.nosotrosTexto.split('{correo}')
@@ -29,14 +29,14 @@ const [antes, despues] = a.nosotrosTexto.split('{correo}')
 
   <div class="campo avisar-pais" data-solo-js hidden>
     <label for="avisar-pais">{a.pais}</label>
-    <SelectorPais {lang} id="avisar-pais" nombre="pais" valor={inicial} vacio={a.pais} />
+    <SelectorPais {lang} id="avisar-pais" nombre="pais" valor={inicial} vacio={a.pais} otros={Object.keys(autoridadesFuera)} />
   </div>
 
   <div class="avisar" data-avisar aria-live="polite">
     {paises.map(({ p, n }) => {
       const c = canales[p]
       const i = independientes[p]
-      const dpa = autoridadDe(p)
+      const dpa = autoridadDe(p) ?? autoridadesFuera[p]
       // Su página en inglés, si la hay y no atiende en el idioma de quien lee.
       const enIngles = dpa && !dpa.idiomas.includes(lang) && dpa.reclamarEn
       return (
@@ -70,12 +70,13 @@ const [antes, despues] = a.nosotrosTexto.split('{correo}')
               {p === 'ES' && <p><Fragment set:html={d.marco.autonomicas(enlacesAutonomicas)} /></p>}
             </div>
           )}
+          <p>{a.urgencia.replace('112', emergencias[p] ?? '112')}</p>
         </section>
       )
     })}
   </div>
 
-  <p>{a.urgencia} {a.autoridad} <a href="https://www.edpb.europa.eu/about-edpb/about-edpb/members_en" hreflang="en" rel="noopener noreferrer">{d.generador.autoridadesUe}</a>.</p>
+  <p>{a.autoridad} <a href="https://www.edpb.europa.eu/about-edpb/about-edpb/members_en" hreflang="en" rel="noopener noreferrer">{d.generador.autoridadesUe}</a>.</p>
   <h2>{a.nosotrosTitulo}</h2>
   <p>{antes}<a href={`mailto:${sitio.correo}`}>{sitio.correo}</a>{despues}</p>
 </Base>

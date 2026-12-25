@@ -11,9 +11,14 @@ interface Props {
   /** Texto de la opción vacía («No lo sé», «Elige tu país»). */
   vacio: string
   fuera?: boolean
+  /** Países de fuera de Europa con opción propia. */
+  otros?: string[]
   describe?: string
 }
-const { lang, id, nombre, valor, vacio, fuera = false, describe } = Astro.props
+const { lang, id, nombre, valor: pais, vacio, fuera = false, otros = [], describe } = Astro.props
+/* Un país sin opción propia (Japón, Estados Unidos…) equivale a «Fuera de Europa». Suiza no: se deja sin elegir. */
+const conOpcion = [...PAISES_UE, ...PAISES_EEE, 'GB', FUERA, 'CH', ''].includes(pais)
+const valor = conOpcion || !fuera ? pais : FUERA
 const m = t(lang).marco
 const nombres = new Intl.DisplayNames([lang], { type: 'region' })
 const ordenar = (lista: readonly string[]) =>
@@ -30,6 +35,7 @@ const ordenar = (lista: readonly string[]) =>
   </optgroup>
   <optgroup label={m.otros}>
     <option value="GB" selected={valor === 'GB'}>{nombres.of('GB')}</option>
+    {ordenar(otros).map(({ p, n }) => <option value={p} selected={valor === p}>{n}</option>)}
     {fuera && <option value={FUERA} selected={valor === FUERA}>{m.fuera}</option>}
   </optgroup>
 </select>
