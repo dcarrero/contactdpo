@@ -16,8 +16,8 @@ interface Props {
   describe?: string
 }
 const { lang, id, nombre, valor: pais, vacio, fuera = false, otros = [], describe } = Astro.props
-/* Un país sin opción propia (Japón, Estados Unidos…) equivale a «Fuera de Europa». Suiza no: se deja sin elegir. */
-const conOpcion = [...PAISES_UE, ...PAISES_EEE, 'GB', FUERA, 'CH', ''].includes(pais)
+/* Un país sin opción propia (Estados Unidos, Israel…) equivale a «Fuera de Europa». Suiza no: se deja sin elegir. */
+const conOpcion = [...PAISES_UE, ...PAISES_EEE, ...otros, 'GB', FUERA, 'CH', ''].includes(pais)
 const valor = conOpcion || !fuera ? pais : FUERA
 const m = t(lang).marco
 const nombres = new Intl.DisplayNames([lang], { type: 'region' })

@@ -10,6 +10,8 @@ const sitio = (url) => new URL(url).hostname.replace(/^www\./, '')
 const orden = (x) => (NUESTROS.test(sitio(x.url)) ? 0 : x.oficial ? 1 : 2)
 const FECHA = /^\d{4}-\d{2}-\d{2}$/
 const TEXTOS = ['titulo', 'resumen', 'quePaso', 'datosTexto', 'respuesta', 'consejo']
+/** Lo que se traduce: si cambia, la traducción guardada ya no vale. */
+const huella = (f) => JSON.stringify([f.entidad, ...TEXTOS.map((c) => f[c]), (f.cronologia ?? []).map((x) => [x.fecha, x.texto]), (f.fuentes ?? []).map((x) => x.url).sort()])
 
 function errores(f) {
   const e = []
@@ -27,6 +29,11 @@ function errores(f) {
     if (fechas.length < 2) e.push('«cronologia» necesita al menos dos hechos')
     if (f.cronologia.some((x) => !x.texto?.trim()) || fechas.some((x) => !/^\d{4}-\d{2}(-\d{2})?$/.test(x) || x > hoy)) e.push('«cronologia» tiene un hecho sin texto o con una fecha no válida')
     if (fechas.some((x, i) => i && x < fechas[i - 1])) e.push('«cronologia» no está en orden')
+  }
+  for (const [l, x] of Object.entries(f.traducciones ?? {})) {
+    if (!/^[a-z]{2}$/.test(l)) e.push(`traducción «${l}»: el código no es de dos letras`)
+    for (const c of ['entidad', 'sector', ...TEXTOS]) if (!x[c]?.trim()) e.push(`traducción ${l}: falta «${c}»`)
+    if ((x.cronologia ?? []).length !== (f.cronologia ?? []).length || (x.fuentes ?? []).length !== (f.fuentes ?? []).length) e.push(`traducción ${l}: la cronología o las fuentes no son las mismas`)
   }
   // Sin datos confirmados no hay riesgo que valorar: solo se deja vacío (null) con «pendiente», que muestra el aviso.
   if (!(f.riesgo === null && f.pendiente === true) && !['muy-alto', 'alto', 'medio', 'bajo'].includes(f.riesgo)) e.push('falta «riesgo»: muy-alto, alto, medio o bajo (criterio en src/lib/riesgo.ts)')
@@ -50,10 +57,18 @@ export async function guardarFichas(bd, { fichas = [], dpd = [], postal = [] }) 
   const publicadas = new Set((await bd.consultar("SELECT id FROM brechas WHERE fuente <> 'contactdpo' AND retirada IS NULL AND id IN (SELECT value FROM json_each(?))", JSON.stringify(fichas.flatMap((f) => f.repite ?? [])))).map((x) => x.id))
   const rutaDe = (f) => (altas.has(f.id) ? JSON.parse(altas.get(f.id).datos).ruta : f.repite?.find((id) => publicadas.has(id)))
   await guardar(bd, 'brechas', fichas.map((f) => {
-    const fuentes = [...f.fuentes].sort((a, b) => orden(a) - orden(b)).map(({ titulo, url }) => ({ titulo, url }))
+    const ordenadas = [...f.fuentes].sort((a, b) => orden(a) - orden(b))
+    const fuentes = ordenadas.map(({ titulo, url }) => ({ titulo, url }))
+    // Una ficha que se vuelve a guardar sin traducciones conserva las que tenía, salvo que haya cambiado el texto.
+    const antes = altas.has(f.id) ? JSON.parse(altas.get(f.id).datos) : {}
+    let traducciones = f.traducciones && Object.fromEntries(Object.entries(f.traducciones).map(([l, x]) => [l, { ...x, fuentes: ordenadas.map((o) => x.fuentes[f.fuentes.indexOf(o)]) }]))
+    if (!traducciones && antes.traducciones) {
+      if (huella(antes) === huella({ ...f, fuentes })) traducciones = antes.traducciones
+      else console.log(`  ${f.id}: ha cambiado el texto y pierde su traducción (${Object.keys(antes.traducciones).join(', ')}). Hay que volver a traducirla.`)
+    }
     const datos = {
       sector: null, idioma: 'es', riesgo: null, pendiente: false, datos: [], afectados: null, ...f,
-      fuente: 'contactdpo', clave: f.id, url: fuentes[0].url, fuentes, ruta: rutaDe(f),
+      fuente: 'contactdpo', clave: f.id, url: fuentes[0].url, fuentes, ruta: rutaDe(f), traducciones,
     }
     return { id: f.id, fuente: 'contactdpo', clave: f.id, entidad: f.entidad, dominio: f.dominio, pais: f.pais, fecha: f.fecha, datos: JSON.stringify(datos), alta: altas.get(f.id)?.alta ?? ahora, actualizada: ahora, retirada: null }
   }))

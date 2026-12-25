@@ -1,8 +1,8 @@
 // Rellena la plantilla en el navegador. No guarda nada (ni localStorage ni cookies) y solo pide al
 // propio sitio los textos del idioma elegido: lo escrito solo sale del equipo cuando la persona lo envía desde su propio correo.
 import { cargarIdioma, idiomaCargado } from '../i18n/cliente'
-import { finDePlazo, type Datos, type TipoPlantilla } from '../lib/plantillas'
-import { adaptar, FUERA, type Contexto } from '../lib/marcos'
+import { dosSemanas, finDePlazo, type Datos, type TipoPlantilla } from '../lib/plantillas'
+import { adaptar, conFraseJaponesa, FUERA, leyJaponesa, type Contexto } from '../lib/marcos'
 import { autoridades as listaAutoridades } from '../data/autoridades'
 
 /**
@@ -60,6 +60,7 @@ async function iniciar(raiz: HTMLElement) {
       { n: a.nombre, s: a.siglas, r: (web.codigo === 'en' && a.reclamarEn) || a.reclamar, v: a.aviso ?? '', l: a.listaLander ?? '' },
     ]),
   )
+  if (web.legal.japon) autoridades.JP = { ...web.legal.japon.autoridad, v: '', l: '' }
   const conEnlace = (plantilla: string, a: { n: string; s: string; r: string }) => {
     const trozo = ($<HTMLTemplateElement>(plantilla).content.cloneNode(true) as DocumentFragment)
     const enlace = trozo.querySelector('a')!
@@ -68,7 +69,9 @@ async function iniciar(raiz: HTMLElement) {
     return trozo
   }
   const mostrarAutoridad = (ctx: Contexto) => {
-    const propia = autoridades[ctx.residencia]
+    // Quien vive en Japón y se queja de una entidad europea acude a la autoridad del país de la entidad.
+    const desdeFuera = ctx.residencia === FUERA || (ctx.residencia === 'JP' && !leyJaponesa(web, ctx, true))
+    const propia = desdeFuera ? undefined : autoridades[ctx.residencia]
     const caja = $('[data-autoridad-pais]')
     caja.hidden = !propia
     if (propia) caja.replaceChildren(conEnlace('[data-plantilla-autoridad]', propia))
@@ -80,8 +83,8 @@ async function iniciar(raiz: HTMLElement) {
       trozo.querySelector('a')!.href = propia.l
       lander.replaceChildren(trozo)
     }
-    $('[data-autoridad-generica]').hidden = Boolean(propia) || ctx.residencia === FUERA
-    $('[data-autoridad-fuera]').hidden = ctx.residencia !== FUERA
+    $('[data-autoridad-generica]').hidden = Boolean(propia) || desdeFuera
+    $('[data-autoridad-fuera]').hidden = !desdeFuera
     // Organismos públicos andaluces, catalanes y vascos: su autoridad no es la AEPD.
     $('[data-autoridad-autonomicas]').hidden = !(ctx.entidad === 'ES' || (!ctx.entidad && ctx.residencia === 'ES'))
     // Entidad británica y persona que vive fuera del Reino Unido: también puede ir al ICO.
@@ -94,7 +97,16 @@ async function iniciar(raiz: HTMLElement) {
   const leer = () => {
     const f = new FormData(form)
     const v = (k: string) => String(f.get(k) ?? '').trim()
-    const limite = finDePlazo(v('fechaSolicitud'))
+    // La carta puede ir en otro idioma que la web; mientras se descarga, se usa el de la web.
+    const tipo = v('tipo') as TipoPlantilla
+    const paraAutoridad = tipo === 'autoridad'
+    const ctx: Contexto = { entidad: v('paisEntidad'), residencia: v('residencia') }
+    // El inglés que se propone para una entidad británica no vale para la autoridad del país de residencia.
+    const propuesta = paraAutoridad && !cartaElegida && ctx.residencia !== 'GB' ? web.codigo : v('idiomaCarta')
+    // A la autoridad japonesa se le escribe en japonés: es el único idioma que atiende.
+    const carta = paraAutoridad && leyJaponesa(web, ctx, true) ? web : (idiomaCargado(propuesta) ?? web)
+    const japon = leyJaponesa(carta, ctx, paraAutoridad)
+    const limite = japon ? dosSemanas(v('fechaSolicitud')) : finDePlazo(v('fechaSolicitud'))
     const datos: Datos = {
       nombre: v('nombre'),
       correo: v('correo'),
@@ -106,19 +118,12 @@ async function iniciar(raiz: HTMLElement) {
       brecha: conBrecha || Boolean(v('fechaAviso')),
       plazoVigente: Boolean(limite) && hoyLocal() <= limite,
     }
-    // La carta puede ir en otro idioma que la web; mientras se descarga, se usa el de la web.
-    const tipo = v('tipo') as TipoPlantilla
-    const paraAutoridad = tipo === 'autoridad'
-    const ctx: Contexto = { entidad: v('paisEntidad'), residencia: v('residencia') }
-    // El inglés que se propone para una entidad británica no vale para la autoridad del país de residencia.
-    const propuesta = paraAutoridad && !cartaElegida && ctx.residencia !== 'GB' ? web.codigo : v('idiomaCarta')
-    const carta = idiomaCargado(propuesta) ?? web
     const idiomaCarta = carta.codigo
-    const plantillas = carta.textos.plantillas
+    const plantillas = japon?.plantillas ?? carta.textos.plantillas
     const plantilla = plantillas.find((p) => p.tipo === tipo) ?? plantillas[0]
-    const asunto = adaptar(carta, ctx, plantilla.asunto(datos), { paraAutoridad })
-    const cuerpo = adaptar(carta, ctx, plantilla.cuerpo(datos), { paraAutoridad, cuerpo: true })
-    return { datos, plantilla, dpd: v('dpd'), ctx, asunto, cuerpo, idiomaCarta }
+    const asunto = japon ? plantilla.asunto(datos) : adaptar(carta, ctx, plantilla.asunto(datos), { paraAutoridad })
+    const cuerpo = japon ? (paraAutoridad ? plantilla.cuerpo(datos) : conFraseJaponesa(japon, ctx, plantilla.cuerpo(datos))) : adaptar(carta, ctx, plantilla.cuerpo(datos), { paraAutoridad, cuerpo: true })
+    return { datos, plantilla, dpd: v('dpd'), ctx, asunto, cuerpo, idiomaCarta, japon, limite }
   }
 
   /** Pinta un texto resaltando los huecos [como este] que faltan por rellenar. */
@@ -134,7 +139,7 @@ async function iniciar(raiz: HTMLElement) {
   }
 
   const actualizar = () => {
-    const { datos, plantilla, dpd, ctx, asunto, cuerpo, idiomaCarta } = leer()
+    const { datos, plantilla, dpd, ctx, asunto, cuerpo, idiomaCarta, japon, limite } = leer()
     vista.lang = idiomaCarta
     $('[data-asunto]').lang = idiomaCarta
     for (const campo of raiz.querySelectorAll<HTMLElement>('[data-campo]'))
@@ -143,6 +148,8 @@ async function iniciar(raiz: HTMLElement) {
     $('[data-titulo-destino]').textContent = plantilla.porCorreo ? g.paso2 : g.paso2Autoridad
     $('[data-autoridad]').hidden = plantilla.porCorreo
     mostrarAutoridad(ctx)
+    for (const x of raiz.querySelectorAll<HTMLElement>('[data-japon-carta]')) x.hidden = !japon || !plantilla.porCorreo
+    for (const x of raiz.querySelectorAll<HTMLElement>('[data-japon-autoridad]')) x.hidden = !japon || plantilla.porCorreo
     pintar($('[data-asunto]'), asunto)
     pintar($('[data-para]'), postal ?? (esCorreo(dpd) ? dpd : g.sinDpd))
     pintar(vista, cuerpo)
@@ -158,7 +165,7 @@ async function iniciar(raiz: HTMLElement) {
     // Solo se toca si cambia: si no, el lector de pantalla lo repetiría en cada tecla.
     const pronto = plantilla.campos.includes('fechaSolicitud') && datos.plazoVigente
     const estado = [
-      pronto && g.plazoVigente(d.fecha(finDePlazo(datos.fechaSolicitud))),
+      pronto && (japon && web.legal.japon ? web.legal.japon : g).plazoVigente(d.fecha(limite)),
       faltan.length ? g.falta(faltan) : !pronto && (!plantilla.porCorreo ? g.listoCopiar : postal ? g.listoImprimir : g.listoEnviar),
     ].filter(Boolean).join(' ')
     if (pendientes.textContent !== estado) pendientes.textContent = estado

@@ -27,6 +27,13 @@
   -webkit-text-size-adjust: 100%;
 }
 
+/* Japonés: las tipografías de la web no tienen sus caracteres. Sin cursivas ni espaciado negativo, y sin partir palabras en los títulos. */
+:root:lang(ja), :lang(ja) {
+  --serif: 'Hiragino Sans', 'Hiragino Kaku Gothic ProN', 'Noto Sans JP', 'Noto Sans CJK JP', 'Yu Gothic', Meiryo, sans-serif;
+  --sans: 'Inter Variable', 'Hiragino Sans', 'Hiragino Kaku Gothic ProN', 'Noto Sans JP', 'Noto Sans CJK JP', 'Yu Gothic', Meiryo, sans-serif;
+  line-break: strict;
+}
+
 * { box-sizing: border-box; }
 body { margin: 0; min-height: 100vh; display: flex; flex-direction: column; }
 main { flex: 1; }
@@ -48,6 +55,7 @@ a:hover { text-decoration-thickness: 2px; }
 .envoltura.lectura { max-width: 44rem; }
 
 /* Tipografía */
+h1:lang(ja), h2:lang(ja), h3:lang(ja), .recorrido-titulo:lang(ja), .listado-pestanas button:lang(ja) { letter-spacing: 0; line-height: 1.35; word-break: auto-phrase; }
 h1, h2, h3 { font-family: var(--serif); font-weight: 600; line-height: 1.15; letter-spacing: -0.015em; text-wrap: balance; overflow-wrap: break-word; }
 /* Palabras muy largas en finés, estonio, alemán… en pantallas estrechas. */
 @media (max-width: 40rem) { h1, h2, h3, legend, .tipo-texto, .ayuda { hyphens: auto; hyphenate-limit-chars: 14 5 5; } }

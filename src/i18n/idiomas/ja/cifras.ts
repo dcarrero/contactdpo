@@ -1,0 +1,58 @@
+/** Estadísticas, historial de cada entidad y canales RSS. {x} es un país, una entidad, un número o una fecha. */
+import type { Cifras } from '../es/cifras'
+
+const cifras: Cifras = {
+  estadisticas: {
+    nav: '統計',
+    titulo: '数字で見る個人情報漏えい',
+    lema: '記録した事例から、何が、どこで、どのくらい漏れているかを示します。実際に起きたすべての漏えいではありません。',
+    dePais: '個人情報漏えい：{x}',
+    todas: 'すべての統計',
+    doce: '過去12か月',
+    total: '記録の合計',
+    desde: '{x}以降',
+    altos: 'リスクが高い・非常に高い',
+    en12: '過去12か月',
+    porMes: '月ごとの件数',
+    notaMes: '最後の月は途中の数字です。件数の増加には、確認する情報源が増えた影響もあります。',
+    datos: '漏れた情報の種類',
+    notaBase: '過去12か月。この項目が分かっている事例：{x}件。',
+    sectores: '影響の多い分野',
+    riesgos: 'リスクの程度',
+    porPais: '国別',
+    pais: '国',
+    notaPais: '国ごとに確認する情報源の数が違うため、国どうしの比較には使えません。',
+    otros: 'その他の国',
+    sinPais: '国が不明',
+    pdf: 'レポートをダウンロード（PDF）',
+    csv: '数値データ（CSV）',
+    imagen: '共有用の今月の画像',
+    hasta: '{x}までのデータ',
+    metodo: '数え方',
+    metodoTexto: '1つの事例を1件とし、発表または掲載の日付で数えます。リスクは目安で、漏れた情報のうち最も慎重な扱いが必要なものをもとに決めています。確認中の事例も含みます。',
+    registradas: '件の個人情報漏えいを記録',
+    tipos: { correo: 'メールアドレス', nombre: '氏名', telefono: '電話番号', direccion: '住所', clave: 'パスワード', nacimiento: '生年月日', documento: '身分証明書・公的番号', banco: '銀行口座' },
+    sector: { administracion: '行政', comercio: '小売・通販', salud: '医療', educacion: '教育', tecnologia: 'IT', telecos: '通信', transporte: '運輸', turismo: '旅行', banca: '銀行', seguros: '保険', energia: 'エネルギー', servicios: 'サービス', deporte: 'スポーツ', ocio: '娯楽' },
+  },
+  rss: {
+    titulo: '新しい漏えいを受け取る',
+    texto: 'RSSを使うと、新しい事例がニュースリーダーに届きます。メールアドレスの登録は不要です。',
+    todas: 'すべて',
+    sectores: '分野別',
+  },
+  empresas: {
+    titulo: '複数の記録がある組織',
+    lema: '異なる日付の事例が2件以上ある企業や組織。',
+    de: '{x}：漏えいの履歴',
+    texto: 'この組織について記録しているすべての事例をまとめています。',
+    fichas: '記録',
+    ultima: '最新',
+    juntas: '日付が近いため、同じ事案の可能性があります。',
+    nombre: '名前をもとにまとめています。同じ名前の別の組織が一緒に表示されることがあります。',
+    escribir: '利用したことがあれば、すべての件について1通の請求でまとめて尋ねられます。',
+    ver: 'この組織のすべての記録（{x}件）',
+    seguir: 'この組織をRSSで追う',
+  },
+}
+
+export default cifras

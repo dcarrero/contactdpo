@@ -31,6 +31,7 @@ body { width: 1200px; height: 630px; padding: 72px 80px; display: flex; flex-dir
 .marca { display: flex; align-items: center; gap: 22px; font-size: 40px; font-weight: 700; letter-spacing: -0.01em; }
 .marca img { width: 72px; height: 72px; }
 h1 { font-family: 'Source Serif 4 Variable', serif; font-weight: 600; font-size: ${d.portada.lema.length > 75 ? 64 : 72}px; line-height: 1.12; letter-spacing: -0.02em; text-wrap: balance; }
+:lang(ja) h1 { font-family: 'Hiragino Sans', 'Noto Sans JP', sans-serif; line-height: 1.35; letter-spacing: 0; word-break: auto-phrase; }
 .pie { display: flex; justify-content: space-between; gap: 40px; font-size: 28px; color: #5c5e66; }
 .pie strong { color: #1f3fae; }
 </style>

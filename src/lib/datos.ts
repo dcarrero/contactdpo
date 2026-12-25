@@ -2,6 +2,20 @@ import fuente from '../data/brechas.json'
 import medios from '../data/medios.json'
 import { riesgoDe } from './riesgo'
 
+/** Textos de una ficha propia en otro idioma. La cronología y las fuentes van en el mismo orden que en el original. */
+export interface TraduccionFicha {
+  entidad: string
+  sector: string
+  titulo: string
+  resumen: string
+  quePaso: string
+  datosTexto: string
+  respuesta: string
+  consejo: string
+  cronologia?: string[]
+  fuentes: string[]
+}
+
 export interface Brecha {
   id: string
   fuente: 'contactdpo' | 'brechas.es' | 'hibp' | 'bonjourlafuite'
@@ -18,6 +32,8 @@ export interface Brecha {
   idioma: string
   /** Fichas propias: fecha en que comprobamos el texto con sus fuentes. */
   revisado?: string
+  /** Fichas propias: textos en otros idiomas de la web, por código. */
+  traducciones?: Record<string, TraduccionFicha>
   /** Fichas propias: ids de las fichas de otras fuentes sobre el mismo caso, que dejan de mostrarse. */
   repite?: string[]
   riesgo: string | null
@@ -67,12 +83,33 @@ const todas = (fuente.brechas as Brecha[]).map((b) => {
   const anadidas = (deMedios[b.id] ?? []).filter((m) => !b.fuentes?.some((x) => x.url === m.url))
   const fuentes = [...anadidas, ...(b.fuentes ?? [])].sort((x, y) => orden(x) - orden(y))
   const riesgo = b.riesgo ?? riesgoDe(b.datos, b.sensible)
-  return { ...b, riesgo, fuentes }
+  // Los títulos traducidos siguen a su fuente aunque cambie el orden.
+  const traducciones = b.traducciones && Object.fromEntries(
+    Object.entries(b.traducciones).map(([l, x]) => [l, { ...x, fuentes: fuentes.map((f) => x.fuentes[b.fuentes?.findIndex((o) => o.url === f.url) ?? -1] ?? f.titulo) }]),
+  )
+  return { ...b, riesgo, fuentes, traducciones }
 })
 /** Un caso con ficha nuestra no se repite con la de otra fuente: cada ficha propia dice a cuáles sustituye. */
 const sustituidas = new Set(todas.flatMap((b) => b.repite ?? []))
 export const brechas = todas.filter((b) => !sustituidas.has(b.id))
 export const generado = fuente.generado
+
+/**
+ * La ficha con sus textos en `lang`, si está traducida; si no, tal cual. Solo para mostrarla: los tipos de dato, el sector
+ * y los historiales se calculan siempre con la original.
+ */
+export function enIdioma(b: Brecha, lang: string): Brecha {
+  const x = b.traducciones?.[lang]
+  if (!x) return b
+  const { cronologia, fuentes, ...textos } = x
+  return {
+    ...b, ...textos, idioma: lang,
+    cronologia: b.cronologia?.map((h, i) => ({ ...h, texto: cronologia?.[i] ?? h.texto })),
+    fuentes: b.fuentes?.map((f, i) => ({ ...f, titulo: fuentes[i], idioma: lang })),
+  }
+}
+/** Idiomas con alguna ficha traducida: tienen su propio listado y su propio índice del buscador. */
+export const idiomasConFichas = [...new Set(brechas.flatMap((b) => Object.keys(b.traducciones ?? {})))]
 
 /**
  * brechas.es y Bonjour la fuite pueden recoger el mismo caso, cada uno desde su país. No se unen, porque la ley y la

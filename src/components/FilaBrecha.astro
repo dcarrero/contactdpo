@@ -1,13 +1,14 @@
 ---
 import { ruta, t, type Idioma } from '../i18n'
-import { estadoDe, type Brecha } from '../lib/datos'
+import { enIdioma, estadoDe, type Brecha } from '../lib/datos'
 import { fuenteDe, resumenDe } from '../lib/listado'
 
 interface Props {
   b: Brecha
   lang: Idioma
 }
-const { b, lang } = Astro.props
+const { lang } = Astro.props
+const b = enIdioma(Astro.props.b, lang)
 const d = t(lang)
 const resumen = resumenDe(b)
 const estado = estadoDe(b)

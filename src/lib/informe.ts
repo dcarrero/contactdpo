@@ -6,14 +6,15 @@ import PDFDocument from 'pdfkit'
 import sharp from 'sharp'
 import { ruta, t, type Idioma } from '../i18n'
 import { sitio } from '../data/sitio'
-import { brechas, estadoDe, generado, nombresFuente } from './datos'
+import { brechas, enIdioma, estadoDe, generado, nombresFuente } from './datos'
 import { actualizado, medidas, mesResumen, nombrePais, rutaCifras, tablaPaises, type Fila } from './estadisticas'
 import { paisDe } from './listado'
 
 // Las de @fontsource vienen partidas por alfabetos; estas llevan juntos el latino, el griego y el cirílico.
-const letra = (peso: string) => readFileSync(join(process.cwd(), 'node_modules/@expo-google-fonts/inter', peso, `Inter_${peso}.ttf`))
-const normal = letra('400Regular')
-const negrita = letra('600SemiBold')
+const letra = (peso: string, carpeta = 'inter', nombre = 'Inter') => readFileSync(join(process.cwd(), 'node_modules/@expo-google-fonts', carpeta, peso, `${nombre}_${peso}.ttf`))
+const inter = { n: letra('400Regular'), b: letra('600SemiBold') }
+// Inter no tiene caracteres japoneses.
+const letras: Record<Idioma, typeof inter> = { ja: { n: letra('400Regular', 'noto-sans-jp', 'NotoSansJP'), b: letra('600SemiBold', 'noto-sans-jp', 'NotoSansJP') } }
 const TINTA = '#17181c', APAGADO = '#5c5e66', ACENTO = '#1f3fae', SUAVE = '#f7f6f3', LINEA = '#cfcdc8'
 const con = (texto: string, x: string) => texto.replace('{x}', x)
 
@@ -58,6 +59,7 @@ export function csv(lang: Idioma, pais: string) {
 
 export function pdf(lang: Idioma, pais: string, site: URL): Promise<Buffer> {
   const { d, e, m, n, titulo, claves, barras, paises } = apartados(lang, pais)
+  const { n: normal, b: negrita } = letras[lang] ?? inter
   const M = 48
   const doc = new PDFDocument({ size: 'A4', margin: M, bufferPages: true, lang, font: normal as unknown as string, info: { Title: titulo, Author: sitio.marca, CreationDate: new Date(generado) } })
   const W = doc.page.width - 2 * M
@@ -143,7 +145,7 @@ export function pdf(lang: Idioma, pais: string, site: URL): Promise<Buffer> {
     hueco(20)
     const y = doc.y, estado = estadoDe(b)
     doc.font('n').fontSize(9.5).fillColor(APAGADO).text(d.fechaCorta(b.fecha), M, y, { width: 95, lineBreak: false })
-    doc.font('b').fillColor(ACENTO).text(b.entidad, M + 100, y, { width: W - 300, height: 14, ellipsis: true, link: new URL(ruta(lang, 'brecha', b.id), site).href })
+    doc.font('b').fillColor(ACENTO).text(enIdioma(b, lang).entidad, M + 100, y, { width: W - 300, height: 14, ellipsis: true, link: new URL(ruta(lang, 'brecha', b.id), site).href })
     if (estado && estado !== 'confirmada') doc.font('n').fontSize(8.5).fillColor(APAGADO).text(d.estados[estado], M + W - 190, y + 1, { width: 190, height: 12, align: 'right', ellipsis: true })
     doc.y = y + 18
   }
@@ -170,7 +172,11 @@ export function pdf(lang: Idioma, pais: string, site: URL): Promise<Buffer> {
 
 // Las letras se convierten en trazos: así la imagen no depende de las tipografías del equipo que compila.
 type Letra = { unitsPerEm: number; layout: (s: string) => { advanceWidth: number; positions: { xAdvance: number }[]; glyphs: { path: { toSVG: () => string } }[] } }
-const trazo = { n: fontkit.create(normal) as unknown as Letra, b: fontkit.create(negrita) as unknown as Letra }
+const trazos = (l: typeof inter) => ({ n: fontkit.create(l.n) as unknown as Letra, b: fontkit.create(l.b) as unknown as Letra })
+const trazoInter = trazos(inter)
+const trazosDe: Record<Idioma, typeof trazoInter> = Object.fromEntries(Object.entries(letras).map(([l, x]) => [l, trazos(x)]))
+/** Se dibuja una imagen cada vez, sin esperas entre medias: basta con fijar sus letras al empezar. */
+let trazo = trazoInter
 const mide = (s: string, tam: number, f: 'n' | 'b') => (trazo[f].layout(s).advanceWidth * tam) / trazo[f].unitsPerEm
 function rotulo(s: string, x: number, y: number, tam: number, f: 'n' | 'b' = 'n') {
   const l = trazo[f].layout(s), k = tam / trazo[f].unitsPerEm
@@ -185,8 +191,10 @@ function rotulo(s: string, x: number, y: number, tam: number, f: 'n' | 'b' = 'n'
 function parrafo(s: string, x: number, y: number, ancho: number, tam: number, lineas: number, f: 'n' | 'b' = 'n') {
   for (; ; tam -= 1) {
     const l: string[] = ['']
-    for (const p of s.split(' ')) {
-      const junta = l.at(-1) ? `${l.at(-1)} ${p}` : p
+    // El japonés no separa las palabras con espacios: se parte entre las que reconoce Intl.Segmenter.
+    const cjk = /[\u3040-\u30ff\u4e00-\u9fff]/.test(s)
+    for (const p of cjk ? [...new Intl.Segmenter('ja', { granularity: 'word' }).segment(s)].map((x) => x.segment) : s.split(' ')) {
+      const junta = l.at(-1) ? `${l.at(-1)}${cjk ? '' : ' '}${p}` : p
       if (mide(junta, tam, f) <= ancho) l[l.length - 1] = junta
       else l.push(p)
     }
@@ -195,6 +203,7 @@ function parrafo(s: string, x: number, y: number, ancho: number, tam: number, li
 }
 
 export async function png(lang: Idioma, pais: string, site: URL) {
+  trazo = trazosDe[lang] ?? trazoInter
   const d = t(lang), e = d.estadisticas, m = medidas.get(pais)!
   const cuando = d.fecha(mesResumen)
   const cifra = d.numero(m.resumen.n)

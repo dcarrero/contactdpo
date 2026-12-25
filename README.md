@@ -12,7 +12,7 @@ A free website for asking the Data Protection Officer (DPO) of an organisation t
 
 ## Languages
 
-The 24 official languages of the EU, each with its own paths (English at the root; the rest under `/es/`, `/pt/`…, all listed at `/languages/`). Each language is a folder in `src/i18n/idiomas/<code>/` that registers itself; the browser only downloads the language in use. Breach texts are shown in the language of their source, untranslated, and the page says which one it is.
+The 24 official languages of the EU and Japanese, each with its own paths (English at the root; the rest under `/es/`, `/pt/`…, all listed at `/languages/`). Each language is a folder in `src/i18n/idiomas/<code>/` that registers itself; the browser only downloads the language in use. Breach texts are shown in the language of their source, untranslated, and the page says which one it is.
 
 Except for Spanish, the languages were translated with AI and show a notice until a native speaker reviews them. How to translate, review or add a language: [TRANSLATING.md](TRANSLATING.md). `pnpm idiomas` checks that every language is complete and that its legal rules match its letter templates.
 

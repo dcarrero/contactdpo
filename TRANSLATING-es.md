@@ -2,7 +2,7 @@
 
 [English](TRANSLATING.md) · **Español**
 
-La web está en las 24 lenguas oficiales de la UE. Salvo el castellano, todas se tradujeron con IA y esperan la
+La web está en las 24 lenguas oficiales de la UE y en japonés. Salvo el castellano, todas se tradujeron con IA y esperan la
 revisión de personas nativas. Mientras un idioma no esté revisado, sus páginas muestran un aviso que lo dice.
 
 **Lo más importante son las plantillas de las cartas** (`plantillas.ts`): son textos jurídicos que la gente envía
@@ -27,7 +27,9 @@ La marca, **ContactDPO**, es la misma en todos los idiomas y no se traduce. Lo q
 El castellano (`es/`) es la referencia: los demás idiomas deben tener exactamente las mismas claves. Si falta o
 sobra alguna, `pnpm check` y `pnpm idiomas` lo dicen.
 
-Los textos de las brechas (qué pasó, qué datos…) **no se traducen**: se muestran como los publica la fuente.
+Los textos de las brechas (qué pasó, qué datos…) **no se traducen**: se muestran como los publica la fuente. Las fichas propias pueden llevar traducciones en la base (`traducciones`, por código de idioma); de momento, solo los casos japoneses, en japonés.
+
+El japonés tiene además cartas según la ley japonesa (`ja/japon.ts`), para cuando la entidad es de Japón.
 
 ## Revisar un idioma
 

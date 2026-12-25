@@ -1,5 +1,5 @@
 // Pestañas y filtros del listado. Con los valores de partida se ve la lista estática; al cambiar algo se pinta aquí
-// a partir de /datos/listado.json. Nada de lo que se elige se envía a ningún sitio.
+// a partir de /datos/listado.json (o el de su idioma, si tiene fichas traducidas). Nada de lo que se elige se envía a ningún sitio.
 import { cargarIdioma } from '../i18n/cliente'
 
 type Fila = [id: string, entidad: string, fecha: string, fuente: string, dpd: number, pais: string, resumen: string, idioma: string, riesgo: string, estado: '' | 'confirmada' | 'pendiente' | 'anunciada']
@@ -11,7 +11,7 @@ if (caja) iniciar(caja)
 
 function iniciar(caja: HTMLElement) {
   const uno = <T extends HTMLElement>(s: string) => caja.querySelector<T>(s)!
-  const { rutaBrecha, idioma } = caja.dataset as Record<string, string>
+  const { rutaBrecha, idioma, datos: archivo } = caja.dataset as Record<string, string>
   const botones = [...caja.querySelectorAll<HTMLButtonElement>('[data-vista]')]
   const anio = uno<HTMLSelectElement>('[data-anio]')
   const riesgo = uno<HTMLSelectElement>('[data-riesgo]')
@@ -111,7 +111,7 @@ function iniciar(caja: HTMLElement) {
         dinamico.hidden = true
         return
       }
-      const [definicion, respuesta] = await Promise.all([cargarIdioma(idioma), fetch('/datos/listado.json')])
+      const [definicion, respuesta] = await Promise.all([cargarIdioma(idioma), fetch(archivo)])
       if (!respuesta.ok) return
       d = definicion.textos
       datos = await respuesta.json()

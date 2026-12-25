@@ -1,6 +1,6 @@
 /** Canales RSS: todas las fichas, las de un país, las de un sector o las de una entidad con historial. */
 import { prefijo, ruta, t, type Idioma } from '../i18n'
-import { brechas, estadoDe, type Brecha } from './datos'
+import { brechas, enIdioma, estadoDe, type Brecha } from './datos'
 import { empresas, nombrePais, paisesConPagina, sectorDe, sectores } from './estadisticas'
 import { paisDe, resumenDe } from './listado'
 import { sitio } from '../data/sitio'
@@ -31,7 +31,7 @@ export function rss(c: Canal, lang: Idioma, site: URL) {
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel>
 <title>${x(titulo)}</title><link>${url(ruta(lang, 'estadisticas'))}</link><description>${x(d.estadisticas.lema)}</description><language>${lang}</language>
 <atom:link href="${url(rutaCanal(lang, c.id))}" rel="self" type="application/rss+xml"/>
-${c.fichas.map(elemento).join('\n')}
+${c.fichas.map((b) => elemento(enIdioma(b, lang))).join('\n')}
 </channel></rss>
 `
 }

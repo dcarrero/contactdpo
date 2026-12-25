@@ -3,8 +3,8 @@ import Base from '../../layouts/Base.astro'
 import Pasos from '../../components/Pasos.astro'
 import Listado from '../../components/Listado.astro'
 import { entidadesIco } from '../../lib/ico'
-import { idiomas, ruta, t, idiomaDeParam, paramIdioma } from '../../i18n'
-import { brechas, conBonjour, conBrechasEs } from '../../lib/datos'
+import { idiomas, prefijo, ruta, t, idiomaDeParam, paramIdioma } from '../../i18n'
+import { brechas, conBonjour, conBrechasEs, idiomasConFichas } from '../../lib/datos'
 import { paisInicial } from '../../lib/listado'
 import { paisesDe } from '../../lib/paisesIdioma'
 
@@ -25,7 +25,7 @@ const [antes, despues] = lang === 'es' && conBrechasEs ? ayuda.split('brechas.es
     <h1>{d.portada.lema}</h1>
     <p class="entradilla">{d.portada.entradilla}</p>
 
-    <form class="buscador" role="search" data-buscador data-idioma={lang} data-ruta-brecha={ruta(lang, 'brecha')} data-ruta-escribir={ruta(lang, 'escribir')} data-fuentes={JSON.stringify({ contactdpo: 'ContactDPO', 'brechas.es': 'brechas.es', hibp: 'Have I Been Pwned', bonjourlafuite: 'Bonjour la fuite', ico: d.ico.nombre })}>
+    <form class="buscador" role="search" data-buscador data-idioma={lang} data-ruta-brecha={ruta(lang, 'brecha')} data-ruta-escribir={ruta(lang, 'escribir')} data-indice={`${idiomasConFichas.includes(lang) ? prefijo(lang) : ''}/indice.json`} data-fuentes={JSON.stringify({ contactdpo: 'ContactDPO', 'brechas.es': 'brechas.es', hibp: 'Have I Been Pwned', bonjourlafuite: 'Bonjour la fuite', ico: d.ico.nombre })}>
       <noscript><p class="aviso-pendiente">{d.generador.sinJs}</p></noscript>
       <label for="q" class="visualmente-oculto">{d.portada.buscar}</label>
       <div class="buscador-caja">

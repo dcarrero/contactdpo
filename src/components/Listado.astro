@@ -1,7 +1,7 @@
 ---
 import { ruta, t, type Idioma } from '../i18n'
 import { anios, cuenta, cuentaEntidades, paginaDe, paginasDe } from '../lib/listado'
-import { ESTADOS } from '../lib/datos'
+import { enIdioma, ESTADOS, idiomasConFichas } from '../lib/datos'
 import { proveedores } from '../lib/proveedores'
 import { RIESGOS } from '../lib/riesgo'
 import FilaBrecha from './FilaBrecha.astro'
@@ -18,7 +18,7 @@ const d = t(lang)
 ---
 
 {/* Sin JavaScript queda la lista con su paginación y el filtro por país; las pestañas y el resto de filtros aparecen con él. */}
-<div class="listado" data-listado data-idioma={lang} data-pais={pais} data-ruta-brecha={ruta(lang, 'brecha')}>
+<div class="listado" data-listado data-idioma={lang} data-pais={pais} data-ruta-brecha={ruta(lang, 'brecha')} data-datos={`/datos/listado${idiomasConFichas.includes(lang) ? `-${lang}` : ''}.json`}>
   <div class="listado-barra">
     <div class="listado-pestanas" role="group" aria-label={d.portada.recientes}>
       <button type="button" aria-pressed="true" data-vista="brechas" disabled>{d.filtro.brechas} <span data-cuenta="brechas">{d.numero(cuenta(pais))}</span></button>
@@ -67,7 +67,7 @@ const d = t(lang)
           <a class="fila" href={ruta(lang, 'proveedores', x.id)}>
             <span class="fila-fecha">{d.fechaCorta(x.casos.map((b) => b.fecha).sort().at(-1)!)}</span>
             <span class="fila-entidad">{x.nombre}</span>
-            <span class="fila-resumen">{x.casos.slice(0, 4).map((b) => b.entidad).join(', ')}{x.casos.length > 4 && '…'}</span>
+            <span class="fila-resumen">{x.casos.slice(0, 4).map((b) => enIdioma(b, lang).entidad).join(', ')}{x.casos.length > 4 && '…'}</span>
             <span class="fila-etiquetas"><span class="fila-cuenta">{d.filtro.empresas}: {d.numero(x.casos.length)}</span></span>
             <span class="ic ic-flecha" aria-hidden="true"></span>
           </a>

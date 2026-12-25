@@ -38,6 +38,12 @@ export const finDePlazo = (iso: string) => {
   return new Date(Date.UTC(a, m, Math.min(d, ultimo))).toISOString().slice(0, 10)
 }
 
+/** Dos semanas después (AAAA-MM-DD): lo que hay que esperar en Japón antes de demandar (art. 39 de su ley). */
+export const dosSemanas = (iso: string) => {
+  const f = Date.parse(`${iso}T00:00:00Z`)
+  return Number.isNaN(f) ? '' : new Date(f + 14 * 864e5).toISOString().slice(0, 10)
+}
+
 /** Lista numerada; omite los puntos que no procedan. */
 export const numerar = (puntos: (string | false | undefined)[]) =>
   puntos.filter(Boolean).map((p, i) => `${i + 1}. ${p}`).join('\n')

@@ -28,7 +28,10 @@ const { lang, entidad = '', dpd = '', dpdFuente, dpdTipo = 'dpd', dpdOrigen, pos
 const d = t(lang)
 const g = d.generador
 const fija = Boolean(entidad)
-const residencia = definiciones[lang].residencia
+const { residencia, legal } = definiciones[lang]
+const japon = legal.japon
+// Con cartas según la ley japonesa, Japón es el país de partida cuando no se conoce la entidad.
+const paisEntidad = pais ?? (japon && !fija ? 'JP' : '')
 // Sin una brecha conocida se propone el derecho de acceso: la otra carta afirma que la hubo.
 const tipoInicial = fija && !sinConfirmar ? 'brecha' : 'acceso'
 // new URL() valida la dirección y escapa las comillas: el directorio admite propuestas de terceros.
@@ -123,7 +126,7 @@ const enlaceUe = 'https://www.edpb.europa.eu/about-edpb/about-edpb/members_en'
             <div class="campo">
               <label for="g-pais-entidad">{d.marco.entidad}</label>
               <p id="ayuda-pais-entidad" class="ayuda">{d.marco.entidadAyuda}</p>
-              <SelectorPais {lang} id="g-pais-entidad" nombre="paisEntidad" valor={pais ?? ''} vacio={d.marco.noSe} fuera describe="ayuda-pais-entidad" />
+              <SelectorPais {lang} id="g-pais-entidad" nombre="paisEntidad" valor={paisEntidad} vacio={d.marco.noSe} fuera otros={['JP']} describe="ayuda-pais-entidad" />
             </div>
           </div>
         </div>
@@ -147,7 +150,7 @@ const enlaceUe = 'https://www.edpb.europa.eu/about-edpb/about-edpb/members_en'
             <div class="campo ancho">
               <label for="g-residencia">{d.marco.residencia}</label>
               <p id="ayuda-residencia" class="ayuda">{d.marco.residenciaAyuda}</p>
-              <SelectorPais {lang} id="g-residencia" nombre="residencia" valor={residencia} vacio={d.marco.elige} fuera describe="ayuda-residencia" />
+              <SelectorPais {lang} id="g-residencia" nombre="residencia" valor={residencia} vacio={d.marco.elige} fuera otros={japon && ['JP']} describe="ayuda-residencia" />
             </div>
             <div class="campo" data-campo="fechaAviso">
               <label for="g-aviso">{g.campos.fechaAviso}</label>
@@ -206,6 +209,8 @@ const enlaceUe = 'https://www.edpb.europa.eu/about-edpb/about-edpb/members_en'
         <button class="boton secundario" type="button" data-copiar="mensaje"><span class="ic ic-copiar" aria-hidden="true"></span> <span data-copiar-texto>{g.copiarMensaje}</span></button>
       </div>
       <p class="visualmente-oculto" aria-live="polite" data-anuncio></p>
+      {japon && <p class="aviso-legal" data-japon-carta hidden>{japon.avisoCarta}</p>}
+      {japon && <p class="ayuda" data-japon-autoridad hidden>{japon.avisoAutoridad}</p>}
       <p class="ayuda" data-largo hidden>{g.largo}</p>
       {!postal && <p class="ayuda" data-destino>{g.sinCorreo}</p>}
       <div class="ayuda" data-autoridad hidden>

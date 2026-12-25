@@ -3,6 +3,7 @@ import type { Cifras } from './idiomas/es/cifras'
 import type { Guias } from './idiomas/es/guias'
 import type { Interfaz } from './idiomas/es/interfaz'
 import type { Paginas } from './idiomas/es/paginas'
+import type { Plantilla } from '../lib/plantillas'
 
 /** Todos los textos de un idioma. El castellano es la referencia: los demás deben tener las mismas claves. */
 export type Textos = Interfaz & Paginas & Casos & Cifras & Guias
@@ -18,6 +19,18 @@ export interface Legal {
     cierre: RegExp
     ukDesdeEee: (pais: string, ue: boolean) => string
     fueraDeEuropa: string
+  }
+  /** Cartas propias según la ley japonesa. Solo las tiene el idioma japonés; en los demás, Japón cuenta como «fuera de Europa». */
+  japon?: {
+    /** Los mismos tipos y en el mismo orden que las del RGPD. */
+    plantillas: Plantilla[]
+    cierre: RegExp
+    /** Entidad de fuera de Japón que atiende a quien vive allí. */
+    desdeJapon: string
+    plazoVigente: (hasta: string) => string
+    avisoCarta: string
+    avisoAutoridad: string
+    autoridad: { n: string; s: string; r: string }
   }
 }
 

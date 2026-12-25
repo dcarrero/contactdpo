@@ -2,7 +2,7 @@
 
 **English** · [Español](TRANSLATING-es.md)
 
-The site is in the 24 official languages of the EU. Except for Spanish, they were all translated with AI and are
+The site is in the 24 official languages of the EU and in Japanese. Except for Spanish, they were all translated with AI and are
 waiting for review by native speakers. Until a language has been reviewed, its pages show a notice saying so.
 
 **What matters most are the letter templates** (`plantillas.ts`): they are legal texts that people send to
@@ -28,7 +28,9 @@ The brand, **ContactDPO**, is the same in every language and is not translated. 
 Spanish (`es/`) is the reference: the other languages must have exactly the same keys. If one is missing or left
 over, `pnpm check` and `pnpm idiomas` say so.
 
-Breach texts (what happened, which data…) are **not translated**: they are shown as the source publishes them.
+Breach texts (what happened, which data…) are **not translated** in general: they are shown as the source publishes them. Our own pages can carry translations in the database (`traducciones`, by language code); so far only the Japanese cases have one, in Japanese.
+
+Japanese also has its own letters under Japanese law (`ja/japon.ts`). They are used when the organisation is in Japan.
 
 ## Reviewing a language
 

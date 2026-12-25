@@ -13,6 +13,10 @@ follow [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 - When the Spanish and French registers both list the same case, each page links to the other, in all 24 languages.
 - When brechas.es cites a notice that the organisation sent to those affected and that has no public link, the page lists it
   as a source, in all 24 languages, and the case counts as confirmed.
+- The site is available in Japanese, its first language from outside the EU. For organisations in Japan the letters cite the
+  Japanese data protection law (APPI) instead of the GDPR. They were written with AI and carry a notice until a specialist reviews them.
+- Our own breach pages can now carry translations. The Japanese cases can be read in Japanese; the rest stay in their original language.
+- Japan can be chosen as the country of the organisation in every language.
 - Japan is now covered: its data protection authority (PPC) and security help desk are on “Where to report a breach”, with its own emergency number.
 - Visits are counted with Cloudflare Web Analytics, without cookies or profiles. The privacy page and the manifesto say so in
   all 24 languages.
@@ -37,6 +41,7 @@ follow [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ### Fixed
 
+- Cases with full card numbers (MUJI) or the Japanese My Number now show the right type of data and advice.
 - For organisations in countries without their own option, such as Japan or the United States, the letter now preselects “Outside Europe” instead of leaving the country blank, so it cites the right clause.
 - A breach no longer appears twice when another source adds it after our own page is published: both are linked on export
   if the organisation matches and the dates are at most five days apart.
