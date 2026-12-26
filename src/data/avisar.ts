@@ -54,6 +54,8 @@ export const canales: Record<string, Canal> = {
   AU: { organismo: 'ReportCyber (Australian Cyber Security Centre)', url: 'https://www.cyber.gov.au/submit-a-report', idioma: 'en', telefono: '1300 292 371' },
   NZ: { organismo: 'National Cyber Security Centre (NCSC)', url: 'https://www.ncsc.govt.nz/report/', idioma: 'en' },
   IL: { organismo: 'מערך הסייבר הלאומי (Israel National Cyber Directorate)', url: 'https://www.gov.il/he/service/cyber-event-report', idioma: 'he', telefono: '119', extra: '119@cyber.gov.il' },
+  CA: { organismo: 'Report Cybercrime and Fraud (RCMP · Canadian Anti-Fraud Centre)', url: 'https://reportcyberandfraud.canada.ca/', idioma: 'en', telefono: '1-888-495-8501', gratuito: true },
+  KR: { organismo: 'KISA 보호나라 (Korea Internet & Security Agency)', url: 'https://www.boho.or.kr/', idioma: 'ko', telefono: '118' },
   GB: { organismo: 'Report Fraud', url: 'https://www.reportfraud.police.uk/', idioma: 'en', telefono: '0300 123 2040', policia: true },
 }
 
@@ -62,7 +64,8 @@ export const canales: Record<string, Canal> = {
  * ni el artículo 77 rigen allí: solo salen en «Dónde avisar». Japón: su línea de consultas atiende por teléfono y en
  * japonés (comprobado el 25-12-2026). Australia: hay que reclamar antes a la organización y darle 30 días, y la queja
  * va por escrito (comprobado el 26-12-2026). Nueva Zelanda: también hay que intentar resolverlo antes con la organización.
- * Israel: su página está en hebreo (las dos, comprobadas el 26-12-2026).
+ * Israel: su página está en hebreo. Canadá: primero hay que escribir a la organización; hay además autoridades
+ * provinciales. Corea del Sur: las quejas las recibe el centro de KISA (todas, comprobadas el 26-12-2026).
  */
 export const autoridadesFuera: Record<string, Autoridad> = {
   JP: {
@@ -81,10 +84,18 @@ export const autoridadesFuera: Record<string, Autoridad> = {
     pais: 'IL', nombre: 'הרשות להגנת הפרטיות (Privacy Protection Authority)', siglas: 'PPA', web: 'https://www.gov.il/en/departments/the_privacy_protection_authority/govil-landing-page',
     reclamar: 'https://www.gov.il/he/pages/public_inquiries_ilita', idiomas: ['he'],
   },
+  CA: {
+    pais: 'CA', nombre: 'Office of the Privacy Commissioner of Canada', siglas: 'OPC', web: 'https://www.priv.gc.ca/',
+    reclamar: 'https://www.priv.gc.ca/en/report-a-concern/', idiomas: ['en', 'fr'],
+  },
+  KR: {
+    pais: 'KR', nombre: '개인정보침해 신고센터 (Personal Information Infringement Report Center)', siglas: 'KISA', web: 'https://www.pipc.go.kr/',
+    reclamar: 'https://privacy.kisa.or.kr/counsel/privacy/beforeCounsel.do', reclamarEn: 'https://pipc.go.kr/eng/index.do', idiomas: ['ko'],
+  },
 }
 
 /** Teléfono de emergencias donde no es el 112. */
-export const emergencias: Record<string, string> = { JP: '110', AU: '000', NZ: '111', IL: '100' }
+export const emergencias: Record<string, string> = { JP: '110', AU: '000', NZ: '111', IL: '100', CA: '911' }
 
 /** Registros independientes que recogen brechas y aceptan avisos de cualquiera. */
 export const independientes: Record<string, { nombre: string; url: string; idioma: string; clave: 'brechasEs' | 'bonjour' }> = {
