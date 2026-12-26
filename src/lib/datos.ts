@@ -120,20 +120,23 @@ export const idiomasConFichas = [...new Set(brechas.flatMap((b) => Object.keys({
 
 /**
  * brechas.es y Bonjour la fuite pueden recoger el mismo caso, cada uno desde su país. No se unen, porque la ley y la
- * autoridad son distintas, pero cada ficha enlaza a la otra. Con varias candidatas no se elige.
+ * autoridad son distintas, pero cada ficha enlaza a la otra. Con varias candidatas no se elige. Una ficha nuestra ocupa el
+ * lugar de la automática de su país.
  */
 const PAIS_DE_FUENTE: Partial<Record<Brecha['fuente'], string>> = { 'brechas.es': 'ES', bonjourlafuite: 'FR' }
 const MISMO_CASO = 10 * 864e5
 const nombreLlano = (s: string) => s.normalize('NFD').toLowerCase().replace(/[^\p{L}\p{N}]/gu, '')
-const porNombre = Map.groupBy(brechas.filter((b) => PAIS_DE_FUENTE[b.fuente]), (b) => nombreLlano(b.entidad))
+const paisRegistro = (b: Brecha) =>
+  PAIS_DE_FUENTE[b.fuente] ?? (b.fuente === 'contactdpo' && Object.values(PAIS_DE_FUENTE).includes(b.pais ?? '') ? b.pais! : undefined)
+const porNombre = Map.groupBy(brechas.filter(paisRegistro), (b) => nombreLlano(b.entidad))
 const candidatas = (b: Brecha) =>
   (porNombre.get(nombreLlano(b.entidad)) ?? []).filter(
-    (x) => x.fuente !== b.fuente && Math.abs(Date.parse(x.fecha) - Date.parse(b.fecha)) <= MISMO_CASO,
+    (x) => paisRegistro(x) !== paisRegistro(b) && Math.abs(Date.parse(x.fecha) - Date.parse(b.fecha)) <= MISMO_CASO,
   )
 export const enOtroPais = (b: Brecha) => {
-  if (!PAIS_DE_FUENTE[b.fuente]) return
+  if (!paisRegistro(b)) return
   const [ficha, otra] = candidatas(b)
-  if (ficha && !otra && candidatas(ficha).length === 1) return { ficha, pais: PAIS_DE_FUENTE[ficha.fuente]! }
+  if (ficha && !otra && candidatas(ficha).length === 1) return { ficha, pais: paisRegistro(ficha)! }
 }
 /** Fuentes que pueden faltar (scripts/fuentes.mjs): si no están, los textos no las nombran. */
 export const conBrechasEs = brechas.some((b) => b.fuente === 'brechas.es')
