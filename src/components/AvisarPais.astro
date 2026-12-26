@@ -1,0 +1,46 @@
+---
+/** Dónde avisar y ante quién reclamar en un país: «Dónde avisar» y la página de cada país. */
+import { t, type Idioma } from '../i18n'
+import { autoridadesFuera, canales, emergencias, independientes } from '../data/avisar'
+import { autoridadDe, enlacesAutonomicas } from '../data/autoridades'
+
+interface Props { lang: Idioma; pais: string }
+const { lang, pais: p } = Astro.props
+const d = t(lang)
+const a = d.avisar
+const c = canales[p]
+const i = independientes[p]
+const dpa = autoridadDe(p) ?? autoridadesFuera[p]
+// Su página en inglés, si la hay y no atiende en el idioma de quien lee.
+const enIngles = dpa && !dpa.idiomas.includes(lang) && dpa.reclamarEn
+---
+
+{c ? (
+  <div class="avisar-tarjeta">
+    <p class="antetitulo">{a.oficial}</p>
+    <p class="avisar-nombre"><a href={c.url} hreflang={c.idioma} rel="noopener noreferrer">{c.organismo}</a></p>
+    {c.telefono && <p>{a.telefono}: <a href={`tel:${c.telefono.replace(/[^\d+]/g, '')}`}>{c.telefono}</a>{c.gratuito && ` (${a.gratuito})`}</p>}
+    {c.extra && <p>{c.extra}</p>}
+    {c.policia && <p class="apagado">{a.policia}</p>}
+    {c.encargo && <p class="apagado">{a.encargo}</p>}
+  </div>
+) : (
+  <p class="apagado">{a.sinDatos}</p>
+)}
+{i && (
+  <div class="avisar-tarjeta">
+    <p class="antetitulo">{a.independiente}</p>
+    <p class="avisar-nombre"><a href={i.url} hreflang={i.idioma} rel="noopener">{i.nombre}</a></p>
+    <p>{a[i.clave]}</p>
+  </div>
+)}
+{dpa && (
+  <div class="avisar-tarjeta">
+    <p class="antetitulo">{a.reclamar}</p>
+    <p class="avisar-nombre"><a href={enIngles || dpa.reclamar} rel="noopener noreferrer">{dpa.nombre}{dpa.siglas && ` (${dpa.siglas})`}</a></p>
+    {dpa.aviso === 'suspendida' && <p class="apagado">{d.marco.avisoSuspendida}</p>}
+    {dpa.aviso === 'lander' && dpa.listaLander && <p><Fragment set:html={d.marco.avisoLander(`<a href="${dpa.listaLander}" rel="noopener noreferrer">${d.marco.listaLander}</a>`)} /></p>}
+    {p === 'ES' && <p><Fragment set:html={d.marco.autonomicas(enlacesAutonomicas)} /></p>}
+  </div>
+)}
+<p>{a.urgencia.replace('112', emergencias[p] ?? '112')}</p>

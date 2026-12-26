@@ -2,6 +2,7 @@
 import Base from '../../../layouts/Base.astro'
 import Listado from '../../../components/Listado.astro'
 import { idiomas, ruta, rutas, t, idiomaDeParam, paramIdioma } from '../../../i18n'
+import { paisesConPagina, rutaCifras } from '../../../lib/estadisticas'
 import { paginasDe, paises, vista } from '../../../lib/listado'
 
 // /recientes/2/ (todos los países) y /recientes/fr-1/ (uno). Se generan todas en cada idioma, también la primera,
@@ -28,6 +29,7 @@ const nombre = pais ? new Intl.DisplayNames([lang], { type: 'region' }).of(pais)
     <a class="volver" href={ruta(lang, 'inicio')}><span class="ic ic-atras" aria-hidden="true"></span>{d.ficha.volver}</a>
     <h1 id="recientes">{d.portada.recientes}{nombre && `: ${nombre}`}</h1>
     <p class="apagado">{d.paginacion.pagina(n, total)}</p>
+    {paisesConPagina.includes(pais) && <p><a href={rutaCifras(lang, pais)}>{d.estadisticas.dePais.replace('{x}', nombre!)}</a></p>}
   </header>
   <Listado {lang} {pais} {n} />
 </Base>

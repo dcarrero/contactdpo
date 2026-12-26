@@ -9,6 +9,11 @@ follow [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ### Added
 
+- Every country with at least five cases now has its own page, with its latest cases, its figures and where to report or complain.
+  Until now only Spain and France had one. The PDF, the CSV and the monthly image are still limited to countries with 100 cases.
+- Each breach page can be shared or taken to an AI assistant with a question already written, in the 25 languages. They are plain
+  links: nothing is loaded from those services, and they receive nothing until the reader presses one. Adapted from
+  [Astro-Social-AI-Component](https://github.com/dcarrero/Astro-Social-AI-Component).
 - The case list, the search and the RSS feeds now read in the language of the page. For the automatic sources, the summary is
   built from the type of data exposed. Our own cases carry a translated name, title and summary, written with AI.
 - “Where to report” now includes Australia: the privacy regulator (OAIC), ReportCyber and the local emergency number.

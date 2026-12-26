@@ -97,6 +97,14 @@ const casos: Casos = {
     escribir: 'An ContactDPO schreiben',
     asunto: 'Seite zu {x}',
   },
+  compartir: {
+    compartir: 'Teilen',
+    ia: 'Eine KI fragen',
+    copiar: 'Link kopieren',
+    copiado: 'Link kopiert',
+    nota: 'Öffnet sich in einem neuen Tab, und der Dienst erhält die Adresse dieser Seite. Geben Sie einer KI keine personenbezogenen Daten und prüfen Sie ihre Antworten: Sie kann sich irren.',
+    peticion: 'Lies diese Seite über die Datenpanne bei {x} und erkläre mir in einfachen Worten, was passiert ist, welche Daten betroffen sind und was ich tun kann, wenn ich zu den Betroffenen gehöre. Unterscheide zwischen Bestätigtem und Unbestätigtem. Wenn du die Seite nicht öffnen kannst, sag es mir und erfinde nichts. Frag mich nicht nach personenbezogenen Daten. Seite: {url}',
+  },
   avisar: {
     titulo: 'Wo Sie ein Datenleck melden',
     lema: 'Wenn Sie von einem Datenleck wissen oder benachrichtigt wurden, finden Sie hier, wo Sie in Ihrem Land Hilfe bekommen oder es melden können.',

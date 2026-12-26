@@ -97,6 +97,14 @@ const casos: Casos = {
     escribir: 'Írjon a ContactDPO-nak',
     asunto: 'Oldal: {x}',
   },
+  compartir: {
+    compartir: 'Megosztás',
+    ia: 'Kérdezzen egy MI-t',
+    copiar: 'Link másolása',
+    copiado: 'Link kimásolva',
+    nota: 'Új lapon nyílik meg, és az adott szolgáltatás megkapja ennek az oldalnak a címét. Ne adja meg személyes adatait egy MI-nek, és ellenőrizze, amit mond: tévedhet.',
+    peticion: 'Olvasd el ezt az oldalt az alábbi szervezetet érintő adatszivárgásról: {x}. Magyarázd el egyszerű szavakkal, mi történt, milyen adatok érintettek, és mit tehetek, ha én is az érintettek között vagyok. Különítsd el, ami megerősített, attól, ami nem az. Ha nem tudod megnyitni az oldalt, mondd meg, és ne találj ki semmit. Ne kérj tőlem személyes adatokat. Oldal: {url}',
+  },
   avisar: {
     titulo: 'Hol jelentsen be egy adatszivárgást',
     lema: 'Ha tud egy adatszivárgásról, vagy értesítést kapott, itt megtalálja, hol kérhet segítséget vagy tehet bejelentést az országában.',

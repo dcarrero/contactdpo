@@ -97,6 +97,14 @@ const casos: Casos = {
     escribir: 'Pišite ContactDPO-u',
     asunto: 'Stranica: {x}',
   },
+  compartir: {
+    compartir: 'Podijeli',
+    ia: 'Pitajte umjetnu inteligenciju',
+    copiar: 'Kopiraj poveznicu',
+    copiado: 'Poveznica kopirana',
+    nota: 'Otvara se u novoj kartici, a ta usluga dobiva adresu ove stranice. Ne dajte svoje osobne podatke umjetnoj inteligenciji i provjerite što vam kaže: može pogriješiti.',
+    peticion: 'Pročitaj ovu stranicu o curenju podataka ({x}) i objasni mi jednostavnim riječima što se dogodilo, koji su podaci zahvaćeni i što mogu učiniti ako sam među pogođenima. Odvoji potvrđeno od nepotvrđenog. Ako ne možeš otvoriti stranicu, reci mi i nemoj ništa izmišljati. Ne traži od mene osobne podatke. Stranica: {url}',
+  },
   avisar: {
     titulo: 'Gdje prijaviti curenje podataka',
     lema: 'Ako znate za curenje podataka ili ste dobili obavijest, ovdje je gdje u svojoj zemlji možete dobiti pomoć ili ga prijaviti.',

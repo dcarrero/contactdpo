@@ -97,6 +97,14 @@ const casos: Casos = {
     escribir: 'Skriv til ContactDPO',
     asunto: 'Side om {x}',
   },
+  compartir: {
+    compartir: 'Del',
+    ia: 'Spørg en AI',
+    copiar: 'Kopiér linket',
+    copiado: 'Linket er kopieret',
+    nota: 'Åbner i en ny fane, og tjenesten får adressen på denne side. Giv ikke dine personoplysninger til en AI, og tjek, hvad den siger: Den kan tage fejl.',
+    peticion: 'Læs denne side om databruddet hos {x}, og forklar mig med enkle ord, hvad der er sket, hvilke oplysninger der er berørt, og hvad jeg kan gøre, hvis jeg er en af de berørte. Skeln mellem det, der er bekræftet, og det, der ikke er. Hvis du ikke kan åbne siden, så sig det, og find ikke på noget. Bed mig ikke om personoplysninger. Side: {url}',
+  },
   avisar: {
     titulo: 'Hvor du anmelder et datalæk',
     lema: 'Kender du til et læk eller har du fået en meddelelse, kan du her se, hvor du får hjælp eller anmelder det i dit land.',

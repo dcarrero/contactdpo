@@ -97,6 +97,14 @@ const casos: Casos = {
     escribir: 'Ikteb lil ContactDPO',
     asunto: 'Paġna dwar {x}',
   },
+  compartir: {
+    compartir: 'Aqsam',
+    ia: 'Staqsi lil IA',
+    copiar: 'Ikkopja l-link',
+    copiado: 'Link ikkupjat',
+    nota: 'Jinfetaħ f’tab ġdida u dak is-servizz jirċievi l-indirizz ta’ din il-paġna. Tagħtix id-data personali tiegħek lil IA u vverifika dak li tgħidlek: tista’ tiżbalja.',
+    peticion: 'Aqra din il-paġna dwar il-ksur tad-data ({x}) u spjegali bi kliem sempliċi x’ġara, liema data hija affettwata u x’nista’ nagħmel jekk jien wieħed mill-persuni affettwati. Iddistingwi bejn dak li hu kkonfermat u dak li mhuwiex. Jekk ma tistax tiftaħ il-paġna, għidli u tivvinta xejn. Titlobnix data personali. Paġna: {url}',
+  },
   avisar: {
     titulo: 'Fejn tirrapporta ksur tad-data',
     lema: 'Jekk taf b’tnixxija jew irċevejt avviż, hawn issib fejn tista’ titlob għajnuna jew tirrapportaha f’pajjiżek.',

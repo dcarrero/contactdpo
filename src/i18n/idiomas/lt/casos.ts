@@ -97,6 +97,14 @@ const casos: Casos = {
     escribir: 'Rašyti ContactDPO',
     asunto: 'Puslapis: {x}',
   },
+  compartir: {
+    compartir: 'Bendrinti',
+    ia: 'Klausti DI',
+    copiar: 'Kopijuoti nuorodą',
+    copiado: 'Nuoroda nukopijuota',
+    nota: 'Atsidaro naujame skirtuke, ir ta paslauga gauna šio puslapio adresą. Neteikite dirbtiniam intelektui savo asmens duomenų ir patikrinkite, ką jis sako: jis gali klysti.',
+    peticion: 'Perskaityk šį puslapį apie duomenų nutekėjimą ({x}) ir paprastais žodžiais paaiškink, kas nutiko, kokie duomenys paveikti ir ką galiu daryti, jei esu tarp nukentėjusiųjų. Atskirk, kas patvirtinta, o kas ne. Jei negali atidaryti puslapio, pasakyk tai ir nieko neišgalvok. Neprašyk manęs asmens duomenų. Puslapis: {url}',
+  },
   avisar: {
     titulo: 'Kur pranešti apie duomenų nutekėjimą',
     lema: 'Jei žinote apie nutekėjimą ar gavote pranešimą, čia rasite, kur savo šalyje gauti pagalbos ar apie tai pranešti.',

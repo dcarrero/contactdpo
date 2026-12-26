@@ -1,0 +1,54 @@
+---
+/** Compartir la ficha o preguntar por ella a una IA. Plegado: lo principal de la ficha es saber qué hacer. */
+import { t, type Idioma } from '../i18n'
+import { asistentes, redes } from '../data/compartir'
+
+interface Props { lang: Idioma; titulo: string; pagina: string; entidad: string }
+const { lang, titulo, pagina, entidad } = Astro.props
+const d = t(lang)
+const c = d.compartir
+const datos = { titulo, pagina, peticion: c.peticion.replace('{x}', () => entidad).replace('{url}', () => pagina) }
+const correo = `mailto:?subject=${encodeURIComponent(titulo)}&body=${encodeURIComponent(pagina)}`
+---
+
+<div class="compartir">
+  {[{ texto: c.compartir, icono: 'ic-compartir', lista: redes, social: true }, { texto: c.ia, icono: 'ic-ayuda', lista: asistentes, social: false }].map((g) => (
+    <details name="compartir">
+      <summary class="boton-mini"><span class={`ic ${g.icono}`} aria-hidden="true"></span> {g.texto}</summary>
+      <div class="compartir-panel">
+        <ul>
+          {g.social && <li><button type="button" class="boton-mini" data-copiar-enlace={pagina} data-copiado={c.copiado} hidden><span class="ic ic-copiar" aria-hidden="true"></span> <span>{c.copiar}</span></button></li>}
+          {g.lista.map((x) => (
+            <li>
+              <a class="boton-mini" href={x.url(datos)} target="_blank" rel="nofollow noopener noreferrer">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d={x.icono} /></svg> {x.nombre}
+              </a>
+            </li>
+          ))}
+          {g.social && <li><a class="boton-mini" href={correo}><span class="ic ic-sobre" aria-hidden="true"></span> {d.estadisticas.tipos.correo}</a></li>}
+        </ul>
+        {!g.social && <p>{c.nota}</p>}
+      </div>
+    </details>
+  ))}
+  <p class="visualmente-oculto" role="status" data-copiado-estado></p>
+</div>
+
+<script>
+  for (const b of document.querySelectorAll<HTMLButtonElement>('[data-copiar-enlace]')) {
+    if (!navigator.clipboard) break
+    b.hidden = false
+    const texto = b.querySelector('span:last-child')!
+    const antes = texto.textContent
+    b.addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(b.dataset.copiarEnlace!)
+      } catch {
+        return
+      }
+      texto.textContent = b.dataset.copiado!
+      document.querySelector('[data-copiado-estado]')!.textContent = b.dataset.copiado!
+      setTimeout(() => { texto.textContent = antes; document.querySelector('[data-copiado-estado]')!.textContent = '' }, 2500)
+    })
+  }
+</script>

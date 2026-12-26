@@ -1,10 +1,11 @@
 ---
 import Base from '../../layouts/Base.astro'
+import AvisarPais from '../../components/AvisarPais.astro'
 import SelectorPais from '../../components/SelectorPais.astro'
 import { definiciones, idiomas, ruta, rutas, t, idiomaDeParam, paramIdioma } from '../../i18n'
-import { autoridadesFuera, canales, emergencias, independientes } from '../../data/avisar'
-import { autoridadDe, enlacesAutonomicas } from '../../data/autoridades'
+import { autoridadesFuera } from '../../data/avisar'
 import { sitio } from '../../data/sitio'
+import { paisesConPagina, rutaCifras } from '../../lib/estadisticas'
 import { PAISES_EEE, PAISES_UE } from '../../lib/marcos'
 
 export const getStaticPaths = () => idiomas.map((lang) => ({ params: { lang: paramIdioma(lang), avisar: rutas[lang].avisar } }))
@@ -33,47 +34,13 @@ const [antes, despues] = a.nosotrosTexto.split('{correo}')
   </div>
 
   <div class="avisar" data-avisar aria-live="polite">
-    {paises.map(({ p, n }) => {
-      const c = canales[p]
-      const i = independientes[p]
-      const dpa = autoridadDe(p) ?? autoridadesFuera[p]
-      // Su página en inglés, si la hay y no atiende en el idioma de quien lee.
-      const enIngles = dpa && !dpa.idiomas.includes(lang) && dpa.reclamarEn
-      return (
-        <section data-pais={p}>
-          <h2>{n}</h2>
-          {c ? (
-            <div class="avisar-tarjeta">
-              <p class="antetitulo">{a.oficial}</p>
-              <p class="avisar-nombre"><a href={c.url} hreflang={c.idioma} rel="noopener noreferrer">{c.organismo}</a></p>
-              {c.telefono && <p>{a.telefono}: <a href={`tel:${c.telefono.replace(/[^\d+]/g, '')}`}>{c.telefono}</a>{c.gratuito && ` (${a.gratuito})`}</p>}
-              {c.extra && <p>{c.extra}</p>}
-              {c.policia && <p class="apagado">{a.policia}</p>}
-              {c.encargo && <p class="apagado">{a.encargo}</p>}
-            </div>
-          ) : (
-            <p class="apagado">{a.sinDatos}</p>
-          )}
-          {i && (
-            <div class="avisar-tarjeta">
-              <p class="antetitulo">{a.independiente}</p>
-              <p class="avisar-nombre"><a href={i.url} hreflang={i.idioma} rel="noopener">{i.nombre}</a></p>
-              <p>{a[i.clave]}</p>
-            </div>
-          )}
-          {dpa && (
-            <div class="avisar-tarjeta">
-              <p class="antetitulo">{a.reclamar}</p>
-              <p class="avisar-nombre"><a href={enIngles || dpa.reclamar} rel="noopener noreferrer">{dpa.nombre}{dpa.siglas && ` (${dpa.siglas})`}</a></p>
-              {dpa.aviso === 'suspendida' && <p class="apagado">{d.marco.avisoSuspendida}</p>}
-              {dpa.aviso === 'lander' && dpa.listaLander && <p><Fragment set:html={d.marco.avisoLander(`<a href="${dpa.listaLander}" rel="noopener noreferrer">${d.marco.listaLander}</a>`)} /></p>}
-              {p === 'ES' && <p><Fragment set:html={d.marco.autonomicas(enlacesAutonomicas)} /></p>}
-            </div>
-          )}
-          <p>{a.urgencia.replace('112', emergencias[p] ?? '112')}</p>
-        </section>
-      )
-    })}
+    {paises.map(({ p, n }) => (
+      <section data-pais={p}>
+        <h2>{n}</h2>
+        <AvisarPais {lang} pais={p} />
+        {paisesConPagina.includes(p) && <p><a href={rutaCifras(lang, p)}>{d.estadisticas.dePais.replace('{x}', n)}</a></p>}
+      </section>
+    ))}
   </div>
 
   <p>{a.autoridad} <a href="https://www.edpb.europa.eu/about-edpb/about-edpb/members_en" hreflang="en" rel="noopener noreferrer">{d.generador.autoridadesUe}</a>.</p>

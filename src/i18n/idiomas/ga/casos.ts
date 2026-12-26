@@ -97,6 +97,14 @@ const casos: Casos = {
     escribir: 'Scríobh chuig ContactDPO',
     asunto: 'Leathanach: {x}',
   },
+  compartir: {
+    compartir: 'Comhroinn',
+    ia: 'Cuir ceist ar IS',
+    copiar: 'Cóipeáil an nasc',
+    copiado: 'Nasc cóipeáilte',
+    nota: 'Osclaítear é i gcluaisín nua agus faigheann an tseirbhís sin seoladh an leathanaigh seo. Ná tabhair do shonraí pearsanta d’intleacht shaorga agus seiceáil a ndeir sí: d’fhéadfadh sí a bheith mícheart.',
+    peticion: 'Léigh an leathanach seo faoin sárú sonraí ({x}) agus mínigh dom i bhfocail shimplí cad a tharla, cé na sonraí atá i gceist agus cad is féidir liom a dhéanamh má tá mé ar dhuine de na daoine a ndearnadh difear dóibh. Déan idirdhealú idir an méid atá deimhnithe agus an méid nach bhfuil. Mura féidir leat an leathanach a oscailt, abair liom é agus ná cum aon rud. Ná hiarr sonraí pearsanta orm. Leathanach: {url}',
+  },
   avisar: {
     titulo: 'Cá háit le sárú a thuairisciú',
     lema: 'Má tá eolas agat ar sceitheadh nó má fuair tú fógra, seo cá bhfaighidh tú cabhair nó cá dtuairisceoidh tú é i do thír.',

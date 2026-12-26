@@ -1,10 +1,16 @@
 ---
-/** Página de estadísticas de todos los países ('') o de uno. */
+/** Página de estadísticas de todos los países ('') o de uno, con sus últimos casos y dónde reclamar. */
 import Base from '../layouts/Base.astro'
+import AvisarPais from './AvisarPais.astro'
 import Barras from './Barras.astro'
+import FilaBrecha from './FilaBrecha.astro'
 import Meses from './Meses.astro'
 import { ruta, t, type Idioma } from '../i18n'
-import { actualizado, medidas, nombrePais, paisesConPagina, rutaArchivo, rutaCifras, sectores, tablaPaises, type Fila } from '../lib/estadisticas'
+import { brechas } from '../lib/datos'
+import { paisDe, vista } from '../lib/listado'
+import { autoridadesFuera, canales } from '../data/avisar'
+import { autoridadDe } from '../data/autoridades'
+import { actualizado, medidas, nombrePais, paisesConInforme, paisesConPagina, rutaArchivo, rutaCifras, sectores, tablaPaises, type Fila } from '../lib/estadisticas'
 import { rutaCanal } from '../lib/canales'
 
 interface Props { lang: Idioma; pais: string }
@@ -19,6 +25,9 @@ const barras = (filas: Fila<string>[], nombres: Record<string, string>, base: nu
   const maximo = Math.max(...filas.map((f) => f.n))
   return filas.map((f) => ({ texto: nombres[f.clave], valor: enTanto ? tanto.format(f.n / base) : d.numero(f.n), parte: enTanto ? f.n / base : f.n / maximo }))
 }
+// Sin informe propio, la imagen es la general.
+const informe = !pais || paisesConInforme.includes(pais)
+const ultimas = pais ? brechas.filter((b) => paisDe(b) === pais).slice(0, 10) : []
 const claves = [
   { titulo: e.doce, valor: m.doce, nota: con(e.hasta, d.fecha(actualizado)) },
   { titulo: e.total, valor: m.total, nota: con(e.desde, m.desde) },
@@ -28,20 +37,34 @@ const claves = [
 ]
 ---
 
-<Base {titulo} descripcion={e.lema} {lang} pagina="estadisticas" id={pais.toLowerCase() || undefined} imagen={rutaArchivo('png', lang, pais)}>
+<Base {titulo} descripcion={pais ? `${titulo}. ${e.lema}` : e.lema} {lang} pagina="estadisticas" id={pais.toLowerCase() || undefined} imagen={rutaArchivo('png', lang, informe ? pais : '')}>
   <header class="ficha-cabecera">
     <a class="volver" href={pais ? ruta(lang, 'estadisticas') : ruta(lang, 'inicio')}><span class="ic ic-atras" aria-hidden="true"></span> {pais ? e.todas : d.ficha.volver}</a>
     <h1>{titulo}</h1>
     <p class="entradilla">{e.lema}</p>
   </header>
-  <div class="cifras-acciones">
+  {informe && <div class="cifras-acciones">
     <a class="boton" href={rutaArchivo('pdf', lang, pais)} download>{e.pdf}</a>
     <a class="boton secundario" href={rutaArchivo('csv', lang, pais)} download>{e.csv}</a>
-  </div>
+  </div>}
 
   <dl class="cifras-clave">
     {claves.map((c) => <div><dt>{c.titulo}</dt><dd><strong>{d.numero(c.valor)}</strong><span>{c.nota}</span></dd></div>)}
   </dl>
+
+  {pais && (
+    <section class="cifras-pais">
+      <h2>{d.portada.recientes}</h2>
+      <ul class="filas">{ultimas.map((b) => <FilaBrecha {lang} {b} />)}</ul>
+      {m.total > ultimas.length && <p><a href={ruta(lang, 'recientes', vista(pais, 1))}>{e.total}: {d.numero(m.total)} →</a></p>}
+    </section>
+  )}
+  {pais && (canales[pais] || autoridadDe(pais) || autoridadesFuera[pais]) && (
+    <section class="cifras-pais">
+      <h2>{d.avisar.titulo}</h2>
+      <AvisarPais {lang} {pais} />
+    </section>
+  )}
 
   <section class="cifras-panel">
     <h2>{e.porMes}</h2>
@@ -77,13 +100,13 @@ const claves = [
         <table class="cifras-tabla">
           <thead><tr><th scope="col">{e.pais}</th><th scope="col">{e.doce}</th><th scope="col">{e.total}</th></tr></thead>
           <tbody>
-            {tablaPaises.filas.map((f) => (
+            {tablaPaises.conPagina.map((f) => (
               <tr>
                 <th scope="row">{paisesConPagina.includes(f.pais) ? <a href={rutaCifras(lang, f.pais)}>{nombrePais(lang, f.pais)}</a> : nombrePais(lang, f.pais)}</th>
                 <td>{d.numero(f.doce)}</td><td>{d.numero(f.total)}</td>
               </tr>
             ))}
-            {[[e.otros, tablaPaises.otros] as const, [e.sinPais, tablaPaises.sinPais] as const].map(([n, x]) => <tr><th scope="row">{n}</th><td>{d.numero(x.doce)}</td><td>{d.numero(x.total)}</td></tr>)}
+            {[[e.otros, tablaPaises.resto] as const, [e.sinPais, tablaPaises.sinPais] as const].map(([n, x]) => <tr><th scope="row">{n}</th><td>{d.numero(x.doce)}</td><td>{d.numero(x.total)}</td></tr>)}
           </tbody>
         </table>
         <p class="ayuda">{e.notaPais}</p>
@@ -94,7 +117,7 @@ const claves = [
   <section>
     <h2>{e.metodo}</h2>
     <p>{e.metodoTexto}</p>
-    <p><a href={ruta(lang, 'criterios')}>{d.criterios.titulo}</a> · <a href={ruta(lang, 'empresas')}>{d.empresas.titulo}</a> · <a href={ruta(lang, 'proveedores')}>{d.proveedores.titulo}</a> · <a href={rutaArchivo('png', lang, pais)} download>{e.imagen}</a></p>
+    <p><a href={ruta(lang, 'criterios')}>{d.criterios.titulo}</a> · <a href={ruta(lang, 'empresas')}>{d.empresas.titulo}</a> · <a href={ruta(lang, 'proveedores')}>{d.proveedores.titulo}</a>{informe && <> · <a href={rutaArchivo('png', lang, pais)} download>{e.imagen}</a></>}</p>
   </section>
 
   <section id="rss">

@@ -96,6 +96,14 @@ const casos = {
     escribir: 'Escribir a ContactDPO',
     asunto: 'Ficha de {x}',
   },
+  compartir: {
+    compartir: 'Compartir',
+    ia: 'Preguntar a una IA',
+    copiar: 'Copiar el enlace',
+    copiado: 'Enlace copiado',
+    nota: 'Se abre en otra pestaña y ese servicio recibe la dirección de esta página. No des tus datos personales a una IA y comprueba lo que te diga: puede equivocarse.',
+    peticion: 'Lee esta página sobre la filtración de datos de {x} y explícame con palabras sencillas qué ha pasado, qué datos hay afectados y qué puedo hacer si soy una de las personas afectadas. Distingue lo confirmado de lo que no lo está. Si no puedes abrir la página, dímelo y no inventes nada. No me pidas datos personales. Página: {url}',
+  },
   avisar: {
     titulo: 'Dónde avisar de una brecha',
     lema: 'Si sabes de una filtración o te ha llegado un aviso, aquí tienes dónde pedir ayuda o avisar en tu país.',

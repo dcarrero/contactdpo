@@ -10,7 +10,9 @@ import { RIESGOS } from './riesgo'
 
 export const actualizado = generado.slice(0, 10)
 /** Con menos fichas, una página por país diría muy poco. */
-const MINIMO_PAIS = 100
+const MINIMO_PAIS = 5
+/** El informe en PDF, el CSV y la imagen necesitan bastantes más. */
+const MINIMO_INFORME = 100
 /** Un apartado solo se enseña si se conoce ese dato en buena parte de los casos. */
 const COBERTURA = 0.5
 
@@ -99,14 +101,20 @@ const cuentas = new Map<string, number>()
 for (const b of brechas) cuentas.set(paisDe(b), (cuentas.get(paisDe(b)) ?? 0) + 1)
 /** Países con página propia. */
 export const paisesConPagina = [...cuentas].filter(([p, n]) => p && n >= MINIMO_PAIS).sort((a, b) => b[1] - a[1]).map(([p]) => p)
+/** Países con PDF, CSV e imagen propios. */
+export const paisesConInforme = paisesConPagina.filter((p) => cuentas.get(p)! >= MINIMO_INFORME)
 /** '' son las cifras de todos los países. */
 export const medidas = new Map(['', ...paisesConPagina].map((p) => [p, medir(p)]))
 
 /** Tabla de países: los que tienen pocas fichas van juntos. */
 const enDoce = (p: string) => brechas.filter((b) => paisDe(b) === p && b.fecha.slice(0, 7) >= MESES[0]).length
 const filasPais = [...cuentas].filter(([p]) => p).map(([pais, total]) => ({ pais, total, doce: enDoce(pais) })).sort((a, b) => b.total - a.total)
+const suma = (l: typeof filasPais) => ({ total: l.reduce((s, x) => s + x.total, 0), doce: l.reduce((s, x) => s + x.doce, 0) })
 export const tablaPaises = {
   filas: filasPais.slice(0, 8),
+  /** En la web caben todos los que tienen página. */
+  conPagina: filasPais.filter((x) => x.total >= MINIMO_PAIS),
+  resto: suma(filasPais.filter((x) => x.total < MINIMO_PAIS)),
   otros: { paises: filasPais.slice(8).length, total: filasPais.slice(8).reduce((s, x) => s + x.total, 0), doce: filasPais.slice(8).reduce((s, x) => s + x.doce, 0) },
   sinPais: { total: cuentas.get('') ?? 0, doce: enDoce('') },
 }
@@ -117,7 +125,7 @@ export const rutaCifras = (lang: Idioma, pais: string) => ruta(lang, 'estadistic
 const archivo = (lang: Idioma, pais: string) => `${lang}${pais && '-' + pais.toLowerCase()}`
 export const rutaArchivo = (tipo: 'pdf' | 'csv' | 'png', lang: Idioma, pais: string) => `/datos/cifras/contactdpo-${archivo(lang, pais)}.${tipo}`
 export const archivos = () =>
-  idiomas.flatMap((lang) => ['', ...paisesConPagina].map((pais) => ({ params: { archivo: `contactdpo-${archivo(lang, pais)}` }, props: { lang, pais } })))
+  idiomas.flatMap((lang) => ['', ...paisesConInforme].map((pais) => ({ params: { archivo: `contactdpo-${archivo(lang, pais)}` }, props: { lang, pais } })))
 
 /**
  * Entidades con fichas en más de una fecha. Dos fichas a menos de 45 días pueden ser el mismo caso contado por dos

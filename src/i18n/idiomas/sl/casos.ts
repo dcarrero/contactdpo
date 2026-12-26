@@ -97,6 +97,14 @@ const casos: Casos = {
     escribir: 'Pišite ContactDPO',
     asunto: 'Stran: {x}',
   },
+  compartir: {
+    compartir: 'Deli',
+    ia: 'Vprašajte UI',
+    copiar: 'Kopiraj povezavo',
+    copiado: 'Povezava kopirana',
+    nota: 'Odpre se v novem zavihku, ta storitev pa prejme naslov te strani. Umetni inteligenci ne dajajte svojih osebnih podatkov in preverite, kaj vam pove: lahko se zmoti.',
+    peticion: 'Preberi to stran o uhajanju podatkov ({x}) in mi s preprostimi besedami razloži, kaj se je zgodilo, kateri podatki so prizadeti in kaj lahko storim, če sem med prizadetimi. Loči potrjeno od nepotrjenega. Če strani ne moreš odpreti, mi to povej in si ničesar ne izmišljuj. Ne zahtevaj od mene osebnih podatkov. Stran: {url}',
+  },
   avisar: {
     titulo: 'Kam prijaviti uhajanje podatkov',
     lema: 'Če veste za uhajanje podatkov ali ste prejeli obvestilo, tukaj najdete, kje v svoji državi dobite pomoč ali ga prijavite.',

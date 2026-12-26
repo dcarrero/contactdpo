@@ -97,6 +97,14 @@ const casos: Casos = {
     escribir: 'Napisz do ContactDPO',
     asunto: 'Strona o {x}',
   },
+  compartir: {
+    compartir: 'Udostępnij',
+    ia: 'Zapytaj AI',
+    copiar: 'Kopiuj link',
+    copiado: 'Link skopiowany',
+    nota: 'Otwiera się w nowej karcie, a ta usługa otrzymuje adres tej strony. Nie podawaj AI swoich danych osobowych i sprawdzaj jej odpowiedzi: może się mylić.',
+    peticion: 'Przeczytaj tę stronę o wycieku danych w {x} i wyjaśnij mi prostymi słowami, co się stało, jakich danych to dotyczy i co mogę zrobić, jeśli mnie to dotknęło. Oddziel to, co potwierdzone, od tego, co niepotwierdzone. Jeśli nie możesz otworzyć strony, powiedz mi o tym i niczego nie wymyślaj. Nie proś mnie o dane osobowe. Strona: {url}',
+  },
   avisar: {
     titulo: 'Gdzie zgłosić wyciek',
     lema: 'Jeśli wiesz o wycieku albo dostałeś powiadomienie, tu znajdziesz, gdzie w Twoim kraju szukać pomocy lub to zgłosić.',

@@ -97,6 +97,14 @@ const casos: Casos = {
     escribir: 'Write to ContactDPO',
     asunto: 'Page on {x}',
   },
+  compartir: {
+    compartir: 'Share',
+    ia: 'Ask an AI',
+    copiar: 'Copy the link',
+    copiado: 'Link copied',
+    nota: 'It opens in a new tab and that service receives the address of this page. Do not give your personal data to an AI, and check what it tells you: it can be wrong.',
+    peticion: 'Read this page about the data breach at {x} and explain in plain words what happened, what data is affected and what I can do if I am one of the people affected. Separate what is confirmed from what is not. If you cannot open the page, tell me and do not make anything up. Do not ask me for personal data. Page: {url}',
+  },
   avisar: {
     titulo: 'Where to report a breach',
     lema: 'If you know of a leak or have received a notice, here is where to get help or report it in your country.',

@@ -97,6 +97,14 @@ const casos: Casos = {
     escribir: 'Rakstīt ContactDPO',
     asunto: 'Lapa: {x}',
   },
+  compartir: {
+    compartir: 'Kopīgot',
+    ia: 'Jautāt MI',
+    copiar: 'Kopēt saiti',
+    copiado: 'Saite nokopēta',
+    nota: 'Atveras jaunā cilnē, un šis pakalpojums saņem šīs lapas adresi. Nesniedziet mākslīgajam intelektam savus personas datus un pārbaudiet, ko tas saka: tas var kļūdīties.',
+    peticion: 'Izlasi šo lapu par datu noplūdi ({x}) un vienkāršiem vārdiem paskaidro, kas noticis, kādi dati ir skarti un ko es varu darīt, ja esmu starp skartajiem. Nošķir apstiprināto no neapstiprinātā. Ja nevari atvērt lapu, pasaki to un neko neizdomā. Neprasi man personas datus. Lapa: {url}',
+  },
   avisar: {
     titulo: 'Kur ziņot par datu noplūdi',
     lema: 'Ja zini par noplūdi vai saņēmi paziņojumu, šeit atradīsi, kur savā valstī saņemt palīdzību vai par to ziņot.',

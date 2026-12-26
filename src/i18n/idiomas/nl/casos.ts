@@ -97,6 +97,14 @@ const casos: Casos = {
     escribir: 'Schrijf naar ContactDPO',
     asunto: 'Pagina over {x}',
   },
+  compartir: {
+    compartir: 'Delen',
+    ia: 'Vraag het een AI',
+    copiar: 'Link kopiëren',
+    copiado: 'Link gekopieerd',
+    nota: 'Opent in een nieuw tabblad, en die dienst krijgt het adres van deze pagina. Geef een AI geen persoonsgegevens en controleer wat die zegt: het kan fout zijn.',
+    peticion: 'Lees deze pagina over het datalek bij {x} en leg me in eenvoudige woorden uit wat er is gebeurd, welke gegevens zijn getroffen en wat ik kan doen als ik een van de getroffenen ben. Maak onderscheid tussen wat bevestigd is en wat niet. Kun je de pagina niet openen, zeg dat dan en verzin niets. Vraag me niet om persoonsgegevens. Pagina: {url}',
+  },
   avisar: {
     titulo: 'Waar meld je een datalek',
     lema: 'Weet je van een datalek of heb je een melding gekregen? Hier zie je waar je in jouw land hulp krijgt of het meldt.',

@@ -97,6 +97,14 @@ const casos: Casos = {
     escribir: 'Kirjoita ContactDPO:lle',
     asunto: 'Sivu: {x}',
   },
+  compartir: {
+    compartir: 'Jaa',
+    ia: 'Kysy tekoälyltä',
+    copiar: 'Kopioi linkki',
+    copiado: 'Linkki kopioitu',
+    nota: 'Avautuu uuteen välilehteen, ja palvelu saa tämän sivun osoitteen. Älä anna henkilötietojasi tekoälylle ja tarkista sen vastaukset: se voi erehtyä.',
+    peticion: 'Lue tämä sivu tietovuodosta ({x}) ja selitä minulle yksinkertaisin sanoin, mitä on tapahtunut, mitä tietoja se koskee ja mitä voin tehdä, jos kuulun niihin, joita asia koskee. Erota vahvistettu tieto vahvistamattomasta. Jos et voi avata sivua, kerro se äläkä keksi mitään. Älä pyydä minulta henkilötietoja. Sivu: {url}',
+  },
   avisar: {
     titulo: 'Mihin ilmoittaa tietovuodosta',
     lema: 'Jos tiedät tietovuodosta tai olet saanut ilmoituksen, tästä näet, mistä saat apua tai mihin voit ilmoittaa omassa maassasi.',

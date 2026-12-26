@@ -97,6 +97,14 @@ const casos: Casos = {
     escribir: 'Kirjuta ContactDPO-le',
     asunto: 'Leht: {x}',
   },
+  compartir: {
+    compartir: 'Jaga',
+    ia: 'Küsi tehisarult',
+    copiar: 'Kopeeri link',
+    copiado: 'Link kopeeritud',
+    nota: 'Avaneb uuel vahelehel ja see teenus saab selle lehe aadressi. Ära anna tehisarule oma isikuandmeid ja kontrolli, mida ta ütleb: ta võib eksida.',
+    peticion: 'Loe seda lehte andmelekke kohta ({x}) ja selgita mulle lihtsate sõnadega, mis juhtus, milliseid andmeid see puudutab ja mida ma saan teha, kui olen üks puudutatutest. Erista kinnitatud kinnitamata teabest. Kui sa ei saa lehte avada, ütle seda ja ära mõtle midagi välja. Ära küsi minult isikuandmeid. Leht: {url}',
+  },
   avisar: {
     titulo: 'Kuhu andmeleket teatada',
     lema: 'Kui tead andmelekkest või said teate, leiad siit, kust oma riigis abi saada või kuhu sellest teatada.',

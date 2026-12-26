@@ -97,6 +97,14 @@ const casos: Casos = {
     escribir: 'Scrie-i ContactDPO',
     asunto: 'Pagina despre {x}',
   },
+  compartir: {
+    compartir: 'Distribuie',
+    ia: 'Întreabă o IA',
+    copiar: 'Copiază linkul',
+    copiado: 'Link copiat',
+    nota: 'Se deschide într-o filă nouă, iar acel serviciu primește adresa acestei pagini. Nu oferi datele tale personale unei IA și verifică ce îți spune: poate greși.',
+    peticion: 'Citește această pagină despre scurgerea de date de la {x} și explică-mi în cuvinte simple ce s-a întâmplat, ce date sunt afectate și ce pot face dacă sunt printre persoanele afectate. Separă ce este confirmat de ce nu este. Dacă nu poți deschide pagina, spune-mi și nu inventa nimic. Nu-mi cere date personale. Pagina: {url}',
+  },
   avisar: {
     titulo: 'Unde raportezi o scurgere de date',
     lema: 'Dacă știi de o scurgere de date sau ai primit o notificare, aici găsești unde poți cere ajutor sau o poți raporta în țara ta.',

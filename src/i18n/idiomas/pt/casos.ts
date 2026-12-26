@@ -97,6 +97,14 @@ const casos: Casos = {
     escribir: 'Escrever à ContactDPO',
     asunto: 'Ficha de {x}',
   },
+  compartir: {
+    compartir: 'Partilhar',
+    ia: 'Perguntar a uma IA',
+    copiar: 'Copiar a ligação',
+    copiado: 'Ligação copiada',
+    nota: 'Abre noutro separador e esse serviço recebe o endereço desta página. Não dê os seus dados pessoais a uma IA e confirme o que ela lhe disser: pode enganar-se.',
+    peticion: 'Lê esta página sobre a violação de dados de {x} e explica-me em palavras simples o que aconteceu, que dados foram afetados e o que posso fazer se for uma das pessoas afetadas. Distingue o que está confirmado do que não está. Se não conseguires abrir a página, diz-me e não inventes nada. Não me peças dados pessoais. Página: {url}',
+  },
   avisar: {
     titulo: 'Onde comunicar uma violação',
     lema: 'Se sabe de uma fuga de dados ou recebeu um aviso, saiba aqui onde pedir ajuda ou comunicá-la no seu país.',

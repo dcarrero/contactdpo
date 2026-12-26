@@ -97,6 +97,14 @@ const casos: Casos = {
     escribir: 'Napsat ContactDPO',
     asunto: 'Stránka: {x}',
   },
+  compartir: {
+    compartir: 'Sdílet',
+    ia: 'Zeptat se AI',
+    copiar: 'Zkopírovat odkaz',
+    copiado: 'Odkaz zkopírován',
+    nota: 'Otevře se na nové kartě a daná služba získá adresu této stránky. Neposkytujte AI své osobní údaje a ověřte si, co vám řekne: může se mýlit.',
+    peticion: 'Přečti si tuto stránku o úniku dat ({x}) a vysvětli mi jednoduchými slovy, co se stalo, jakých údajů se to týká a co mohu dělat, pokud patřím mezi postižené. Odliš, co je potvrzené a co ne. Pokud stránku nemůžeš otevřít, řekni mi to a nic si nevymýšlej. Nežádej po mně osobní údaje. Stránka: {url}',
+  },
   avisar: {
     titulo: 'Kde nahlásit únik dat',
     lema: 'Pokud víte o úniku dat nebo jste dostali oznámení, zde najdete, kde ve své zemi získat pomoc nebo únik nahlásit.',
