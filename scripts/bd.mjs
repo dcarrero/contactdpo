@@ -86,13 +86,13 @@ async function migrar(bd) {
   }
 }
 
-/** Lee una consulta larga por páginas, para no pedir al Worker megas de una vez. */
+/** Lee una consulta larga por páginas, para no pedir al Worker megas de una vez: una ficha en todos los idiomas ocupa unos 60 KB. */
 export async function leer(bd, sql, orden, ...params) {
   const filas = []
-  for (let n = 0; ; n += 500) {
-    const pagina = await bd.consultar(`${sql} ORDER BY ${orden} LIMIT 500 OFFSET ${n}`, ...params)
+  for (let n = 0; ; n += 100) {
+    const pagina = await bd.consultar(`${sql} ORDER BY ${orden} LIMIT 100 OFFSET ${n}`, ...params)
     filas.push(...pagina)
-    if (pagina.length < 500) return filas
+    if (pagina.length < 100) return filas
   }
 }
 
