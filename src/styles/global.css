@@ -270,10 +270,12 @@ p { margin: 0 0 1rem; }
 @media (min-width: 62rem) {
   .generador-rejilla { grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); gap: 3rem; align-items: start; }
 }
-/* La carta solo se queda fija si cabe entera: si no, el foco del teclado caería fuera de la pantalla. */
-@media (min-width: 62rem) and (min-height: 58rem) {
-  .resultado { position: sticky; top: 5rem; }
-  .resultado .carta-cuerpo { max-height: calc(100vh - 46rem); min-height: 12rem; }
+/* La carta acompaña al formulario. Nunca es más alta que la pantalla y se desplaza por dentro: así el foco del
+   teclado no cae fuera de la vista. El relleno deja sitio al contorno del foco y a la sombra. */
+@media screen and (min-width: 62rem) and (min-height: 34rem) {
+  .resultado { position: sticky; top: 4.5rem; max-height: calc(100vh - 5rem); overflow-y: auto; margin: -0.5rem -0.75rem; padding: 0.5rem 0.75rem; }
+  .paso + .resultado { margin-top: -0.5rem; }
+  .resultado .carta-cuerpo { max-height: max(10rem, calc(100vh - 27rem)); }
 }
 
 fieldset { border: 0; margin: 0; padding: 0; min-width: 0; }
