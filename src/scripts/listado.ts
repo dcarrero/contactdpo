@@ -1,5 +1,5 @@
 // Pestañas y filtros del listado. Con los valores de partida se ve la lista estática; al cambiar algo se pinta aquí
-// a partir de /datos/listado.json (o el de su idioma, si tiene fichas traducidas). Nada de lo que se elige se envía a ningún sitio.
+// a partir de /datos/listado-<idioma>.json. Nada de lo que se elige se envía a ningún sitio.
 import { cargarIdioma } from '../i18n/cliente'
 
 type Fila = [id: string, entidad: string, fecha: string, fuente: string, dpd: number, pais: string, resumen: string, idioma: string, riesgo: string, estado: '' | 'confirmada' | 'pendiente' | 'anunciada']

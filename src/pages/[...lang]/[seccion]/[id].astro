@@ -21,6 +21,7 @@ const lang = idiomaDeParam(Astro.params.lang)
 // Lo que se lee va en el idioma de la página si la ficha está traducida; lo que se calcula sale de la original.
 const b = enIdioma(original, lang)
 const d = t(lang)
+const breve = b.idiomaBreve ?? b.idioma
 const f = d.ficha
 const fuente = nombresFuente[b.fuente]
 /** Las nuestras y las de brechas.es llevan la fecha en que la entidad avisó; las demás, la de publicación en su fuente. */
@@ -56,11 +57,11 @@ const riesgo = b.riesgo ? f.riesgos[b.riesgo] : null
   <div class="ficha">
     <div class="ficha-inicio">
       <header class="ficha-cabecera">
-        <p class="ficha-tipo">{f.antetitulo}{b.sector && <> · <span lang={b.idioma}>{b.sector}</span></>}</p>
+        <p class="ficha-tipo">{f.antetitulo}{b.sector && <> · <span lang={breve}>{b.sector}</span></>}</p>
         <h1>{b.entidad}</h1>
         {b.generado ? (
           <p class="ficha-titular">{d.consulta.conocido.replace('{fecha}', d.fecha(b.fecha))}</p>
-        ) : b.titulo && <p class="ficha-titular" lang={b.idioma}>{b.titulo}</p>}
+        ) : b.titulo && <p class="ficha-titular" lang={breve}>{b.titulo}</p>}
 
         {(estado || riesgo) && (
           <Fragment>
@@ -133,12 +134,14 @@ const riesgo = b.riesgo ? f.riesgos[b.riesgo] : null
 
     <section class="ficha-cuerpo" aria-labelledby="mas-informacion">
       <h2 id="mas-informacion">{d.consulta.mas}</h2>
+      {/* Si el detalle está en otro idioma, se dice antes de abrirlo. */}
+      {b.idioma !== lang && <p class="idioma-texto"><span class="etiqueta-idioma" lang={b.idioma}>{b.idioma.toUpperCase()}</span> {propia && b.revisado ? f.textoPropio(idiomaTexto, d.fecha(b.revisado)) : b.generado ? f.textoGenerado(idiomaTexto, fuente.nombre) : f.textoEn(idiomaTexto)}</p>}
       <div class="acordeon">
         {bloques.map((x, i) => (
           <details class="pliegue" open={i === 0}>
             <summary>
               <span class="pliegue-titulo">{x.titulo}</span>
-              {i === 0 && b.resumen && b.resumen !== x.texto && <span class="pliegue-resumen" lang={b.idioma}>{b.resumen}</span>}
+              {i === 0 && b.resumen && b.resumen !== x.texto && <span class="pliegue-resumen" lang={breve}>{b.resumen}</span>}
               <span class="ic ic-chevron" aria-hidden="true"></span>
             </summary>
             <div class="pliegue-cuerpo" id={x.id}>
@@ -224,7 +227,7 @@ const riesgo = b.riesgo ? f.riesgos[b.riesgo] : null
           </div>
         </details>
       </div>
-      <p class="idioma-texto"><span class="etiqueta-idioma" lang={b.idioma}>{b.idioma.toUpperCase()}</span> {propia && b.revisado ? f.textoPropio(idiomaTexto, d.fecha(b.revisado)) : b.generado ? f.textoGenerado(idiomaTexto, fuente.nombre) : f.textoEn(idiomaTexto)}</p>
+      {b.idioma === lang && <p class="idioma-texto"><span class="etiqueta-idioma" lang={b.idioma}>{b.idioma.toUpperCase()}</span> {propia && b.revisado ? f.textoPropio(idiomaTexto, d.fecha(b.revisado)) : b.generado ? f.textoGenerado(idiomaTexto, fuente.nombre) : f.textoEn(idiomaTexto)}</p>}
       <ul class="ficha-enlaces">
         {empresa && <li><a href={ruta(lang, 'empresas', empresa.id)}>{d.empresas.ver.replace('{x}', d.numero(empresa.fichas.length))}</a></li>}
         {atacado && <li><a href={ruta(lang, 'proveedores', atacado.id)}>{d.proveedores.de.replace('{x}', atacado.nombre)}</a></li>}

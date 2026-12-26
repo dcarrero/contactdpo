@@ -9,6 +9,8 @@ follow [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ### Added
 
+- The case list, the search and the RSS feeds now read in the language of the page. For the automatic sources, the summary is
+  built from the type of data exposed. Our own cases carry a translated name, title and summary, written with AI.
 - “Where to report” now includes Australia: the privacy regulator (OAIC), ReportCyber and the local emergency number.
 - Breaches from Have I Been Pwned now appear under a country when its description names one (for example, Miljödata in Sweden). It is only used for filters and statistics, never to decide which law a letter cites.
 - When the Spanish and French registers both list the same case, each page links to the other, in all 24 languages.

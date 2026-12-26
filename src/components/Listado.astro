@@ -1,7 +1,7 @@
 ---
 import { ruta, t, type Idioma } from '../i18n'
 import { anios, cuenta, cuentaEntidades, paginaDe, paginasDe } from '../lib/listado'
-import { enIdioma, ESTADOS, idiomasConFichas } from '../lib/datos'
+import { enIdioma, ESTADOS } from '../lib/datos'
 import { proveedores } from '../lib/proveedores'
 import { RIESGOS } from '../lib/riesgo'
 import FilaBrecha from './FilaBrecha.astro'
@@ -18,7 +18,7 @@ const d = t(lang)
 ---
 
 {/* Sin JavaScript queda la lista con su paginación y el filtro por país; las pestañas y el resto de filtros aparecen con él. */}
-<div class="listado" data-listado data-idioma={lang} data-pais={pais} data-ruta-brecha={ruta(lang, 'brecha')} data-datos={`/datos/listado${idiomasConFichas.includes(lang) ? `-${lang}` : ''}.json`}>
+<div class="listado" data-listado data-idioma={lang} data-pais={pais} data-ruta-brecha={ruta(lang, 'brecha')} data-datos={`/datos/listado-${lang}.json`}>
   <div class="listado-barra">
     <div class="listado-pestanas" role="group" aria-label={d.portada.recientes}>
       <button type="button" aria-pressed="true" data-vista="brechas" disabled>{d.filtro.brechas} <span data-cuenta="brechas">{d.numero(cuenta(pais))}</span></button>

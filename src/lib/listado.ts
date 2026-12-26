@@ -1,7 +1,8 @@
 /** Listado de brechas recientes y su filtro por país. Son páginas estáticas: funciona sin JavaScript. */
-import { definiciones, IDIOMA_RAIZ, ruta, type Idioma } from '../i18n'
-import { brechas, nombresFuente, organismoDe, POR_PAGINA, type Brecha } from './datos'
+import { definiciones, IDIOMA_RAIZ, ruta, t, type Idioma } from '../i18n'
+import { brechas, enIdioma, nombresFuente, organismoDe, POR_PAGINA, type Brecha } from './datos'
 import { FUERA, PAISES_EEE, PAISES_UE } from './marcos'
+import { tiposDe } from './tiposDato'
 
 /** Con menos brechas que estas, la portada de un idioma enseña las de todos los países. */
 const MINIMO_PORTADA = 5
@@ -36,7 +37,23 @@ export const anios = [...new Set(brechas.map((b) => b.fecha.slice(0, 4)))].sort(
 /** Etiqueta de la fuente en el listado, con el organismo oficial que recoge el caso. */
 export const fuenteDe = (b: Brecha) => [nombresFuente[b.fuente].nombre, organismoDe(b)].filter(Boolean).join(' · ')
 
-export const resumenDe = (b: Brecha) => (b.fuente === 'hibp' ? b.datos.slice(0, 3).join(', ') : b.resumen)
+/**
+ * Resumen de una línea en `lang`, con el idioma en que queda. El de las fichas de otras fuentes es una lista de tipos de
+ * dato, así que se escribe con los nombres de cada idioma; el de las nuestras depende de que esté traducido.
+ */
+export function resumenDe(o: Brecha, lang: Idioma): { texto: string; idioma: string } {
+  if (o.fuente === 'contactdpo') {
+    const b = enIdioma(o, lang)
+    return { texto: b.resumen, idioma: b.idiomaBreve ?? b.idioma }
+  }
+  const original = o.fuente === 'hibp' ? o.datos.slice(0, 3).join(', ') : o.resumen
+  if (o.idioma === lang) return { texto: original, idioma: lang }
+  const d = t(lang)
+  const partes: string[] = tiposDe(o).map((x) => d.queHacer.datos[x].nombre)
+  if ([original, ...o.datos].some((x) => /nacimiento|naissance|dates? of birth/i.test(x))) partes.push(d.consulta.nacimiento)
+  const texto = partes.slice(0, 3).join(' · ') || (/por precisar|à préciser/i.test(original) ? d.consulta.porPrecisar : d.consulta.otros)
+  return { texto, idioma: lang }
+}
 
 const lista = (pais: string) => (pais ? (porPais.get(pais) ?? []) : brechas)
 export const paginasDe = (pais: string) => Math.max(1, Math.ceil(lista(pais).length / POR_PAGINA))

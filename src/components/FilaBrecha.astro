@@ -10,7 +10,7 @@ interface Props {
 const { lang } = Astro.props
 const b = enIdioma(Astro.props.b, lang)
 const d = t(lang)
-const resumen = resumenDe(b)
+const resumen = resumenDe(Astro.props.b, lang)
 const estado = estadoDe(b)
 ---
 
@@ -18,7 +18,7 @@ const estado = estadoDe(b)
   <a class="fila" href={ruta(lang, 'brecha', b.id)}>
     <span class="fila-fecha"><time datetime={b.fecha}>{d.fechaCorta(b.fecha)}</time><small>{fuenteDe(b)}</small></span>
     <span class="fila-entidad">{b.entidad}{estado && estado !== 'confirmada' && <> <small class={`estado estado-${estado}`}>{d.estados[estado]}</small></>}</span>
-    <span class="fila-resumen" lang={b.idioma}>{resumen}</span>
+    <span class="fila-resumen" lang={resumen.idioma}>{resumen.texto}</span>
     <span class="fila-etiquetas">
       {b.riesgo && <span class={`nivel riesgo-${b.riesgo}`}><span class="visualmente-oculto">{d.ficha.riesgo}: </span>{d.ficha.riesgos[b.riesgo]}</span>}
       {b.dpd?.tipo === 'dpd' && <span class="etiqueta etiqueta-dpd">{d.portada.conDpd}</span>}

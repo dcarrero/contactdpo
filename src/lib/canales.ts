@@ -20,18 +20,19 @@ export function rss(c: Canal, lang: Idioma, site: URL) {
   const d = t(lang)
   const url = (r: string) => x(new URL(r, site).href)
   const titulo = `${sitio.marca} · ${c.nombre(lang)}`
-  const elemento = (b: Brecha) => {
+  const elemento = (o: Brecha) => {
+    const b = enIdioma(o, lang)
     const estado = estadoDe(b)
     const enlace = url(ruta(lang, 'brecha', b.id))
     // Lo que aún no está confirmado se dice en el titular: es lo único que se lee en muchos lectores.
     const duda = estado && estado !== 'confirmada' ? ` (${d.estados[estado]})` : ''
-    return `<item><title>${x(b.entidad + duda)}</title><link>${enlace}</link><guid isPermaLink="true">${enlace}</guid><pubDate>${new Date(`${b.fecha}T00:00:00Z`).toUTCString()}</pubDate><description>${x(resumenDe(b) ?? '')}</description></item>`
+    return `<item><title>${x(b.entidad + duda)}</title><link>${enlace}</link><guid isPermaLink="true">${enlace}</guid><pubDate>${new Date(`${b.fecha}T00:00:00Z`).toUTCString()}</pubDate><description>${x(resumenDe(o, lang).texto)}</description></item>`
   }
   return `<?xml version="1.0" encoding="UTF-8"?>
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel>
 <title>${x(titulo)}</title><link>${url(ruta(lang, 'estadisticas'))}</link><description>${x(d.estadisticas.lema)}</description><language>${lang}</language>
 <atom:link href="${url(rutaCanal(lang, c.id))}" rel="self" type="application/rss+xml"/>
-${c.fichas.map((b) => elemento(enIdioma(b, lang))).join('\n')}
+${c.fichas.map(elemento).join('\n')}
 </channel></rss>
 `
 }

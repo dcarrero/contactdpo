@@ -16,6 +16,9 @@ export interface TraduccionFicha {
   fuentes: string[]
 }
 
+/** Lo que se lee en los listados y en la cabecera de una ficha propia cuyo detalle no está traducido. */
+export type TraduccionBreve = Pick<TraduccionFicha, 'entidad' | 'sector' | 'titulo' | 'resumen'>
+
 export interface Brecha {
   id: string
   fuente: 'contactdpo' | 'brechas.es' | 'hibp' | 'bonjourlafuite'
@@ -34,6 +37,10 @@ export interface Brecha {
   revisado?: string
   /** Fichas propias: textos en otros idiomas de la web, por código. */
   traducciones?: Record<string, TraduccionFicha>
+  /** Fichas propias: solo nombre, sector, titular y resumen, por idioma. */
+  breves?: Record<string, TraduccionBreve>
+  /** Idioma de esos cuatro textos si no es el del resto de la ficha. Lo pone `enIdioma`. */
+  idiomaBreve?: string
   /** Fichas propias: ids de las fichas de otras fuentes sobre el mismo caso, que dejan de mostrarse. */
   repite?: string[]
   riesgo: string | null
@@ -95,12 +102,12 @@ export const brechas = todas.filter((b) => !sustituidas.has(b.id))
 export const generado = fuente.generado
 
 /**
- * La ficha con sus textos en `lang`, si está traducida; si no, tal cual. Solo para mostrarla: los tipos de dato, el sector
+ * La ficha con sus textos en `lang`, si está traducida; si solo lo está la cabecera, con ella; si no, tal cual. Solo para mostrarla: los tipos de dato, el sector
  * y los historiales se calculan siempre con la original.
  */
 export function enIdioma(b: Brecha, lang: string): Brecha {
   const x = b.traducciones?.[lang]
-  if (!x) return b
+  if (!x) return b.breves?.[lang] ? { ...b, ...b.breves[lang], idiomaBreve: lang } : b
   const { cronologia, fuentes, ...textos } = x
   return {
     ...b, ...textos, idioma: lang,
@@ -108,8 +115,8 @@ export function enIdioma(b: Brecha, lang: string): Brecha {
     fuentes: b.fuentes?.map((f, i) => ({ ...f, titulo: fuentes[i], idioma: lang })),
   }
 }
-/** Idiomas con alguna ficha traducida: tienen su propio listado y su propio índice del buscador. */
-export const idiomasConFichas = [...new Set(brechas.flatMap((b) => Object.keys(b.traducciones ?? {})))]
+/** Idiomas con algún nombre traducido: tienen su propio índice del buscador. */
+export const idiomasConFichas = [...new Set(brechas.flatMap((b) => Object.keys({ ...b.traducciones, ...b.breves })))]
 
 /**
  * brechas.es y Bonjour la fuite pueden recoger el mismo caso, cada uno desde su país. No se unen, porque la ley y la

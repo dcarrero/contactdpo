@@ -1,4 +1,5 @@
 // Escribe los JSON de src/data con los que compila Astro, a partir de la base o de las fuentes si no hay base.
+import { createHash } from 'node:crypto'
 import { writeFileSync } from 'node:fs'
 import { leer } from './bd.mjs'
 import { fuentesActivas } from './fuentes.mjs'
@@ -108,6 +109,9 @@ export function conRuta(lista) {
   return propias.filter((b) => b.fuente === 'contactdpo' || !ocupadas.has(b.id))
 }
 
+/** Lo que se traduce de una ficha propia para los listados. Si cambia el original, la traducción guardada deja de usarse. */
+export const huellaBreve = (b) => createHash('sha256').update(JSON.stringify([b.entidad, b.sector, b.titulo, b.resumen])).digest('hex').slice(0, 16)
+
 export async function exportarBrechas(bd) {
   const fuentes = fuentesActivas()
   const filas = await leer(
@@ -122,7 +126,8 @@ export async function exportarBrechas(bd) {
       const b = JSON.parse(f.datos)
       for (const c of cambios[f.id] ?? []) b[c.campo] = JSON.parse(c.valor)
       // «medios»: noticias que hemos localizado nosotros. Se suman a las de la fuente, sin sustituirlas.
-      const { medios = [], ...resto } = b
+      const { medios = [], breves, ...resto } = b
+      if (breves?.huella === huellaBreve(b)) resto.breves = breves.textos
       if (!medios.length) return resto
       const ya = new Set((b.fuentes ?? []).map((x) => x.url))
       return { ...resto, fuentes: [...(b.fuentes ?? []), ...medios.filter((m) => !ya.has(m.url))] }
