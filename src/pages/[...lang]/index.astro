@@ -4,8 +4,9 @@ import Pasos from '../../components/Pasos.astro'
 import Listado from '../../components/Listado.astro'
 import { entidadesIco } from '../../lib/ico'
 import { idiomas, prefijo, ruta, t, idiomaDeParam, paramIdioma } from '../../i18n'
-import { brechas, conBonjour, conBrechasEs, idiomasConFichas } from '../../lib/datos'
-import { paisInicial } from '../../lib/listado'
+import { brechas, conBonjour, conBrechasEs, ESTADOS, idiomasConFichas } from '../../lib/datos'
+import { anios, paises as conCasos, paisInicial } from '../../lib/listado'
+import { RIESGOS } from '../../lib/riesgo'
 import { paisesDe } from '../../lib/paisesIdioma'
 
 export const getStaticPaths = () => idiomas.map((lang) => ({ params: { lang: paramIdioma(lang) } }))
@@ -14,6 +15,8 @@ const d = t(lang)
 const pais = paisInicial(lang)
 const accesos = [['queHacer', d.queHacer], ['avisar', d.avisar], ['estadisticas', d.estadisticas], ['guias', d.guias]] as const
 const paises = paisesDe(lang)
+const nombres = new Intl.DisplayNames([lang], { type: 'region' })
+const opcionesPais = conCasos.map((p) => ({ codigo: p.codigo, nombre: nombres.of(p.codigo) ?? p.codigo })).sort((a, b) => a.nombre.localeCompare(b.nombre, lang))
 const ayuda = d.portada.buscarAyuda(d.numero(brechas.length + entidadesIco.length), conBrechasEs, conBonjour)
 // En castellano, el nombre de brechas.es lleva a su web.
 const [antes, despues] = lang === 'es' && conBrechasEs ? ayuda.split('brechas.es') : [ayuda]
@@ -25,17 +28,46 @@ const [antes, despues] = lang === 'es' && conBrechasEs ? ayuda.split('brechas.es
     <h1>{d.portada.lema}</h1>
     <p class="entradilla">{d.portada.entradilla}</p>
 
-    <form class="buscador" role="search" data-buscador data-idioma={lang} data-ruta-brecha={ruta(lang, 'brecha')} data-ruta-escribir={ruta(lang, 'escribir')} data-indice={`${idiomasConFichas.includes(lang) ? prefijo(lang) : ''}/indice.json`} data-fuentes={JSON.stringify({ contactdpo: 'ContactDPO', 'brechas.es': 'brechas.es', hibp: 'Have I Been Pwned', bonjourlafuite: 'Bonjour la fuite', ico: d.ico.nombre })}>
+    <form class="buscador" role="search" data-buscador data-idioma={lang} data-listado-json={`/datos/listado-${lang}.json`} data-ruta-brecha={ruta(lang, 'brecha')} data-ruta-escribir={ruta(lang, 'escribir')} data-indice={`${idiomasConFichas.includes(lang) ? prefijo(lang) : ''}/indice.json`} data-fuentes={JSON.stringify({ contactdpo: 'ContactDPO', 'brechas.es': 'brechas.es', hibp: 'Have I Been Pwned', bonjourlafuite: 'Bonjour la fuite', ico: d.ico.nombre })}>
       <noscript><p class="aviso-pendiente">{d.generador.sinJs}</p></noscript>
       <label for="q" class="visualmente-oculto">{d.portada.buscar}</label>
       <div class="buscador-caja">
         <span class="ic ic-lupa" aria-hidden="true"></span>
         <input id="q" name="entidad" type="search" autocomplete="off" spellcheck="false" placeholder={d.portada.buscar} aria-describedby="q-ayuda" aria-controls="resultados" />
+        {/* El panel flota sobre la página: abrirlo no cambia el alto de la portada. */}
+        <button type="button" class="buscador-filtros" aria-expanded="false" aria-controls="buscador-panel" data-abrir-filtros hidden>
+          <span class="ic ic-filtros" aria-hidden="true"></span><span class="buscador-filtros-texto">{d.filtro.filtros}</span><span class="listado-activos" data-filtros-activos hidden></span>
+        </button>
+        <div class="buscador-panel" id="buscador-panel" role="group" aria-label={d.filtro.filtros} data-panel-filtros hidden>
+          <select data-filtro="pais" aria-label={d.filtro.nav} autocomplete="off">
+            <option value="">{d.filtro.todos}</option>
+            {opcionesPais.map((p) => <option value={p.codigo}>{p.nombre}</option>)}
+          </select>
+          <select data-filtro="anio" aria-label={d.filtro.anios} autocomplete="off">
+            <option value="">{d.filtro.anios}</option>
+            {anios.map((a) => <option value={a}>{a}</option>)}
+          </select>
+          <select data-filtro="riesgo" aria-label={d.filtro.riesgos} autocomplete="off">
+            <option value="">{d.filtro.riesgos}</option>
+            {RIESGOS.map((r) => <option value={r}>{d.ficha.riesgos[r]}</option>)}
+          </select>
+          <select data-filtro="estado" aria-label={d.estados.todos} autocomplete="off">
+            <option value="">{d.estados.todos}</option>
+            {ESTADOS.map((e) => <option value={e}>{d.estados[e]}</option>)}
+          </select>
+          <label class="listado-dpd"><input type="checkbox" data-filtro-dpd autocomplete="off" /> {d.portada.conDpd}</label>
+          <div class="buscador-panel-pie">
+            <button type="button" class="enlace-boton" data-limpiar-filtros hidden>{d.filtro.limpiar}</button>
+            <button type="button" class="boton" data-ver-resultados hidden></button>
+          </div>
+        </div>
       </div>
       <p id="q-ayuda" class="ayuda">{antes}{despues !== undefined && <><a href="https://brechas.es/" target="_blank" rel="noopener">brechas.es<span class="visualmente-oculto"> (se abre en otra pestaña)</span></a>{despues}</>}</p>
     </form>
     <p class="visualmente-oculto" role="status" data-estado></p>
     <ul id="resultados" class="filas" data-resultados hidden></ul>
+    <button type="button" class="boton secundario listado-mas" data-mas-resultados hidden>{d.filtro.mas}</button>
+    <p class="vacio" data-nada-filtros hidden>{d.filtro.nada}</p>
     <div class="vacio" data-vacio hidden>
       <p>{d.portada.sinResultados}</p>
       <a class="boton secundario" href={ruta(lang, 'escribir')} data-enlace-general>{d.portada.escribirSinBrecha} →</a>

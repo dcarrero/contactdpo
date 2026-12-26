@@ -9,6 +9,8 @@ follow [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ### Added
 
+- The home page search box has a "Filters" button: country, year, risk, status and cases with a DPO email, on their own or together
+  with a name. The panel floats over the page, so the search area keeps its height.
 - New Zealand and Israel in "Where to report a breach".
 - Every country with at least five cases now has its own page, with its latest cases, its figures and where to report or complain.
   Until now only Spain and France had one. The PDF, the CSV and the monthly image are still limited to countries with 100 cases.
