@@ -9,6 +9,10 @@ follow [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ### Added
 
+- A breach page can now belong to several countries: the one of the responsible organisation, which still decides the law and the
+  authority, and any other with people affected. The case appears in the list, the figures, the filters and the RSS feed of each of them.
+- Breaches from Have I Been Pwned are now also placed in countries outside Europe, such as the United States, India or Brazil, when
+  their description names one.
 - The home page search box has a "Filters" button: country, year, risk, status and cases with a DPO email, on their own or together
   with a name. The panel floats over the page, so the search area keeps its height.
 - New Zealand, Israel, Canada and South Korea in "Where to report a breach".

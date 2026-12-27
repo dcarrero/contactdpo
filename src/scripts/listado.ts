@@ -118,7 +118,7 @@ function iniciar(caja: HTMLElement) {
       // Mientras cargaba se ha podido pasar a los proveedores.
       if (verProveedores()) return
     }
-    const filas = datos!.filter((f) => (!pais || f[5] === pais) && (!anio.value || f[2].startsWith(anio.value)) && (!riesgo.value || f[8] === riesgo.value) && (!situacion.value || f[9] === situacion.value) && (!dpd.checked || f[4]))
+    const filas = datos!.filter((f) => (!pais || f[5].split(' ').includes(pais)) && (!anio.value || f[2].startsWith(anio.value)) && (!riesgo.value || f[8] === riesgo.value) && (!situacion.value || f[9] === situacion.value) && (!dpd.checked || f[4]))
     const empresas = new Map<string, Fila[]>()
     for (const f of filas) empresas.set(clave(f[1]), [...(empresas.get(clave(f[1])) ?? []), f])
     uno('[data-cuenta=brechas]').textContent = d.numero(filas.length)

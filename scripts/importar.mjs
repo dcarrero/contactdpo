@@ -167,14 +167,21 @@ const GENTILICIOS = {
   IE: /\bIrish\b|\bIreland\b/, IS: /\bIceland(ic)?\b/, IT: /\bItal(y|ian)\b/, LT: /\bLithuanian?\b/, LU: /\bLuxembourg\b/, LV: /\bLatvian?\b/,
   MT: /\bMalt(a|ese)\b/, NL: /\bDutch\b|\bNetherlands\b/, NO: /\bNorw(ay|egian)\b/, PL: /\bPolish\b|\bPoland\b/, PT: /\bPortug(al|uese)\b/,
   RO: /\bRomanian?\b/, SE: /\bSwed(en|ish)\b/, SI: /\bSlovenian?\b/, SK: /\bSlovak(ia|ian)?\b/,
+  US: /(?<!South |Latin |North )\bAmerican\b(?! Express| Airlines)|\bUS\b(?!\$)|\bUSA\b|\bUnited States\b/, CA: /\bCanad(a|ian)\b/, AU: /\bAustralian?\b/, NZ: /\bNew Zealand\b/, JP: /\bJapan(ese)?\b/,
+  KR: /\b(South )?Korean?\b/, IL: /\bIsraeli?\b/, IN: /\bIndian?\b/, BR: /\bBrazil(ian)?\b/, MX: /\bMexic(o|an)\b/, AR: /\bArgentin(a|ian|e)\b/, CL: /\bChilean?\b/, CO: /\bColombian?\b/,
+  RU: /\bRussian?\b/, UA: /\bUkrain(e|ian)\b/, TR: /\bTurk(ey|ish)\b/, CN: /\bChin(a|ese)\b/, TW: /\bTaiwan(ese)?\b/, HK: /\bHong Kong\b/, SG: /\bSingapore(an)?\b/, MY: /\bMalaysian?\b/,
+  ID: /\bIndonesian?\b/, PH: /\bPhilippines?\b|\bFilipino\b/, TH: /\bThai(land)?\b/, VN: /\bVietnam(ese)?\b/, ZA: /\bSouth Africa(n)?\b/, AE: /\bUAE\b|\bDubai\b/, PK: /\bPakistani?\b/,
 }
+const EUROPA = new Set('AT BE BG CH CY CZ DE DK EE ES FI FR GB GR HR HU IE IS IT LT LU LV MT NL NO PL PT RO SE SI SK'.split(' '))
 /** Nombran un país que no es el suyo: una marca, un idioma u otra empresa. */
-const SIN_PAIS = new Set(['GermanDonerKebab', 'LegendasTV', 'ThisHabboForum'])
+const SIN_PAIS = new Set(['BTSec', 'GermanDonerKebab', 'GiveSendGo', 'LegendasTV', 'RussianAmerica', 'ThisHabboForum'])
 const paisCitado = (nombre, texto) => {
   if (SIN_PAIS.has(nombre)) return null
   const frase = texto.split(/(?<=\.)\s/)[0]
   const citados = Object.keys(GENTILICIOS).filter((p) => GENTILICIOS[p].test(frase))
-  return citados.length === 1 ? citados[0] : null
+  // Si se cita uno de Europa y otro de fuera, el segundo suele ser el del atacante o el del proveedor.
+  const europeos = citados.filter((p) => EUROPA.has(p))
+  return (europeos.length ? europeos : citados).length === 1 ? (europeos[0] ?? citados[0]) : null
 }
 
 // Have I Been Pwned: los datos de su API tienen licencia CC BY 4.0 y hay que citarlo.

@@ -5,7 +5,7 @@
  */
 import { idiomas, ruta, type Idioma } from '../i18n'
 import { brechas, estadoDe, generado, type Brecha } from './datos'
-import { claveEntidad, paisDe } from './listado'
+import { claveEntidad, paisDe, paisesDeFicha } from './listado'
 import { RIESGOS } from './riesgo'
 
 export const actualizado = generado.slice(0, 10)
@@ -66,7 +66,7 @@ const contar = <T extends string>(claves: readonly T[], lista: Brecha[], es: (b:
 const deMayorAMenor = <T extends string>(l: Fila<T>[]) => l.sort((a, b) => b.n - a.n)
 
 const medir = (pais: string) => {
-  const todas = pais ? brechas.filter((b) => paisDe(b) === pais) : brechas
+  const todas = pais ? brechas.filter((b) => paisesDeFicha(b).includes(pais)) : brechas
   const doce = todas.filter((b) => b.fecha.slice(0, 7) >= MESES[0])
   const conDatos = doce.filter((b) => b.datos.length)
   const conSector = doce.filter((b) => sectorDe(b))
@@ -98,7 +98,9 @@ const medir = (pais: string) => {
 export type Medida = ReturnType<typeof medir>
 
 const cuentas = new Map<string, number>()
-for (const b of brechas) cuentas.set(paisDe(b), (cuentas.get(paisDe(b)) ?? 0) + 1)
+// Una ficha con varios países cuenta en cada uno; '' son las que no tienen ninguno.
+const paisesO = (b: Brecha) => (paisesDeFicha(b).length ? paisesDeFicha(b) : [''])
+for (const p of brechas.flatMap(paisesO)) cuentas.set(p, (cuentas.get(p) ?? 0) + 1)
 /** Países con página propia. */
 export const paisesConPagina = [...cuentas].filter(([p, n]) => p && n >= MINIMO_PAIS).sort((a, b) => b[1] - a[1]).map(([p]) => p)
 /** Países con PDF, CSV e imagen propios. */
@@ -107,7 +109,7 @@ export const paisesConInforme = paisesConPagina.filter((p) => cuentas.get(p)! >=
 export const medidas = new Map(['', ...paisesConPagina].map((p) => [p, medir(p)]))
 
 /** Tabla de países: los que tienen pocas fichas van juntos. */
-const enDoce = (p: string) => brechas.filter((b) => paisDe(b) === p && b.fecha.slice(0, 7) >= MESES[0]).length
+const enDoce = (p: string) => brechas.filter((b) => paisesO(b).includes(p) && b.fecha.slice(0, 7) >= MESES[0]).length
 const filasPais = [...cuentas].filter(([p]) => p).map(([pais, total]) => ({ pais, total, doce: enDoce(pais) })).sort((a, b) => b.total - a.total)
 const suma = (l: typeof filasPais) => ({ total: l.reduce((s, x) => s + x.total, 0), doce: l.reduce((s, x) => s + x.doce, 0) })
 export const tablaPaises = {

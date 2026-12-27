@@ -2,14 +2,14 @@
 import { prefijo, ruta, t, type Idioma } from '../i18n'
 import { brechas, enIdioma, estadoDe, type Brecha } from './datos'
 import { empresas, nombrePais, paisesConPagina, sectorDe, sectores } from './estadisticas'
-import { paisDe, resumenDe } from './listado'
+import { paisesDeFicha, resumenDe } from './listado'
 import { sitio } from '../data/sitio'
 
 const MAXIMO = 30
 export interface Canal { id: string; fichas: Brecha[]; nombre: (lang: Idioma) => string }
 export const canales: Canal[] = [
   { id: 'todas', fichas: brechas, nombre: (l: Idioma) => t(l).portada.recientes },
-  ...paisesConPagina.map((p) => ({ id: p.toLowerCase(), fichas: brechas.filter((b) => paisDe(b) === p), nombre: (l: Idioma) => t(l).estadisticas.dePais.replace('{x}', nombrePais(l, p)) })),
+  ...paisesConPagina.map((p) => ({ id: p.toLowerCase(), fichas: brechas.filter((b) => paisesDeFicha(b).includes(p)), nombre: (l: Idioma) => t(l).estadisticas.dePais.replace('{x}', nombrePais(l, p)) })),
   ...sectores.map((s) => ({ id: `sector-${s}`, fichas: brechas.filter((b) => sectorDe(b) === s), nombre: (l: Idioma) => t(l).estadisticas.dePais.replace('{x}', t(l).estadisticas.sector[s]) })),
   ...empresas.map((e) => ({ id: `empresa-${e.id}`, fichas: e.fichas, nombre: (l: Idioma) => t(l).empresas.de.replace('{x}', e.nombre) })),
 ].map((c) => ({ ...c, fichas: c.fichas.slice(0, MAXIMO) }))

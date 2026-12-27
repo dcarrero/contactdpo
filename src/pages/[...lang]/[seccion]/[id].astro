@@ -8,7 +8,7 @@ import PrimerosPasos from '../../../components/PrimerosPasos.astro'
 import { idiomas, nombreIdioma, ruta, rutas, t, idiomaDeParam, paramIdioma } from '../../../i18n'
 import { brechas, enIdioma, enOtroPais, estadoDe, nombresFuente, type Brecha } from '../../../lib/datos'
 import { empresaDe, nombrePais, paisesConPagina, rutaCifras } from '../../../lib/estadisticas'
-import { paisDe } from '../../../lib/listado'
+import { paisesDeFicha } from '../../../lib/listado'
 import { tiposDe } from '../../../lib/tiposDato'
 import { conRef } from '../../../lib/enlaces'
 import { proveedorAtacado, proveedorDe } from '../../../lib/proveedores'
@@ -45,7 +45,7 @@ const estado = estadoDe(b)
 const proveedor = proveedorDe(original)
 const atacado = proveedorAtacado(original)
 const empresa = empresaDe(original)
-const pais = paisDe(original)
+const paises = paisesDeFicha(original)
 const gemela = enOtroPais(original)
 const tipos = tiposDe(original)
 /** El banco y la tarjeta comparten ejemplo. */
@@ -60,7 +60,7 @@ const riesgo = b.riesgo ? f.riesgos[b.riesgo] : null
   <div class="ficha">
     <div class="ficha-inicio">
       <header class="ficha-cabecera">
-        <p class="ficha-tipo">{f.antetitulo}{b.sector && <> · <span lang={breve}>{b.sector}</span></>}</p>
+        <p class="ficha-tipo">{f.antetitulo}{b.sector && <> · <span lang={breve}>{b.sector}</span></>}{paises.length > 1 && <> · {new Intl.ListFormat(lang).format(paises.map((p) => nombrePais(lang, p)))}</>}</p>
         <h1>{b.entidad}</h1>
         {b.generado ? (
           <p class="ficha-titular">{d.consulta.conocido.replace('{fecha}', d.fecha(b.fecha))}</p>
@@ -233,7 +233,7 @@ const riesgo = b.riesgo ? f.riesgos[b.riesgo] : null
       </div>
       {b.idioma === lang && <p class="idioma-texto"><span class="etiqueta-idioma" lang={b.idioma}>{b.idioma.toUpperCase()}</span> {propia && b.revisado ? f.textoPropio(idiomaTexto, d.fecha(b.revisado)) : b.generado ? f.textoGenerado(idiomaTexto, fuente.nombre) : f.textoEn(idiomaTexto)}</p>}
       <ul class="ficha-enlaces">
-        {paisesConPagina.includes(pais) && <li><a href={rutaCifras(lang, pais)}>{d.estadisticas.dePais.replace('{x}', nombrePais(lang, pais))}</a></li>}
+        {paises.filter((p) => paisesConPagina.includes(p)).map((p) => <li><a href={rutaCifras(lang, p)}>{d.estadisticas.dePais.replace('{x}', nombrePais(lang, p))}</a></li>)}
         {empresa && <li><a href={ruta(lang, 'empresas', empresa.id)}>{d.empresas.ver.replace('{x}', d.numero(empresa.fichas.length))}</a></li>}
         {atacado && <li><a href={ruta(lang, 'proveedores', atacado.id)}>{d.proveedores.de.replace('{x}', atacado.nombre)}</a></li>}
         {gemela && <li><a href={ruta(lang, 'brecha', gemela.ficha.id)}>{d.estados.otroPais.replace('{x}', nombrePais(lang, gemela.pais))}</a></li>}

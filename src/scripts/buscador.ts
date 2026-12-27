@@ -48,7 +48,7 @@ function iniciar(form: HTMLFormElement) {
   }
   const cumple = (c: Caso) => {
     const v = Object.fromEntries(selectores.map((s) => [s.dataset.filtro, s.value]))
-    return (!v.pais || c[5] === v.pais) && (!v.anio || c[2].startsWith(v.anio)) && (!v.riesgo || c[8] === v.riesgo) && (!v.estado || c[9] === v.estado) && (!conDpd.checked || !!c[4])
+    return (!v.pais || c[5].split(' ').includes(v.pais)) && (!v.anio || c[2].startsWith(v.anio)) && (!v.riesgo || c[8] === v.riesgo) && (!v.estado || c[9] === v.estado) && (!conDpd.checked || !!c[4])
   }
 
   const fila = ([id, nombre, dominio, fecha, fuente, dpd]: Fila) => {

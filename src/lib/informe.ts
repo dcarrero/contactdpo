@@ -8,7 +8,7 @@ import { ruta, t, type Idioma } from '../i18n'
 import { sitio } from '../data/sitio'
 import { brechas, enIdioma, estadoDe, generado, nombresFuente } from './datos'
 import { actualizado, medidas, mesResumen, nombrePais, rutaCifras, tablaPaises, type Fila } from './estadisticas'
-import { paisDe } from './listado'
+import { paisesDeFicha } from './listado'
 
 // Las de @fontsource vienen partidas por alfabetos; estas llevan juntos el latino, el griego y el cirílico.
 const letra = (peso: string, carpeta = 'inter', nombre = 'Inter') => readFileSync(join(process.cwd(), 'node_modules/@expo-google-fonts', carpeta, peso, `${nombre}_${peso}.ttf`))
@@ -141,7 +141,7 @@ export function pdf(lang: Idioma, pais: string, site: URL): Promise<Buffer> {
 
   // Últimas fichas, con enlace. Lo que no está confirmado se dice al lado.
   apartado(d.portada.recientes, 200)
-  for (const b of brechas.filter((b) => !pais || paisDe(b) === pais).slice(0, 8)) {
+  for (const b of brechas.filter((b) => !pais || paisesDeFicha(b).includes(pais)).slice(0, 8)) {
     hueco(20)
     const y = doc.y, estado = estadoDe(b)
     doc.font('n').fontSize(9.5).fillColor(APAGADO).text(d.fechaCorta(b.fecha), M, y, { width: 95, lineBreak: false })

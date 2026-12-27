@@ -19,10 +19,12 @@ export function paisDe(b: Brecha) {
   return b.paisCitado || (DOMINIOS[b.dominio?.split('.').pop()?.toLowerCase() ?? ''] ?? '')
 }
 
+/** Todos los países en los que cuenta una ficha: el suyo y los demás afectados. Vacío si no se conoce ninguno. */
+export const paisesDeFicha = (b: Brecha) => [...new Set([paisDe(b), ...(b.paises ?? [])])].filter(Boolean)
+
 const porPais = new Map<string, Brecha[]>()
 for (const b of brechas) {
-  const p = paisDe(b)
-  if (p) porPais.set(p, [...(porPais.get(p) ?? []), b])
+  for (const p of paisesDeFicha(b)) porPais.set(p, [...(porPais.get(p) ?? []), b])
 }
 
 /** Países con alguna brecha, de más a menos. */

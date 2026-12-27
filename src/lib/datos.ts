@@ -26,7 +26,10 @@ export interface Brecha {
   entidad: string
   dominio?: string | null
   sector: string | null
+  /** País de la entidad responsable: decide la ley y la autoridad. */
   pais: string | null
+  /** Fichas propias: otros países con personas afectadas. La ficha sale también en sus listas y cifras. */
+  paises?: string[]
   /** Have I Been Pwned: país que nombra su descripción. Solo para filtrar, no para decidir la ley. */
   paisCitado?: string | null
   fecha: string
