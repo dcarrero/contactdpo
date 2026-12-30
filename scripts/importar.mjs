@@ -7,7 +7,7 @@ import { join } from 'node:path'
 import { parse as leerYaml } from 'yaml'
 import { abrirParaCompilar, leer, sincronizar } from './bd.mjs'
 import { fuentesActivas, VETADAS } from './fuentes.mjs'
-import { hayOficial, letrasNuevas, limpiarDatos, limpiarVolumen, redactar, riesgoDeTipos, tiposBrechasEs, tiposFrances } from './redactar.mjs'
+import { letrasNuevas, limpiarDatos, limpiarVolumen, redactar, riesgoDeTipos, tiposBrechasEs, tiposFrances } from './redactar.mjs'
 import { escribirBrechas, exportarBrechas, exportarFijos } from './exportar.mjs'
 
 const AGENTE = 'ContactDPO (importador de brechas públicas)'
@@ -127,13 +127,11 @@ async function brechasEs() {
     const url = urlDe(empresa, fecha)
     const { fuentes = [], correoIndicado = null, avisoEntidad } = detalle[url] ?? {}
     const tipos = tiposBrechasEs(letras)
-    const oficial = hayOficial({ entidad: nombre, clave: empresa, fuentes })
     return {
-      ...redactar('es', { entidad: nombre, fecha, tipos, oficial, dudosa: revisar === 1, enlaces: cuantas(`es-${empresa}-${fecha}`, fuentes) }),
+      ...redactar('es', { entidad: nombre, fecha, tipos, dudosa: revisar === 1, enlaces: cuantas(`es-${empresa}-${fecha}`, fuentes) }),
       fuentes,
       correoIndicado,
       ...(avisoEntidad ? { avisoEntidad } : {}),
-      ...(oficial ? { oficial } : {}),
       id: `es-${empresa}-${fecha}`,
       fuente: 'brechas.es',
       clave: empresa,

@@ -64,8 +64,6 @@ export interface Brecha {
   fuentes?: { titulo: string; url: string | null; idioma?: string }[]
   /** brechas.es cita un aviso de la entidad a los afectados que no tiene enlace público. */
   avisoEntidad?: boolean
-  /** brechas.es: entre las fuentes hay una página de la propia entidad o de un organismo (hayOficial, en scripts/redactar.mjs). */
-  oficial?: boolean
   /** Bonjour la fuite: volumen en texto libre, subcontratista y si hay datos sensibles (art. 9). */
   volumen?: string
   subcontratista?: string

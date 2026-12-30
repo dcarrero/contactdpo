@@ -42,18 +42,6 @@ export const limpiarDatos = (datos) => [
 /** Volumen: solo si es una cifra corta, no una explicación. */
 export const limpiarVolumen = (v) => (v && String(v).length <= 60 && /\d{2}|\d.*(million|milliard|[TG]o)/i.test(String(v)) ? String(v) : undefined)
 
-const ORGANISMOS = /(^|\.)(incibe\.es|aepd\.es|apdcat\.cat|apdcat\.gencat\.cat|ctpdandalucia\.es|cnil\.fr)$/
-const llano = (s) => (s ?? '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]/g, '')
-/** Si entre los enlaces hay una página de la propia entidad o de un organismo de protección de datos. Una portada no cuenta. */
-export const hayOficial = ({ entidad, clave, fuentes }) =>
-  fuentes.some(({ titulo, url }) => {
-    if (!url || !URL.canParse(url)) return false
-    const { hostname, pathname } = new URL(url)
-    if (ORGANISMOS.test(hostname)) return true
-    if (/^\/([a-z]{2}(-[a-z]{2})?\/?)?$/i.test(pathname)) return false
-    return llano(titulo) === llano(entidad) || hostname.split('.').some((x) => llano(x) === llano(clave))
-  })
-
 const IDIOMAS = {
   es: {
     lista: new Intl.ListFormat('es', { type: 'conjunction' }),
@@ -64,15 +52,16 @@ const IDIOMAS = {
     },
     sinTipos: 'Datos por precisar',
     titulo: (e, dudosa) => `${dudosa ? 'Posible incidente' : 'Incidente'} con datos personales: ${e}`,
-    quePaso: ({ entidad, fecha, dudosa, enlaces, oficial }) =>
+    // brechas.es solo se nombra si no hay otra fuente enlazada; siempre se cita en la lista de fuentes.
+    quePaso: ({ entidad, fecha, dudosa, enlaces }) =>
       [
-        `${entidad} ${oficial ? 'consta como afectada' : 'figura en brechas.es'} por un incidente con datos de personas en España. La fecha de aviso que consta es el ${fecha}.`,
+        `${enlaces ? `Se ha informado de un ${dudosa ? 'posible ' : ''}incidente con datos de personas en España que ${dudosa ? 'afectaría' : 'afecta'} a ${entidad}` : `${entidad} figura en brechas.es por un incidente con datos de personas en España`}. La fecha de aviso que consta es el ${fecha}.`,
         dudosa && 'El alcance está por confirmar.',
-        `Aquí solo resumimos los hechos básicos. Los detalles están en ${oficial ? 'las fuentes enlazadas' : `la ficha de brechas.es${enlaces ? ' y en las demás fuentes enlazadas' : ''}`}.`,
+        `Aquí solo resumimos los hechos básicos. Los detalles están en ${enlaces ? 'las fuentes enlazadas' : 'la ficha de brechas.es'}.`,
       ],
-    datos: (l, dudosa, oficial) =>
+    datos: (l, dudosa, enlaces) =>
       l
-        ? `Según ${oficial ? 'las fuentes enlazadas' : 'la clasificación de brechas.es'}, el caso incluye ${l}. Puede haber otros: la entidad debe decirte cuáles son los tuyos.`
+        ? `Según ${enlaces ? 'las fuentes enlazadas' : 'la clasificación de brechas.es'}, el caso incluye ${l}. Puede haber otros: la entidad debe decirte cuáles son los tuyos.`
         : 'No consta que haya documentos de identidad, contraseñas ni datos bancarios, de tarjetas, de salud o de contacto, o aún no se ha confirmado.' + (dudosa ? '' : ' Pregunta a la entidad qué datos tuyos están afectados.'),
     consejos: {
       salud: 'Desconfía de quien mencione tu salud para pedirte dinero o más datos, aunque conozca detalles reales.',
@@ -120,7 +109,7 @@ const IDIOMAS = {
 const mayuscula = (s) => s[0].toUpperCase() + s.slice(1)
 
 /** Devuelve los textos de una ficha a partir de sus hechos. */
-export function redactar(idioma, { entidad, fecha, tipos, datos = [], dudosa = false, enlaces = 0, encargado, nota = false, oficial = false }) {
+export function redactar(idioma, { entidad, fecha, tipos, datos = [], dudosa = false, enlaces = 0, encargado, nota = false }) {
   const t = IDIOMAS[idioma]
   const nombres = tipos.map((x) => t.tipos[x])
   const consejos = tipos.map((x) => t.consejos[x]).filter(Boolean).slice(0, 3)
@@ -128,9 +117,9 @@ export function redactar(idioma, { entidad, fecha, tipos, datos = [], dudosa = f
     generado: true,
     titulo: t.titulo(entidad, dudosa),
     resumen: nombres.length ? mayuscula(t.lista.format(nombres.slice(0, 3))) : datos.slice(0, 3).join(', ') || t.sinTipos,
-    quePaso: t.quePaso({ entidad, fecha: t.fecha.format(new Date(fecha)), dudosa, enlaces, encargado, nota, oficial }).filter(Boolean).join(' '),
+    quePaso: t.quePaso({ entidad, fecha: t.fecha.format(new Date(fecha)), dudosa, enlaces, encargado, nota }).filter(Boolean).join(' '),
     // En las francesas la lista de datos ya sale en su propio bloque.
-    ...(t.datos && { datosTexto: t.datos(nombres.length ? t.lista.format(nombres) : '', dudosa, oficial) }),
+    ...(t.datos && { datosTexto: t.datos(nombres.length ? t.lista.format(nombres) : '', dudosa, enlaces) }),
     consejo: [...(consejos.length ? consejos : [t.consejos.contacto]), dudosa ? t.finalDudosa : t.final].join(' '),
   }
 }
