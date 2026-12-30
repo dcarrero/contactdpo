@@ -242,8 +242,6 @@ const paginas: Paginas = {
   },
 
   traduccion: {
-    aviso: 'Tämä käännös on tehty tekoälyllä, ja se odottaa äidinkielisen puhujan tarkistusta.',
-    revisar: 'Auta tarkistamaan',
     todos: 'Kaikki kielet',
   },
 }

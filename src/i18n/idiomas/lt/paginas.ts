@@ -249,8 +249,6 @@ const paginas: Paginas = {
   },
 
   traduccion: {
-    aviso: 'Šis vertimas atliktas naudojant DI ir laukia gimtakalbio peržiūros.',
-    revisar: 'Padėkite jį peržiūrėti',
     todos: 'Visos kalbos',
   },
 }

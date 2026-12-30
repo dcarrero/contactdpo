@@ -247,8 +247,6 @@ const paginas: Paginas = {
   },
 
   traduccion: {
-    aviso: 'Den här översättningen är gjord med AI och har ännu inte granskats av en person med svenska som modersmål.',
-    revisar: 'Hjälp till att granska den',
     todos: 'Alla språk',
   },
 }

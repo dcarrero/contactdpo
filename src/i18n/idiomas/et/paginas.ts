@@ -242,8 +242,6 @@ const paginas: Paginas = {
   },
 
   traduccion: {
-    aviso: 'See tõlge on tehtud tehisintellekti abil ja ootab emakeelekõneleja ülevaatust.',
-    revisar: 'Aita üle vaadata',
     todos: 'Kõik keeled',
   },
 }

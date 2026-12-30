@@ -247,8 +247,6 @@ const paginas: Paginas = {
   },
 
   traduccion: {
-    aviso: 'Această traducere a fost făcută cu IA și așteaptă revizuirea unui vorbitor nativ.',
-    revisar: 'Ajută la revizuire',
     todos: 'Toate limbile',
   },
 }

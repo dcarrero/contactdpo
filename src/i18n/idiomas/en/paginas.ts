@@ -241,8 +241,6 @@ const paginas: Paginas = {
   },
 
   traduccion: {
-    aviso: 'This translation was made with AI and is awaiting review by a native speaker.',
-    revisar: 'Help review it',
     todos: 'All languages',
   },
 }

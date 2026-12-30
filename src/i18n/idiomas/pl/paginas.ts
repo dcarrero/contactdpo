@@ -250,8 +250,6 @@ const paginas: Paginas = {
   },
 
   traduccion: {
-    aviso: 'To tłumaczenie zostało wykonane przy użyciu SI i czeka na sprawdzenie przez rodzimego użytkownika języka.',
-    revisar: 'Pomóż je sprawdzić',
     todos: 'Wszystkie języki',
   },
 }

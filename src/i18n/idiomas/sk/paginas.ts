@@ -250,8 +250,6 @@ const paginas: Paginas = {
   },
 
   traduccion: {
-    aviso: 'Tento preklad bol vytvorený pomocou AI a čaká na kontrolu rodeným hovoriacim.',
-    revisar: 'Pomôžte ho skontrolovať',
     todos: 'Všetky jazyky',
   },
 }

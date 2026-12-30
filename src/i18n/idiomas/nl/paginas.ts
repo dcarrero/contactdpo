@@ -247,8 +247,6 @@ const paginas: Paginas = {
   },
 
   traduccion: {
-    aviso: 'Deze vertaling is gemaakt met AI en moet nog worden nagekeken door een moedertaalspreker.',
-    revisar: 'Help met nakijken',
     todos: 'Alle talen',
   },
 }

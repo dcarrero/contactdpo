@@ -247,8 +247,6 @@ const paginas: Paginas = {
   },
 
   traduccion: {
-    aviso: 'Ezt a fordítást mesterséges intelligencia készítette, és még anyanyelvi lektorálásra vár.',
-    revisar: 'Segítsen átnézni',
     todos: 'Minden nyelv',
   },
 }

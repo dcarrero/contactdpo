@@ -1,4 +1,5 @@
 import type { APIContext } from 'astro'
+import { fuenteVisible } from '../../lib/listado'
 import { brechas, enIdioma, idiomasConFichas } from '../../lib/datos'
 import { entidadesIco } from '../../lib/ico'
 
@@ -12,7 +13,7 @@ export const GET = ({ params }: APIContext) =>
     JSON.stringify([
       ...brechas.map((o) => {
         const b = enIdioma(o, params.lang ?? '')
-        return [b.id, b.entidad, [b.dominio, b !== o && o.entidad].filter(Boolean).join(' · '), b.fecha, b.fuente, b.dpd?.tipo === 'dpd' ? 1 : 0]
+        return [b.id, b.entidad, [b.dominio, b !== o && o.entidad].filter(Boolean).join(' · '), b.fecha, fuenteVisible(b), b.dpd?.tipo === 'dpd' ? 1 : 0]
       }),
       ...entidadesIco.map((e) => [e.id, e.entidad, '', e.fecha, 'ico', 0]),
     ]),

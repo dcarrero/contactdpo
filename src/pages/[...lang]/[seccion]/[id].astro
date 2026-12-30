@@ -231,7 +231,8 @@ const riesgo = b.riesgo ? f.riesgos[b.riesgo] : null
           </div>
         </details>
       </div>
-      {b.idioma === lang && <p class="idioma-texto"><span class="etiqueta-idioma" lang={b.idioma}>{b.idioma.toUpperCase()}</span> {propia && b.revisado ? f.textoPropio(idiomaTexto, d.fecha(b.revisado)) : b.generado ? f.textoGenerado(idiomaTexto, fuente.nombre) : f.textoEn(idiomaTexto)}</p>}
+      {/* Con fuente oficial, brechas.es solo se nombra en la lista de fuentes. */}
+      {b.idioma === lang && !b.oficial && <p class="idioma-texto"><span class="etiqueta-idioma" lang={b.idioma}>{b.idioma.toUpperCase()}</span> {propia && b.revisado ? f.textoPropio(idiomaTexto, d.fecha(b.revisado)) : b.generado ? f.textoGenerado(idiomaTexto, fuente.nombre) : f.textoEn(idiomaTexto)}</p>}
       <ul class="ficha-enlaces">
         {paises.filter((p) => paisesConPagina.includes(p)).map((p) => <li><a href={rutaCifras(lang, p)}>{d.estadisticas.dePais.replace('{x}', nombrePais(lang, p))}</a></li>)}
         {empresa && <li><a href={ruta(lang, 'empresas', empresa.id)}>{d.empresas.ver.replace('{x}', d.numero(empresa.fichas.length))}</a></li>}

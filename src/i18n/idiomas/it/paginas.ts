@@ -247,8 +247,6 @@ const paginas: Paginas = {
   },
 
   traduccion: {
-    aviso: 'Questa traduzione è stata realizzata con l’IA ed è in attesa di revisione da parte di un madrelingua.',
-    revisar: 'Aiuta a revisionarla',
     todos: 'Tutte le lingue',
   },
 }

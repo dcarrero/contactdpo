@@ -237,8 +237,6 @@ const paginas: Paginas = {
   },
 
   traduccion: {
-    aviso: 'Diese Übersetzung wurde mit KI erstellt und wartet auf die Prüfung durch eine muttersprachliche Person.',
-    revisar: 'Beim Prüfen helfen',
     todos: 'Alle Sprachen',
   },
 }

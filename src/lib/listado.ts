@@ -36,8 +36,10 @@ export const cuentaEntidades = (pais: string) => new Set(lista(pais).map((b) => 
 export const cuenta = (pais: string) => lista(pais).length
 export const anios = [...new Set(brechas.map((b) => b.fecha.slice(0, 4)))].sort().reverse()
 
+/** Fuente que se enseña: con una oficial enlazada, la ficha se presenta como nuestra y brechas.es queda en su lista de fuentes. */
+export const fuenteVisible = (b: Brecha) => (b.oficial ? 'contactdpo' : b.fuente)
 /** Etiqueta de la fuente en el listado, con el organismo oficial que recoge el caso. */
-export const fuenteDe = (b: Brecha) => [nombresFuente[b.fuente].nombre, organismoDe(b)].filter(Boolean).join(' · ')
+export const fuenteDe = (b: Brecha) => [nombresFuente[fuenteVisible(b)].nombre, organismoDe(b)].filter(Boolean).join(' · ')
 
 /**
  * Resumen de una línea en `lang`, con el idioma en que queda. El de las fichas de otras fuentes es una lista de tipos de

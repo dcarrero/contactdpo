@@ -3,7 +3,7 @@
 [English](TRANSLATING.md) · **Español**
 
 La web está en las 24 lenguas oficiales de la UE y en japonés. Salvo el castellano, todas se tradujeron con IA y esperan la
-revisión de personas nativas. Mientras un idioma no esté revisado, sus páginas muestran un aviso que lo dice.
+revisión de personas nativas. La página «Colaborar» lo dice en todos los idiomas.
 
 **Lo más importante son las plantillas de las cartas** (`plantillas.ts`): son textos jurídicos que la gente envía
 a empresas y a autoridades. Si solo tienes tiempo para una cosa, revisa esas.
@@ -36,8 +36,7 @@ El japonés tiene además cartas según la ley japonesa (`ja/japon.ts`), para cu
 1. Abre los archivos de tu idioma en GitHub y edítalos ahí mismo (botón del lápiz), o en tu equipo.
 2. Corrige lo que no suene natural o no sea exacto. Mantén intacto lo que va entre `${…}`: son datos que se
    rellenan solos.
-3. Cuando el idioma esté revisado entero, cambia en `index.ts` `estado: 'ia'` por `estado: 'revisado'`. El aviso
-   desaparecerá de sus páginas.
+3. Cuando el idioma esté revisado entero, cambia en `index.ts` `estado: 'ia'` por `estado: 'revisado'`.
 4. Envía el cambio (pull request) contando quién lo ha revisado y, si es una plantilla, si tienes formación en
    protección de datos.
 

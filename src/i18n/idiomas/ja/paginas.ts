@@ -228,8 +228,6 @@ const paginas: Paginas = {
   },
 
   traduccion: {
-    aviso: 'この翻訳はAIで作成したもので、母語話者による確認はまだ終わっていません。',
-    revisar: '見直しに協力する',
     todos: 'すべての言語',
   },
 }

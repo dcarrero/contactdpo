@@ -2,7 +2,7 @@
 import '@fontsource-variable/inter'
 import '@fontsource-variable/source-serif-4'
 import '../styles/global.css'
-import { definiciones, idiomas, ruta, t, type Idioma, type Pagina } from '../i18n'
+import { idiomas, ruta, t, type Idioma, type Pagina } from '../i18n'
 import { brechas, nombresFuente, organismoDe } from '../lib/datos'
 import { sitio } from '../data/sitio'
 import { webIco } from '../lib/ico'
@@ -184,11 +184,6 @@ const actual = (e: Enlace) => (e.pagina === pagina ? (id ? 'true' : 'page') : un
         </details>
       </div>
     </header>
-    {definiciones[lang].estado === 'ia' && (
-      <p class="aviso-traduccion">
-        <span class="envoltura">{d.traduccion.aviso} <a href={ruta(lang, 'colaborar') + '#traducir'}>{d.traduccion.revisar}</a></span>
-      </p>
-    )}
     <main id="contenido" class:list={['envoltura', ancho === 'lectura' && 'lectura']}>
       <slot />
     </main>

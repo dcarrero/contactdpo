@@ -3,7 +3,7 @@
 **English** · [Español](TRANSLATING-es.md)
 
 The site is in the 24 official languages of the EU and in Japanese. Except for Spanish, they were all translated with AI and are
-waiting for review by native speakers. Until a language has been reviewed, its pages show a notice saying so.
+waiting for review by native speakers. The "Contribute" page says so in every language.
 
 **What matters most are the letter templates** (`plantillas.ts`): they are legal texts that people send to
 organisations and authorities. If you only have time for one thing, review those.
@@ -37,8 +37,7 @@ Japanese also has its own letters under Japanese law (`ja/japon.ts`). They are u
 1. Open the files of your language on GitHub and edit them there (pencil button), or on your computer.
 2. Fix whatever does not sound natural or is not accurate. Leave anything between `${…}` untouched: it is data
    that is filled in automatically.
-3. When the whole language has been reviewed, change `estado: 'ia'` to `estado: 'revisado'` in `index.ts`. The notice
-   will disappear from its pages.
+3. When the whole language has been reviewed, change `estado: 'ia'` to `estado: 'revisado'` in `index.ts`.
 4. Send the change (pull request) saying who reviewed it and, if it is a letter, whether you have data protection
    training.
 

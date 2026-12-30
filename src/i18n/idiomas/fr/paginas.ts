@@ -237,8 +237,6 @@ const paginas: Paginas = {
   },
 
   traduccion: {
-    aviso: 'Cette traduction a été réalisée avec une IA et attend la relecture d’une personne de langue maternelle française.',
-    revisar: 'Aidez à la relire',
     todos: 'Toutes les langues',
   },
 }

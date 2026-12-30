@@ -247,8 +247,6 @@ const paginas: Paginas = {
   },
 
   traduccion: {
-    aviso: 'Din it-traduzzjoni saret bl-IA u għadha qed tistenna r-reviżjoni ta’ kelliem nattiv.',
-    revisar: 'Għin biex tiġi riveduta',
     todos: 'Il-lingwi kollha',
   },
 }

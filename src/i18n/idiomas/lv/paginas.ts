@@ -245,8 +245,6 @@ const paginas: Paginas = {
   },
 
   traduccion: {
-    aviso: 'Šis tulkojums ir veikts ar mākslīgo intelektu un gaida dzimtās valodas runātāja pārskatīšanu.',
-    revisar: 'Palīdzi to pārskatīt',
     todos: 'Visas valodas',
   },
 }

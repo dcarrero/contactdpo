@@ -249,8 +249,6 @@ const paginas: Paginas = {
   },
 
   traduccion: {
-    aviso: 'Rinneadh an t-aistriúchán seo le hintleacht shaorga agus tá sé ag fanacht le hathbhreithniú ó chainteoir dúchais.',
-    revisar: 'Cabhraigh lena athbhreithniú',
     todos: 'Gach teanga',
   },
 }
