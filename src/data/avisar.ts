@@ -56,6 +56,10 @@ export const canales: Record<string, Canal> = {
   IL: { organismo: 'מערך הסייבר הלאומי (Israel National Cyber Directorate)', url: 'https://www.gov.il/he/service/cyber-event-report', idioma: 'he', telefono: '119', extra: '119@cyber.gov.il' },
   CA: { organismo: 'Report Cybercrime and Fraud (RCMP · Canadian Anti-Fraud Centre)', url: 'https://reportcyberandfraud.canada.ca/', idioma: 'en', telefono: '1-888-495-8501', gratuito: true },
   KR: { organismo: 'KISA 보호나라 (Korea Internet & Security Agency)', url: 'https://www.boho.or.kr/', idioma: 'ko', telefono: '118' },
+  HK: { organismo: 'HKCERT (Hong Kong Computer Emergency Response Team)', url: 'https://www.hkcert.org/incident-reporting', idioma: 'en', telefono: '+852 8105 6060' },
+  SG: { organismo: 'SingCERT (Cyber Security Agency of Singapore)', url: 'https://www.csa.gov.sg/resources/singcert/cyber-aid/', idioma: 'en', extra: 'ScamShield: 1799' },
+  TW: { organismo: '165 全民防騙網 (內政部警政署)', url: 'https://165.npa.gov.tw/', idioma: 'zh-Hant', telefono: '165' },
+  MX: { organismo: 'Guardia Nacional: Atención Ciudadana', url: 'https://www.gob.mx/guardianacional', idioma: 'es', telefono: '088' },
   GB: { organismo: 'Report Fraud', url: 'https://www.reportfraud.police.uk/', idioma: 'en', telefono: '0300 123 2040', policia: true },
 }
 
@@ -66,6 +70,10 @@ export const canales: Record<string, Canal> = {
  * va por escrito (comprobado el 26-12-2026). Nueva Zelanda: también hay que intentar resolverlo antes con la organización.
  * Israel: su página está en hebreo. Canadá: primero hay que escribir a la organización; hay además autoridades
  * provinciales. Corea del Sur: las quejas las recibe el centro de KISA (todas, comprobadas el 26-12-2026).
+ * Comprobadas el 30-12-2026: Brasil y Turquía exigen haber pedido antes a la entidad (en Turquía, 30 días para que
+ * responda y otros 30 para reclamar). Hong Kong: formulario descargable, por correo. México: la Secretaría sustituye al
+ * INAI y no tiene localizable un formulario propio, así que se enlaza su portada. Taiwán: la comisión sigue en fase
+ * preparatoria y también son competentes las autoridades de cada sector. Sin canal de ayuda comprobado en Brasil y Turquía.
  */
 export const autoridadesFuera: Record<string, Autoridad> = {
   JP: {
@@ -92,10 +100,34 @@ export const autoridadesFuera: Record<string, Autoridad> = {
     pais: 'KR', nombre: '개인정보침해 신고센터 (Personal Information Infringement Report Center)', siglas: 'KISA', web: 'https://www.pipc.go.kr/',
     reclamar: 'https://privacy.kisa.or.kr/counsel/privacy/beforeCounsel.do', reclamarEn: 'https://pipc.go.kr/eng/index.do', idiomas: ['ko'],
   },
+  BR: {
+    pais: 'BR', nombre: 'Agência Nacional de Proteção de Dados', siglas: 'ANPD', web: 'https://www.gov.br/anpd/pt-br',
+    reclamar: 'https://www.gov.br/anpd/pt-br/canais_atendimento/cidadao-titular-de-dados/denuncia-peticao-de-titular-referente-lgpd', idiomas: ['pt'],
+  },
+  TR: {
+    pais: 'TR', nombre: 'Kişisel Verileri Koruma Kurumu', siglas: 'KVKK', web: 'https://www.kvkk.gov.tr/',
+    reclamar: 'https://sikayet.kvkk.gov.tr/', idiomas: ['tr'],
+  },
+  HK: {
+    pais: 'HK', nombre: 'Office of the Privacy Commissioner for Personal Data (個人資料私隱專員公署)', siglas: 'PCPD', web: 'https://www.pcpd.org.hk/',
+    reclamar: 'https://www.pcpd.org.hk/english/complaints/how_complaint/complaint/complaint.html', idiomas: ['en', 'zh'],
+  },
+  SG: {
+    pais: 'SG', nombre: 'Personal Data Protection Commission', siglas: 'PDPC', web: 'https://www.pdpc.gov.sg/',
+    reclamar: 'https://www.pdpc.gov.sg/individuals/e-services/report-a-data-protection-concern', idiomas: ['en'],
+  },
+  TW: {
+    pais: 'TW', nombre: '個人資料保護委員會籌備處 (Preparatory Office of the Personal Data Protection Commission)', siglas: '', web: 'https://www.pdpc.gov.tw/',
+    reclamar: 'https://www.pdpc.gov.tw/ContactUs/', reclamarEn: 'https://www.pdpc.gov.tw/en/', idiomas: ['zh'],
+  },
+  MX: {
+    pais: 'MX', nombre: 'Secretaría Anticorrupción y Buen Gobierno', siglas: '', web: 'https://www.gob.mx/buengobierno',
+    reclamar: 'https://www.gob.mx/buengobierno', idiomas: ['es'],
+  },
 }
 
 /** Teléfono de emergencias donde no es el 112. */
-export const emergencias: Record<string, string> = { JP: '110', AU: '000', NZ: '111', IL: '100', CA: '911' }
+export const emergencias: Record<string, string> = { JP: '110', AU: '000', NZ: '111', IL: '100', CA: '911', BR: '190', HK: '999', SG: '999', TW: '110', MX: '911' }
 
 /** Registros independientes que recogen brechas y aceptan avisos de cualquiera. */
 export const independientes: Record<string, { nombre: string; url: string; idioma: string; clave: 'brechasEs' | 'bonjour' }> = {
