@@ -17,7 +17,9 @@ const CACHE_DETALLE = new URL('../src/data/brechas-es-detalle.json', import.meta
 const sitioDe = (u) => new URL(u).hostname.replace(/^www\./, '')
 /** Fuentes que añadimos nosotros a cada ficha: cuentan al decir si hay más fuentes enlazadas. */
 const ANADIDAS = JSON.parse(readFileSync(new URL('../src/data/medios.json', import.meta.url), 'utf8'))
-const cuantas = (id, enlaces) => enlaces.length + (ANADIDAS[id]?.length ?? 0)
+/** Las que están en la base («medios», en la tabla correcciones), por id de ficha. */
+const enBase = {}
+const cuantas = (id, enlaces) => enlaces.length + (ANADIDAS[id]?.length ?? 0) + (enBase[id] ?? 0)
 const esWeb = (u) => URL.canParse(u ?? '') && /^https?:$/.test(new URL(u).protocol) && !VETADAS.test(sitioDe(u))
 const espera = (ms) => new Promise((r) => setTimeout(r, ms))
 
@@ -270,6 +272,9 @@ async function bonjourLaFuite() {
 }
 
 const bd = await abrirParaCompilar()
+if (bd)
+  for (const { brecha_id, valor } of await bd.consultar("SELECT brecha_id, valor FROM correcciones WHERE campo = 'medios'"))
+    enBase[brecha_id] = JSON.parse(valor).length
 const activas = fuentesActivas().filter((f) => f !== 'contactdpo') // las propias ya están en la base
 const importadores = { 'brechas.es': brechasEs, hibp, bonjourlafuite: bonjourLaFuite }
 const resultados = await Promise.allSettled(activas.map((f) => importadores[f]()))
