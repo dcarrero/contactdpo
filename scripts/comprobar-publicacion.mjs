@@ -32,7 +32,8 @@ if (conBrechasEs && conDirectorio < 20) {
   process.exit(1)
 }
 const deBrechasEs = brechas.filter((b) => b.fuente === 'brechas.es')
-const sinEnlaces = deBrechasEs.filter((b) => !b.fuentes?.length).length
+// Si la única fuente es un aviso enviado a los afectados, no hay nada que enlazar: no es un fallo de lectura.
+const sinEnlaces = deBrechasEs.filter((b) => !b.fuentes?.length && !b.avisoEntidad).length
 if (sinEnlaces > deBrechasEs.length * 0.1) {
   console.error(`✗ ${sinEnlaces} de ${deBrechasEs.length} fichas de brechas.es no enlazan a ninguna noticia.`)
   process.exit(1)
