@@ -744,6 +744,13 @@ body { overflow-wrap: break-word; }
 .primeros-pasos li p { margin: 0.2rem 0 0; }
 .primeros-pasos .apagado, .estafas p { font-size: 0.93rem; }
 .primeros-pasos > .apagado { margin: 0; }
+.no-hace, .falta { max-width: 50rem; padding: 1.1rem 1.25rem; border-radius: 14px; background: var(--fondo-suave); }
+.ficha .no-hace, .ficha .falta { margin-top: 1.25rem; }
+.no-hace h3, .ficha .falta h2 { margin: 0; font-size: 1.12rem; line-height: 1.35; }
+.no-hace ul, .falta ul { margin: 0.5rem 0 0; padding-left: 1.2rem; }
+.no-hace li, .falta li { position: static; margin: 0.25rem 0 0; padding: 0; border: 0; counter-increment: none; }
+.no-hace li::before { content: none; }
+.falta .apagado { margin: 0.6rem 0 0; font-size: 0.93rem; }
 .estafas { list-style: none; max-width: 50rem; margin: 1rem 0 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr)); gap: 1rem; }
 .estafas li { padding: 1.1rem 1.25rem; border-radius: 14px; background: var(--fondo-suave); }
 .estafas p { margin: 0; }

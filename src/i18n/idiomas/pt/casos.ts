@@ -61,6 +61,16 @@ const casos: Casos = {
     carta: 'A carta para a entidade está pronta mais abaixo.',
     plazo: 'Se não responder no prazo de um mês, pode apresentar queixa à autoridade de proteção de dados.',
   },
+  falta: {
+    titulo: 'O que falta saber',
+    nota: 'Segundo o que consta nesta ficha. A entidade pode já o ter esclarecido.',
+    huecos: { cuantas: 'Quantas pessoas foram afetadas', datos: 'Que dados saíram em concreto', cuando: 'Quando aconteceu', como: 'Como ocorreu o acesso' },
+  },
+  noHace: {
+    titulo: 'O que não é preciso fazer',
+    clave: 'Mudar as suas palavras-passe por causa deste caso: não consta que tenham saído.',
+    tarjeta: 'Cancelar o seu cartão por causa deste caso: não consta que tenham saído dados bancários ou de pagamento.',
+  },
   estafas: {
     titulo: 'Burlas que pode receber',
     lema: 'Com estes dados, um burlão pode enviar-lhe mensagens credíveis como estas.',

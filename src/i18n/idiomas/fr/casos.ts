@@ -61,6 +61,16 @@ const casos: Casos = {
     carta: 'La lettre à l’organisme est prête plus bas.',
     plazo: 'Sans réponse dans un délai d’un mois, vous pouvez saisir l’autorité de protection des données.',
   },
+  falta: {
+    titulo: 'Ce qu’on ne sait pas encore',
+    nota: 'D’après ce que contient cette fiche. L’entité l’a peut-être précisé depuis.',
+    huecos: { cuantas: 'Combien de personnes sont concernées', datos: 'Quelles données exactement ont fuité', cuando: 'Quand cela s’est produit', como: 'Comment l’accès a eu lieu' },
+  },
+  noHace: {
+    titulo: 'Ce qu’il n’est pas nécessaire de faire',
+    clave: 'Changer vos mots de passe à cause de cette affaire : rien n’indique qu’ils aient fuité.',
+    tarjeta: 'Faire opposition à votre carte à cause de cette affaire : rien n’indique que des données bancaires ou de paiement aient fuité.',
+  },
   estafas: {
     titulo: 'Les arnaques que vous pouvez recevoir',
     lema: 'Avec ces données, un escroc peut vous envoyer des messages crédibles comme ceux-ci.',

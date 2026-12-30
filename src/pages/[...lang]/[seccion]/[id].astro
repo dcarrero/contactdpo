@@ -9,6 +9,7 @@ import { idiomas, nombreIdioma, ruta, rutas, t, idiomaDeParam, paramIdioma } fro
 import { brechas, enIdioma, enOtroPais, estadoDe, nombresFuente, type Brecha } from '../../../lib/datos'
 import { empresaDe, nombrePais, paisesConPagina, rutaCifras } from '../../../lib/estadisticas'
 import { paisesDeFicha } from '../../../lib/listado'
+import { huecosDe } from '../../../lib/queFalta'
 import { tiposDe } from '../../../lib/tiposDato'
 import { conRef } from '../../../lib/enlaces'
 import { proveedorAtacado, proveedorDe } from '../../../lib/proveedores'
@@ -48,6 +49,7 @@ const empresa = empresaDe(original)
 const paises = paisesDeFicha(original)
 const gemela = enOtroPais(original)
 const tipos = tiposDe(original)
+const huecos = huecosDe(original)
 /** El banco y la tarjeta comparten ejemplo. */
 const ejemplos = [...new Set(tipos.map((x) => (x === 'tarjeta' ? 'banco' : x)))].slice(0, 3)
 const cifra = b.volumen ?? (b.afectados ? d.numero(b.afectados) : null)
@@ -135,6 +137,14 @@ const riesgo = b.riesgo ? f.riesgos[b.riesgo] : null
     </div>
 
     <PrimerosPasos {lang} b={original} {sinConfirmar} />
+
+    {huecos.length > 0 && (
+      <section class="falta" aria-labelledby="falta">
+        <h2 id="falta">{d.falta.titulo}</h2>
+        <ul>{huecos.map((x) => <li>{d.falta.huecos[x]}</li>)}</ul>
+        <p class="apagado">{d.falta.nota}</p>
+      </section>
+    )}
 
     <section class="ficha-cuerpo" aria-labelledby="mas-informacion">
       <h2 id="mas-informacion">{d.consulta.mas}</h2>

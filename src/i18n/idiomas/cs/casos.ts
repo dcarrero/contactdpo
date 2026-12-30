@@ -61,6 +61,16 @@ const casos: Casos = {
     carta: 'Dopis pro organizaci je připraven níže.',
     plazo: 'Pokud do měsíce neodpoví, můžete podat stížnost u úřadu pro ochranu osobních údajů.',
   },
+  falta: {
+    titulo: 'Co zatím nevíme',
+    nota: 'Podle údajů na této stránce. Organizace to už mohla upřesnit.',
+    huecos: { cuantas: 'Kolika lidí se to týká', datos: 'Jaké údaje přesně unikly', cuando: 'Kdy se to stalo', como: 'Jak k přístupu došlo' },
+  },
+  noHace: {
+    titulo: 'Co dělat nemusíte',
+    clave: 'Měnit kvůli tomuto případu hesla: není známo, že by unikla.',
+    tarjeta: 'Blokovat kvůli tomuto případu kartu: není známo, že by unikly bankovní nebo platební údaje.',
+  },
   estafas: {
     titulo: 'Podvody, které vám mohou přijít',
     lema: 'S těmito údaji vám podvodník může poslat věrohodné zprávy, jako jsou tyto.',

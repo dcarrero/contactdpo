@@ -60,6 +60,16 @@ const casos = {
     carta: 'La carta para la entidad está preparada más abajo.',
     plazo: 'Si no contesta en un mes, puedes reclamar ante la autoridad de protección de datos.',
   },
+  falta: {
+    titulo: 'Qué falta por saber',
+    nota: 'Según lo que recoge esta ficha. Puede que la entidad ya lo haya aclarado.',
+    huecos: { cuantas: 'Cuántas personas están afectadas', datos: 'Qué datos concretos han salido', cuando: 'Cuándo ocurrió', como: 'Cómo se produjo el acceso' },
+  },
+  noHace: {
+    titulo: 'Lo que no hace falta hacer',
+    clave: 'Cambiar tus contraseñas por este caso: no consta que hayan salido.',
+    tarjeta: 'Anular tu tarjeta por este caso: no consta que hayan salido datos bancarios o de pago.',
+  },
   estafas: {
     titulo: 'Estafas que pueden llegarte',
     lema: 'Con estos datos, un estafador puede enviarte mensajes creíbles como estos.',

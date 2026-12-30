@@ -9,6 +9,9 @@ follow [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ### Added
 
+- Breach pages now say what is still unknown (how many people, which data, when or how) and what the reader does not need to do,
+  such as changing passwords, in the 25 languages. The second part only appears when the case has a list of exposed data without
+  passwords, or when its text says that they were not affected. If there is any doubt, nothing is shown.
 - A breach page can now belong to several countries: the one of the responsible organisation, which still decides the law and the
   authority, and any other with people affected. The case appears in the list, the figures, the filters and the RSS feed of each of them.
 - Breaches from Have I Been Pwned are now also placed in countries outside Europe, such as the United States, India or Brazil, when

@@ -61,6 +61,16 @@ const casos: Casos = {
     carta: 'Pismo do organizacji jest gotowe poniżej.',
     plazo: 'Jeśli nie odpowie w ciągu miesiąca, możesz złożyć skargę do organu ochrony danych.',
   },
+  falta: {
+    titulo: 'Czego jeszcze nie wiadomo',
+    nota: 'Na podstawie informacji z tej strony. Podmiot mógł to już wyjaśnić.',
+    huecos: { cuantas: 'Ilu osób dotyczy wyciek', datos: 'Jakie dokładnie dane wyciekły', cuando: 'Kiedy to się stało', como: 'Jak doszło do dostępu' },
+  },
+  noHace: {
+    titulo: 'Czego nie trzeba robić',
+    clave: 'Zmieniać haseł z powodu tej sprawy: nic nie wskazuje na to, że wyciekły.',
+    tarjeta: 'Zastrzegać karty z powodu tej sprawy: nic nie wskazuje na to, że wyciekły dane bankowe lub płatnicze.',
+  },
   estafas: {
     titulo: 'Oszustwa, które mogą Cię spotkać',
     lema: 'Mając te dane, oszust może wysłać Ci wiarygodne wiadomości, takie jak te.',

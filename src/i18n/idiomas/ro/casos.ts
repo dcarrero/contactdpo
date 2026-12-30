@@ -61,6 +61,16 @@ const casos: Casos = {
     carta: 'Scrisoarea către organizație este pregătită mai jos.',
     plazo: 'Dacă nu răspunde în termen de o lună, poți depune o plângere la autoritatea de protecție a datelor.',
   },
+  falta: {
+    titulo: 'Ce nu se știe încă',
+    nota: 'Potrivit informațiilor din această fișă. Este posibil ca entitatea să fi clarificat între timp.',
+    huecos: { cuantas: 'Câte persoane sunt afectate', datos: 'Ce date anume au ieșit la iveală', cuando: 'Când s-a întâmplat', como: 'Cum s-a produs accesul' },
+  },
+  noHace: {
+    titulo: 'Ce nu e nevoie să faci',
+    clave: 'Să îți schimbi parolele din cauza acestui caz: nu există informații că ar fi fost expuse.',
+    tarjeta: 'Să îți blochezi cardul din cauza acestui caz: nu există informații că ar fi fost expuse date bancare sau de plată.',
+  },
   estafas: {
     titulo: 'Înșelătorii pe care le poți primi',
     lema: 'Cu aceste date, un escroc îți poate trimite mesaje credibile ca acestea.',

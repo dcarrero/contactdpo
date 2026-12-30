@@ -61,6 +61,16 @@ const casos: Casos = {
     carta: 'Dopis za organizaciju pripremljen je niže.',
     plazo: 'Ako ne odgovori u roku od mjesec dana, možete podnijeti pritužbu tijelu za zaštitu podataka.',
   },
+  falta: {
+    titulo: 'Što se još ne zna',
+    nota: 'Prema podacima na ovoj stranici. Organizacija je to možda već pojasnila.',
+    huecos: { cuantas: 'Koliko je osoba pogođeno', datos: 'Koji su točno podaci procurili', cuando: 'Kada se dogodilo', como: 'Kako je došlo do pristupa' },
+  },
+  noHace: {
+    titulo: 'Što ne trebate činiti',
+    clave: 'Mijenjati lozinke zbog ovog slučaja: nije poznato da su procurile.',
+    tarjeta: 'Blokirati karticu zbog ovog slučaja: nije poznato da su procurili bankovni podaci ili podaci o plaćanju.',
+  },
   estafas: {
     titulo: 'Prijevare koje vam mogu stići',
     lema: 'S ovim podacima prevarant vam može slati uvjerljive poruke poput ovih.',

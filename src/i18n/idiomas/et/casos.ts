@@ -61,6 +61,16 @@ const casos: Casos = {
     carta: 'Kiri organisatsioonile on allpool valmis.',
     plazo: 'Kui ta kuu aja jooksul ei vasta, võid esitada kaebuse andmekaitseasutusele.',
   },
+  falta: {
+    titulo: 'Mida veel ei teata',
+    nota: 'Selle lehe andmete põhjal. Organisatsioon võib olla seda juba täpsustanud.',
+    huecos: { cuantas: 'Kui palju inimesi see puudutab', datos: 'Millised andmed täpselt lekkisid', cuando: 'Millal see juhtus', como: 'Kuidas andmetele ligi pääseti' },
+  },
+  noHace: {
+    titulo: 'Mida sa tegema ei pea',
+    clave: 'Selle juhtumi pärast paroole vahetama: pole teada, et need oleksid lekkinud.',
+    tarjeta: 'Selle juhtumi pärast kaarti sulgema: pole teada, et panga- või makseandmed oleksid lekkinud.',
+  },
   estafas: {
     titulo: 'Pettused, mis võivad sinuni jõuda',
     lema: 'Nende andmetega võib petis saata sulle usutavaid sõnumeid, näiteks selliseid.',

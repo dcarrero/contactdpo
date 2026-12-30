@@ -61,6 +61,16 @@ const casos: Casos = {
     carta: 'Laiškas organizacijai parengtas žemiau.',
     plazo: 'Jei per mėnesį neatsako, galite pateikti skundą duomenų apsaugos institucijai.',
   },
+  falta: {
+    titulo: 'Kas dar nežinoma',
+    nota: 'Pagal šiame puslapyje pateiktą informaciją. Organizacija galbūt jau tai patikslino.',
+    huecos: { cuantas: 'Kiek žmonių paveikta', datos: 'Kokie tiksliai duomenys nutekėjo', cuando: 'Kada tai įvyko', como: 'Kaip buvo gauta prieiga' },
+  },
+  noHace: {
+    titulo: 'Ko daryti nereikia',
+    clave: 'Keisti slaptažodžių dėl šio atvejo: nėra žinių, kad jie būtų nutekėję.',
+    tarjeta: 'Blokuoti kortelės dėl šio atvejo: nėra žinių, kad būtų nutekėję banko ar mokėjimo duomenys.',
+  },
   estafas: {
     titulo: 'Sukčiavimas, su kuriuo galite susidurti',
     lema: 'Turėdamas šiuos duomenis sukčius gali atsiųsti įtikinamų žinučių, pavyzdžiui, tokių.',

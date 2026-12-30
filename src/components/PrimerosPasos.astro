@@ -3,6 +3,7 @@ import { t, type Idioma } from '../i18n'
 import { autoridadDe } from '../data/autoridades'
 import type { Brecha } from '../lib/datos'
 import { conRef } from '../lib/enlaces'
+import { innecesariosDe } from '../lib/queFalta'
 import { tiposDe } from '../lib/tiposDato'
 
 interface Props {
@@ -15,6 +16,7 @@ const { lang, b, sinConfirmar } = Astro.props
 const d = t(lang)
 const { primero } = d
 const tipos = tiposDe(b)
+const sobran = innecesariosDe(b)
 const autoridad = b.pais && autoridadDe(b.pais)
 ---
 
@@ -38,5 +40,11 @@ const autoridad = b.pais && autoridadDe(b.pais)
         </li>
       )}
     </ol>
+    {sobran.length > 0 && (
+      <div class="no-hace">
+        <h3>{d.noHace.titulo}</h3>
+        <ul>{sobran.map((x) => <li>{d.noHace[x]}</li>)}</ul>
+      </div>
+    )}
   </section>
 )}

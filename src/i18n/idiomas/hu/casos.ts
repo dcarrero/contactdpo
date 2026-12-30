@@ -61,6 +61,16 @@ const casos: Casos = {
     carta: 'A szervezetnek szóló levél lejjebb készen áll.',
     plazo: 'Ha egy hónapon belül nem válaszol, panaszt tehet az adatvédelmi hatóságnál.',
   },
+  falta: {
+    titulo: 'Amit még nem tudunk',
+    nota: 'Az ezen az oldalon szereplő adatok alapján. Lehet, hogy a szervezet azóta már tisztázta.',
+    huecos: { cuantas: 'Hány embert érint', datos: 'Pontosan milyen adatok szivárogtak ki', cuando: 'Mikor történt', como: 'Hogyan fértek hozzá az adatokhoz' },
+  },
+  noHace: {
+    titulo: 'Amit nem kell megtennie',
+    clave: 'Jelszót cserélni emiatt az eset miatt: nincs információ arról, hogy jelszavak kiszivárogtak volna.',
+    tarjeta: 'Letiltani a kártyáját emiatt az eset miatt: nincs információ arról, hogy banki vagy fizetési adatok kiszivárogtak volna.',
+  },
   estafas: {
     titulo: 'Csalások, amelyekre számíthat',
     lema: 'Ezekkel az adatokkal egy csaló ilyen hihető üzeneteket küldhet.',

@@ -61,6 +61,16 @@ const casos: Casos = {
     carta: 'The letter to the organisation is ready further down.',
     plazo: 'If it does not reply within a month, you can complain to the data protection authority.',
   },
+  falta: {
+    titulo: 'What we still don’t know',
+    nota: 'Based on what this page records. The organisation may have clarified it since.',
+    huecos: { cuantas: 'How many people are affected', datos: 'Exactly which data got out', cuando: 'When it happened', como: 'How the access took place' },
+  },
+  noHace: {
+    titulo: 'What you don’t need to do',
+    clave: 'Change your passwords because of this case: there is no record that any got out.',
+    tarjeta: 'Cancel your card because of this case: there is no record that bank or payment details got out.',
+  },
   estafas: {
     titulo: 'Scams you may receive',
     lema: 'With this data, a scammer can send you believable messages like these.',

@@ -61,6 +61,16 @@ const casos: Casos = {
     carta: 'Das Schreiben an die Organisation ist weiter unten vorbereitet.',
     plazo: 'Antwortet sie nicht innerhalb eines Monats, können Sie sich bei der Datenschutzbehörde beschweren.',
   },
+  falta: {
+    titulo: 'Was noch nicht bekannt ist',
+    nota: 'Nach dem Stand dieser Seite. Möglicherweise hat die Organisation es inzwischen geklärt.',
+    huecos: { cuantas: 'Wie viele Personen betroffen sind', datos: 'Welche Daten genau abgeflossen sind', cuando: 'Wann es passiert ist', como: 'Wie der Zugriff erfolgte' },
+  },
+  noHace: {
+    titulo: 'Was Sie nicht tun müssen',
+    clave: 'Ihre Passwörter wegen dieses Falls ändern: Es ist nicht bekannt, dass welche abgeflossen sind.',
+    tarjeta: 'Ihre Karte wegen dieses Falls sperren: Es ist nicht bekannt, dass Bank- oder Zahlungsdaten abgeflossen sind.',
+  },
   estafas: {
     titulo: 'Betrugsversuche, mit denen Sie rechnen müssen',
     lema: 'Mit diesen Daten können Betrüger Ihnen glaubwürdige Nachrichten wie diese schicken.',

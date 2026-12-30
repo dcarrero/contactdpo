@@ -61,6 +61,16 @@ const casos: Casos = {
     carta: 'Kirje organisaatiolle on valmiina alempana.',
     plazo: 'Jos se ei vastaa kuukaudessa, voit valittaa tietosuojaviranomaiselle.',
   },
+  falta: {
+    titulo: 'Mitä ei vielä tiedetä',
+    nota: 'Tämän sivun tietojen perusteella. Organisaatio on voinut jo tarkentaa asiaa.',
+    huecos: { cuantas: 'Kuinka monta ihmistä asia koskee', datos: 'Mitä tietoja tarkalleen on vuotanut', cuando: 'Milloin se tapahtui', como: 'Miten tietoihin päästiin' },
+  },
+  noHace: {
+    titulo: 'Mitä sinun ei tarvitse tehdä',
+    clave: 'Vaihtaa salasanojasi tämän tapauksen vuoksi: niiden ei tiedetä vuotaneen.',
+    tarjeta: 'Sulkea korttiasi tämän tapauksen vuoksi: pankki- tai maksutietojen ei tiedetä vuotaneen.',
+  },
   estafas: {
     titulo: 'Huijaukset, joita voit saada',
     lema: 'Näillä tiedoilla huijari voi lähettää sinulle uskottavia viestejä, kuten nämä.',

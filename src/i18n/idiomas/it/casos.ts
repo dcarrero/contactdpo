@@ -61,6 +61,16 @@ const casos: Casos = {
     carta: 'La lettera per l’organizzazione è pronta più in basso.',
     plazo: 'Se non risponde entro un mese, puoi presentare un reclamo all’autorità per la protezione dei dati.',
   },
+  falta: {
+    titulo: 'Che cosa non si sa ancora',
+    nota: 'In base a quanto riporta questa scheda. L’ente potrebbe averlo già chiarito.',
+    huecos: { cuantas: 'Quante persone sono coinvolte', datos: 'Quali dati esattamente sono usciti', cuando: 'Quando è successo', como: 'Come è avvenuto l’accesso' },
+  },
+  noHace: {
+    titulo: 'Che cosa non serve fare',
+    clave: 'Cambiare le tue password per questo caso: non risulta che siano uscite.',
+    tarjeta: 'Bloccare la tua carta per questo caso: non risulta che siano usciti dati bancari o di pagamento.',
+  },
   estafas: {
     titulo: 'Truffe che potresti ricevere',
     lema: 'Con questi dati un truffatore può inviarti messaggi credibili come questi.',

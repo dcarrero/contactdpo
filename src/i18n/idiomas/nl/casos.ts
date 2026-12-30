@@ -61,6 +61,16 @@ const casos: Casos = {
     carta: 'De brief aan de organisatie staat verderop klaar.',
     plazo: 'Krijg je binnen een maand geen antwoord, dan kun je een klacht indienen bij de gegevensbeschermingsautoriteit.',
   },
+  falta: {
+    titulo: 'Wat we nog niet weten',
+    nota: 'Volgens wat op deze pagina staat. Misschien heeft de organisatie het inmiddels verduidelijkt.',
+    huecos: { cuantas: 'Hoeveel mensen getroffen zijn', datos: 'Welke gegevens precies zijn gelekt', cuando: 'Wanneer het gebeurde', como: 'Hoe de toegang is verkregen' },
+  },
+  noHace: {
+    titulo: 'Wat je niet hoeft te doen',
+    clave: 'Je wachtwoorden wijzigen vanwege deze zaak: voor zover bekend zijn die niet gelekt.',
+    tarjeta: 'Je kaart blokkeren vanwege deze zaak: voor zover bekend zijn er geen bank- of betaalgegevens gelekt.',
+  },
   estafas: {
     titulo: 'Oplichting die je kunt verwachten',
     lema: 'Met deze gegevens kan een oplichter je geloofwaardige berichten zoals deze sturen.',

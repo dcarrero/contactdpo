@@ -61,6 +61,16 @@ const casos: Casos = {
     carta: 'Brevet til organisationen ligger klar længere nede.',
     plazo: 'Hvis den ikke svarer inden for en måned, kan du klage til databeskyttelsesmyndigheden.',
   },
+  falta: {
+    titulo: 'Hvad vi endnu ikke ved',
+    nota: 'Ifølge oplysningerne på denne side. Organisationen kan have afklaret det siden.',
+    huecos: { cuantas: 'Hvor mange der er berørt', datos: 'Præcis hvilke oplysninger der er lækket', cuando: 'Hvornår det skete', como: 'Hvordan adgangen skete' },
+  },
+  noHace: {
+    titulo: 'Det behøver du ikke gøre',
+    clave: 'Skifte adgangskoder på grund af denne sag: intet tyder på, at de er lækket.',
+    tarjeta: 'Spærre dit kort på grund af denne sag: intet tyder på, at bank- eller betalingsoplysninger er lækket.',
+  },
   estafas: {
     titulo: 'Svindel, du kan blive udsat for',
     lema: 'Med disse oplysninger kan en svindler sende dig troværdige beskeder som disse.',

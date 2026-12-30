@@ -61,6 +61,16 @@ const casos: Casos = {
     carta: 'Tá an litir chuig an eagraíocht réidh thíos.',
     plazo: 'Mura bhfreagraíonn sí laistigh de mhí, is féidir leat gearán a dhéanamh leis an údarás cosanta sonraí.',
   },
+  falta: {
+    titulo: 'An méid nach bhfuil ar eolas fós',
+    nota: 'De réir a bhfuil ar an leathanach seo. B’fhéidir gur shoiléirigh an eagraíocht é ó shin.',
+    huecos: { cuantas: 'Cé mhéad duine atá buailte', datos: 'Cé na sonraí go díreach a sceitheadh', cuando: 'Cathain a tharla sé', como: 'Conas a fuarthas rochtain' },
+  },
+  noHace: {
+    titulo: 'An rud nach gá duit a dhéanamh',
+    clave: 'Do phasfhocail a athrú mar gheall ar an gcás seo: níl aon tuairisc ann gur sceitheadh iad.',
+    tarjeta: 'Do chárta a chur ar ceal mar gheall ar an gcás seo: níl aon tuairisc ann gur sceitheadh sonraí bainc ná íocaíochta.',
+  },
   estafas: {
     titulo: 'Caimiléireachtaí a d’fhéadfá a fháil',
     lema: 'Leis na sonraí seo, d’fhéadfadh caimiléir teachtaireachtaí inchreidte mar seo a sheoladh chugat.',

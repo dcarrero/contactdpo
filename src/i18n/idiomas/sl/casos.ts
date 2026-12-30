@@ -61,6 +61,16 @@ const casos: Casos = {
     carta: 'Dopis organizaciji je pripravljen spodaj.',
     plazo: 'Če v enem mesecu ne odgovori, se lahko pritožite pri organu za varstvo podatkov.',
   },
+  falta: {
+    titulo: 'Česa še ne vemo',
+    nota: 'Glede na podatke na tej strani. Organizacija je to morda že pojasnila.',
+    huecos: { cuantas: 'Koliko ljudi je prizadetih', datos: 'Kateri podatki natančno so ušli', cuando: 'Kdaj se je zgodilo', como: 'Kako je prišlo do dostopa' },
+  },
+  noHace: {
+    titulo: 'Česa vam ni treba storiti',
+    clave: 'Zamenjati gesel zaradi tega primera: ni znano, da bi ušla.',
+    tarjeta: 'Blokirati kartice zaradi tega primera: ni znano, da bi ušli bančni ali plačilni podatki.',
+  },
   estafas: {
     titulo: 'Prevare, ki jih lahko prejmete',
     lema: 'S temi podatki vam lahko goljuf pošlje prepričljiva sporočila, kot so ta.',

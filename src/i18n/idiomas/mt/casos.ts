@@ -61,6 +61,16 @@ const casos: Casos = {
     carta: 'L-ittra lill-organizzazzjoni hija lesta aktar ’l isfel.',
     plazo: 'Jekk ma tirrispondix fi żmien xahar, tista’ tressaq ilment quddiem l-awtorità għall-protezzjoni tad-data.',
   },
+  falta: {
+    titulo: 'X’għadna ma nafux',
+    nota: 'Skont dak li hemm f’din il-paġna. Jista’ jkun li l-entità diġà ċċaratu.',
+    huecos: { cuantas: 'Kemm hemm nies milquta', datos: 'Liema data ħarġet eżattament', cuando: 'Meta ġara', como: 'Kif seħħ l-aċċess' },
+  },
+  noHace: {
+    titulo: 'X’m’għandekx bżonn tagħmel',
+    clave: 'Tibdel il-passwords minħabba dan il-każ: ma jirriżultax li ħarġu.',
+    tarjeta: 'Tħassar il-kard minħabba dan il-każ: ma jirriżultax li ħarġet data bankarja jew tal-ħlas.',
+  },
   estafas: {
     titulo: 'Frodi li jistgħu jaslulek',
     lema: 'B’din id-data, frodist jista’ jibgħatlek messaġġi kredibbli bħal dawn.',

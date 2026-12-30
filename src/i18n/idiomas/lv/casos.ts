@@ -61,6 +61,16 @@ const casos: Casos = {
     carta: 'Vēstule organizācijai ir sagatavota zemāk.',
     plazo: 'Ja tā mēneša laikā neatbild, vari iesniegt sūdzību datu aizsardzības iestādei.',
   },
+  falta: {
+    titulo: 'Kas vēl nav zināms',
+    nota: 'Pēc šajā lapā esošās informācijas. Iespējams, organizācija to jau ir precizējusi.',
+    huecos: { cuantas: 'Cik cilvēku ir skarti', datos: 'Kādi tieši dati ir nopludināti', cuando: 'Kad tas notika', como: 'Kā notika piekļuve' },
+  },
+  noHace: {
+    titulo: 'Kas nav jādara',
+    clave: 'Jāmaina paroles šī gadījuma dēļ: nav ziņu, ka tās būtu nopludinātas.',
+    tarjeta: 'Jābloķē karte šī gadījuma dēļ: nav ziņu, ka būtu nopludināti bankas vai maksājumu dati.',
+  },
   estafas: {
     titulo: 'Krāpšana, ar ko vari saskarties',
     lema: 'Ar šiem datiem krāpnieks var nosūtīt tev ticamas ziņas, piemēram, šādas.',
