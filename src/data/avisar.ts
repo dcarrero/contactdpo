@@ -60,6 +60,9 @@ export const canales: Record<string, Canal> = {
   SG: { organismo: 'SingCERT (Cyber Security Agency of Singapore)', url: 'https://www.csa.gov.sg/resources/singcert/cyber-aid/', idioma: 'en', extra: 'ScamShield: 1799' },
   TW: { organismo: '165 全民防騙網 (內政部警政署)', url: 'https://165.npa.gov.tw/', idioma: 'zh-Hant', telefono: '165' },
   MX: { organismo: 'Guardia Nacional: Atención Ciudadana', url: 'https://www.gob.mx/guardianacional', idioma: 'es', telefono: '088' },
+  AR: { organismo: 'UFECI: Unidad Fiscal Especializada en Ciberdelincuencia', url: 'https://www.mpf.gob.ar/ufeci/', idioma: 'es', telefono: '+54 11 5071-0040', extra: 'denunciasufeci@mpf.gov.ar' },
+  CL: { organismo: 'Fiscalía de Chile: Denuncia en Línea', url: 'https://agenda.minpublico.cl/denuncia/', idioma: 'es', telefono: '600 333 0000' },
+  EC: { organismo: 'EcuCERT (ARCOTEL)', url: 'https://www.ecucert.gob.ec/incidentes/', idioma: 'es', telefono: '+593 2 227 2179' },
   GB: { organismo: 'Report Fraud', url: 'https://www.reportfraud.police.uk/', idioma: 'en', telefono: '0300 123 2040', policia: true },
 }
 
@@ -74,6 +77,8 @@ export const canales: Record<string, Canal> = {
  * responda y otros 30 para reclamar). Hong Kong: formulario descargable, por correo. México: la Secretaría sustituye al
  * INAI y no tiene localizable un formulario propio, así que se enlaza su portada. Taiwán: la comisión sigue en fase
  * preparatoria y también son competentes las autoridades de cada sector. Sin canal de ayuda comprobado en Brasil y Turquía.
+ * Argentina: hay que haber pedido antes a la entidad (10 días para el acceso, 5 hábiles para rectificar o suprimir) y el
+ * trámite en línea exige clave fiscal; también se presenta en papel. Ecuador: cualquiera puede denunciar en línea.
  */
 export const autoridadesFuera: Record<string, Autoridad> = {
   JP: {
@@ -124,10 +129,24 @@ export const autoridadesFuera: Record<string, Autoridad> = {
     pais: 'MX', nombre: 'Secretaría Anticorrupción y Buen Gobierno', siglas: '', web: 'https://www.gob.mx/buengobierno',
     reclamar: 'https://www.gob.mx/buengobierno', idiomas: ['es'],
   },
+  AR: {
+    pais: 'AR', nombre: 'Agencia de Acceso a la Información Pública', siglas: 'AAIP', web: 'https://www.argentina.gob.ar/aaip',
+    reclamar: 'https://www.argentina.gob.ar/servicio/denunciar-incumplimientos-de-la-ley-de-proteccion-de-datos-personales', idiomas: ['es'],
+  },
+  EC: {
+    pais: 'EC', nombre: 'Superintendencia de Protección de Datos Personales', siglas: 'SPDP', web: 'https://www.spdp.gob.ec/',
+    reclamar: 'https://servicios.spdp.gob.ec/denuncia', idiomas: ['es'],
+  },
 }
 
+/**
+ * Países de fuera de Europa que salen en «Dónde avisar». Chile solo tiene canal de ayuda: su ley de datos (21.719) y la
+ * agencia que resolverá las reclamaciones no rigen hasta el 15-10-2027 (Ley 21.855). Revisarlo entonces.
+ */
+export const paisesFuera = [...Object.keys(autoridadesFuera), 'CL']
+
 /** Teléfono de emergencias donde no es el 112. */
-export const emergencias: Record<string, string> = { JP: '110', AU: '000', NZ: '111', IL: '100', CA: '911', BR: '190', HK: '999', SG: '999', TW: '110', MX: '911' }
+export const emergencias: Record<string, string> = { JP: '110', AU: '000', NZ: '111', IL: '100', CA: '911', BR: '190', HK: '999', SG: '999', TW: '110', MX: '911', AR: '911', CL: '133', EC: '911' }
 
 /** Registros independientes que recogen brechas y aceptan avisos de cualquiera. */
 export const independientes: Record<string, { nombre: string; url: string; idioma: string; clave: 'brechasEs' | 'bonjour' }> = {

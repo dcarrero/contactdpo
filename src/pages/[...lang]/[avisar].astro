@@ -3,7 +3,7 @@ import Base from '../../layouts/Base.astro'
 import AvisarPais from '../../components/AvisarPais.astro'
 import SelectorPais from '../../components/SelectorPais.astro'
 import { definiciones, idiomas, ruta, rutas, t, idiomaDeParam, paramIdioma } from '../../i18n'
-import { autoridadesFuera } from '../../data/avisar'
+import { autoridadesFuera, paisesFuera } from '../../data/avisar'
 import { sitio } from '../../data/sitio'
 import { paisesConPagina, rutaCifras } from '../../lib/estadisticas'
 import { PAISES_EEE, PAISES_UE } from '../../lib/marcos'
@@ -15,7 +15,7 @@ const a = d.avisar
 const nombres = new Intl.DisplayNames([lang], { type: 'region' })
 const inicial = definiciones[lang].residencia
 // Todos los países, el del idioma primero; sin JavaScript se leen todos, con él solo el elegido.
-const paises = [...PAISES_UE, ...PAISES_EEE, 'GB', ...Object.keys(autoridadesFuera)]
+const paises = [...PAISES_UE, ...PAISES_EEE, 'GB', ...paisesFuera]
   .map((p) => ({ p, n: nombres.of(p) ?? p }))
   .sort((x, y) => Number(y.p === inicial) - Number(x.p === inicial) || x.n.localeCompare(y.n, lang))
 const [antes, despues] = a.nosotrosTexto.split('{correo}')
@@ -30,12 +30,12 @@ const [antes, despues] = a.nosotrosTexto.split('{correo}')
 
   <div class="campo avisar-pais" data-solo-js hidden>
     <label for="avisar-pais">{a.pais}</label>
-    <SelectorPais {lang} id="avisar-pais" nombre="pais" valor={inicial} vacio={a.pais} otros={Object.keys(autoridadesFuera)} />
+    <SelectorPais {lang} id="avisar-pais" nombre="pais" valor={inicial} vacio={a.pais} otros={paisesFuera} />
   </div>
 
   <div class="avisar" data-avisar aria-live="polite">
     {paises.map(({ p, n }) => (
-      <section data-pais={p}>
+      <section data-pais={p} data-sin-autoridad={paisesFuera.includes(p) && !autoridadesFuera[p]}>
         <h2>{n}</h2>
         <AvisarPais {lang} pais={p} />
         {paisesConPagina.includes(p) && <p><a href={rutaCifras(lang, p)}>{d.estadisticas.dePais.replace('{x}', n)}</a></p>}
@@ -43,7 +43,7 @@ const [antes, despues] = a.nosotrosTexto.split('{correo}')
     ))}
   </div>
 
-  <p>{a.autoridad} <a href="https://www.edpb.europa.eu/about-edpb/about-edpb/members_en" hreflang="en" rel="noopener noreferrer">{d.generador.autoridadesUe}</a>.</p>
+  <p data-con-autoridad>{a.autoridad} <a href="https://www.edpb.europa.eu/about-edpb/about-edpb/members_en" hreflang="en" rel="noopener noreferrer">{d.generador.autoridadesUe}</a>.</p>
   <h2>{a.nosotrosTitulo}</h2>
   <p>{antes}<a href={`mailto:${sitio.correo}`}>{sitio.correo}</a>{despues}</p>
 </Base>
