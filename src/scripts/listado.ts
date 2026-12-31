@@ -2,7 +2,7 @@
 // a partir de /datos/listado-<idioma>.json. Nada de lo que se elige se envía a ningún sitio.
 import { cargarIdioma } from '../i18n/cliente'
 
-type Fila = [id: string, entidad: string, fecha: string, fuente: string, dpd: number, pais: string, resumen: string, idioma: string, riesgo: string, estado: '' | 'confirmada' | 'pendiente' | 'anunciada']
+type Fila = [id: string, entidad: string, fecha: string, dpd: number, pais: string, resumen: string, idioma: string, riesgo: string, estado: '' | 'confirmada' | 'pendiente' | 'anunciada']
 const TANDA = 20
 const NIVELES = ['muy-alto', 'alto', 'medio', 'bajo']
 
@@ -37,11 +37,6 @@ function iniciar(caja: HTMLElement) {
     if (clase.startsWith('ic ')) s.setAttribute('aria-hidden', 'true')
     return s
   }
-  const fechaCon = (fecha: string, fuente = '') => {
-    const s = span('fila-fecha', d.fechaCorta(fecha))
-    if (fuente) s.append(Object.assign(document.createElement('small'), { textContent: fuente }))
-    return s
-  }
   const etiquetas = (nivel: string, conDpd: boolean) => {
     const e = span('fila-etiquetas')
     if (nivel) {
@@ -52,7 +47,7 @@ function iniciar(caja: HTMLElement) {
     if (conDpd) e.append(span('etiqueta etiqueta-dpd', d.portada.conDpd))
     return e
   }
-  const filaBrecha = ([id, entidad, fecha, fuente, conDpd, , resumen, lang, nivel, estado]: Fila) => {
+  const filaBrecha = ([id, entidad, fecha, conDpd, , resumen, lang, nivel, estado]: Fila) => {
     const li = document.createElement('li')
     const a = document.createElement('a')
     a.className = 'fila'
@@ -61,7 +56,7 @@ function iniciar(caja: HTMLElement) {
     texto.lang = lang
     const nombre = span('fila-entidad', entidad)
     if (estado && estado !== 'confirmada') nombre.append(' ', Object.assign(document.createElement('small'), { className: `estado estado-${estado}`, textContent: d.estados[estado] }))
-    a.append(fechaCon(fecha, fuente), nombre, texto, etiquetas(nivel, !!conDpd), span('ic ic-flecha'))
+    a.append(span('fila-fecha', d.fechaCorta(fecha)), nombre, texto, etiquetas(nivel, !!conDpd), span('ic ic-flecha'))
     li.append(a)
     return li
   }
@@ -73,10 +68,10 @@ function iniciar(caja: HTMLElement) {
     const cabecera = document.createElement('summary')
     cabecera.className = 'fila'
     cabecera.append(
-      fechaCon(filas[0][2]),
+      span('fila-fecha', d.fechaCorta(filas[0][2])),
       span('fila-entidad', filas[0][1]),
       span('fila-resumen', `${d.filtro.brechas}: ${d.numero(filas.length)}`),
-      etiquetas(NIVELES.find((r) => filas.some((f) => f[8] === r)) ?? '', filas.some((f) => f[4])),
+      etiquetas(NIVELES.find((r) => filas.some((f) => f[7] === r)) ?? '', filas.some((f) => f[3])),
       span('ic ic-chevron'),
     )
     const ul = document.createElement('ul')
@@ -118,7 +113,7 @@ function iniciar(caja: HTMLElement) {
       // Mientras cargaba se ha podido pasar a los proveedores.
       if (verProveedores()) return
     }
-    const filas = datos!.filter((f) => (!pais || f[5].split(' ').includes(pais)) && (!anio.value || f[2].startsWith(anio.value)) && (!riesgo.value || f[8] === riesgo.value) && (!situacion.value || f[9] === situacion.value) && (!dpd.checked || f[4]))
+    const filas = datos!.filter((f) => (!pais || f[4].split(' ').includes(pais)) && (!anio.value || f[2].startsWith(anio.value)) && (!riesgo.value || f[7] === riesgo.value) && (!situacion.value || f[8] === situacion.value) && (!dpd.checked || f[3]))
     const empresas = new Map<string, Fila[]>()
     for (const f of filas) empresas.set(clave(f[1]), [...(empresas.get(clave(f[1])) ?? []), f])
     uno('[data-cuenta=brechas]').textContent = d.numero(filas.length)

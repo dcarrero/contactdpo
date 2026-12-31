@@ -57,6 +57,7 @@ follow [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 - Spanish cases taken from brechas.es are shown as ours in the list and the search. When they link to any other source, the text
   no longer names brechas.es either. It is still linked in the list of sources of each page.
+- The list of breaches no longer shows the source under the date. Each breach page still lists its sources.
 - The yellow bar saying that the translation was made with AI is gone. The "Contribute" page still explains it.
 - On desktop, the "Review and send" panel follows you again while you fill in steps 1 to 3, on any screen height. It never grows
   taller than the screen, so keyboard focus stays visible.

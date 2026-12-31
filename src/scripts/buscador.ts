@@ -27,7 +27,7 @@ function iniciar(form: HTMLFormElement) {
   const TANDA = 20
   type Fila = [id: string, entidad: string, dominio: string, fecha: string, fuente: string, dpd: number]
   // Las primeras posiciones de /datos/listado-<idioma>.json, que es de donde salen el país, el riesgo y la situación.
-  type Caso = [id: string, entidad: string, fecha: string, fuente: string, dpd: number, pais: string, resumen: string, idioma: string, riesgo: string, estado: string]
+  type Caso = [id: string, entidad: string, fecha: string, dpd: number, pais: string, resumen: string, idioma: string, riesgo: string, estado: string]
   let indice: Fila[] | undefined
   let casos: Map<string, Caso> | undefined
   let limite = TANDA
@@ -48,7 +48,7 @@ function iniciar(form: HTMLFormElement) {
   }
   const cumple = (c: Caso) => {
     const v = Object.fromEntries(selectores.map((s) => [s.dataset.filtro, s.value]))
-    return (!v.pais || c[5].split(' ').includes(v.pais)) && (!v.anio || c[2].startsWith(v.anio)) && (!v.riesgo || c[8] === v.riesgo) && (!v.estado || c[9] === v.estado) && (!conDpd.checked || !!c[4])
+    return (!v.pais || c[4].split(' ').includes(v.pais)) && (!v.anio || c[2].startsWith(v.anio)) && (!v.riesgo || c[7] === v.riesgo) && (!v.estado || c[8] === v.estado) && (!conDpd.checked || !!c[3])
   }
 
   const fila = ([id, nombre, dominio, fecha, fuente, dpd]: Fila) => {

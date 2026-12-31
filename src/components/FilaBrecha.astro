@@ -1,7 +1,7 @@
 ---
 import { ruta, t, type Idioma } from '../i18n'
 import { enIdioma, estadoDe, type Brecha } from '../lib/datos'
-import { fuenteDe, resumenDe } from '../lib/listado'
+import { resumenDe } from '../lib/listado'
 
 interface Props {
   b: Brecha
@@ -16,7 +16,7 @@ const estado = estadoDe(b)
 
 <li>
   <a class="fila" href={ruta(lang, 'brecha', b.id)}>
-    <span class="fila-fecha"><time datetime={b.fecha}>{d.fechaCorta(b.fecha)}</time><small>{fuenteDe(b)}</small></span>
+    <span class="fila-fecha"><time datetime={b.fecha}>{d.fechaCorta(b.fecha)}</time></span>
     <span class="fila-entidad">{b.entidad}{estado && estado !== 'confirmada' && <> <small class={`estado estado-${estado}`}>{d.estados[estado]}</small></>}</span>
     <span class="fila-resumen" lang={resumen.idioma}>{resumen.texto}</span>
     <span class="fila-etiquetas">

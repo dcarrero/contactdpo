@@ -199,7 +199,6 @@ p { margin: 0 0 1rem; }
 .fila-resumen { color: #3b3d44; font-size: 0.93rem; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .fila .ic-flecha { color: var(--apagado); }
 .etiqueta { font-size: 0.75rem; font-weight: 600; padding: 0.2rem 0.55rem; border-radius: 999px; background: var(--fondo-suave); border: 1px solid var(--linea); color: #3b3d44; white-space: nowrap; }
-.fila-fecha small { display: block; margin-top: 0.1rem; font-size: 0.7rem; line-height: 1.2; }
 /* Nivel de riesgo: cuatro barras y la palabra; el color no es la única pista. */
 .nivel { display: inline-flex; align-items: center; gap: 0.4rem; font-size: 0.82rem; font-weight: 600; white-space: nowrap; }
 .nivel::before {
@@ -731,8 +730,6 @@ body { overflow-wrap: break-word; }
   .listado-pestanas { width: 100%; gap: 0.5rem; }
   .listado-pestanas button:not([hidden]) { flex: 1 1 auto; display: flex; flex-direction: column; align-items: center; justify-content: space-between; gap: 0.1rem; padding: 0.4rem 0; font-size: clamp(0.76rem, 3.7vw, 0.92rem); line-height: 1.2; }
   .listado-pestanas span { margin: 0; padding: 0; background: none; font-weight: 500; }
-  .fila-fecha small { display: inline; font-size: 0.8rem; }
-  .fila-fecha small::before { content: ' · '; }
 }
 .listado-lema { margin: 1rem 0 0.5rem; }
 .fila-cuenta { grid-column: 1 / -1; font-size: 0.88rem; font-weight: 600; }

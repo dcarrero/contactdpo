@@ -1,6 +1,6 @@
 /** Listado de brechas recientes y su filtro por país. Son páginas estáticas: funciona sin JavaScript. */
 import { definiciones, IDIOMA_RAIZ, ruta, t, type Idioma } from '../i18n'
-import { brechas, enIdioma, nombresFuente, organismoDe, POR_PAGINA, type Brecha } from './datos'
+import { brechas, enIdioma, POR_PAGINA, type Brecha } from './datos'
 import { FUERA, PAISES_EEE, PAISES_UE } from './marcos'
 import { tiposDe } from './tiposDato'
 
@@ -36,10 +36,8 @@ export const cuentaEntidades = (pais: string) => new Set(lista(pais).map((b) => 
 export const cuenta = (pais: string) => lista(pais).length
 export const anios = [...new Set(brechas.map((b) => b.fecha.slice(0, 4)))].sort().reverse()
 
-/** Fuente que se enseña en el listado y el buscador: las de brechas.es se presentan como nuestras y la citan en su página. */
+/** Fuente que se enseña en el buscador: las de brechas.es se presentan como nuestras y la citan en su página. */
 export const fuenteVisible = (b: Brecha) => (b.fuente === 'brechas.es' ? 'contactdpo' : b.fuente)
-/** Etiqueta de la fuente en el listado, con el organismo oficial que recoge el caso. */
-export const fuenteDe = (b: Brecha) => [nombresFuente[fuenteVisible(b)].nombre, organismoDe(b)].filter(Boolean).join(' · ')
 
 /**
  * Resumen de una línea en `lang`, con el idioma en que queda. El de las fichas de otras fuentes es una lista de tipos de
