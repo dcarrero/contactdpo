@@ -80,6 +80,7 @@ follow [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ### Security
 
+- Astro 7.5.8 and `ws` 8.23.4 (a development dependency of Wrangler), which include security fixes.
 - `domutils`, used by Astro to optimise SVG files at build time, is updated to a version without known vulnerabilities.
 
 ## [1.2.0] - 2026-12-22
