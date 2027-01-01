@@ -20,6 +20,7 @@ const casos: Casos = {
     todos: 'Alle statussen',
     nota: '‘Bevestigd’ betekent dat de organisatie, een autoriteit, de pers of het oorspronkelijke register het meldt. ‘Geclaimd door de aanvaller’ betekent dat de organisatie het niet heeft bevestigd.',
     otroPais: 'Dit geval in een ander land: {x}',
+    internacional: 'Internationale dienst: getroffen landen niet bekendgemaakt',
   },
   consulta: {
     pregunta: 'Ben je ingelicht?',

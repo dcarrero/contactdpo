@@ -20,6 +20,7 @@ const casos: Casos = {
     todos: 'Wszystkie statusy',
     nota: '„Potwierdzone” oznacza, że informuje o tym podmiot, organ, prasa lub rejestr źródłowy. „Ogłoszone przez atakującego” – że podmiot tego nie potwierdził.',
     otroPais: 'Ten przypadek w innym kraju: {x}',
+    internacional: 'Usługa międzynarodowa: nie podano, których krajów dotyczy',
   },
   consulta: {
     pregunta: 'Czy Cię powiadomiono?',

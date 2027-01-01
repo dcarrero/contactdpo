@@ -30,6 +30,8 @@ export interface Brecha {
   pais: string | null
   /** Fichas propias: otros países con personas afectadas. La ficha sale también en sus listas y cifras. */
   paises?: string[]
+  /** Fichas propias: servicio que se usa en muchos países y no ha dicho cuáles están afectados. Sale al filtrar por cualquiera, pero no suma en las cifras de cada uno. */
+  internacional?: boolean
   /** Have I Been Pwned: país que nombra su descripción. Solo para filtrar, no para decidir la ley. */
   paisCitado?: string | null
   fecha: string

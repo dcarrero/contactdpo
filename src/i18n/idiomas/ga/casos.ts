@@ -20,6 +20,7 @@ const casos: Casos = {
     todos: 'Gach stádas',
     nota: 'Ciallaíonn “Deimhnithe” go dtuairiscíonn an eagraíocht, údarás, an preas nó an clár bunaidh é. Ciallaíonn “Maíte ag an ionsaitheoir” nár dheimhnigh an eagraíocht é.',
     otroPais: 'An cás seo i dtír eile: {x}',
+    internacional: 'Seirbhís idirnáisiúnta: níor sonraíodh na tíortha lena mbaineann',
   },
   consulta: {
     pregunta: 'Ar cuireadh ar an eolas thú?',

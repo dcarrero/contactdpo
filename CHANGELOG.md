@@ -9,6 +9,8 @@ follow [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ### Added
 
+- Cases at a service used in many countries, when it has not said which ones are affected, now appear under every country in the
+  lists, filters and RSS feeds. Their page says so, and they do not count in the figures of each country.
 - Breach pages now say what is still unknown (how many people, which data, when or how) and what the reader does not need to do,
   such as changing passwords, in the 25 languages. The second part only appears when the case has a list of exposed data without
   passwords, or when its text says that they were not affected. If there is any doubt, nothing is shown.

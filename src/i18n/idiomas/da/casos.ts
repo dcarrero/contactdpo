@@ -20,6 +20,7 @@ const casos: Casos = {
     todos: 'Alle statusser',
     nota: '“Bekræftet” betyder, at organisationen, en myndighed, pressen eller det oprindelige register oplyser det. “Hævdet af angriberen” betyder, at organisationen ikke har bekræftet det.',
     otroPais: 'Denne sag i et andet land: {x}',
+    internacional: 'International tjeneste: de berørte lande er ikke oplyst',
   },
   consulta: {
     pregunta: 'Har de underrettet dig?',

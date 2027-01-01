@@ -20,6 +20,7 @@ const casos: Casos = {
     todos: 'Všechny stavy',
     nota: '„Potvrzeno“ znamená, že o tom informuje subjekt, úřad, tisk nebo původní registr. „Oznámeno útočníkem“ znamená, že to subjekt nepotvrdil.',
     otroPais: 'Tento případ v jiné zemi: {x}',
+    internacional: 'Mezinárodní služba: dotčené země nejsou upřesněny',
   },
   consulta: {
     pregunta: 'Informovali vás?',

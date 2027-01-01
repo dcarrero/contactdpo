@@ -62,7 +62,7 @@ const riesgo = b.riesgo ? f.riesgos[b.riesgo] : null
   <div class="ficha">
     <div class="ficha-inicio">
       <header class="ficha-cabecera">
-        <p class="ficha-tipo">{f.antetitulo}{b.sector && <> · <span lang={breve}>{b.sector}</span></>}{paises.length > 1 && <> · {new Intl.ListFormat(lang).format(paises.map((p) => nombrePais(lang, p)))}</>}</p>
+        <p class="ficha-tipo">{f.antetitulo}{b.sector && <> · <span lang={breve}>{b.sector}</span></>}{original.internacional && <> · {d.estados.internacional}</>}{paises.length > 1 && <> · {new Intl.ListFormat(lang).format(paises.map((p) => nombrePais(lang, p)))}</>}</p>
         <h1>{b.entidad}</h1>
         {b.generado ? (
           <p class="ficha-titular">{d.consulta.conocido.replace('{fecha}', d.fecha(b.fecha))}</p>

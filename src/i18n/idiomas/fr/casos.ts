@@ -20,6 +20,7 @@ const casos: Casos = {
     todos: 'Tous les statuts',
     nota: '« Confirmée » signifie que l’organisme, une autorité, la presse ou le registre d’origine en fait état. « Annoncée par l’attaquant », que l’organisme ne l’a pas confirmée.',
     otroPais: 'Ce cas dans un autre pays : {x}',
+    internacional: 'Service international : pays concernés non précisés',
   },
   consulta: {
     pregunta: 'Vous a-t-on prévenu ?',

@@ -7,7 +7,7 @@ import FilaBrecha from './FilaBrecha.astro'
 import Meses from './Meses.astro'
 import { ruta, t, type Idioma } from '../i18n'
 import { brechas } from '../lib/datos'
-import { paisesDeFicha, vista } from '../lib/listado'
+import { saleEn, vista } from '../lib/listado'
 import { autoridadesFuera, canales } from '../data/avisar'
 import { autoridadDe } from '../data/autoridades'
 import { actualizado, medidas, nombrePais, paisesConInforme, paisesConPagina, rutaArchivo, rutaCifras, sectores, tablaPaises, type Fila } from '../lib/estadisticas'
@@ -27,7 +27,7 @@ const barras = (filas: Fila<string>[], nombres: Record<string, string>, base: nu
 }
 // Sin informe propio, la imagen es la general.
 const informe = !pais || paisesConInforme.includes(pais)
-const ultimas = pais ? brechas.filter((b) => paisesDeFicha(b).includes(pais)).slice(0, 10) : []
+const ultimas = pais ? brechas.filter((b) => saleEn(b, pais)).slice(0, 10) : []
 const claves = [
   { titulo: e.doce, valor: m.doce, nota: con(e.hasta, d.fecha(actualizado)) },
   { titulo: e.total, valor: m.total, nota: con(e.desde, m.desde) },

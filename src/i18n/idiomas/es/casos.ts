@@ -19,6 +19,7 @@ const casos = {
     todos: 'Todos los estados',
     nota: '«Confirmada» significa que lo recoge la entidad, una autoridad, la prensa o el registro de origen. «Anunciada por el atacante», que la entidad no la ha confirmado.',
     otroPais: 'Este caso en otro país: {x}',
+    internacional: 'Servicio internacional: países afectados sin precisar',
   },
   consulta: {
     pregunta: '¿Te han avisado?',

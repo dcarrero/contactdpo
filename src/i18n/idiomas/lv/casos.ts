@@ -20,6 +20,7 @@ const casos: Casos = {
     todos: 'Visi statusi',
     nota: '“Apstiprināts” nozīmē, ka par to ziņo organizācija, iestāde, prese vai sākotnējais reģistrs. “Uzbrucēja apgalvojums” nozīmē, ka organizācija to nav apstiprinājusi.',
     otroPais: 'Šis gadījums citā valstī: {x}',
+    internacional: 'Starptautisks pakalpojums: skartās valstis nav norādītas',
   },
   consulta: {
     pregunta: 'Vai tev ir paziņots?',

@@ -20,6 +20,7 @@ const casos: Casos = {
     todos: 'L-istati kollha',
     nota: '“Ikkonfermat” ifisser li ssemmih l-entità, awtorità, l-istampa jew ir-reġistru oriġinali. “Imħabbar mill-attakkant” ifisser li l-entità ma kkonfermatux.',
     otroPais: 'Dan il-każ f’pajjiż ieħor: {x}',
+    internacional: 'Servizz internazzjonali: il-pajjiżi affettwati mhumiex speċifikati',
   },
   consulta: {
     pregunta: 'Avżawk?',

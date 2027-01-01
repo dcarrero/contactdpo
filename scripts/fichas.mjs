@@ -20,6 +20,7 @@ function errores(f) {
   for (const c of ['entidad', 'dominio', 'pais', ...TEXTOS]) if (!f[c]?.trim()) e.push(`falta «${c}»`)
   if (!/^[A-Z]{2}$/.test(f.pais ?? '')) e.push('«pais» no es un código de dos letras')
   if (f.paises && (!Array.isArray(f.paises) || f.paises.some((p) => !/^[A-Z]{2}$/.test(p) || p === 'XX' || p === f.pais) || new Set(f.paises).size !== f.paises.length)) e.push('«paises» lleva los demás países afectados: códigos de dos letras, sin repetir el principal')
+  if (f.internacional !== undefined && typeof f.internacional !== 'boolean') e.push('«internacional» es true o false')
   if (!/^([a-z0-9-]+\.)+[a-z0-9-]{2,}$/.test(f.dominio ?? '')) e.push('«dominio» no es un nombre de dominio')
   // Van a la dirección de la página y a dist/_redirects.
   if ((f.repite ?? []).some((id) => !/^[a-z0-9][a-z0-9._-]*$/i.test(id))) e.push('«repite» tiene un id no válido')

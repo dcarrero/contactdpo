@@ -22,10 +22,14 @@ export function paisDe(b: Brecha) {
 /** Todos los países en los que cuenta una ficha: el suyo y los demás afectados. Vacío si no se conoce ninguno. */
 export const paisesDeFicha = (b: Brecha) => [...new Set([paisDe(b), ...(b.paises ?? [])])].filter(Boolean)
 
-const porPais = new Map<string, Brecha[]>()
-for (const b of brechas) {
-  for (const p of paisesDeFicha(b)) porPais.set(p, [...(porPais.get(p) ?? []), b])
-}
+/** Países con alguna ficha propia de allí: los casos internacionales se suman a ellos, pero no añaden otros. */
+const conocidos = [...new Set(brechas.flatMap(paisesDeFicha))]
+
+/** Si la ficha sale en la lista de ese país. Los casos internacionales, en todas; para las cifras se usa `paisesDeFicha`. */
+export const saleEn = (b: Brecha, pais: string) => !!b.internacional || paisesDeFicha(b).includes(pais)
+export const paisesDeFiltro = (b: Brecha) => (b.internacional ? conocidos : paisesDeFicha(b))
+
+const porPais = new Map(conocidos.map((p) => [p, brechas.filter((b) => saleEn(b, p))]))
 
 /** Países con alguna brecha, de más a menos. */
 export const paises = [...porPais].map(([codigo, l]) => ({ codigo, n: l.length })).sort((a, b) => b.n - a.n || a.codigo.localeCompare(b.codigo))
@@ -64,7 +68,8 @@ export const paginaDe = (pais: string, n: number) => lista(pais).slice((n - 1) *
 /** País con el que se abre la portada: el del idioma, salvo en inglés, que enseña todos. */
 export function paisInicial(lang: Idioma) {
   const p = definiciones[lang].residencia
-  return lang !== IDIOMA_RAIZ && lista(p).length >= MINIMO_PORTADA ? p : ''
+  // Los casos internacionales no cuentan: salen en todos los países.
+  return lang !== IDIOMA_RAIZ && brechas.filter((b) => paisesDeFicha(b).includes(p)).length >= MINIMO_PORTADA ? p : ''
 }
 
 export const vista = (pais: string, n: number) => (pais ? `${pais.toLowerCase()}-${n}` : String(n))

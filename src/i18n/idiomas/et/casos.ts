@@ -20,6 +20,7 @@ const casos: Casos = {
     todos: 'Kõik olekud',
     nota: '„Kinnitatud“ tähendab, et sellest teatab organisatsioon, ametiasutus, ajakirjandus või algne register. „Ründaja väide“ tähendab, et organisatsioon ei ole seda kinnitanud.',
     otroPais: 'See juhtum teises riigis: {x}',
+    internacional: 'Rahvusvaheline teenus: mõjutatud riike ei ole täpsustatud',
   },
   consulta: {
     pregunta: 'Kas sind on teavitatud?',
